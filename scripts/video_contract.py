@@ -222,8 +222,7 @@ DESIGN_TOKEN_NAMES = frozenset({
     '--c-positive', '--c-positive-solid', '--c-positive-tint', '--c-positive-text',
     '--c-highlight', '--c-done', '--c-chrome', '--c-chrome-ink', '--c-chrome-muted',
     '--c-chrome-active', '--c-tile0', '--c-tile1', '--c-tile2', '--c-tile3', '--c-tile4',
-    '--ground', '--font-sans', '--font-mono', '--motion-enter-duration',
-    '--motion-easing', '--motion-list-interval',
+    '--ground', '--font-sans', '--font-mono',
 })
 
 LAYOUTS_PATH = 'modules/layouts'

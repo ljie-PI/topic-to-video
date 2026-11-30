@@ -39,9 +39,6 @@
   --ground: url("assets/textures/paper.jpg") center / cover, #f2f4f6;
   --font-sans: "Noto Sans", "Noto Sans SC", sans-serif;
   --font-mono: "Noto Sans Mono", "Noto Sans SC", monospace;
-  --motion-enter-duration: 0.45s;
-  --motion-easing: power2.out;
-  --motion-list-interval: 0.1s;
 }
 ```
 
@@ -85,15 +82,5 @@
 
 - **圆角**：卡片和面板 12px，按钮和分段控件 8px，转场卡片 16px。
 - **图标**：风格对齐 GitHub Octicons。
-- **焦点闪框**：面板内容切换时，边框先变 `--c-focus`，0.6 秒内淡回 `--c-border`。
-- **数字滚动**：从 0 滚到目标值，1.4 秒，`power1.out`，带千分位。
-
----
-
-## 5. 动效
-
-干脆的技术信息流节奏（`0.45s` / `power2.out` / 行间隔 `0.1s`）：
-
-- 入场：0.35–0.5 秒（token 取 0.45s），`power2.out`，向上位移 16–24px 加淡入，不做旋转或大幅弹跳缩放；列表按 0.1 秒逐行出现；文字揭示可从左到右裁切擦出（0.55 秒）。
-- 退场：0.25–0.3 秒，`power2.in`，向上 18px 淡出，元素错开 0.04 秒。
-- 强调：数字微弹 `1 → 1.04–1.06 → 1`（0.25–0.28 秒）；状态小图标从 0.3 倍弹到 1 倍（`back.out(3)`，0.35 秒）；界面条当前项标记在转场盖住画面时以 0.32 秒 `power3.inOut` 移动。
+- **焦点边框**：当前内容使用 `--c-focus`，常规内容使用 `--c-border`，通过静态层级而非额外套框区分主次。
+- **数字**：采用等宽数字与千分位，保证对齐和比较清晰。

@@ -3,7 +3,7 @@
 `motions/` 是**通用动态场景与图示机制模块库**：用来演绎流程流转、系统拓扑、数据构建和素材重点推拉标注。
 
 - **不带具体内容**：节点文案、数据序列、视口停靠点和语音触发时刻都在拼视频时通过挂载参数（`params` / `data-variable-values`）或 `window.VIDEO` 传入。
-- **不带写死外观**：全部颜色、字体和默认运动节奏只读设计主题变量（`--c-*`、`--font-sans`、`--font-mono`、`--motion-*`，见 `designs/designs.md`），采用半透明 `--c-card` 透出 `#ground` 纸纹肌理与 `1–2px` 精细线宽阶梯。
+- **外观只取静态主题变量**：颜色与字体只读设计主题变量（`--c-*`、`--font-sans`、`--font-mono`，见 `designs/designs.md`），采用半透明 `--c-card` 透出 `#ground` 纸纹肌理与 `1–2px` 精细线宽阶梯；运动方式、时长与缓动由场景及其 `params` 决定。
 - **像素 1:1 自适应排版**：每个模块读取宿主区域像素宽高、设置 `1:1` 像素 `viewBox`，并内置确定性中英文字宽估算与自动折行，保证横竖屏及长短文案下文字完整落在节点框与内容区域内。
 
 目录与 handoff 引用均为发现入口，采用规则统一见 [composition 基础指令第四部分](../../references/delegation/composition/base-instructions.md#四内容演绎与模板选择)：命中时阅读对应模块 `.md` 文档，可直接按参数挂载或拷入 `compositions/` 按场景改写；不命中时自主设计即时生成动画。
@@ -19,7 +19,7 @@
 | `chart-build` | `motions/chart-build/chart-build.md`；`motions/chart-build/` | 柱状对比、趋势折线面积与单点大数字指标构建，`1px` 坐标辅助线与等宽数字动态计数 | `patterns/info/chart.md`、`patterns/info/big-number.md` | `VIDEO.chartBuild`（或参数指定键） |
 | `focus-callout` | `motions/focus-callout/focus-callout.md`；`motions/focus-callout/` | 素材局部 zoom-in 推近裁切与外沿非遮挡引线标注：引线锚定视口外边框，标注卡置于外置信息带 | `patterns/media/detail-callout.md` | `VIDEO.focusCallout`（或参数指定键） |
 
-共用排版、主题读取与制图质感工具：`motions/motion-utils.mjs`（1:1 舞台与径向渐隐十字微点阵初始化 `prepareStage`、`:root` 主题颜色/字体/`--motion-*` 解析 `readThemeTokens`、SVG 45° 斜线印刷底纹 `ensureHatchPattern`、Canvas 2D 斜线填充 `createCanvasHatchPattern`、同色低透明面积渐变 `ensureAreaGradient`、带 `1px` 内高光与侧边强调条的双层纸卡 `appendCraftCard`、外白内实心端口圆环 `appendPortRing`、确定性字宽估算与 `document.fonts.ready` 实测重排、零截断多行 `<tspan>` 折行及可逆状态驱动；自定义 SVG / Canvas 2D 子合成同样可直接拷入并 import 复用）。
+共用排版、主题读取与制图质感工具：`motions/motion-utils.mjs`（1:1 舞台与径向渐隐十字微点阵初始化 `prepareStage`、`:root` 主题颜色/字体解析 `readThemeTokens`、SVG 45° 斜线印刷底纹 `ensureHatchPattern`、Canvas 2D 斜线填充 `createCanvasHatchPattern`、同色低透明面积渐变 `ensureAreaGradient`、带 `1px` 内高光与侧边强调条的双层纸卡 `appendCraftCard`、外白内实心端口圆环 `appendPortRing`、确定性字宽估算与 `document.fonts.ready` 实测重排、零截断多行 `<tspan>` 折行及可逆状态驱动；自定义 SVG / Canvas 2D 子合成同样可直接拷入并 import 复用）。
 
 ## 选定后怎么接入
 
@@ -47,7 +47,7 @@
 - 输出朝向、信息密度、可读停留时间和与前后 scene 的连续性；
 - 动效是否推进理解：不用真实素材的场景围绕 `content_plan` 的对象、关系或分步变化做视觉动画演绎（不做无关装饰动效）；有真实素材的场景可用局部 zoom、外置引线标注或简洁稳定的呈现。
 
-按元素类型区分表现手段与控制方式，且**无论选用哪种技术栈，均须严格遵循 `designs/designs.md` 规范**（内联 SVG 的 `fill` / `stroke` / `font-family` 必须写 `var(--c-*)` / `var(--font-*)`，禁写死 `#hex` 色值；`Canvas 2D`、`Three.js` 经 `getComputedStyle` 读取主题 `:root` token 的配色、字体与线宽阶梯；`GSAP` 对齐 `--motion-*` 时长与缓动规范）：
+按元素类型区分表现手段与控制方式，且**无论选用哪种技术栈，均须严格遵循 `designs/designs.md` 的静态外观规范**（内联 SVG 的 `fill` / `stroke` / `font-family` 必须写 `var(--c-*)` / `var(--font-*)`，禁写死 `#hex` 色值；`Canvas 2D`、`Three.js` 经 `getComputedStyle` 读取主题 `:root` token 的配色、字体与线宽阶梯）：
 
 - **非图片 / 视频素材的元素**：结合内容特征使用 **`SVG`、`Canvas 2D`、`Three.js`** 做动画（`1:1` 像素 `SVG` 绘制结构图示与状态节点；`Canvas 2D` 自绘高密度点列、波形或连续轨迹；`Three.js` 处理真实三维空间、深度相机或着色器模拟；时间轴驱动可配合 `GSAP` 保持确定性 `seek`），按需选择或组合，不要求在同一支视频里铺满所有技术栈。
 - **真实图片 / 视频素材的控制**：统一使用 **`GSAP` 动画特效**控制视口推拉、平移滚动、局部聚焦与外置标注联动。
