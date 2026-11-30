@@ -287,7 +287,7 @@ pattern 可以介绍可能性，但不提供唯一编舞。例如：
 
 制作一个独立、可直接在浏览器打开的 HTML 页面，不作为生产模板，也不要求 agent 默认复制。
 
-建议文件：`plans/previews/github-svg-animation-preview.html`。
+建议文件：`plans/previews/github-svg-animation-preview.html`。配套的 `github-preview-fonts.css` 只选择预览文字所需字体子集并重写为仓库共用 WOFF2 的相对路径，不重复提交字体文件。
 
 页面至少包含：
 

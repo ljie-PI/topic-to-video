@@ -38,7 +38,7 @@
 | 主题 | 图表用色 |
 | --- | --- |
 | default | 无特殊覆盖。 |
-| github | 增长 / 正面的 series 用 `--c-positive`；高亮格用 `--c-focus-tint` 底。 |
+| github | 主 series 与当前读数用 `--c-focus`；增长 / 正面结果只在关键数字或小标记上用 `--c-positive`，不铺整根绿色柱体。 |
 | producthunt | maker / 增长的 series 用 `--c-positive`，注册 / 流量用 `--c-info`；`--c-highlight` 只做数据点 marker，不做线色。 |
 
 ## 可选参考实现

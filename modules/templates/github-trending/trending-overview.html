@@ -18,8 +18,8 @@
 
     /* header line: x 96, y 100–172 */
     #to-title { left: 96px; top: 100px; height: 72px; display: flex; align-items: center; gap: 32px; white-space: nowrap; }
-    #to-title h1 { font-size: 56px; font-weight: 700; letter-spacing: -0.01em; }
-    #to-title span { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--c-ink2); }
+    #to-title h1 { font-size: 56px; font-weight: 650; letter-spacing: -0.01em; }
+    #to-title span { font-size: 28px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--c-ink2); }
 
     /* secondary area: x 1184–1824, y 100–622 */
     #to-list {
@@ -27,7 +27,7 @@
       top: 100px;
       width: 640px;
       background: var(--c-card);
-      border: 2px solid var(--c-border);
+      border: 1px solid var(--c-border);
       border-radius: 12px;
       overflow: hidden;
     }
@@ -38,21 +38,21 @@
       height: 56px;
       padding: 0 16px;
       background: var(--c-surface);
-      border-bottom: 2px solid var(--c-border);
+      border-bottom: 1px solid var(--c-border);
       font-size: 24px;
-      font-weight: 600;
+      font-weight: 500;
       white-space: nowrap;
     }
-    #to-list .seg { display: flex; height: 38px; border: 2px solid var(--c-border); border-radius: 8px; overflow: hidden; }
+    #to-list .seg { display: flex; height: 38px; border: 1px solid var(--c-border); border-radius: 8px; overflow: hidden; }
     #to-list .seg span { padding: 0 16px; line-height: 34px; color: var(--c-ink2); }
-    #to-list .seg span.on { background: var(--c-card); color: var(--c-ink); border-right: 2px solid var(--c-border); }
+    #to-list .seg span.on { background: var(--c-card); color: var(--c-ink); border-right: 1px solid var(--c-border); }
     #to-list .drop { display: flex; align-items: center; gap: 8px; color: var(--c-ink2); }
-    #to-list .drop b { color: var(--c-ink); font-weight: 600; }
+    #to-list .drop b { color: var(--c-ink); font-weight: 500; }
     #to-list .drop svg { width: 20px; height: 20px; }
-    #to-list .row { position: relative; height: 92px; border-top: 2px solid var(--c-border); }
+    #to-list .row { position: relative; height: 92px; border-top: 1px solid var(--c-border); }
     #to-list .row:nth-child(2) { border-top: 0; }
     #to-list .tint { position: absolute; inset: 0; background: var(--c-focus-tint); opacity: 0; }
-    #to-list .bar { position: absolute; left: 0; top: 0; width: 6px; height: 100%; background: var(--c-focus); }
+    #to-list .bar { position: absolute; left: 0; top: 0; width: 4px; height: 100%; background: var(--c-focus); }
     #to-list .rk {
       position: absolute;
       left: 0;
@@ -61,14 +61,14 @@
       line-height: 90px;
       text-align: center;
       font-size: 34px;
-      font-weight: 600;
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
       color: var(--c-muted);
     }
     #to-list .body { position: absolute; left: 64px; right: 20px; top: 8px; }
     #to-list .path { display: block; height: 40px; line-height: 40px; font-size: 28px; font-weight: 400; color: var(--c-focus); white-space: nowrap; }
-    #to-list .path b { font-weight: 700; }
-    #to-list .desc { display: block; margin-top: 2px; line-height: 34px; font-size: 26px; font-weight: 500; color: var(--c-ink2); white-space: nowrap; }
+    #to-list .path b { font-weight: 650; }
+    #to-list .desc { display: block; margin-top: 2px; line-height: 34px; font-size: 26px; font-weight: 400; color: var(--c-ink2); white-space: nowrap; }
     #to-list .wk {
       position: absolute;
       right: 20px;
@@ -83,7 +83,7 @@
     #to-list .wk .ic { position: relative; width: 24px; height: 24px; flex: none; }
     #to-list .wk .ic svg { position: absolute; left: 0; top: 0; width: 24px; height: 24px; }
     #to-list .wk .s1 { fill: var(--c-highlight); opacity: 0; }
-    #to-list .wk b { font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 700; line-height: 34px; }
+    #to-list .wk b { font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 650; line-height: 34px; }
 
     /* main area: x 96–1144, y 196–984 */
     #to-readme {
@@ -92,7 +92,7 @@
       width: 1048px;
       height: 788px;
       background: var(--c-card);
-      border: 2px solid var(--c-border);
+      border: 1px solid var(--c-border);
       border-radius: 12px;
       overflow: hidden;
     }
@@ -104,14 +104,14 @@
       height: 60px;
       padding: 0 20px;
       background: var(--c-surface);
-      border-bottom: 2px solid var(--c-border);
+      border-bottom: 1px solid var(--c-border);
       font-family: var(--font-mono);
       font-size: 26px;
-      font-weight: 600;
+      font-weight: 500;
       white-space: nowrap;
     }
     #to-readme .rbar svg { width: 26px; height: 26px; fill: var(--c-ink2); }
-    #to-readme .rp { position: absolute; right: 20px; top: 0; line-height: 60px; font-family: var(--font-sans); font-size: 26px; font-weight: 500; color: var(--c-ink2); opacity: 0; }
+    #to-readme .rp { position: absolute; right: 20px; top: 0; line-height: 60px; font-family: var(--font-sans); font-size: 26px; font-weight: 400; color: var(--c-ink2); opacity: 0; }
     #to-readme .view { position: relative; height: 722px; overflow: hidden; background: var(--c-card); }
     #to-readme .view img { position: absolute; left: 0; top: 0; width: 100%; height: auto; opacity: 0; }
   </style>

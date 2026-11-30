@@ -6,13 +6,13 @@ import {
 } from "./scene-utils.mjs";
 import { appendCraftCard, appendPortRing } from "./craft-shapes.mjs";
 
-function statusStyle(status) {
+function statusAccent(status) {
   const s = String(status || "").toLowerCase();
-  if (s === "positive") return { stroke: "var(--c-positive-solid)", fill: "color-mix(in srgb, var(--c-positive-tint) 88%, transparent)", bf: "var(--c-positive-tint)", bs: "var(--c-positive-solid)", bt: "var(--c-positive-text)" };
-  if (s === "warning") return { stroke: "var(--c-warning)", fill: "color-mix(in srgb, var(--c-card) 88%, transparent)", bf: "var(--c-surface)", bs: "var(--c-warning)", bt: "var(--c-warning)" };
-  if (s === "danger") return { stroke: "var(--c-danger)", fill: "color-mix(in srgb, var(--c-card) 88%, transparent)", bf: "var(--c-surface)", bs: "var(--c-danger)", bt: "var(--c-danger)" };
-  if (s === "done") return { stroke: "var(--c-done)", fill: "color-mix(in srgb, var(--c-card) 86%, transparent)", bf: "var(--c-surface)", bs: "var(--c-done)", bt: "var(--c-done)" };
-  return { stroke: "var(--c-focus)", fill: "color-mix(in srgb, var(--c-focus-tint) 88%, transparent)", bf: "var(--c-focus-tint)", bs: "var(--c-focus)", bt: "var(--c-focus)" };
+  if (s === "positive") return "var(--c-positive-solid)";
+  if (s === "warning") return "var(--c-warning)";
+  if (s === "danger") return "var(--c-danger)";
+  if (s === "done") return "var(--c-ink2)";
+  return "var(--c-focus)";
 }
 
 function connectPorts(a, b) {
@@ -38,7 +38,7 @@ function connectPorts(a, b) {
 
 export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
   const title = params.title || (!Array.isArray(data) && data?.title) || "";
-  return prepareStage(root, params, gsap, { prefix: "fp", padX: 28, baseTop: 26, backdrop: { step: 24 }, enterDuration: 0.4, easing: "power2.out", title }, ({
+  return prepareStage(root, params, gsap, { prefix: "fp", padX: 28, baseTop: 26, enterDuration: 0.4, easing: "power2.out", title }, ({
     tl, uid, svg, width: W, height: H, isPortrait, enterDuration, easing, padX, contentTop,
   }) => {
     const raw = Array.isArray(data) ? data : Array.isArray(data?.nodes) ? data.nodes : [];
@@ -56,11 +56,11 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
     const edgeFits = edges.map((e) => {
       const t = e?.label ? String(e.label).trim() : "";
       if (!t) return null;
-      const fit = fitTextBlock(t, { maxWidth: pillMaxW - 20, preferredSize: 22, minSize: 22, preferredLines: 1, svg, weight: 600 });
+      const fit = fitTextBlock(t, { maxWidth: pillMaxW - 20, preferredSize: 22, minSize: 22, preferredLines: 1, svg, weight: 400 });
       return { fit, w: clamp(fit.width + 24, 52, pillMaxW), h: Math.max(28, fit.height + 10) };
     });
     const maxPillH = Math.max(0, ...edgeFits.map((e) => e?.h || 0));
-    const badgeW = Math.max(48, Math.ceil(measureTextWidth("88", 22, { svg, weight: 700, mono: true, tabular: true })) + 16);
+    const badgeW = Math.max(48, Math.ceil(measureTextWidth("88", 22, { svg, weight: 500, mono: true, tabular: true })) + 16);
 
     const dir = String(params.direction || "auto").toLowerCase();
     const isVert = dir === "vertical" || (dir === "auto" && (isPortrait || W < 760));
@@ -70,8 +70,8 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
       const availH = H - contentTop - 20, boxW = W < 680 ? availW : Math.round(availW * 0.92), boxX = Math.round((W - boxW) / 2);
       const badgeH = 32, textXOff = 16 + badgeW + 14, innerW = Math.max(80, boxW - textXOff - 16), detGap = 6;
       const measured = nodes.map((n) => {
-        const lbl = fitTextBlock(n.label, { maxWidth: innerW, preferredSize: 28, minSize: 26, preferredLines: 2, svg, weight: 700 });
-        const det = n.detail ? fitTextBlock(n.detail, { maxWidth: innerW, preferredSize: 22, minSize: 22, preferredLines: 2, svg, weight: 500 }) : null;
+        const lbl = fitTextBlock(n.label, { maxWidth: innerW, preferredSize: 28, minSize: 26, preferredLines: 2, svg, weight: 600 });
+        const det = n.detail ? fitTextBlock(n.detail, { maxWidth: innerW, preferredSize: 22, minSize: 22, preferredLines: 2, svg, weight: 400 }) : null;
         return { lbl, det, th: lbl.height + (det ? detGap + det.height : 0) };
       });
       const minGap = maxPillH ? maxPillH + 6 : 10;
@@ -90,8 +90,8 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
       const cols = Math.ceil(N / rows), colW = Math.floor((availW - (cols - 1) * gapX) / cols);
       const padSide = 16, badgeH = 30, detGap = 7, innerW = Math.max(76, colW - padSide * 2);
       const measured = nodes.map((n) => {
-        const lbl = fitTextBlock(n.label, { maxWidth: innerW, preferredSize: cols <= 3 ? 28 : 26, minSize: 26, preferredLines: 2, svg, weight: 700 });
-        const det = n.detail ? fitTextBlock(n.detail, { maxWidth: innerW, preferredSize: 22, minSize: 22, preferredLines: 2, svg, weight: 500 }) : null;
+        const lbl = fitTextBlock(n.label, { maxWidth: innerW, preferredSize: cols <= 3 ? 28 : 26, minSize: 26, preferredLines: 2, svg, weight: 600 });
+        const det = n.detail ? fitTextBlock(n.detail, { maxWidth: innerW, preferredSize: 22, minSize: 22, preferredLines: 2, svg, weight: 400 }) : null;
         return { lbl, det, h: Math.max(114, 14 + badgeH + 10 + lbl.height + (det ? detGap + det.height : 0) + 16) };
       });
       const rowH = Array.from({ length: rows }, (_, r) => Math.max(...measured.slice(r * cols, (r + 1) * cols).map((m) => m.h)));
@@ -112,43 +112,46 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
     const byId = new Map(), byTime = nodes.slice().sort((a, b) => a.at - b.at || a.index - b.index);
 
     nodes.forEach((node, idx) => {
-      const b = boxes[idx], pal = statusStyle(node.status);
+      const b = boxes[idx], accent = statusAccent(node.status), transition = Math.min(0.32, Math.max(0.2, enterDuration * 0.75));
       const g = createSvg("g", { class: "fp-node", id: `${uid}-node-${idx}` }, nodesLayer);
       g.style.setProperty("--node-fill", "color-mix(in srgb, var(--c-card) 87%, transparent)");
       g.style.setProperty("--node-stroke", "var(--c-border)");
-      g.style.setProperty("--node-sw", "1.35");
+      g.style.setProperty("--node-sw", "1");
       g.style.setProperty("--node-title", "var(--c-ink)");
-      appendCraftCard(g, { x: b.x, y: b.y, width: b.w, height: b.h, rx: 12, fill: "var(--node-fill)", stroke: "var(--node-stroke)", strokeWidth: "var(--node-sw)", accent: "var(--node-stroke)" });
+      appendCraftCard(g, { x: b.x, y: b.y, width: b.w, height: b.h, rx: 12, fill: "var(--node-fill)", stroke: "var(--node-stroke)", strokeWidth: "var(--node-sw)" });
+      const dot = createSvg("circle", { class: "fp-status-dot", cx: b.x + b.w - 18, cy: b.y + 18, r: 4, fill: "var(--c-ink2)", opacity: "0.55" }, g);
 
       const bg = createSvg("g", { class: "fp-badge", "data-text-role": "ui" }, g);
       bg.style.setProperty("--badge-fill", "var(--c-surface)");
       bg.style.setProperty("--badge-stroke", "var(--c-border)");
       bg.style.setProperty("--badge-text", "var(--c-ink2)");
       const bx = b.x + 16, by = b.vert ? Math.round(b.y + (b.h - b.badgeH) / 2) : b.y + 14;
-      createSvg("rect", { x: bx, y: by, width: badgeW, height: b.badgeH, rx: Math.round(b.badgeH / 2), fill: "var(--badge-fill)", stroke: "var(--badge-stroke)", "stroke-width": "1.25" }, bg);
-      appendTextBlock(bg, { fontSize: 22, lines: [String(idx + 1).padStart(2, "0")], lineHeight: 26, height: 24 }, { x: bx + Math.round(badgeW / 2), topY: by + Math.round((b.badgeH - 24) / 2), maxWidth: badgeW - 10, anchor: "middle", fill: "var(--badge-text)", weight: 700, mono: true, tabular: true });
+      createSvg("rect", { x: bx, y: by, width: badgeW, height: b.badgeH, rx: Math.round(b.badgeH / 2), fill: "var(--badge-fill)", stroke: "var(--badge-stroke)", "stroke-width": "1" }, bg);
+      appendTextBlock(bg, { fontSize: 22, lines: [String(idx + 1).padStart(2, "0")], lineHeight: 26, height: 24 }, { x: bx + Math.round(badgeW / 2), topY: by + Math.round((b.badgeH - 24) / 2), maxWidth: badgeW - 10, anchor: "middle", fill: "var(--badge-text)", weight: 500, mono: true, tabular: true });
 
       const tx = b.vert ? b.x + b.textXOff : b.x + b.padSide;
       const th = b.lbl.height + (b.det ? b.detGap + b.det.height : 0);
       const ty = b.vert ? Math.round(b.y + (b.h - th) / 2) : by + b.badgeH + 10;
-      appendTextBlock(g, b.lbl, { x: tx, topY: ty, maxWidth: b.innerW, fill: "var(--node-title)", weight: 700 });
-      if (b.det) appendTextBlock(g, b.det, { x: tx, topY: ty + b.lbl.height + b.detGap, maxWidth: b.innerW, fill: "var(--c-ink2)", weight: 500, ui: true });
+      appendTextBlock(g, b.lbl, { x: tx, topY: ty, maxWidth: b.innerW, fill: "var(--node-title)", weight: 600 });
+      if (b.det) appendTextBlock(g, b.det, { x: tx, topY: ty + b.lbl.height + b.detGap, maxWidth: b.innerW, fill: "var(--c-ink2)", weight: 400, ui: true });
 
       if (node.at > 0) {
         tl.set(g, { opacity: 0, y: 12 }, 0);
         tl.fromTo(g, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: enterDuration, ease: easing }, node.at);
       } else tl.set(g, { opacity: 1, y: 0 }, 0);
-      tl.set(g, { "--node-fill": pal.fill, "--node-stroke": pal.stroke, "--node-sw": "1.75", "--node-title": "var(--c-ink)" }, node.at);
-      tl.set(bg, { "--badge-fill": pal.bf, "--badge-stroke": pal.bs, "--badge-text": pal.bt }, node.at);
+      tl.to(g, { "--node-fill": "color-mix(in srgb, var(--c-focus-tint) 88%, transparent)", "--node-stroke": "var(--c-focus)", "--node-sw": "1.4", duration: transition, ease: easing }, node.at);
+      tl.to(bg, { "--badge-fill": "var(--c-focus-tint)", "--badge-stroke": "var(--c-focus)", "--badge-text": "var(--c-focus)", duration: transition, ease: easing }, node.at);
+      tl.to(dot, { fill: accent, opacity: 1, duration: transition, ease: easing }, node.at);
 
       const next = byTime[byTime.findIndex((n) => n.id === node.id) + 1];
-      if (next && node.status === "default" && next.at > node.at) {
-        tl.set(g, {
+      if (next && next.at > node.at) {
+        tl.to(g, {
           "--node-fill": "color-mix(in srgb, var(--c-surface) 74%, transparent)",
-          "--node-stroke": "var(--c-done)",
-          "--node-sw": "1.2", "--node-title": "var(--c-ink2)", "--card-filter": "none",
+          "--node-stroke": "var(--c-border)",
+          "--node-sw": "1", "--node-title": "var(--c-ink2)", "--card-filter": "none", duration: transition, ease: easing,
         }, next.at);
-        tl.set(bg, { "--badge-fill": "var(--c-surface)", "--badge-stroke": "var(--c-done)", "--badge-text": "var(--c-done)" }, next.at);
+        tl.to(bg, { "--badge-fill": "var(--c-surface)", "--badge-stroke": "var(--c-border)", "--badge-text": "var(--c-ink2)", duration: transition, ease: easing }, next.at);
+        tl.to(dot, { fill: node.status === "default" ? "var(--c-ink2)" : accent, opacity: node.status === "default" ? 0.55 : 1, duration: transition, ease: easing }, next.at);
       }
       byId.set(node.id, { node, box: b });
     });
@@ -157,9 +160,9 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
       const f = byId.get(String(edge.from)), t = byId.get(String(edge.to));
       if (!f || !t) return;
       const g = connectPorts(f.box, t.box), at = cueTime(edge.at, Math.max(f.node.at, t.node.at - 0.25)), dur = Math.max(0.24, enterDuration * 0.9);
-      createSvg("path", { d: g.d, fill: "none", stroke: "var(--c-border)", "stroke-width": "1.15", "stroke-dasharray": "4 4", opacity: "0.55" }, edgesLayer);
-      const path = createSvg("path", { d: g.d, fill: "none", stroke: "var(--c-focus)", "stroke-width": "1.75", "stroke-linecap": "round", pathLength: "1", style: "stroke-dasharray:1;stroke-dashoffset:1;opacity:0" }, edgesLayer);
-      const port = appendPortRing(portsLayer, { cx: g.sx, cy: g.sy, r: 4, color: "var(--c-focus)", style: "opacity:0" });
+      createSvg("path", { d: g.d, fill: "none", stroke: "var(--c-border)", "stroke-width": "1", "stroke-dasharray": "4 4", opacity: "0.55" }, edgesLayer);
+      const path = createSvg("path", { d: g.d, fill: "none", stroke: "var(--c-focus)", "stroke-width": "1.5", "stroke-linecap": "round", pathLength: "1", style: "stroke-dasharray:1;stroke-dashoffset:1;opacity:0" }, edgesLayer);
+      const port = appendPortRing(portsLayer, { cx: g.sx, cy: g.sy, r: 3, color: "var(--c-focus)", style: "opacity:0" });
       const arrow = createSvg("polygon", { points: g.arrowPts, fill: "var(--c-focus)", style: "opacity:0" }, edgesLayer);
       if (at > 0) { tl.set(path, { strokeDashoffset: 1, opacity: 0 }, 0); tl.set(port, { opacity: 0 }, 0); tl.set(arrow, { opacity: 0 }, 0); }
       tl.fromTo(port, { opacity: 0 }, { opacity: 1, duration: 0.14, ease: easing }, at);
@@ -172,8 +175,8 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
         const px = clamp(g.vertical ? g.lx + 14 : Math.round(g.lx - info.w / 2), 12, Math.max(12, W - info.w - 12));
         const py = clamp(sameRow ? Math.min(f.box.y, t.box.y) - info.h - 6 : Math.round(g.ly - info.h / 2), contentTop, Math.max(contentTop, H - info.h - 12));
         const pg = createSvg("g", { class: "fp-edge-label", "data-text-role": "ui", style: "opacity:0" }, edgesLayer);
-        createSvg("rect", { x: px, y: py, width: info.w, height: info.h, rx: Math.min(16, Math.round(info.h / 2)), fill: "color-mix(in srgb, var(--c-card) 92%, transparent)", stroke: "var(--c-border)", "stroke-width": "1.2" }, pg);
-        appendTextBlock(pg, info.fit, { x: px + Math.round(info.w / 2), topY: py + Math.round((info.h - info.fit.height) / 2), maxWidth: info.w - 16, anchor: "middle", fill: "var(--c-ink2)", weight: 600 });
+        createSvg("rect", { x: px, y: py, width: info.w, height: info.h, rx: Math.min(16, Math.round(info.h / 2)), fill: "color-mix(in srgb, var(--c-card) 92%, transparent)", stroke: "var(--c-border)", "stroke-width": "1" }, pg);
+        appendTextBlock(pg, info.fit, { x: px + Math.round(info.w / 2), topY: py + Math.round((info.h - info.fit.height) / 2), maxWidth: info.w - 16, anchor: "middle", fill: "var(--c-ink2)", weight: 400 });
         if (at > 0) tl.set(pg, { opacity: 0 }, 0);
         tl.fromTo(pg, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: easing }, at + dur * 0.35);
       }
