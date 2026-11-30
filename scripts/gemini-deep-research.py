@@ -70,6 +70,13 @@ SEL = {
         " | //mat-action-list//button[contains(normalize-space(.),'Deep Research')]"
         " | //gem-menu-item[contains(normalize-space(.),'Deep Research')"
         " or contains(normalize-space(.),'深度研究')]"
+        " | //*[@role='menuitem'][contains(normalize-space(.),'Deep Research')"
+        " or contains(normalize-space(.),'深度研究')]"
+    ),
+    'more_tools_item': (
+        "//*[@role='menuitem'][normalize-space(.)='更多工具' or normalize-space(.)='More tools']"
+        " | //button[normalize-space(.)='更多工具' or normalize-space(.)='More tools']"
+        " | //*[normalize-space(text())='更多工具' or normalize-space(text())='More tools']"
     ),
     'confirm_button': "//button[@aria-label='Start research' or @data-test-id='confirm-button' or contains(normalize-space(.),'Start research') or contains(normalize-space(.),'开始研究')]",
     'last_message': "(//message-content)[last()]",
@@ -277,6 +284,22 @@ def extract_sources(page: Any) -> List[Dict[str, str]]:
 # 主自动化流程
 # ---------------------------------------------------------------------------
 
+def open_deep_research_menu(page: Any) -> None:
+    """打开工具菜单并确保 Deep Research 条目可见。
+
+    新版 Gemini 把 Deep Research 收进「更多工具 / More tools」二级悬浮菜单，
+    直接等一级菜单的条目会超时；先 hover 二级菜单再等。
+    """
+    page.locator(f'xpath={SEL["tools_button"]}').click()
+    try:
+        page.wait_for_selector(f'xpath={SEL["deep_research_item"]}', state='visible', timeout=2500)
+        return
+    except Exception:
+        pass
+    page.locator(f'xpath={SEL["more_tools_item"]}').first.hover()
+    page.wait_for_selector(f'xpath={SEL["deep_research_item"]}', state='visible', timeout=8000)
+
+
 def run_self_check(args: argparse.Namespace, browser: Any, chrome_metadata: Dict[str, Any]) -> None:
     """只验证登录状态与 Deep Research 入口；不提交任何内容。
 
@@ -302,8 +325,7 @@ def run_self_check(args: argparse.Namespace, browser: Any, chrome_metadata: Dict
 
         log('Self-check: verifying Deep Research entry...')
         try:
-            page.locator(f'xpath={SEL["tools_button"]}').click()
-            page.wait_for_selector(f'xpath={SEL["deep_research_item"]}', state='visible', timeout=10000)
+            open_deep_research_menu(page)
         except Exception as e:
             cli.fail(TOOL_NAME, f'Self-check failed: Deep Research entry not reachable: {e}', failed_step=3)
 
@@ -385,8 +407,7 @@ def run(args: argparse.Namespace) -> None:
         if start <= 4:
             log('Step 4: Activating Deep Research mode...')
             try:
-                page.locator(f'xpath={SEL["tools_button"]}').click()
-                page.wait_for_selector(f'xpath={SEL["deep_research_item"]}', state='visible', timeout=10000)
+                open_deep_research_menu(page)
                 page.locator(f'xpath={SEL["deep_research_item"]}').first.click()
                 page.wait_for_timeout(1500)
             except Exception as e:
