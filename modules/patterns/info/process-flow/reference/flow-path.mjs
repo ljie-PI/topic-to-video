@@ -1,10 +1,10 @@
-// flow-path.mjs — directed process / timeline / state-machine motion module
+// flow-path.mjs — optional directed-process reference implementation
 // (docs: flow-path.md). Explicit init per modules/modules.md.
 
 import {
-  appendCraftCard, appendPortRing, appendTextBlock, clamp, createSvg, cueTime,
-  fitTextBlock, measureTextWidth, prepareStage,
-} from "./motion-utils.mjs";
+  appendTextBlock, clamp, createSvg, cueTime, fitTextBlock, measureTextWidth, prepareStage,
+} from "./scene-utils.mjs";
+import { appendCraftCard, appendPortRing } from "./craft-shapes.mjs";
 
 function statusStyle(status) {
   const s = String(status || "").toLowerCase();
@@ -38,7 +38,7 @@ function connectPorts(a, b) {
 
 export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
   const title = params.title || (!Array.isArray(data) && data?.title) || "";
-  return prepareStage(root, params, gsap, { prefix: "fp", padX: 28, baseTop: 26, title }, ({
+  return prepareStage(root, params, gsap, { prefix: "fp", padX: 28, baseTop: 26, backdrop: { step: 24 }, enterDuration: 0.4, easing: "power2.out", title }, ({
     tl, uid, svg, width: W, height: H, isPortrait, enterDuration, easing, padX, contentTop,
   }) => {
     const raw = Array.isArray(data) ? data : Array.isArray(data?.nodes) ? data.nodes : [];

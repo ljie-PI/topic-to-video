@@ -27,6 +27,8 @@
 
 候选：layer assemble（逐层拼合）、primary-path reveal（关键路径生长）、depth scatter、camera journey、rack focus。
 
+也可围绕一次请求、任务或数据对象的生命周期组织画面，让层级和模块在它经过时提供上下文；局部剖析可保持同一空间，逐步展开内部结构，再返回全局观察影响。
+
 避免：dense full diagram 统一 scale pop；全节点同速漂浮或呼吸；装饰性连线生长不对应真实依赖。
 
 ## 用色
@@ -40,6 +42,8 @@
 | github | 依赖关系线用 `--c-ink2`；已完成的路径用 `--c-done`；风险边用 `--c-danger`。 |
 | producthunt | 产品 / CTA 节点用 `--c-focus`；用户 / 注册节点用 `--c-info`；maker / 合作方节点用 `--c-positive`。 |
 
-## 已有实现
+## 可选参考实现
 
-- `motions/topology-graph/`（文档见 `motions/topology-graph/topology-graph.md`）：分层系统架构与依赖拓扑图，含微网格底衬、模块端口锚点、`pathLength="1"` 贝塞尔脉冲连线与 `focusSequence` 局部焦点切换。
+以下仅是一种可运行示例；不读取或复制它，也可以按上述思路自主实现。
+
+- `patterns/info/architecture/reference/`（文档见 `patterns/info/architecture/reference/topology-graph.md`）：分层系统架构与依赖拓扑图，含微网格底衬、模块端口锚点、`pathLength="1"` 贝塞尔脉冲连线与 `focusSequence` 局部焦点切换。

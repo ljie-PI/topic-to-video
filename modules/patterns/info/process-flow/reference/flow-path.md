@@ -1,4 +1,6 @@
-# 动态模块：flow-path（流程与状态流转）
+# 可选参考实现：flow-path（流程与状态流转）
+
+先阅读 `patterns/info/process-flow/process-flow.md` 判断内容是否适合这类表达；本文只描述一种可运行实现，不要求所有流程场景采用。
 
 **用有向节点与渐进描边连线演绎步骤链路、时间线或状态机流转。**
 
@@ -9,10 +11,13 @@
 
 ## 文件
 
-- `motions/flow-path/flow-path.md`：本文档。
-- `motions/flow-path/flow-path.html`：静态标记和样式。
-- `motions/flow-path/flow-path.mjs`：导出 `init`（接口见 `modules.md` 的「模块初始化接口」）。
-- `motions/motion-utils.mjs`：共用确定性文本测量、折行与 1:1 舞台工具（一同复制到工程 `compositions/`）。
+- `patterns/info/process-flow/reference/flow-path.md`：本文档。
+- `patterns/info/process-flow/reference/flow-path.html`：静态标记和样式。
+- `patterns/info/process-flow/reference/flow-path.mjs`：导出 `init`（接口见 `modules.md` 的「模块初始化接口」）。
+- `patterns/shared/scene-utils.mjs`：视觉无关的文本测量、折行、时间与舞台工具。
+- `patterns/shared/craft-shapes.mjs`：本实现选用的纸卡与端口造型原语。
+
+上述两个共享 `.mjs` 与本实现的 `.html`、`.mjs` 一同复制到工程 `compositions/`，保持平铺文件名。
 
 ## 依赖（来自设计主题，视频的 `index.html` 必须提供）
 
@@ -28,7 +33,7 @@
 
 ## 安装与挂载
 
-1. 把 `motions/flow-path/flow-path.html`、`motions/flow-path/flow-path.mjs` 和 `motions/motion-utils.mjs` 一起复制到视频工程的 `compositions/`（保持文件名 `flow-path.html`、`flow-path.mjs`、`motion-utils.mjs`）。
+1. 把本实现的 `.html`、`.mjs` 与共享的 `scene-utils.mjs`、`craft-shapes.mjs` 一起复制到视频工程的 `compositions/`，保持平铺文件名 `flow-path.html`、`flow-path.mjs`、`scene-utils.mjs`、`craft-shapes.mjs`。
 2. 在当前视觉 scene 的目标 content 区域挂载（可直接将宿主元素定位到该区域，或挂全画布并通过 `params` 传入 `x`、`y`、`width`、`height`）：
    - `data-composition-id="flow-path"`，`data-composition-src="compositions/flow-path.html"`；
    - `data-start` 为场景起点，`data-duration` 为场景时长。

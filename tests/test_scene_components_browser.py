@@ -281,11 +281,12 @@ def composition_url_with_mounts(
             f'data-duration="{duration}" data-width="{canvas_w}" data-height="{canvas_h}"{variables}{other} '
             f'style="position:absolute;inset:0"></div>'
         )
-    if any(str(item[0]).startswith('motions/') for item in mounts_spec):
-        shutil.copyfile(
-            ROOT / 'modules/motions/motion-utils.mjs',
-            composition / 'compositions/motion-utils.mjs',
-        )
+    if any(str(item[0]).startswith('patterns/') and '/reference/' in str(item[0]) for item in mounts_spec):
+        for utility in ('scene-utils.mjs', 'craft-shapes.mjs'):
+            shutil.copyfile(
+                ROOT / 'modules/patterns/shared' / utility,
+                composition / 'compositions' / utility,
+            )
     if any(str(item[0]).startswith('components/presenter') for item in mounts_spec):
         images = composition / 'assets/presenter'
         images.mkdir(parents=True)
@@ -1139,7 +1140,7 @@ def test_motion_modules_wrap_copy_seek_reversibly_and_pass_qa(
         'focusCallout': {'stops': [{'crop': {'x': 0.0, 'y': 0.0, 'w': 1.0, 'h': 1.0}, 'anchor': {'x': 0.78, 'y': 0.28}, 'label': '全局架构视口概览 CALLOUT_TAIL_1', 'detail': '外沿引线零像素侵入主画面内部', 'at': 0.15}, {'crop': {'x': 0.32, 'y': 0.38, 'w': 0.52, 'h': 0.5}, 'anchor': {'x': 0.88, 'y': 0.68}, 'label': '局部推进稀疏路由核 callout_router_tail_ok', 'detail': '视口平滑推拉并同步切换外置标注焦点', 'at': 1.05}]},
     }
     geom = {'x': region['x'], 'y': region['y'], 'width': region['width'], 'height': region['height']}
-    scenes = [('s_flow', 0.0, 2.0, 'motions/flow-path', {**geom, 'title': '流水线 TITLE_FLOW', 'data': 'flowPath'}), ('s_topo', 2.0, 4.0, 'motions/topology-graph', {**geom, 'title': '系统拓扑 TITLE_TOPO', 'data': 'topologyGraph'}), ('s_bar', 4.0, 6.0, 'motions/chart-build', {**geom, 'variant': 'bar', 'title': '吞吐对比', 'unit': ' fps', 'data': 'chartBar'}), ('s_line', 6.0, 8.0, 'motions/chart-build', {**geom, 'variant': 'line', 'title': '版本趋势', 'unit': ' req/s', 'data': 'chartLine'}), ('s_metric', 8.0, 10.0, 'motions/chart-build', {**geom, 'variant': 'metric', 'unit': '%', 'data': 'chartMetric'}), ('s_callout', 10.0, 12.0, 'motions/focus-callout', {**geom, 'title': '视口推拉标注', 'src': 'assets/diagram.png', 'intrinsicWidth': 1200, 'intrinsicHeight': 800, 'data': 'focusCallout'})]
+    scenes = [('s_flow', 0.0, 2.0, 'patterns/info/process-flow/reference/flow-path', {**geom, 'title': '流水线 TITLE_FLOW', 'data': 'flowPath'}), ('s_topo', 2.0, 4.0, 'patterns/info/architecture/reference/topology-graph', {**geom, 'title': '系统拓扑 TITLE_TOPO', 'data': 'topologyGraph'}), ('s_bar', 4.0, 6.0, 'patterns/info/chart/reference/chart-build', {**geom, 'variant': 'bar', 'title': '吞吐对比', 'unit': ' fps', 'data': 'chartBar'}), ('s_line', 6.0, 8.0, 'patterns/info/chart/reference/chart-build', {**geom, 'variant': 'line', 'title': '版本趋势', 'unit': ' req/s', 'data': 'chartLine'}), ('s_metric', 8.0, 10.0, 'patterns/info/chart/reference/chart-build', {**geom, 'variant': 'metric', 'unit': '%', 'data': 'chartMetric'}), ('s_callout', 10.0, 12.0, 'patterns/media/detail-callout/reference/focus-callout', {**geom, 'title': '视口推拉标注', 'src': 'assets/diagram.png', 'intrinsicWidth': 1200, 'intrinsicHeight': 800, 'data': 'focusCallout'})]
     mounts = [(c, p, {'data-start': str(s), 'data-duration': str(e - s), 'data-scene-id': sid, 'data-scene-start': str(s), 'data-scene-end': str(e)}) for sid, s, e, c, p in scenes]
     tails = ('FLOW_TAIL_1', 'flow_token_alpha_ok', 'unbrokenidentifierwithoutdelimiterstailFLOW3', 'EDGE_2', 'TOPO_TAIL_1', 'TOPO_TAIL_4', 'zero_copy_bar_tail_ok', 'v2.0_readout_tail_ok', 'METRIC_TAIL_OK', 'metric_unbroken_token_tail_ok', 'callout_router_tail_ok', '156 fps', '99.8 %')
 
@@ -1213,7 +1214,7 @@ def test_default_design_h264_mp4_preserves_thin_lines_and_translucent_paper_text
 
     video = {'chartBuild': {'items': [{'label': 'Base', 'value': 38, 'at': 0.1}, {'label': 'Cache', 'value': 84, 'at': 0.4}, {'label': 'ZeroCopy', 'value': 148, 'at': 0.7, 'emphasis': True}]}}
     params = {'x': 96, 'y': 96, 'width': 1240, 'height': 888, 'variant': 'bar', 'orientation': 'vertical', 'title': 'H.264 Thin-Line & Paper Grain'}
-    with composition_url_with_mounts(tmp_path, video, [('motions/chart-build', params)]) as url:
+    with composition_url_with_mounts(tmp_path, video, [('patterns/info/chart/reference/chart-build', params)]) as url:
         comp, frames, mp4, png = tmp_path / 'composition', tmp_path / 'frames', tmp_path / 'out.mp4', tmp_path / 'decoded.png'
         (comp / 'assets/textures').mkdir(parents=True); frames.mkdir()
         shutil.copyfile(ROOT / 'modules/designs/default/textures/paper.jpg', comp / 'assets/textures/paper.jpg')
@@ -1264,7 +1265,7 @@ def _wide_ttf_bytes(family: str = 'WideGlyphTest', advance: int = 1800, upem: in
     return struct.pack('>I4H', 0x10000, 10, 128, 3, 32) + b''.join(entries) + b''.join(body)
 
 
-def test_motion_modules_relayout_on_delayed_wide_font_and_isolate_destroy(tmp_path: Path):
+def test_pattern_references_relayout_on_delayed_wide_font_and_isolate_destroy(tmp_path: Path):
     font_req, release, wide_ttf = threading.Event(), threading.Event(), _wide_ttf_bytes()
     video = {
         'flow': {'nodes': [{'id': 'a', 'label': 'alpha beta gamma', 'at': 0.1}, {'id': 'b', 'label': 'delta zeta theta', 'at': 0.8}]},
@@ -1274,12 +1275,12 @@ def test_motion_modules_relayout_on_delayed_wide_font_and_isolate_destroy(tmp_pa
         'callout': {'targetRect': {'x': 24, 'y': 24, 'width': 420, 'height': 340}, 'stops': [{'anchor': {'x': 0.8, 'y': 0.4}, 'label': 'alpha beta', 'at': 0.5}]},
     }
     mounts = [
-        ('motions/flow-path', {'x': 20, 'y': 20, 'width': 540, 'height': 460, 'direction': 'vertical', 'data': 'flow'}),
-        ('motions/topology-graph', {'x': 580, 'y': 20, 'width': 540, 'height': 460, 'data': 'topo'}),
-        ('motions/chart-build', {'x': 20, 'y': 500, 'width': 540, 'height': 460, 'variant': 'line', 'data': 'lineA'}),
-        ('motions/chart-build', {'x': 1140, 'y': 500, 'width': 740, 'height': 460, 'variant': 'line', 'data': 'lineB'}),
-        ('motions/focus-callout', {'x': 580, 'y': 500, 'width': 820, 'height': 460, 'data': 'callout'}),
-        ('motions/flow-path', {'x': 1280, 'y': 20, 'width': 540, 'height': 460, 'direction': 'vertical', 'data': 'flow'}),
+        ('patterns/info/process-flow/reference/flow-path', {'x': 20, 'y': 20, 'width': 540, 'height': 460, 'direction': 'vertical', 'data': 'flow'}),
+        ('patterns/info/architecture/reference/topology-graph', {'x': 580, 'y': 20, 'width': 540, 'height': 460, 'data': 'topo'}),
+        ('patterns/info/chart/reference/chart-build', {'x': 20, 'y': 500, 'width': 540, 'height': 460, 'variant': 'line', 'data': 'lineA'}),
+        ('patterns/info/chart/reference/chart-build', {'x': 1140, 'y': 500, 'width': 740, 'height': 460, 'variant': 'line', 'data': 'lineB'}),
+        ('patterns/media/detail-callout/reference/focus-callout', {'x': 580, 'y': 500, 'width': 820, 'height': 460, 'data': 'callout'}),
+        ('patterns/info/process-flow/reference/flow-path', {'x': 1280, 'y': 20, 'width': 540, 'height': 460, 'direction': 'vertical', 'data': 'flow'}),
     ]
     with composition_url_with_mounts(tmp_path, video, mounts):
         pass
@@ -1330,10 +1331,17 @@ def test_motion_modules_relayout_on_delayed_wide_font_and_isolate_destroy(tmp_pa
               };
               window.__tls.get('flow-path').seek(0.2);
               const backOp = Number(getComputedStyle(document.querySelectorAll('#flow-path .fp-node')[1]).opacity);
-              const u = await import('./compositions/motion-utils.mjs'), svg = document.querySelector('#flow-path svg');
+              const u = await import('./compositions/scene-utils.mjs'), shapes = await import('./compositions/craft-shapes.mjs'), svg = document.querySelector('#flow-path svg');
               const toks = u.readThemeTokens(document.documentElement);
               const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
-              const cvPat = u.createCanvasHatchPattern(ctx, { color: toks.border, alpha: 0.22 });
+              const cvPat = shapes.createCanvasHatchPattern(ctx, { color: toks.border, alpha: 0.22 });
+              const scratch = document.createElement('div');
+              scratch.innerHTML = '<div id="custom-root"><div id="custom-stage"><svg><defs id="custom-defs"></defs></svg></div></div>';
+              document.body.appendChild(scratch);
+              let customTiming = null;
+              const custom = u.prepareStage(scratch.querySelector('#custom-root'), { width: 320, height: 200, enterDuration: 0.8, easing: 'power1.in' }, window.gsap, { prefix: 'custom' }, (stage) => { customTiming = { enterDuration: stage.enterDuration, easing: stage.easing }; });
+              const sceneUtilityContract = !scratch.querySelector('.m-backdrop') && scratch.querySelector('svg').getAttribute('viewBox') === '0 0 320 200' && customTiming?.enterDuration === 0.8 && customTiming?.easing === 'power1.in';
+              custom.destroy(); scratch.remove();
               const hatchLine = document.querySelector('#topology-graph defs pattern[id$="-band-hatch"] line');
               const backdropRect = svg.querySelector('.m-backdrop > rect');
               const fcKids = Array.from(document.querySelector('#focus-callout .fc-leader-item')?.children || []).map((c) => c.tagName.toLowerCase());
@@ -1347,6 +1355,7 @@ def test_motion_modules_relayout_on_delayed_wide_font_and_isolate_destroy(tmp_pa
                 pinAboveLeader: fcKids.indexOf('g') > fcKids.indexOf('path'),
                 hatchCentered: Number(hatchLine?.getAttribute('x1')) > 0,
                 staticThemeTokens: Boolean(toks.focus && toks.fontSans && !('enterDuration' in toks) && !('easing' in toks) && !('listInterval' in toks)),
+                sceneUtilityContract,
                 canvasPattern: Boolean(cvPat && typeof cvPat === 'object'),
               };
               return { status: document.fonts.status, deadHtml: document.querySelector('#flow-path-2 svg').innerHTML, bad, sameTl, times, valB, recededState, backOp, craft, wrapped: u.wrapLines('alpha beta gamma', 320, 26, svg).length, probes: svg.querySelectorAll('text[aria-hidden="true"]').length, flow: card('#flow-path .fp-node'), topo: card('#topology-graph .tg-node'), summary: card('#chart-build .cb-summary'), callout: card('#focus-callout .fc-card') };

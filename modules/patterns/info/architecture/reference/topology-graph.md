@@ -1,4 +1,6 @@
-# 动态模块：topology-graph（分层架构与拓扑关系图）
+# 可选参考实现：topology-graph（分层架构与拓扑关系图）
+
+先阅读 `patterns/info/architecture/architecture.md` 判断内容是否适合这类表达；本文只描述一种可运行实现，不要求所有架构场景采用。
 
 **用于演绎系统分层架构、模块依赖网络、请求路由与局部焦点切换。**
 
@@ -9,10 +11,13 @@
 
 ## 文件
 
-- `motions/topology-graph/topology-graph.md`：本文档。
-- `motions/topology-graph/topology-graph.html`：静态标记和样式。
-- `motions/topology-graph/topology-graph.mjs`：导出 `init`（接口见 `modules.md` 的「模块初始化接口」）。
-- `motions/motion-utils.mjs`：共用确定性文本测量、折行与 1:1 舞台工具（一同复制到工程 `compositions/`）。
+- `patterns/info/architecture/reference/topology-graph.md`：本文档。
+- `patterns/info/architecture/reference/topology-graph.html`：静态标记和样式。
+- `patterns/info/architecture/reference/topology-graph.mjs`：导出 `init`（接口见 `modules.md` 的「模块初始化接口」）。
+- `patterns/shared/scene-utils.mjs`：视觉无关的文本测量、折行、时间与舞台工具。
+- `patterns/shared/craft-shapes.mjs`：本实现选用的纸卡、端口与印刷纹理原语。
+
+上述两个共享 `.mjs` 与本实现的 `.html`、`.mjs` 一同复制到工程 `compositions/`，保持平铺文件名。
 
 ## 依赖（来自设计主题，视频的 `index.html` 必须提供）
 
@@ -27,7 +32,7 @@
 
 ## 安装与挂载
 
-1. 把 `motions/topology-graph/topology-graph.html`、`motions/topology-graph/topology-graph.mjs` 和 `motions/motion-utils.mjs` 一起复制到视频工程的 `compositions/`。
+1. 把本实现的 `.html`、`.mjs` 与共享的 `scene-utils.mjs`、`craft-shapes.mjs` 一起复制到视频工程的 `compositions/`。
 2. 在当前视觉 scene 的目标 content 区域挂载：
    - `data-composition-id="topology-graph"`，`data-composition-src="compositions/topology-graph.html"`；
    - `data-start` 为场景起点，`data-duration` 为场景时长。

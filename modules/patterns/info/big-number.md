@@ -34,6 +34,8 @@
 - 通用：主数字用 `--c-ink` / `--c-focus`；确认或风险数值才用语义色；普通 label 用 `--c-ink2` / `--c-muted`。
 大数字与榜单共享同一套数值用色（来源是主题文档里 leaderboard / big_number / data_block / metric_strip 的合并行）：见 `info/leaderboard.md` 的「用色」表，按主题取行。
 
-## 已有实现
+## 可选参考实现
 
-- `motions/chart-build/`（`variant: "metric"`，文档见 `motions/chart-build/chart-build.md`）：单点大数字冲击卡，内置超大号 `tabular-nums` 滚动计数、进度量尺生长与结论说明自适应。
+以下仅是一种可运行示例；不读取或复制它，也可以按上述思路自主实现。
+
+- `patterns/info/chart/reference/`（`variant: "metric"`，文档见 `patterns/info/chart/reference/chart-build.md`）：单点大数字冲击卡，内置超大号 `tabular-nums` 滚动计数、进度量尺生长与结论说明自适应。
