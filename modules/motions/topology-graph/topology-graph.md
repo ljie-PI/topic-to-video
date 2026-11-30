@@ -24,7 +24,6 @@
 | `--c-focus` / `--c-focus-tint` | 关键路径连线、脉冲点、聚焦模块边框与浅底 |
 | `--c-done` / `--c-positive` / `--c-warning` / `--c-danger` | 可选语义连线或模块状态强调 |
 | `--font-sans` / `--font-mono` | 模块文字与标签字体 |
-| `--motion-enter-duration` / `--motion-easing` | 默认入场时长与缓动 |
 
 ## 安装与挂载
 
@@ -41,6 +40,8 @@
 | `x`, `y` | `0, 0` | 舞台相对 `#root` 左上角的像素偏移 |
 | `width`, `height` | 宿主像素宽高（回退 `1048, 788`） | 舞台像素尺寸，SVG 自动设置 `viewBox="0 0 width height"` |
 | `title` | `""` | 可选架构图顶部标题（`>= 30px`） |
+| `enterDuration` | `0.4` | 本参考实现的默认入场与连线时长基准，单位为局部秒；可按场景覆盖 |
+| `easing` | `"power2.out"` | 本参考实现的默认 GSAP 缓动名；可按场景覆盖 |
 | `data` | `"topologyGraph"` | 工程数据（`window.VIDEO`）中对应的键名 |
 
 ## 数据（`init` 的 `data`，工程里通常来自 `window.VIDEO.topologyGraph`）

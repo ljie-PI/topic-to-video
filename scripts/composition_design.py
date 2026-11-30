@@ -18,6 +18,17 @@ COMPOSITION_DESIGN_VERSION = 1
 COMPOSITION_DESIGN_PATH = 'composition/design.json'
 ROOT_KEYS = {'version', 'source', 'preset', 'tokens', 'min_font_px'}
 FONT_FLOOR_KEYS = {'reading', 'ui'}
+LEGACY_MOTION_TOKEN_NAMES = frozenset({
+    '--motion-enter-duration', '--motion-easing', '--motion-list-interval',
+})
+
+
+def _without_legacy_motion_tokens(data: Any) -> Any:
+    """Accept version-1 artifacts written before motion left the design contract."""
+    if not isinstance(data, dict) or not isinstance(data.get('tokens'), dict):
+        return data
+    tokens = {name: value for name, value in data['tokens'].items() if name not in LEGACY_MOTION_TOKEN_NAMES}
+    return data if len(tokens) == len(data['tokens']) else {**data, 'tokens': tokens}
 
 
 def _positive_int(value: Any) -> bool:
@@ -33,6 +44,7 @@ def composition_design_problem(
     """返回 design 产物不符合公共契约的原因；合格时返回 None。"""
     if not isinstance(data, dict):
         return 'JSON root is not an object'
+    data = _without_legacy_motion_tokens(data)
     if set(data) != ROOT_KEYS:
         return f'root must contain exactly {", ".join(sorted(ROOT_KEYS))}'
     version = data['version']
@@ -102,6 +114,7 @@ def load_composition_design(
         data = json.loads(path.read_text(encoding='utf-8'))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ValueError(f'{path} cannot be read as a design contract: {exc}') from exc
+    data = _without_legacy_motion_tokens(data)
     problem = composition_design_problem(data, skill_root=skill_root, inputs=inputs)
     if problem:
         raise ValueError(f'{path}: {problem}')

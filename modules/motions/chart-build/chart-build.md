@@ -27,7 +27,6 @@
 | `--c-positive` / `--c-positive-solid` / `--c-positive-tint` | 正向增长标记或 `emphasis: "positive"` 数据项 |
 | `--c-highlight` | 关键数据点外圈点缀 |
 | `--font-sans` / `--font-mono` | 文本与等宽数字字体 |
-| `--motion-enter-duration` / `--motion-easing` | 默认动画时长与缓动 |
 
 ## 安装与挂载
 
@@ -48,6 +47,8 @@
 | `title` | `""` | 图表顶部标题（`>= 30px`） |
 | `unit` | `""` | 数值单位后缀（如 `"ms"`、`"%"`、`"×"`） |
 | `prefix` | `""` | 数值前缀（如 `"+"`、`"$"`） |
+| `enterDuration` | `0.4` | 本参考实现的默认构建时长基准，单位为局部秒；可按场景覆盖 |
+| `easing` | `"power2.out"` | 本参考实现的默认 GSAP 缓动名；可按场景覆盖 |
 | `data` | `"chartBuild"` | 工程数据（`window.VIDEO`）中对应的键名 |
 
 ## 数据（`init` 的 `data`，工程里通常来自 `window.VIDEO.chartBuild`）

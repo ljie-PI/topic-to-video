@@ -23,7 +23,6 @@
 | `--c-focus` / `--c-focus-tint` | 当前激活停靠点的外沿锚点、引线与标注卡高亮边框/浅底 |
 | `--c-done` | 已讲完停靠点的沉淀边框色 |
 | `--font-sans` / `--font-mono` | 正文与停靠点序号字体 |
-| `--motion-enter-duration` / `--motion-easing` | 默认入场与视口推拉缓动 |
 
 ## 安装与挂载
 
@@ -43,6 +42,8 @@
 | `intrinsicWidth`, `intrinsicHeight` | 视口宽高 | 可选原图像素宽高，用于在字体/图片异步解码前即确定性计算 `contain` 与像素级 `crop` 变换 |
 | `title` | `""` | 可选舞台顶部标题（`>= 30px`） |
 | `side` | `"auto"` | 默认外置标注侧：`"auto"`（横屏 `"right"`、竖屏 `"bottom"`）、`"right"`、`"bottom"`、`"left"` 或 `"top"` |
+| `enterDuration` | `0.4` | 本参考实现的默认入场与视口推拉时长基准，单位为局部秒；可按场景覆盖 |
+| `easing` | `"power2.out"` | 本参考实现的默认 GSAP 缓动名；可按场景覆盖 |
 | `data` | `"focusCallout"` | 工程数据（`window.VIDEO`）中对应的键名 |
 
 ## 数据（`init` 的 `data`，工程里通常来自 `window.VIDEO.focusCallout`）
@@ -72,5 +73,5 @@ focusCallout: {
 }
 ```
 
-- `stops[].crop`：`0..1` 归一化矩形（或配 `intrinsicWidth` / `intrinsicHeight` 传像素坐标），省略时全图适配。细节推近只做一次、起止停稳，缩放比宜 ≤1.6；推近时长为 `--motion-enter-duration × 1.3`（需 ≥1.2s 时局部覆盖）。
+- `stops[].crop`：`0..1` 归一化矩形（或配 `intrinsicWidth` / `intrinsicHeight` 传像素坐标），省略时全图适配。细节推近只做一次、起止停稳，缩放比宜 ≤1.6；推近时长为 `params.enterDuration × 1.3`（需 ≥1.2s 时局部覆盖）。
 - `stops[].anchor`：`0..1` 归一化锚点（或舞台像素坐标），自动投影到对应侧视口**外边框**作为引线起点，避免压入画面内部。

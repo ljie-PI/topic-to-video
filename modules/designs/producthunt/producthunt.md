@@ -36,9 +36,6 @@
   --ground: url("assets/textures/paper.jpg") center / cover, #f4f0ec;
   --font-sans: "NotoSansSC", sans-serif;
   --font-mono: "IBMPlexMono", "NotoSansSC", monospace;
-  --motion-enter-duration: 0.5s;
-  --motion-easing: power3.out;
-  --motion-list-interval: 0.2s;
 }
 ```
 
@@ -77,14 +74,4 @@
 - **图标**：线性图标端点用圆头；upvote 用 `--c-highlight` 实心三角。
 - **upvote 药丸**：`1.5–2px` `--c-border` 边的药丸（当前项换成 `--c-highlight` 边），左 `--c-highlight` 实心三角、右 `IBMPlexMono` 600 数字（`--c-ink`）。
 - **topic 小标签**：`--c-surface` 底加 `--c-ink2` 字的无色药丸。
-- **数字滚动**：从 0 滚到目标值，1.4 秒，`power3.out`，带千分位；落定时微弹（`1 → 1.05 → 1`，0.25 秒）。
-
----
-
-## 5. 动效
-
-有活力、对话感的节奏（`0.5s` / `power3.out` / 行间隔 `0.2s`）：
-
-- 入场：0.5 秒，`power3.out`，向上位移 20–28px 加淡入；卡片和榜单行按 0.2 秒间隔依次入场，upvote 药丸落定微弹并同步滚数字；开场标题可按词出现（每词间隔 0.08 秒）。
-- 退场：0.3 秒，`power2.in`，向上 18px 淡出。
-- 允许有限次数的脉冲（如当前推荐卡片边每 4 秒亮一次，共 3 次），不允许无限循环。
+- 数字采用等宽数字与千分位，保证榜单与指标的对齐和比较清晰。

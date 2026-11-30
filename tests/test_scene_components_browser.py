@@ -1346,7 +1346,7 @@ def test_motion_modules_relayout_on_delayed_wide_font_and_isolate_destroy(tmp_pa
                 portsAboveNodes: svgOrder.indexOf('fp-ports') > svgOrder.indexOf('fp-nodes'),
                 pinAboveLeader: fcKids.indexOf('g') > fcKids.indexOf('path'),
                 hatchCentered: Number(hatchLine?.getAttribute('x1')) > 0,
-                tokFocus: Boolean(toks.focus && toks.enterDuration > 0 && toks.easing),
+                staticThemeTokens: Boolean(toks.focus && toks.fontSans && !('enterDuration' in toks) && !('easing' in toks) && !('listInterval' in toks)),
                 canvasPattern: Boolean(cvPat && typeof cvPat === 'object'),
               };
               return { status: document.fonts.status, deadHtml: document.querySelector('#flow-path-2 svg').innerHTML, bad, sameTl, times, valB, recededState, backOp, craft, wrapped: u.wrapLines('alpha beta gamma', 320, 26, svg).length, probes: svg.querySelectorAll('text[aria-hidden="true"]').length, flow: card('#flow-path .fp-node'), topo: card('#topology-graph .tg-node'), summary: card('#chart-build .cb-summary'), callout: card('#focus-callout .fc-card') };

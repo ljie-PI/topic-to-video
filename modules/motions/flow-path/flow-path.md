@@ -25,7 +25,6 @@
 | `--c-done` | 已讲完节点的完成态圆点与勾标 |
 | `--c-positive` / `--c-warning` / `--c-danger` | 可选显式状态语义（成功 / 警示 / 失败状态机分支） |
 | `--font-sans` / `--font-mono` | 正文与编号字体 |
-| `--motion-enter-duration` / `--motion-easing` | 默认入场时长与缓动 |
 
 ## 安装与挂载
 
@@ -43,6 +42,8 @@
 | `width`, `height` | 宿主像素宽高（回退 `1048, 788`） | 舞台像素尺寸，SVG 自动设置 `viewBox="0 0 width height"` |
 | `direction` | `"auto"` | `"auto"`（竖长或窄于 `760px` 时纵向堆叠，否则横向排布；横向节点过多时自动折双行蛇形）、`"horizontal"` 或 `"vertical"` |
 | `title` | `""` | 可选舞台顶部标题（`>= 30px`），留空不占高度 |
+| `enterDuration` | `0.4` | 本参考实现的默认入场时长，单位为局部秒；可按场景覆盖 |
+| `easing` | `"power2.out"` | 本参考实现的默认 GSAP 缓动名；可按场景覆盖 |
 | `data` | `"flowPath"` | 工程数据（`window.VIDEO`）中对应的键名，由 adapter 取出后传入 `init` 的 `data` |
 
 ## 数据（`init` 的 `data`，工程里通常来自 `window.VIDEO.flowPath`）

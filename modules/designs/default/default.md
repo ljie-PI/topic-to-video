@@ -35,9 +35,6 @@
   --ground: url("assets/textures/paper.jpg") center / cover, #f3f1ec;
   --font-sans: "NotoSansSC", sans-serif;
   --font-mono: "IBMPlexMono", "NotoSansSC", monospace;
-  --motion-enter-duration: 0.2s;
-  --motion-easing: power1.out;
-  --motion-list-interval: 0.12s;
 }
 ```
 
@@ -76,14 +73,4 @@
 - **圆角**：卡片和面板 12px，按钮和分段控件 8px，转场卡片 16px。
 - **图标**：粗细统一；不用 emoji、3D 图标、贴纸或彩色图标拼盘，状态图标须与文字或数字并列。
 - **关键词标记**：在词下方画 6px `--c-highlight` 半透明（opacity 0.35）底线，文字颜色不变。
-- **数字滚动**：从 0 滚到目标值，1.2 秒，`power1.out`，带千分位。
-
----
-
-## 5. 动效
-
-克制、轻编辑的节奏（`0.2s` / `power1.out` / 行间隔 `0.12s`）：
-
-- 入场：0.2 秒，`power1.out`，向上位移 12–16px 加淡入，只动 `opacity` 和 `transform`；信息单元按旁白句子与语义时机出现，不在 scene 开头用统一 stagger 一次铺开。
-- 退场：0.2 秒，`power1.in`，淡出。
-- 强调只用焦点色切换和下划线擦出，不做弹跳、背景色团、粒子、外发光或无意义漂浮。
+- 数字采用等宽数字与千分位，保证行列对齐和比较清晰。

@@ -68,6 +68,8 @@ def test_theme_markdown_contract_tokens_floors_fonts_and_links(name: str):
     assert contract['min_font_px'] == {'reading': reading, 'ui': ui}
     assert 'caption_font_px' not in contract
     assert contract['fonts']['css_filename'] in text
+    assert '--motion-' not in text
+    assert re.search(r'^##\s+\d+\.\s+动效\s*$', text, flags=re.MULTILINE) is None
 
     headings = {
         match.group(1)
@@ -84,6 +86,12 @@ def test_theme_markdown_contract_tokens_floors_fonts_and_links(name: str):
             continue
         target = (doc_path.parent / rel_target).resolve()
         assert target.is_file(), f'{name}: broken link {link}'
+
+
+def test_shared_design_doc_excludes_motion_contract():
+    text = (DESIGNS_ROOT / 'designs.md').read_text(encoding='utf-8')
+    assert '--motion-' not in text
+    assert re.search(r'^###\s+运动\s*$', text, flags=re.MULTILINE) is None
 
 
 def test_parse_design_markdown_rejects_duplicated_tokens_or_broken_blocks(tmp_path: Path):

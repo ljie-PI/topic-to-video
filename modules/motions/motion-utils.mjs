@@ -116,11 +116,6 @@ const hasOverflow = (svg) => svg?.isConnected && Array.from(svg.querySelectorAll
 
 export const inferDecimals = (v) => (!Number.isFinite(v) || !String(v).includes(".")) ? 0 : Math.min(2, String(v).split(".")[1].length);
 
-const parseSec = (raw, fallback) => {
-  const s = String(raw || "").trim(), n = parseFloat(s);
-  return Number.isFinite(n) && n > 0 ? (s.endsWith("ms") ? n / 1000 : n) : fallback;
-};
-
 export function readThemeTokens(el = typeof document !== "undefined" ? document.documentElement : null) {
   const cs = el && typeof getComputedStyle === "function" ? getComputedStyle(el) : null;
   const get = (k, d = "") => (cs ? cs.getPropertyValue(k).trim() || d : d);
@@ -134,9 +129,6 @@ export function readThemeTokens(el = typeof document !== "undefined" ? document.
     highlight: get("--c-highlight", "#b5892e"), done: get("--c-done", "#6b5ca5"),
     chrome: get("--c-chrome", "#25272c"), chromeInk: get("--c-chrome-ink", "#f5f4f0"),
     fontSans: get("--font-sans", "sans-serif"), fontMono: get("--font-mono", "monospace"),
-    enterDuration: parseSec(get("--motion-enter-duration"), 0.4),
-    easing: get("--motion-easing", "power2.out"),
-    listInterval: parseSec(get("--motion-list-interval"), 0.12),
   };
 }
 
@@ -226,17 +218,16 @@ export function addProgressTween(tl, { at = 0, duration = 0.5, ease = "power2.ou
 }
 
 export function prepareStage(root, params = {}, gsap, opts = {}, renderFn = opts.build) {
-  const { prefix = "m", padX = 28, baseTop = 26, backdrop = true, title = "" } = opts;
+  const { prefix = "m", padX = 28, baseTop = 26, backdrop = true, title = "", enterDuration: defaultEnterDuration = 0.4, easing: defaultEasing = "power2.out" } = opts;
   const tl = gsap.timeline({ paused: true });
   let destroyed = false, sought = false, lastTime = 0;
   const rawSeek = tl.seek?.bind(tl);
   if (rawSeek) tl.seek = (t, ...r) => { sought = true; lastTime = Number(t) || 0; return rawSeek(t, ...r); };
 
   const buildOnce = () => {
-    const uid = nextUid(prefix), cs = getComputedStyle(root);
-    const rawDur = cs.getPropertyValue("--motion-enter-duration").trim(), pd = parseFloat(rawDur);
-    const enterDuration = Number.isFinite(pd) && pd > 0 ? (rawDur.endsWith("ms") ? pd / 1000 : pd) : 0.4;
-    const easing = cs.getPropertyValue("--motion-easing").trim() || "power2.out";
+    const uid = nextUid(prefix);
+    const enterDuration = Math.max(0.01, num(params.enterDuration, num(defaultEnterDuration, 0.4)));
+    const easing = String(params.easing || defaultEasing);
     const stageEl = root.querySelector(`#${prefix}-stage`);
     const svg = root.querySelector(`#${prefix}-svg`) || root.querySelector("svg");
     const defs = root.querySelector(`#${prefix}-defs`) || svg?.querySelector("defs");

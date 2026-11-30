@@ -52,6 +52,18 @@ def test_public_reader_accepts_preset_and_custom_contracts(tmp_path: Path, paylo
     assert 'fonts' not in result
 
 
+def test_public_reader_normalizes_legacy_motion_tokens(tmp_path: Path):
+    payload = preset_design()
+    payload['tokens'].update({
+        '--motion-enter-duration': '0.45s',
+        '--motion-easing': 'power2.out',
+        '--motion-list-interval': '0.1s',
+    })
+
+    assert composition_design.composition_design_problem(payload, skill_root=REPO_ROOT) is None
+    assert load(tmp_path / 'composition' / 'design.json', payload) == preset_design()
+
+
 @pytest.mark.parametrize(
     'mutate, message',
     [
