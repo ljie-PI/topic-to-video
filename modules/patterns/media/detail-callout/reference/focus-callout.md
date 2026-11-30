@@ -1,6 +1,8 @@
-# 动态模块：focus-callout（局部 zoom-in 推近放大与外沿引线标注）
+# 可选参考实现：focus-callout（局部 zoom-in 推近放大与外沿引线标注）
 
-**用于真实图片素材的大图小焦点单次 zoom-in 推近强调，或围绕目标区域外框做零遮挡引线标注（对应 `patterns/media/detail-callout.md`）。**
+先阅读 `patterns/media/detail-callout/detail-callout.md` 判断内容是否适合这类表达；本文只描述一种可运行实现，不要求所有标注场景采用。
+
+**用于真实图片素材的大图小焦点单次 zoom-in 推近强调，或围绕目标区域外框做零遮挡引线标注（对应 `patterns/media/detail-callout/detail-callout.md`）。**
 
 1. 舞台自动划分**主视口区**与**外置标注带**（横屏默认左图右标注列，竖屏默认上图下标注带，也可显式传入 `targetRect` 与 `stops[].side`），保证标注卡与引线始终位于视口外侧，**不遮挡主画面内部任何关键像素**。
 2. 传入 `params.src` 时，模块在主视口内渲染带 `1.5px` `--c-border` 圆角框的图片，并按各停靠点 `stops[].crop` 在语音时刻 `at` 平滑推拉缩放至当前讲解区域；省略 `params.src` 时，可围绕 `data.targetRect` 绘制外沿锚点与引线。
@@ -8,10 +10,13 @@
 
 ## 文件
 
-- `motions/focus-callout/focus-callout.md`：本文档。
-- `motions/focus-callout/focus-callout.html`：静态标记和样式。
-- `motions/focus-callout/focus-callout.mjs`：导出 `init`（接口见 `modules.md` 的「模块初始化接口」）。
-- `motions/motion-utils.mjs`：共用确定性文本测量、折行与 1:1 舞台工具（一同复制到工程 `compositions/`）。
+- `patterns/media/detail-callout/reference/focus-callout.md`：本文档。
+- `patterns/media/detail-callout/reference/focus-callout.html`：静态标记和样式。
+- `patterns/media/detail-callout/reference/focus-callout.mjs`：导出 `init`（接口见 `modules.md` 的「模块初始化接口」）。
+- `patterns/shared/scene-utils.mjs`：视觉无关的文本测量、折行、时间与舞台工具。
+- `patterns/shared/craft-shapes.mjs`：本实现选用的纸卡与端口造型原语。
+
+上述两个共享 `.mjs` 与本实现的 `.html`、`.mjs` 一同复制到工程 `compositions/`，保持平铺文件名。
 
 ## 依赖（来自设计主题，视频的 `index.html` 必须提供）
 
@@ -26,7 +31,7 @@
 
 ## 安装与挂载
 
-1. 把 `motions/focus-callout/focus-callout.html`、`motions/focus-callout/focus-callout.mjs` 和 `motions/motion-utils.mjs` 一起复制到视频工程的 `compositions/`。
+1. 把本实现的 `.html`、`.mjs` 与共享的 `scene-utils.mjs`、`craft-shapes.mjs` 一起复制到视频工程的 `compositions/`。
 2. 在当前视觉 scene 的目标 content 区域挂载：
    - `data-composition-id="focus-callout"`，`data-composition-src="compositions/focus-callout.html"`；
    - `data-start` 为场景起点，`data-duration` 为场景时长。

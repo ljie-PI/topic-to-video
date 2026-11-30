@@ -77,21 +77,21 @@ Phase 9（成片检查）：运行 `check-render.py` + `make-contact-sheet.py` +
 source .venv/bin/activate && python3 scripts/prepare-handoff.py {work_dir}/{topic_name} composition
 ```
 
-脚本将委派包（`conventions.md` + `composition/`）与整个 `modules/` 物化到工作区（已有副本不覆盖，更新规则传 `--refresh`），并生成绝对路径的 `composition-handoff.md`（含 Inputs、Outputs 命令、按叠加顺序排列的 Required References、可选参考 `patterns/` 与 `transitions/`、以及带作用范围的 Additional Instructions；返回 JSON 的 `fonts` 为 `null`）。
+脚本将委派包（`conventions.md` + `composition/`）与整个 `modules/` 物化到工作区（已有副本不覆盖，更新规则传 `--refresh`），并生成绝对路径的 `composition-handoff.md`（含 Inputs、Outputs 命令、按叠加顺序排列的 Required References——含场景表达入口 `patterns/patterns.md`、可选参考 `transitions/`、以及带作用范围的 Additional Instructions；具体 pattern 与 reference 代码按需阅读；返回 JSON 的 `fonts` 为 `null`）。
 
 #### 8.2 — 分阶段委派与 Storyboard 硬关卡
 
 按 `prepare-handoff.py` 输出 JSON 的 `coding_agent` / `coding_model` 与 `dispatch_prompt` 分两阶段派发（守 `references/delegation/conventions.md`）：
 
-1. **批次 A（前置硬关卡，写完即停）**：限定仅执行基础指令第 `0–3` 步（选定 design 并装字体写 `design.json`、写 `scene-config.json`、跑 `align-narration.py` 生成字幕与按需模板时间、编写带「组件与转场使用表」的 `storyboard.md`；**禁创建 `composition/compositions/` 下任何文件**）。主 agent 按下方 8.3 第 1 条验收 `storyboard.md` 完备无误后再放行，未达标交回补齐，**禁事后补写**。
+1. **批次 A（前置硬关卡，写完即停）**：限定仅执行基础指令第 `0–3` 步（选定 design 并装字体写 `design.json`、写 `scene-config.json`、跑 `align-narration.py` 生成字幕与按需模板时间、编写带「组件、参考实现与转场使用表」及逐场景视觉目标、主体关系、时间演进与选择理由的 `storyboard.md`；**禁创建 `composition/compositions/` 下任何文件**）。主 agent 按下方 8.3 第 1 条验收 `storyboard.md` 完备无误后再放行，未达标交回补齐，**禁事后补写**。
 2. **批次 B（并行写子合成 + 总装挂载）**：将 `scene-config.json` 拆成若干同构/相邻 `scene_id` 小批并行派发，各自落盘 `composition/compositions/<scene>.{html,mjs}`（不改 `index.html`、不跑检查）；落盘后派轻量总装小批拷入所需 `modules/` 资产并编写 `composition/index.html`。
 
 #### 8.3 — 主 agent 校验与渲染
 
 1. **Storyboard 与素材演绎核对**（catalog 适用时含素材核对）：
-   - `storyboard.md` 逐场景完整记录了 template / layout 方案与理由、content 区域、素材分配 / 动画演绎方案及实际借用的模块 `.md` 路径；
+   - `storyboard.md` 逐场景完整记录了视觉目标、主体与关系、时间演进、选择理由、template / layout 方案、content 区域、素材分配 / 动画演绎方案及实际借用的模块或 reference `.md` 路径；
    - 论文模式 `required_material_refs` 关键图 / 表在 storyboard 覆盖表与实际画面中全部出现（禁以“选为候选”冒充已上屏）；
    - 符合场景内容的通用素材已优先考虑采用；真实素材遵守单场景分配（非技术深讲未跨场重复；同一张技术图深入讲解已合并延长场景，或在相邻连续场景间保持无过场视口衔接）；
-   - 无真实素材的视觉场景均使用 `SVG`、`Canvas 2D`、`Three.js` 做视觉动画生动演绎 `content_plan`（真实素材控制使用 `GSAP` 动画特效，且全部动画遵循落盘 design 规范），未退化为纯排版文字卡片。
+   - 无真实素材的视觉场景均使用 `SVG`、`Canvas 2D`、`Three.js` 演绎 `content_plan`（真实素材控制使用 `GSAP` 动画特效），静态外观遵循落盘 design，画面中的主体关系与状态变化清晰可追踪。
 2. **中心化检查与渲染**：主 agent 运行 `cd {work_dir}/{topic_name}/composition && npx hyperframes check` 与 `composition-handoff.md` 中的 `scripts/check-composition.py ... --output {work_dir}/{topic_name}/composition/check-composition.json`，阻塞 `findings` 或意外 `warnings` 按 `scene_id` 派小批修复后重检至 `verdict == "pass"`，随后在 `composition/` 渲染出 `composition/renders/final.mp4`。
 3. **状态脚本验收**：运行 `python3 scripts/pipeline-status.py {work_dir}/{topic_name}`。若 `next_phase` 仍为 Phase 8（`missing` / `corrupt` 看 `problems`，`redo` 看 `redo_reason`），派小批限定范围修复并重检/重渲染，修完 `--finish` 后进入 Phase 9。

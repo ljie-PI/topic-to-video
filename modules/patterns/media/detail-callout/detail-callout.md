@@ -41,6 +41,8 @@
 | github | pin / 边框按语义用 `--c-focus` / `--c-warning` / `--c-danger`。 |
 | producthunt | pin 用 `--c-focus` 或 `--c-info`；`--c-highlight` 只作非唯一的外形点缀。 |
 
-## 已有实现
+## 可选参考实现
 
-- `motions/focus-callout/`（文档见 `motions/focus-callout/focus-callout.md`）：主视口局部聚焦与外边框锚定 `pathLength="1"` 引线标注，标注卡置于外置信息带，不遮挡素材内部关键区域。
+以下仅是一种可运行示例；不读取或复制它，也可以按上述思路自主实现。
+
+- `patterns/media/detail-callout/reference/`（文档见 `patterns/media/detail-callout/reference/focus-callout.md`）：主视口局部聚焦与外边框锚定 `pathLength="1"` 引线标注，标注卡置于外置信息带，不遮挡素材内部关键区域。

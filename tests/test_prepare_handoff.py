@@ -628,24 +628,17 @@ class TestCompositionHandoff:
             ['modules/layouts/layouts.md'],
             ['modules/templates/templates.md'],
             ['modules/components/components.md'],
-            ['modules/motions/motions.md'],
+            ['modules/patterns/patterns.md'],
         ]
 
         assert [rel(absolute_paths(item)) for item in items] == expected
         assert '组件索引：按需读要挂载的组件文档' in items[6]
-        assert '动效模块目录：按场景决定是否借用或改写某个动态模块' in items[7]
+        assert '场景表达目录：先读匹配的主文档，reference 代码按需选用' in items[7]
         assert '**可选参考（可跳过）**' in body
         optional = body.split('**可选参考（可跳过）**', 1)[1]
-        assert absolute_paths(optional) == {
-            ws / 'modules/patterns', ws / 'modules/transitions',
-        }
+        assert absolute_paths(optional) == {ws / 'modules/transitions'}
         assert '查阅条件见基础指令第四部分' in optional
-        assert all(
-            'modules/patterns' not in item
-            and 'modules/motion.md' not in item
-            and 'modules/transitions' not in item
-            for item in items
-        )
+        assert all('/reference/' not in item and 'modules/transitions' not in item for item in items)
         # 模板按场景借用：不预选任何具体模板文档。
         assert 'modules/templates/github-trending' not in body
 

@@ -41,6 +41,8 @@
 | github | 增长 / 正面的 series 用 `--c-positive`；高亮格用 `--c-focus-tint` 底。 |
 | producthunt | maker / 增长的 series 用 `--c-positive`，注册 / 流量用 `--c-info`；`--c-highlight` 只做数据点 marker，不做线色。 |
 
-## 已有实现
+## 可选参考实现
 
-- `motions/chart-build/`（文档见 `motions/chart-build/chart-build.md`）：支持 `variant: "bar"`（横纵向自适应柱条对比）与 `variant: "line"`（趋势折线 + 渐变面积 + 实时 `tabular-nums` 跟随读数）。
+以下仅是一种可运行示例；不读取或复制它，也可以按上述思路自主实现。
+
+- `patterns/info/chart/reference/`（文档见 `patterns/info/chart/reference/chart-build.md`）：支持 `variant: "bar"`（横纵向自适应柱条对比）与 `variant: "line"`（趋势折线 + 渐变面积 + 实时 `tabular-nums` 跟随读数）。

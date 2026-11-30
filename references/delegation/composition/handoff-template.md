@@ -14,7 +14,7 @@
 | `{{coding_agent}}` / `{{coding_model_instruction}}` | 按 `inputs.json.delegation.composition` 与全局 `coding_agent` 解析的有效 agent / model；未指定 model 时模型说明为空 |
 | `{{orientation}}` | 全片固定的画布朝向约束；全片 design 与逐场景 template / layout 不是准备前提，均由本阶段根据内容决定 |
 | `{{material_catalog}}` | catalog 适用时（联网抓素材，或论文模式）：catalog 的路径；否则“无（无可用素材）” |
-| `{{required_references}}` | 按叠加顺序编号：基础指令 → scene-config 数据契约 → `modules.md` → `designs.md` 目录与共享契约 → layout 目录（`layouts.md`，可借用的 preset）→ 模板目录（`templates.md`，按场景借用）→ 组件索引（`components.md`，按需读要挂载的组件文档）→ 动效模块目录（`motions.md`，按场景决定是否借用或改写某个动态模块）。具体 `<主题>.md` 与模块文档在选定后按需阅读。它们是发现入口，不是采用清单；全部指向工作区副本；patterns / transitions 单独列为可选参考 |
+| `{{required_references}}` | 按叠加顺序编号：基础指令 → scene-config 数据契约 → `modules.md` → `designs.md` 目录与共享契约 → layout 目录（`layouts.md`，可借用的 preset）→ 模板目录（`templates.md`，按场景借用）→ 组件索引（`components.md`，按需读要挂载的组件文档）→ 场景表达入口（`patterns/patterns.md`，主文档与 reference 代码按需阅读）。具体 `<主题>.md` 与模块文档在选定后按需阅读。它们是发现入口，不是采用清单；全部指向工作区副本；transitions 单独列为可选参考 |
 | `{{additional_instructions}}` | `inputs.json` 的 `composition_requests` 逐条列出；没有写 `None`。各条要求的作用范围以用户表述为准（某个叙事场景 / 某个视觉场景 / 整片），未说明时按整片应用 |
 | `{{transcript_q}}` / `{{narration_q}}` / `{{offsets_q}}` / `{{script_txt_q}}` | 确定性字幕生成的四个上游 |
 | `{{subtitle_units_q}}` | 字幕单元的最终位置：`{{ws}}/composition/assets/subtitle-units.json` |
@@ -107,7 +107,7 @@
 
 {{required_references}}
 
-**可选参考（可跳过）**：{{ws}}/modules/patterns/、{{ws}}/modules/transitions/。查阅条件见基础指令第四部分；借用画面形态时先看 `patterns.md` 再读匹配的 `<media|info>/<p>.md`，需要转场时先读 `transitions.md` 再读具体的 `<tr>/<tr>.md`，不要求所有 scene 使用转场。
+**可选参考（可跳过）**：{{ws}}/modules/transitions/。查阅条件见基础指令第四部分；`patterns/patterns.md` 已在 Required References 中，具体 pattern 主文档与 reference 代码按需阅读；需要转场时先读 `transitions.md` 再读具体的 `<tr>/<tr>.md`，不要求所有 scene 使用转场。
 
 ## Additional Instructions
 

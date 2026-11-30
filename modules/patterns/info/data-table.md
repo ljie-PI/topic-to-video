@@ -6,7 +6,7 @@
 
 - 旁白引用一张表格、pricing、benchmark table、hardware matrix、cost table。
 - 典型信息要素：columns、rows、highlighted cells、summary。
-- 素材本身是表格图片时，保留来源表格，配外置结论 callout（见 `patterns/media/detail-callout.md`）。
+- 素材本身是表格图片时，保留来源表格，配外置结论 callout（见 `patterns/media/detail-callout/detail-callout.md`）。
 
 ## 区域尺寸建议
 

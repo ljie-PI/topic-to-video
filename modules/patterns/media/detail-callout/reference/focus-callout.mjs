@@ -1,10 +1,10 @@
-// focus-callout.mjs — focal viewport pan/zoom & non-occluding exterior callouts
+// focus-callout.mjs — optional focal viewport and exterior-callout reference implementation
 // (docs: focus-callout.md). Explicit init per modules/modules.md.
 
 import {
-  addProgressTween, appendCraftCard, appendPortRing, appendTextBlock, clamp, createSvg, cueTime,
-  fitTextBlock, measureTextWidth, num, prepareStage,
-} from "./motion-utils.mjs";
+  addProgressTween, appendTextBlock, clamp, createSvg, cueTime, fitTextBlock, measureTextWidth, num, prepareStage,
+} from "./scene-utils.mjs";
+import { appendCraftCard, appendPortRing } from "./craft-shapes.mjs";
 
 function pickSide(vp, W, H, top, pref) {
   const m = { right: W - (vp.x + vp.w), bottom: H - (vp.y + vp.h), left: vp.x, top: vp.y - top };
@@ -54,7 +54,7 @@ function measureStops(stops, cardW, svg) {
 export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
   const hasTarget = Boolean(data?.targetRect && typeof data.targetRect === "object");
   return prepareStage(root, params, gsap, {
-    prefix: "fc", padX: 22, baseTop: 22, backdrop: !hasTarget, title: params.title || data?.title || "",
+    prefix: "fc", padX: 22, baseTop: 22, backdrop: !hasTarget, enterDuration: 0.4, easing: "power2.out", title: params.title || data?.title || "",
   }, ({ tl, uid, svg, width: W, height: H, isPortrait, enterDuration, easing, padX: pad, contentTop }) => {
     const vpEl = root.querySelector("#fc-viewport"), imgEl = root.querySelector("#fc-img");
     const src = String(params.src || data?.src || "").trim();

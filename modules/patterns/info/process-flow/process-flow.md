@@ -28,6 +28,8 @@
 
 候选：ordered node reveal + connector draw（节点按旁白顺序出现，连线随之生长）、MotionPath follower、camera follow；状态机用 explicit state transitions、active-path progression、shared element / FLIP。
 
+也可把数据、任务或状态本身作为持续主体：让观众追踪同一个对象如何被处理、分流、等待、重试或合并；状态机可围绕同一主体的属性与位置变化组织画面，路径和文字标注只承担辅助说明。
+
 避免：所有节点与连线一次全亮；只有装饰粒子不表现状态变化。
 
 ## 用色
@@ -41,6 +43,8 @@
 | github | 成功节点用 `--c-positive`；讲完的节点盖 `--c-done` 对勾；失败节点用 `--c-danger`。 |
 | producthunt | 发布步骤用 `--c-focus`；注册 / 上手步骤用 `--c-info`；maker 认证用 `--c-positive`；`--c-highlight` 只做节点外形点缀。 |
 
-## 已有实现
+## 可选参考实现
 
-- `motions/flow-path/`（文档见 `motions/flow-path/flow-path.md`）：有向流程、时间线与状态机节点渐进揭示、焦点流转及 `pathLength="1"` 连线生长，支持横竖屏自动排布，可直接挂载或拷入工程改写。
+以下仅是一种可运行示例；不读取或复制它，也可以按上述思路自主实现。
+
+- `patterns/info/process-flow/reference/`（文档见 `patterns/info/process-flow/reference/flow-path.md`）：有向流程、时间线与状态机节点渐进揭示、焦点流转及 `pathLength="1"` 连线生长，支持横竖屏自动排布，可直接挂载或拷入工程改写。

@@ -1,10 +1,10 @@
-// topology-graph.mjs — layered architecture & dependency graph motion module
+// topology-graph.mjs — optional architecture and dependency reference implementation
 // (docs: topology-graph.md). Explicit init per modules/modules.md.
 
 import {
-  addProgressTween, appendCraftCard, appendPortRing, appendTextBlock, clamp, createSvg,
-  cueTime, ensureHatchPattern, fitTextBlock, num, prepareStage,
-} from "./motion-utils.mjs";
+  addProgressTween, appendTextBlock, clamp, createSvg, cueTime, fitTextBlock, num, prepareStage,
+} from "./scene-utils.mjs";
+import { appendCraftCard, appendPortRing, ensureHatchPattern } from "./craft-shapes.mjs";
 
 const EMP = {
   done: ["var(--c-done)", "--c-card", 88, "1.75"], positive: ["var(--c-positive-solid)", "--c-positive-tint", 86, "1.75"],
@@ -60,7 +60,7 @@ function linkCurve(a, b) {
 
 export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
   return prepareStage(root, params, gsap, {
-    prefix: "tg", padX: 26, baseTop: 24, backdrop: { step: 22 }, title: params.title || data?.title || "",
+    prefix: "tg", padX: 26, baseTop: 24, backdrop: { step: 22 }, enterDuration: 0.4, easing: "power2.out", title: params.title || data?.title || "",
   }, ({ tl, uid, svg, defs, width: W, height: H, isPortrait, enterDuration, easing, padX, contentTop }) => {
     const { layers, nodes, links, focusSequence } = normalizeTopology(data);
     if (!nodes.length) return;

@@ -1,4 +1,6 @@
-# 动态模块：chart-build（图表与核心指标动态构建）
+# 可选参考实现：chart-build（图表与核心指标动态构建）
+
+先阅读 `patterns/info/chart/chart.md` 判断内容是否适合这类表达；本文只描述一种可运行实现，不要求所有图表场景采用。
 
 **用于演绎柱状对比、趋势折线面积构建，或单点冲击性大数字指标（hero metric）。**
 
@@ -11,10 +13,13 @@
 
 ## 文件
 
-- `motions/chart-build/chart-build.md`：本文档。
-- `motions/chart-build/chart-build.html`：静态标记和样式。
-- `motions/chart-build/chart-build.mjs`：导出 `init`（接口见 `modules.md` 的「模块初始化接口」）。
-- `motions/motion-utils.mjs`：共用确定性文本测量、折行与 1:1 舞台工具（一同复制到工程 `compositions/`）。
+- `patterns/info/chart/reference/chart-build.md`：本文档。
+- `patterns/info/chart/reference/chart-build.html`：静态标记和样式。
+- `patterns/info/chart/reference/chart-build.mjs`：导出 `init`（接口见 `modules.md` 的「模块初始化接口」）。
+- `patterns/shared/scene-utils.mjs`：视觉无关的文本测量、折行、时间与舞台工具。
+- `patterns/shared/craft-shapes.mjs`：本实现选用的纸卡与印刷纹理原语。
+
+上述两个共享 `.mjs` 与本实现的 `.html`、`.mjs` 一同复制到工程 `compositions/`，保持平铺文件名。
 
 ## 依赖（来自设计主题，视频的 `index.html` 必须提供）
 
@@ -30,7 +35,7 @@
 
 ## 安装与挂载
 
-1. 把 `motions/chart-build/chart-build.html`、`motions/chart-build/chart-build.mjs` 和 `motions/motion-utils.mjs` 一起复制到视频工程的 `compositions/`。
+1. 把本实现的 `.html`、`.mjs` 与共享的 `scene-utils.mjs`、`craft-shapes.mjs` 一起复制到视频工程的 `compositions/`。
 2. 在当前视觉 scene 的目标 content 区域挂载：
    - `data-composition-id="chart-build"`，`data-composition-src="compositions/chart-build.html"`；
    - `data-start` 为场景起点，`data-duration` 为场景时长。
