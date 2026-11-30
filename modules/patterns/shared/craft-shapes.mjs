@@ -41,7 +41,7 @@ export function createCanvasHatchPattern(ctx, { color = "#888", alpha = 0.22, st
 export function appendCraftCard(parent, {
   x, y, width, height, rx = 12,
   fill = "color-mix(in srgb, var(--c-card) 86%, transparent)",
-  stroke = "var(--c-border)", strokeWidth = "1.35",
+  stroke = "var(--c-border)", strokeWidth = "1",
   accent = null, shadow = true,
 }) {
   const defaultShadow = "drop-shadow(0 1px 2px rgba(18,22,28,0.045)) drop-shadow(0 5px 12px rgba(18,22,28,0.032))";
@@ -62,16 +62,16 @@ export function appendCraftCard(parent, {
     if (ay1 > ay0 + 4) {
       createSvg("line", {
         x1: (x + 3.5).toFixed(1), y1: ay0, x2: (x + 3.5).toFixed(1), y2: ay1,
-        stroke: accent, "stroke-width": "3.5", "stroke-linecap": "round",
+        stroke: accent, "stroke-width": "2.25", "stroke-linecap": "round",
       }, trim);
     }
   }
   return { rect, trim };
 }
 
-export function appendPortRing(parent, { cx, cy, r = 4, color = "var(--c-focus)", bg = "var(--c-card)", style = null }) {
+export function appendPortRing(parent, { cx, cy, r = 3, color = "var(--c-focus)", bg = "var(--c-card)", style = null }) {
   const g = createSvg("g", { class: "m-port", "data-layout-ignore": "true", ...(style ? { style } : {}) }, parent);
-  createSvg("circle", { cx: Math.round(cx * 10) / 10, cy: Math.round(cy * 10) / 10, r, fill: bg, stroke: color, "stroke-width": "1.35" }, g);
+  createSvg("circle", { cx: Math.round(cx * 10) / 10, cy: Math.round(cy * 10) / 10, r, fill: bg, stroke: color, "stroke-width": "1" }, g);
   createSvg("circle", { cx: Math.round(cx * 10) / 10, cy: Math.round(cy * 10) / 10, r: Math.max(1.4, +(r * 0.42).toFixed(2)), fill: color }, g);
   return g;
 }

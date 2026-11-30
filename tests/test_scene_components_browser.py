@@ -1125,7 +1125,7 @@ def test_portrait_presenter_switches_bar_character_and_tile_wipe_within_portrait
     ('landscape', (1920, 1080), {'x': 96, 'y': 196, 'width': 1048, 'height': 788}),
     ('portrait', (1080, 1920), {'x': 70, 'y': 300, 'width': 940, 'height': 1170}),
 ], ids=['landscape', 'portrait'])
-def test_motion_modules_wrap_copy_seek_reversibly_and_pass_qa(
+def test_pattern_references_wrap_copy_seek_reversibly_and_pass_qa(
     tmp_path: Path, orientation: str, canvas: tuple[int, int], region: dict[str, int], require_ffmpeg,
 ):
     import subprocess
@@ -1151,16 +1151,17 @@ def test_motion_modules_wrap_copy_seek_reversibly_and_pass_qa(
         with chrome_cdp.launch_isolated() as session:
             page, errors = open_component_page(session.browser, url, viewport=canvas)
             page.evaluate("""() => { const o = window.seek; window.seek = async (t) => { for (const el of document.querySelectorAll('[data-scene-id]')) el.style.display = t >= Number(el.dataset.sceneStart) && t < Number(el.dataset.sceneEnd) ? 'block' : 'none'; return o(t); }; }""")
-            flow_q = """async (t) => { await window.seek(t); const h = document.querySelector('[data-scene-id="s_flow"]'); return { vb: h.querySelector('#fp-svg').getAttribute('viewBox'), nodes: Array.from(h.querySelectorAll('.fp-node')).map((g) => { const r = g.querySelector('rect').getBoundingClientRect(); return { op: Number(getComputedStyle(g).opacity), st: g.style.getPropertyValue('--node-stroke'), x: Math.round(r.x), y: Math.round(r.y), ts: g.querySelectorAll('tspan').length }; }), dashes: Array.from(h.querySelectorAll('.fp-edges path[pathLength="1"]')).map((p) => Number(p.style.strokeDashoffset || 0)) }; }"""
+            flow_q = """async (t) => { await window.seek(t); const h = document.querySelector('[data-scene-id="s_flow"]'); return { vb: h.querySelector('#fp-svg').getAttribute('viewBox'), nodes: Array.from(h.querySelectorAll('.fp-node')).map((g) => { const r = g.querySelector('rect').getBoundingClientRect(); return { op: Number(getComputedStyle(g).opacity), st: g.style.getPropertyValue('--node-stroke'), dot: (() => { const d = g.querySelector('.fp-status-dot'); return d.style.getPropertyValue('fill') || d.getAttribute('fill'); })(), x: Math.round(r.x), y: Math.round(r.y), ts: g.querySelectorAll('tspan').length }; }), dashes: Array.from(h.querySelectorAll('.fp-edges path[pathLength="1"]')).map((p) => Number(p.style.strokeDashoffset || 0)) }; }"""
             f_early, f_late = page.evaluate(flow_q, 0.45), page.evaluate(flow_q, 1.75)
             axis_key = 'y' if orientation == 'portrait' else 'x'
             assert f_early['vb'] == f"0 0 {region['width']} {region['height']}" and f_early['nodes'][0]['op'] > 0.5 and f_early['nodes'][2]['op'] == pytest.approx(0)
-            assert (f_late['nodes'][0]['st'], f_late['nodes'][2]['st']) == ('var(--c-done)', 'var(--c-positive-solid)')
+            assert (f_late['nodes'][0]['st'], f_late['nodes'][2]['st']) == ('var(--c-border)', 'var(--c-focus)')
+            assert (f_late['nodes'][0]['dot'], f_late['nodes'][2]['dot']) == ('var(--c-ink2)', 'var(--c-positive-solid)')
             assert all(d == pytest.approx(0) for d in f_late['dashes']) and any(n['ts'] >= 2 for n in f_late['nodes'])
             assert f_late['nodes'][0][axis_key] < f_late['nodes'][1][axis_key] < f_late['nodes'][2][axis_key] and page.evaluate(flow_q, 0.45) == f_early
 
             topo_end = page.evaluate("""async () => { await window.seek(3.7); return Array.from(document.querySelectorAll('[data-scene-id="s_topo"] .tg-node')).map((g) => [Number(getComputedStyle(g).opacity), g.style.getPropertyValue('--node-stroke')]); }""")
-            assert topo_end[0][0] == pytest.approx(0.56) and topo_end[1][1] == 'var(--c-focus)' and topo_end[3][1] == 'var(--c-focus)'
+            assert topo_end[0][0] == pytest.approx(1.0) and topo_end[1][1] == 'var(--c-focus)' and topo_end[3][1] == 'var(--c-focus)'
 
             fc_q = """async (t) => { await window.seek(t); const h = document.querySelector('[data-scene-id="s_callout"]'), vp = h.querySelector('#fc-viewport').getBoundingClientRect(); const hits = Array.from(h.querySelectorAll('.fc-card rect, .fc-leaders path, .fc-leaders circle')).filter((el) => { if (Number(getComputedStyle(el).opacity) < 0.03) return false; const b = el.getBoundingClientRect(); return Math.max(0, Math.min(b.right, vp.right - 1) - Math.max(b.left, vp.x + 1)) * Math.max(0, Math.min(b.bottom, vp.bottom - 1) - Math.max(b.top, vp.y + 1)) > 1; }); return { vb: getComputedStyle(h.querySelector('#fc-img')).objectViewBox, hits: hits.length }; }"""
             fc1, fc2 = page.evaluate(fc_q, 10.6), page.evaluate(fc_q, 11.85)
@@ -1237,7 +1238,7 @@ def test_default_design_h264_mp4_preserves_thin_lines_and_translucent_paper_text
     div_c = [(px[x, dy - 4] + px[x, dy + 4]) / 2 - min(px[x, dy - 1], px[x, dy], px[x, dy + 1]) for x in range(int(geom['div']['l']) + 12, int(geom['div']['r']) - 12)]
     axis_c = [(px[x, ay - 5] + px[x, ay + 5]) / 2 - min(px[x, ay - 1], px[x, ay], px[x, ay + 1]) for x in range(int(axis['x1']) + 12, int(axis['x2']) - 12) if not any(b['l'] - 8 <= x <= b['r'] + 8 for b in geom['bars'])]
     peaks = [max((px[x, gy - 4] + px[x, gy + 4]) / 2 - min(px[x, gy - 1], px[x, gy], px[x, gy + 1]) for x in range(wx, wx + 16)) for wx in range(int(dash['x1']) + 16, int(geom['bars'][-1]['l']) - 32, 16) if not any(b['l'] - 10 <= wx <= b['r'] + 10 for b in geom['bars'])]
-    assert axis['sw'] == '1.25' and min(div_c) >= 6.0 and min(axis_c) >= 8.0 and min(peaks) >= 3.5
+    assert axis['sw'] == '1' and min(div_c) >= 6.0 and min(axis_c) >= 8.0 and min(peaks) >= 3.5, (min(div_c), min(axis_c), min(peaks))
     assert ImageStat.Stat(im.crop((1384, 112, 1808, 640))).stddev[0] > 0.5 and ImageStat.Stat(im.crop((1384, 704, 1808, 968))).stddev[0] < 0.15
 
 
@@ -1343,14 +1344,12 @@ def test_pattern_references_relayout_on_delayed_wide_font_and_isolate_destroy(tm
               const sceneUtilityContract = !scratch.querySelector('.m-backdrop') && scratch.querySelector('svg').getAttribute('viewBox') === '0 0 320 200' && customTiming?.enterDuration === 0.8 && customTiming?.easing === 'power1.in';
               custom.destroy(); scratch.remove();
               const hatchLine = document.querySelector('#topology-graph defs pattern[id$="-band-hatch"] line');
-              const backdropRect = svg.querySelector('.m-backdrop > rect');
               const fcKids = Array.from(document.querySelector('#focus-callout .fc-leader-item')?.children || []).map((c) => c.tagName.toLowerCase());
               const svgOrder = Array.from(svg.children).map((c) => c.getAttribute('class') || c.tagName.toLowerCase());
               const craft = {
-                hasMask: Boolean(svg.querySelector('mask[id$="-grid-mask"]')),
-                lightStageVeil: (backdropRect?.getAttribute('fill') || '').includes('38%'),
+                noStageBackdrop: !svg.querySelector('.m-backdrop'),
                 hasTrim: Boolean(document.querySelector('#flow-path .fp-node .m-card-trim')),
-                hasPort: Boolean(document.querySelector('#topology-graph .tg-node .m-port')),
+                hasPort: document.querySelectorAll('#topology-graph .tg-ports .m-port').length === 2 && document.querySelectorAll('#topology-graph .tg-node .m-port').length === 0,
                 portsAboveNodes: svgOrder.indexOf('fp-ports') > svgOrder.indexOf('fp-nodes'),
                 pinAboveLeader: fcKids.indexOf('g') > fcKids.indexOf('path'),
                 hatchCentered: Number(hatchLine?.getAttribute('x1')) > 0,
@@ -1368,3 +1367,39 @@ def test_pattern_references_relayout_on_delayed_wide_font_and_isolate_destroy(tm
             page.close()
     finally:
         release.set(); server.shutdown(); server.server_close(); thread.join(timeout=5)
+
+
+def test_github_svg_preview_fonts_controls_and_reverse_seek():
+    url = (ROOT / 'plans/previews/github-svg-animation-preview.html').as_uri()
+    with chrome_cdp.launch_isolated() as session:
+        page = session.browser.new_page(viewport={'width': 1600, 'height': 1000})
+        errors, failed = [], []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.on('requestfailed', lambda request: failed.append(f'{request.url}: {request.failure}'))
+        page.goto(url, wait_until='load', timeout=30000)
+        page.evaluate('document.fonts.ready')
+        result = page.evaluate("""() => {
+          const api = window.githubSvgPreview;
+          const a = api.seek(2.4);
+          api.seek(5.2);
+          const end = api.snapshot();
+          const b = api.seek(2.4);
+          return {
+            a, b, end,
+            overflow: document.documentElement.scrollWidth > innerWidth,
+            fontStatus: document.fonts.status,
+            beforeNodes: document.querySelectorAll('#before .preview-node').length,
+            afterNodes: document.querySelectorAll('#after .preview-node').length,
+          };
+        }""")
+        page.evaluate('window.githubSvgPreview.play()')
+        page.wait_for_function('window.githubSvgPreview.snapshot().time > 2.4', timeout=2000)
+        page.evaluate('window.githubSvgPreview.pause()')
+        assert result['a'] == result['b']
+        assert result['beforeNodes'] == result['afterNodes'] == 3
+        assert result['end']['nodes'][0]['stroke'] == '#d3d9df'
+        assert result['end']['nodes'][2]['stroke'] == '#2f6aa8'
+        assert result['end']['nodes'][2]['dot'] == '#3d8757'
+        assert not result['overflow'] and result['fontStatus'] == 'loaded'
+        assert errors == [] and failed == []
+        page.close()

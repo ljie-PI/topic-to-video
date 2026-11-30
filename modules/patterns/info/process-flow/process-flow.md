@@ -40,7 +40,7 @@
 | 主题 | 流程 / 时间线用色 |
 | --- | --- |
 | default | 无特殊覆盖。 |
-| github | 成功节点用 `--c-positive`；讲完的节点盖 `--c-done` 对勾；失败节点用 `--c-danger`。 |
+| github | 当前节点与主路径用 `--c-focus`；成功 / 失败只使用对应语义色小圆点；讲完节点回归中性细框与小标记，不铺紫色整框。 |
 | producthunt | 发布步骤用 `--c-focus`；注册 / 上手步骤用 `--c-info`；maker 认证用 `--c-positive`；`--c-highlight` 只做节点外形点缀。 |
 
 ## 可选参考实现

@@ -39,11 +39,11 @@
 | 主题 | 架构图用色 |
 | --- | --- |
 | default | 无特殊覆盖。 |
-| github | 依赖关系线用 `--c-ink2`；已完成的路径用 `--c-done`；风险边用 `--c-danger`。 |
+| github | 普通依赖线用 `--c-ink2`，当前主路径用 `--c-focus`；完成节点回归中性，风险只用局部标记或单根 `--c-danger` 细线。 |
 | producthunt | 产品 / CTA 节点用 `--c-focus`；用户 / 注册节点用 `--c-info`；maker / 合作方节点用 `--c-positive`。 |
 
 ## 可选参考实现
 
 以下仅是一种可运行示例；不读取或复制它，也可以按上述思路自主实现。
 
-- `patterns/info/architecture/reference/`（文档见 `patterns/info/architecture/reference/topology-graph.md`）：分层系统架构与依赖拓扑图，含微网格底衬、模块端口锚点、`pathLength="1"` 贝塞尔脉冲连线与 `focusSequence` 局部焦点切换。
+- `patterns/info/architecture/reference/`（文档见 `patterns/info/architecture/reference/topology-graph.md`）：分层系统架构与依赖拓扑图，含可选印刷底纹、按真实连线绘制的端口、`pathLength="1"` 贝塞尔信号连线与 `focusSequence` 平滑局部焦点切换。

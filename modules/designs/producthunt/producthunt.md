@@ -44,8 +44,8 @@
 ## 2. 字体
 
 - 标题、正文、屏幕文字和字幕都用 `NotoSansSC`，不使用 `NotoSansSC` / `IBMPlexMono` 以外的字体。
-- 数字、upvote 数和英文数据用 `IBMPlexMono` 600。
-- 字重：正文 400–500，标签和按钮 600，标题、产品名和数字 700。
+- 数字、upvote 数和英文数据用 `IBMPlexMono` 500–600。
+- 字重：正文 400–500，标签、编号和按钮 400–500，标题与产品名 600–650，核心数字 650–700。
 - **字号下限**：阅读文字不小于 26px，界面小字不小于 20px；字幕字号由各 scene 的 `layout.caption.font_size_px` 决定（阶梯与缩放规则见 [`../designs.md`](../designs.md)）。
 - 安装本主题字体后，在 `index.html` 的 `<head>` 引入 `<link rel="stylesheet" href="assets/fonts/producthunt-fonts.css">`（安装与维护见 [`../designs.md`](../designs.md)）：
 
@@ -72,6 +72,6 @@
 
 - **圆角（更圆润、不用尖角）**：卡片和面板 16px，缩略图 12px，按钮 10px，转场卡片 20px。
 - **图标**：线性图标端点用圆头；upvote 用 `--c-highlight` 实心三角。
-- **upvote 药丸**：`1.5–2px` `--c-border` 边的药丸（当前项换成 `--c-highlight` 边），左 `--c-highlight` 实心三角、右 `IBMPlexMono` 600 数字（`--c-ink`）。
+- **upvote 药丸**：`1px` `--c-border` 边的药丸（当前项换成 `--c-highlight` 边），左 `--c-highlight` 实心三角、右 `IBMPlexMono` 500–600 数字（`--c-ink`）。
 - **topic 小标签**：`--c-surface` 底加 `--c-ink2` 字的无色药丸。
 - 数字采用等宽数字与千分位，保证榜单与指标的对齐和比较清晰。

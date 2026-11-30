@@ -40,12 +40,12 @@ const pct = (v) => (clamp(v, 0, 0.95) * 100).toFixed(2);
 const viewBoxCss = ({ nx, ny, nw, nh }) => `inset(${pct(ny)}% ${pct(1 - nx - nw)}% ${pct(1 - ny - nh)}% ${pct(nx)}%)`;
 
 function measureStops(stops, cardW, svg) {
-  const badgeW = Math.max(46, Math.ceil(measureTextWidth("88", 22, { svg, weight: 700, mono: true, tabular: true })) + 16);
+  const badgeW = Math.max(46, Math.ceil(measureTextWidth("88", 22, { svg, weight: 500, mono: true, tabular: true })) + 16);
   const badgeTop = cardW < badgeW + 184, padX = 16, padV = 13, detGap = 6;
   const textX = badgeTop ? padX : 16 + badgeW + 12, innerW = Math.max(68, cardW - textX - padX);
   return stops.map((stop) => {
-    const lbl = fitTextBlock(stop.label, { maxWidth: innerW, preferredSize: 27, minSize: 26, preferredLines: 2, svg, weight: 700 });
-    const det = stop.detail ? fitTextBlock(stop.detail, { maxWidth: innerW, preferredSize: 22, minSize: 22, preferredLines: 2, svg, weight: 500 }) : null;
+    const lbl = fitTextBlock(stop.label, { maxWidth: innerW, preferredSize: 27, minSize: 26, preferredLines: 2, svg, weight: 600 });
+    const det = stop.detail ? fitTextBlock(stop.detail, { maxWidth: innerW, preferredSize: 22, minSize: 22, preferredLines: 2, svg, weight: 400 }) : null;
     const th = lbl.height + (det ? detGap + det.height : 0);
     return { stop, lbl, det, badgeW, badgeTop, padX, detGap, textX, innerW, h: badgeTop ? 48 + th + padV : Math.max(70, padV * 2 + th) };
   });
@@ -54,7 +54,7 @@ function measureStops(stops, cardW, svg) {
 export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
   const hasTarget = Boolean(data?.targetRect && typeof data.targetRect === "object");
   return prepareStage(root, params, gsap, {
-    prefix: "fc", padX: 22, baseTop: 22, backdrop: !hasTarget, enterDuration: 0.4, easing: "power2.out", title: params.title || data?.title || "",
+    prefix: "fc", padX: 22, baseTop: 22, enterDuration: 0.4, easing: "power2.out", title: params.title || data?.title || "",
   }, ({ tl, uid, svg, width: W, height: H, isPortrait, enterDuration, easing, padX: pad, contentTop }) => {
     const vpEl = root.querySelector("#fc-viewport"), imgEl = root.querySelector("#fc-img");
     const src = String(params.src || data?.src || "").trim();
@@ -113,7 +113,7 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
       createSvg("rect", {
         x: vp.x, y: vp.y, width: vp.w, height: vp.h, rx: 12,
         fill: hasTarget ? "none" : "color-mix(in srgb, var(--c-surface) 45%, transparent)",
-        stroke: "var(--c-border)", "stroke-width": "1.5", ...(hasTarget ? { "stroke-dasharray": "6 4" } : {}),
+        stroke: "var(--c-border)", "stroke-width": "1", ...(hasTarget ? { "stroke-dasharray": "6 4" } : {}),
       }, createSvg("g", { class: "fc-target-frame" }, svg));
     }
     if (!stops.length) return;
@@ -142,24 +142,24 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
         const d = side === "left" || side === "right" ? `M ${a.x} ${a.y} L ${mx} ${a.y} L ${mx} ${p.y} L ${p.x} ${p.y}` : `M ${a.x} ${a.y} L ${a.x} ${my} L ${p.x} ${my} L ${p.x} ${p.y}`;
 
         const lg = createSvg("g", { class: "fc-leader-item" }, leadersLayer);
-        const path = createSvg("path", { d, fill: "none", stroke: "var(--c-focus)", "stroke-width": "1.65", "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: "1", style: stop.at > 0 ? "stroke-dasharray:1;stroke-dashoffset:1;opacity:0" : "stroke-dasharray:1;stroke-dashoffset:0;opacity:1" }, lg);
-        const pin = appendPortRing(lg, { cx: a.x, cy: a.y, r: 4.5, color: "var(--c-focus)", style: stop.at > 0 ? "opacity:0" : "opacity:1" });
+        const path = createSvg("path", { d, fill: "none", stroke: "var(--c-focus)", "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: "1", style: stop.at > 0 ? "stroke-dasharray:1;stroke-dashoffset:1;opacity:0" : "stroke-dasharray:1;stroke-dashoffset:0;opacity:1" }, lg);
+        const pin = appendPortRing(lg, { cx: a.x, cy: a.y, r: 3, color: "var(--c-focus)", style: stop.at > 0 ? "opacity:0" : "opacity:1" });
 
         const cg = createSvg("g", { class: "fc-card", id: `${uid}-c-${stop.index}` }, cardsLayer);
         cg.style.setProperty("--card-fill", "color-mix(in srgb, var(--c-focus-tint) 88%, transparent)");
-        cg.style.setProperty("--card-stroke", "var(--c-focus)"); cg.style.setProperty("--card-sw", "1.7");
+        cg.style.setProperty("--card-stroke", "var(--c-focus)"); cg.style.setProperty("--card-sw", "1.4");
         cg.style.setProperty("--card-title", "var(--c-ink)");
-        appendCraftCard(cg, { x: box.x, y: box.y, width: box.w, height: h, rx: 12, fill: "var(--card-fill)", stroke: "var(--card-stroke)", strokeWidth: "var(--card-sw)", accent: "var(--card-stroke)" });
+        appendCraftCard(cg, { x: box.x, y: box.y, width: box.w, height: h, rx: 12, fill: "var(--card-fill)", stroke: "var(--card-stroke)", strokeWidth: "var(--card-sw)" });
 
         const bg = createSvg("g", { class: "fc-badge", "data-text-role": "ui" }, cg);
         bg.style.setProperty("--badge-text", "var(--c-focus)");
         const bh = badgeTop ? 30 : 32, bx = box.x + (badgeTop ? padX : 16), by = badgeTop ? box.y + 10 : Math.round(box.y + (h - bh) / 2);
-        createSvg("rect", { x: bx, y: by, width: badgeW, height: bh, rx: Math.round(bh / 2), fill: "var(--c-surface)", stroke: "var(--card-stroke)", "stroke-width": "1.2" }, bg);
-        appendTextBlock(bg, { fontSize: 22, lines: [String(stop.index + 1).padStart(2, "0")], lineHeight: 26, height: 24 }, { x: bx + Math.round(badgeW / 2), topY: by + Math.round((bh - 24) / 2), maxWidth: badgeW - 8, anchor: "middle", fill: "var(--badge-text)", weight: 700, mono: true, tabular: true });
+        createSvg("rect", { x: bx, y: by, width: badgeW, height: bh, rx: Math.round(bh / 2), fill: "var(--c-surface)", stroke: "var(--card-stroke)", "stroke-width": "1" }, bg);
+        appendTextBlock(bg, { fontSize: 22, lines: [String(stop.index + 1).padStart(2, "0")], lineHeight: 26, height: 24 }, { x: bx + Math.round(badgeW / 2), topY: by + Math.round((bh - 24) / 2), maxWidth: badgeW - 8, anchor: "middle", fill: "var(--badge-text)", weight: 500, mono: true, tabular: true });
 
         const tx = box.x + textX, ty = badgeTop ? by + bh + 8 : Math.round(box.y + (h - (lbl.height + (det ? detGap + det.height : 0))) / 2);
-        appendTextBlock(cg, lbl, { x: tx, topY: ty, maxWidth: innerW, fill: "var(--card-title)", weight: 700 });
-        if (det) appendTextBlock(cg, det, { x: tx, topY: ty + lbl.height + detGap, maxWidth: innerW, fill: "var(--c-ink2)", weight: 500, ui: true });
+        appendTextBlock(cg, lbl, { x: tx, topY: ty, maxWidth: innerW, fill: "var(--card-title)", weight: 600 });
+        if (det) appendTextBlock(cg, det, { x: tx, topY: ty + lbl.height + detGap, maxWidth: innerW, fill: "var(--c-ink2)", weight: 400, ui: true });
 
         const drawDur = Math.max(0.24, enterDuration * 0.8);
         if (stop.at > 0) {
@@ -172,15 +172,15 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
         const next = ordered[ordered.findIndex((x) => x.stop.index === stop.index) + 1];
         if (next && next.stop.at > stop.at) {
           if (canStack) {
-            tl.set(cg, {
+            tl.to(cg, {
               "--card-fill": "color-mix(in srgb, var(--c-surface) 74%, transparent)",
-              "--card-stroke": "var(--c-done)",
-              "--card-sw": "1.2", "--card-title": "var(--c-ink2)", "--card-filter": "none",
+              "--card-stroke": "var(--c-border)",
+              "--card-sw": "1", "--card-title": "var(--c-ink2)", "--card-filter": "none", duration: 0.3, ease: easing,
             }, next.stop.at);
-            tl.set(bg, { "--badge-text": "var(--c-done)" }, next.stop.at);
-            tl.set(path, { opacity: 0.32 }, next.stop.at); tl.set(pin, { opacity: 0.45 }, next.stop.at);
+            tl.to(bg, { "--badge-text": "var(--c-ink2)", duration: 0.3, ease: easing }, next.stop.at);
+            tl.to(path, { opacity: 0.32, duration: 0.3, ease: easing }, next.stop.at); tl.to(pin, { opacity: 0.45, duration: 0.3, ease: easing }, next.stop.at);
           } else {
-            tl.set(cg, { opacity: 0 }, next.stop.at); tl.set(path, { opacity: 0 }, next.stop.at); tl.set(pin, { opacity: 0 }, next.stop.at);
+            tl.to(cg, { opacity: 0, duration: 0.25, ease: easing }, next.stop.at); tl.to(path, { opacity: 0, duration: 0.25, ease: easing }, next.stop.at); tl.to(pin, { opacity: 0, duration: 0.25, ease: easing }, next.stop.at);
           }
         }
       });

@@ -76,7 +76,7 @@ export function wrapLines(text, maxWidth, size, opts = null) {
 
 export function fitTextBlock(text, {
   maxWidth, preferredSize = 28, minSize = 26, preferredLines = 2,
-  lineHeightRatio = 1.28, svg = null, weight = 600, mono = false, tabular = false,
+  lineHeightRatio = 1.35, svg = null, weight = 500, mono = false, tabular = false,
 }) {
   const clean = String(text ?? "").replace(/\s+/g, " ").trim();
   const hi = Math.max(minSize, Math.round(preferredSize)), lo = Math.round(minSize);
@@ -94,7 +94,7 @@ export function fitTextBlock(text, {
 }
 
 export function appendTextBlock(parent, fit, {
-  x, topY, maxWidth, anchor = "start", fill = "var(--c-ink)", weight = 600, ui = false, mono = false, tabular = false,
+  x, topY, maxWidth, anchor = "start", fill = "var(--c-ink)", weight = 500, ui = false, mono = false, tabular = false,
 }) {
   if (!fit?.lines?.length) return null;
   const host = ui ? createSvg("g", { "data-text-role": "ui" }, parent) : parent;
@@ -184,18 +184,18 @@ export function prepareStage(root, params = {}, gsap, opts = {}, renderFn = opts
       createSvg("rect", {
         x: 1, y: 1, width: W - 2, height: H - 2, rx: 14,
         fill: veil > 0 ? `color-mix(in srgb, var(--c-card) ${veil}%, transparent)` : "transparent",
-        stroke: "var(--c-border)", "stroke-width": "1.25", "stroke-opacity": "0.78",
+        stroke: backdrop.frame === false ? "none" : "var(--c-border)", "stroke-width": backdrop.frame === false ? "0" : "1", "stroke-opacity": "0.78",
       }, bg);
-      createSvg("rect", { x: 2, y: 2, width: W - 4, height: H - 4, rx: 13, fill: `url(#${uid}-grid)`, mask: `url(#${uid}-grid-mask)` }, bg);
+      if (backdrop.grid !== false) createSvg("rect", { x: 2, y: 2, width: W - 4, height: H - 4, rx: 13, fill: `url(#${uid}-grid)`, mask: `url(#${uid}-grid-mask)` }, bg);
     }
 
     let contentTop = baseTop;
     const titleStr = String(title || "").trim();
     if (titleStr && svg) {
       const top = Math.max(16, baseTop - 6);
-      const fit = fitTextBlock(titleStr, { maxWidth: W - padX * 2, preferredSize: isPortrait ? 30 : 32, minSize: 26, preferredLines: 1, svg, weight: 700 });
+      const fit = fitTextBlock(titleStr, { maxWidth: W - padX * 2, preferredSize: isPortrait ? 30 : 32, minSize: 26, preferredLines: 1, svg, weight: 600 });
       const hg = createSvg("g", { class: `${prefix}-header` }, svg);
-      appendTextBlock(hg, fit, { x: padX, topY: top, maxWidth: W - padX * 2, fill: "var(--c-ink)", weight: 700 });
+      appendTextBlock(hg, fit, { x: padX, topY: top, maxWidth: W - padX * 2, fill: "var(--c-ink)", weight: 600 });
       const dy = top + fit.height + 13;
       createSvg("line", { x1: padX, y1: dy, x2: W - padX, y2: dy, stroke: "var(--c-border)", "stroke-width": "1" }, hg);
       contentTop = dy + 18;
