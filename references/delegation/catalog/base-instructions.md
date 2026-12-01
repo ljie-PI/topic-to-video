@@ -62,11 +62,11 @@
 
 ## 图片
 
-对非论文 entry 的 `images`（光栅图与栅格化后的 SVG），按 URL 聚合，每批最多 10 张，共享同一话题 summary。prompt 按公共三部分组织，逐张输出，带原素材 `id` / 路径以免批量结果串图：
+对非论文 entry 的 `images`（光栅图与栅格化后的 SVG），按 URL 聚合，每批最多 10 张，共享同一话题 summary。网页关键块（`type: "dom-block-screenshot"`）已带 `dom_semantics`（`kind`、标题路径、原文、`text_px`、块内归一化子区域）：直接用这些文本完成理解与匹配，不需要再对该块调用视觉模型；`canvas-screenshot` 与 CSS 背景图（`source: "css-background"`）按普通图片做视觉核对。prompt 按公共三部分组织，逐张输出，带原素材 `id` / 路径以免批量结果串图：
 
 - **理解：** 图中实际内容、可读文字、图表结构与视觉风格；标出关键局部和不可读部分。
 - **匹配：** “这张图可用于解释话题 summary 中哪个具体概念 / 论点？画面中的依据是什么？”输出叙事锚点描述、分项分数与总分。
-- **展示：** 透传 `width` / `height`；网页长图（`type: "page-screenshot"`）保留 `type` / `capture`，禁整张直喂视觉模型读小字——按 `capture.elements` 定位章节并用 `PIL.Image` 裁局部（`--detail high`）核对，写入按阅读序排列的归一化 `regions: [{id, x, y, w, h, summary}]`（除以实际 PNG 宽高）、主区 `focal_region`，并在 `semantic_description` 概括可用区域，巡讲优先标 `viewport_reveal`；其他图表无可见坐标依据时 `focal_region` 置 `null`。
+- **展示：** 透传 `width` / `height` 与 `type` / `capture` / `dom_semantics`；网页关键块的 `focal_region` 直接从 `dom_semantics.children[].bbox`（块内归一化坐标）或整块得出，并在 `semantic_description` 概括该块承担的论据；`canvas-screenshot` 需要视觉核对图例与可读性。旧工作区的网页长图（`type: "page-screenshot"`）仍按原规则处理：保留 `type` / `capture`，禁整张直喂视觉模型读小字，按 `capture.elements` 定位章节并用 `PIL.Image` 裁局部（`--detail high`）核对，写入按阅读序排列的归一化 `regions: [{id, x, y, w, h, summary}]`（除以实际 PNG 宽高）与主区 `focal_region`，巡讲优先标 `viewport_reveal`；其他图表无可见坐标依据时 `focal_region` 置 `null`。
 
 ## 视频
 
@@ -159,6 +159,17 @@ scripts/cut-clips.py {work_dir}/{topic_name}
           "layout_affordance": ["media_first", "comparison_pair"],
           "focal_region": null,
           "semantic_description": "...", "score": 8
+        },
+        {
+          "id": "block_001",
+          "type": "dom-block-screenshot",
+          "local_path": "example/images/block_001.png",
+          "width": 1440, "height": 520,
+          "aspect_ratio": 2.7692,
+          "ratio_bucket": "wide",
+          "layout_affordance": ["media_first"],
+          "focal_region": {"x": 0.04, "y": 0.18, "w": 0.72, "h": 0.2, "reason": "安装命令本体，取自 dom_semantics.children"},
+          "semantic_description": "快速开始中的单条安装命令，支撑开箱即用论点", "score": 8
         }
       ],
       "videos": [
