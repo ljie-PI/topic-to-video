@@ -24,11 +24,12 @@ PIXEL_PNG = base64.b64decode(
     '+A8AAQUBAScY42YAAAAASUVORK5CYII='
 )
 # The fixture asks the server whether the page saw the profile's localStorage:
-# a fetch keeps the answer out of the downloaded media. A tall centered main
-# also exercises full-page capture and document-coordinate metadata.
+# a fetch keeps the answer out of the downloaded media. The centered main also
+# exercises DOM-block capture metadata (viewport / DPR / css_size / semantics).
 LOGIN_PAGE = b'''<!doctype html><title>Gated fixture</title>
 <main style="display:flow-root;width:720px;margin:auto;height:2400px">
 <h1 id="who">anonymous</h1>
+<pre id="cmd">pip install gated-fixture</pre>
 <img src="/gated.png">
 </main>
 <script>
@@ -90,7 +91,19 @@ class _PageHandler(BaseHTTPRequestHandler):
             return
         elif self.path == '/':
             self.server.page_requests += 1
-            body = b'<!doctype html><title>Harvest fixture</title><img src="/pixel.png"><video src="/clip.mp4"></video>'
+            body = (b'<!doctype html><title>Harvest fixture</title><main>'
+                    b'<h2>Deploy</h2>'
+                    b'<pre id="cmd">npm run deploy --env prod</pre>'
+                    b'<table id="sizes" style="width:400px">'
+                    b'<tr><th>mode</th><th>time</th></tr><tr><td>fast</td><td>12s</td></tr></table>'
+                    b'<figure id="fig" style="width:320px">'
+                    b'<canvas id="chart" width="320" height="200" aria-label="Throughput chart"></canvas>'
+                    b'<figcaption>Throughput</figcaption></figure>'
+                    b'<div style="width:240px;height:160px;background-image:url(\'/pixel.png\')"></div>'
+                    b'<img src="/pixel.png"><video src="/clip.mp4"></video></main>'
+                    b'<script>const g=document.getElementById(\'chart\').getContext(\'2d\');'
+                    b'g.fillStyle=\'#246\';g.fillRect(0,0,320,200);'
+                    b'g.strokeStyle=\'#fff\';g.beginPath();g.moveTo(10,150);g.lineTo(300,40);g.stroke();</script>')
             content_type = 'text/html; charset=utf-8'
         else:
             self.send_response(204)
@@ -239,10 +252,35 @@ def test_local_page_harvests_media_and_reuses_cdp(
             'reused': False,
             'ignored_flags': [],
         }
-        assert len(entry['images']) == 2
-        assert entry['images'][0]['type'] == 'page-screenshot'
-        assert entry['images'][0]['capture']['viewport'] == {'width': 1280, 'height': 720}
-        assert all(Path(output_dir / image['local_path']).is_file() for image in entry['images'])
+        by_id = {image['id']: image for image in entry['images']}
+        assert entry['images'][0]['type'] == 'raster'
+        assert by_id['bg_001']['source'] == 'css-background'
+        block = by_id['block_001']
+        assert block['type'] == 'dom-block-screenshot'
+        assert block['dom_semantics']['kind'] == 'code'
+        assert block['dom_semantics']['heading_path'] == ['Deploy']
+        assert 'npm run deploy --env prod' in block['dom_semantics']['text']
+        assert block['dom_semantics']['text_px'] and block['dom_semantics']['text_px'] >= 10
+        table = by_id['block_002']
+        assert table['dom_semantics']['kind'] == 'table'
+        assert len(table['dom_semantics']['children']) == 4
+        for child in table['dom_semantics']['children']:
+            assert 0 <= child['bbox']['x'] and child['bbox']['x'] + child['bbox']['w'] <= 1
+            assert 0 <= child['bbox']['y'] and child['bbox']['y'] + child['bbox']['h'] <= 1
+        canvas = by_id['canvas_001']
+        assert canvas['type'] == 'canvas-screenshot'
+        assert canvas['canvas_semantics']['container_text'] == 'Throughput'
+        assert canvas['canvas_semantics']['aria_label'] == 'Throughput chart'
+        for image in entry['images']:
+            assert Path(output_dir / image['local_path']).is_file()
+            if image['type'] in ('dom-block-screenshot', 'canvas-screenshot'):
+                assert image['capture']['viewport'] == {'width': 1280, 'height': 720}
+                assert image['capture']['device_scale_factor'] == 2
+                assert image['capture']['pixel_size'] == {'width': image['width'], 'height': image['height']}
+        assert block['width'] == block['capture']['css_size']['width'] * 2
+        assert table['width'] == table['capture']['css_size']['width'] * 2
+        assert canvas['width'] == canvas['capture']['css_size']['width'] * 2
+        assert abs(canvas['height'] - canvas['capture']['css_size']['height'] * 2) <= 2
         assert len(entry['videos']) == 1
         native = entry['videos'][0]
         assert native['width'] == 64
@@ -275,11 +313,10 @@ def test_local_page_harvests_media_and_reuses_cdp(
         assert '--headless' in reused.stderr
         reused_manifest = json.loads(reused.stdout)
         reused_entry = reused_manifest['entries'][0]
-        screenshot = reused_entry['images'][0]
-        assert screenshot['width'] == 1680 and screenshot['height'] >= 1680
-        assert screenshot['capture']['viewport'] == {'width': 1680, 'height': 1680}
-        assert screenshot['capture']['device_scale_factor'] == 1
-        assert screenshot['capture']['coordinate_space'] == 'document-css-px'
+        reused_blocks = [image for image in reused_entry['images'] if image['type'] == 'dom-block-screenshot']
+        assert reused_blocks
+        assert reused_blocks[0]['capture']['viewport'] == {'width': 1280, 'height': 1680}
+        assert reused_blocks[0]['capture']['device_scale_factor'] == 2
         assert reused_manifest['chrome'] == {
             'cdp_url': cdp_url,
             'reused': True,
@@ -517,18 +554,22 @@ def test_harvest_inherits_the_profile_login_state_for_pages_and_media(
         assert server.logged_markers == ['yes']
         assert server.gated_anonymous == 0
         assert len(entry['images']) == 2
-        screenshot = entry['images'][0]
-        assert screenshot['id'] == 'page' and screenshot['type'] == 'page-screenshot'
-        assert screenshot['width'] == 1680 and screenshot['height'] > 2400
-        capture = screenshot['capture']
-        main = next(el for el in capture['elements'] if el['selector'] == 'html > body:nth-of-type(1) > main:nth-of-type(1)')
-        assert main['tag'] == 'main' and main['bbox'] == {'x': 480, 'y': 8, 'w': 720, 'h': 2400}
-        heading = next(el for el in capture['elements'] if el['selector'] == '#who')
-        assert heading['tag'] == 'h1' and heading['text'] == 'logged-in'
+        assert [image['type'] for image in entry['images']] == ['raster', 'dom-block-screenshot']
+        block = entry['images'][1]
+        assert block['id'] == 'block_001'
+        assert block['capture']['viewport'] == {'width': 1280, 'height': 1680}
+        assert block['capture']['device_scale_factor'] == 2
+        assert block['capture']['css_size']['width'] == 720
+        assert block['width'] == 720 * 2
+        semantics = block['dom_semantics']
+        assert semantics['kind'] == 'code'
+        assert semantics['heading_path'] == ['logged-in']
+        assert 'pip install gated-fixture' in semantics['text']
+        assert semantics['text_px'] and semantics['text_px'] >= 10
         assert all(Path(output_dir / image['local_path']).is_file() for image in entry['images'])
         persisted = harvest_manifest.load(output_dir)['entries'][0]
         metadata = json.loads((output_dir / entry['slug'] / 'metadata.json').read_text())
-        assert persisted['images'][0] == metadata['images'][0] == screenshot
+        assert persisted['images'][1] == metadata['images'][1] == block
     finally:
         session.close()
         _stop_fixture_server(server, server_thread)

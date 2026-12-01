@@ -8,11 +8,13 @@ r"""topic-to-video skill 的批量 URL 素材抓取器。
     因为矢量图常常只声明极小的固有尺寸
   - 所有内嵌 <video> 元素，以及 YouTube / Bilibili 的 iframe / 链接
 
-默认为每个渲染过的页面保存完整网页长图及 DOM 坐标。
+默认以 1280×1680 视口、DPR 2 渲染：表格 / 代码 / figure 等关键 DOM 信息块与
+内容型 <canvas> 各自保存为 2 倍设备像素截图并附带 DOM 文本语义；CSS 背景内容图
+与原始图片、SVG、视频照常下载。
 
 直接的 YouTube / Bilibili 观看页 URL 会被短路：它们以 `download_required: true`
-记入 manifest，由 agent 调用 video-download.py；这些 URL 不打开浏览器，因此长图
-截取与页面图片抽取对它们不适用。
+记入 manifest，由 agent 调用 video-download.py；这些 URL 不打开浏览器，因此关键
+块截图与页面图片抽取对它们不适用。
 
 浏览器模型：通过 CDP（默认 http://localhost:9222）连到一个 Chrome 进程。若没有
 可达的 CDP 响应者，则自动以 --user-data-dir=<profile-dir> 启动系统 Chrome。所需的
@@ -88,7 +90,9 @@ def parse_args() -> argparse.Namespace:
                         'SVG / inline-SVG candidates bypass this filter.')
     p.add_argument('--max-images-per-url', type=int, default=20, help='Cap on images per URL.')
     p.add_argument('--max-videos-per-url', type=int, default=5, help='Cap on videos per URL.')
-    p.add_argument('--viewport', default='1680x1680', help='Content viewport WxH. Default 1680x1680 (DPR 1).')
+    p.add_argument('--viewport', default='1280x1680', help='Content viewport WxH. Default 1280x1680.')
+    p.add_argument('--screenshot-dpr', type=int, default=2, choices=(1, 2),
+                   help='Device pixel ratio for DOM block / canvas screenshots. Default 2.')
     p.add_argument('--page-load-timeout', type=int, default=30,
                    help='Per-URL page load timeout in seconds. Default 30.')
     p.add_argument('--cdp-url', default=DEFAULT_CDP_URL, help=f'CDP endpoint (default {DEFAULT_CDP_URL}).')
@@ -140,7 +144,7 @@ def collect_urls(args: argparse.Namespace) -> Tuple[List[str], Optional[str]]:
 def parse_viewport(s: str) -> Tuple[int, int]:
     m = re.match(r'^(\d+)x(\d+)$', s)
     if not m or min(int(m.group(1)), int(m.group(2))) <= 0:
-        raise ValueError(f'Invalid --viewport {s!r}, expected positive WxH (e.g. 1680x1680)')
+        raise ValueError(f'Invalid --viewport {s!r}, expected positive WxH (e.g. 1280x1680)')
     return int(m.group(1)), int(m.group(2))
 
 
@@ -163,16 +167,12 @@ async () => {
 }
 """
 
-PAGE_CAPTURE_JS = r"""
-async () => {
-  // Bound readiness waits: broken fonts/images must not stall the batch.
-  await Promise.race([
-    Promise.all([
-      document.fonts.ready,
-      ...Array.from(document.images, img => img.decode().catch(() => {})),
-    ]),
-    new Promise(resolve => setTimeout(resolve, 5000)),
-  ]);
+MAX_DOM_BLOCKS = 12
+MAX_DOM_BLOCK_CSS_SIDE = 4096
+MAX_DOM_BLOCK_PIXELS = 16_000_000
+MAX_BACKGROUND_IMAGES = 4
+
+_ELEMENT_META_JS_PRELUDE = r"""
   const selectorFor = el => {
     if (el.id) return '#' + CSS.escape(el.id);
     const parts = [];
@@ -183,38 +183,138 @@ async () => {
     }
     return 'html > ' + parts.join(' > ');
   };
-  const elements = [];
+  const clampText = (value, limit) => (value || '').trim().replace(/\s+/g, ' ').slice(0, limit);
+  const headingList = () => Array.from(document.querySelectorAll('h1, h2, h3'))
+    .map(el => ({y: el.getBoundingClientRect().top + window.scrollY, text: clampText(el.textContent, 80)}))
+    .filter(heading => heading.text)
+    .sort((a, b) => a.y - b.y);
+  const headingPathFor = (headings, y) => headings.filter(h => h.y < y).slice(-3).map(h => h.text);
+"""
+
+BLOCK_SCAN_JS = r"""
+() => {
+""" + _ELEMENT_META_JS_PRELUDE + r"""
+  const skipAncestors = new Set(['NAV', 'HEADER', 'FOOTER', 'ASIDE']);
+  const headings = headingList();
+  const out = [];
   const seen = new Set();
-  const push = (el, text) => {
-    const r = el.getBoundingClientRect();
+  for (const el of document.querySelectorAll('table, pre, figure, blockquote')) {
+    if (el.localName === 'figure' && el.querySelector('canvas')) continue;
+    let node = el.parentElement;
+    let skip = false;
+    while (node) {
+      if (skipAncestors.has(node.tagName)) { skip = true; break; }
+      node = node.parentElement;
+    }
+    if (skip) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 160 || rect.height < 12) continue;
     const style = getComputedStyle(el);
-    if (r.width <= 0 || r.height <= 0 || style.display === 'none' || style.visibility === 'hidden') return;
+    if (style.display === 'none' || style.visibility === 'hidden') continue;
+    const text = clampText(el.textContent, 2000);
+    if (el.localName !== 'figure' && text.length < 8) continue;
     const selector = selectorFor(el);
-    if (seen.has(selector)) return;
+    if (seen.has(selector)) continue;
     seen.add(selector);
-    elements.push({
+    const children = [];
+    for (const child of el.querySelectorAll('*')) {
+      if (children.length >= 40) break;
+      const own = Array.from(child.childNodes)
+        .filter(node => node.nodeType === 3)
+        .map(node => node.textContent).join(' ').trim();
+      if (!own) continue;
+      const childRect = child.getBoundingClientRect();
+      if (childRect.width <= 0 || childRect.height <= 0) continue;
+      children.push({
+        id: 'c' + (children.length + 1),
+        role: child.localName,
+        text: clampText(own, 200),
+        bbox: {
+          x: (childRect.x - rect.x) / rect.width,
+          y: (childRect.y - rect.y) / rect.height,
+          w: childRect.width / rect.width,
+          h: childRect.height / rect.height,
+        },
+      });
+    }
+    out.push({
       selector,
-      tag: el.localName,
-      text: (text ?? el.getAttribute('alt') ?? el.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 120),
-      bbox: { x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height },
+      kind: el.localName === 'table' ? 'table' : el.localName === 'pre' ? 'code' : el.localName === 'figure' ? 'media' : 'prose',
+      heading_path: headingPathFor(headings, rect.top + window.scrollY),
+      text,
+      font_px: parseFloat(style.fontSize) || null,
+      bbox: {x: rect.x + window.scrollX, y: rect.top + window.scrollY, w: rect.width, h: rect.height},
+      children,
     });
-  };
-  for (const el of document.querySelectorAll('main, article, [role="main"], h1, h2, h3')) {
-    if (elements.length >= 200) break;
-    push(el);
   }
-  for (const el of document.querySelectorAll('section, figure, table, pre, img, tr, li')) {
-    if (elements.length >= 200) break;
-    if ((el.localName === 'section' || el.localName === 'li') && el.getBoundingClientRect().height < 48) continue;
-    push(el);
+  return out;
+}
+"""
+
+CANVAS_SCAN_JS = r"""
+() => {
+""" + _ELEMENT_META_JS_PRELUDE + r"""
+  const headings = headingList();
+  const out = [];
+  for (const el of document.querySelectorAll('canvas')) {
+    const rect = el.getBoundingClientRect();
+    const style = getComputedStyle(el);
+    if (rect.width < 80 || rect.height < 80) continue;
+    if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
+    let target = el;
+    let containerText = '';
+    const figure = el.closest('figure');
+    if (figure && figure.querySelector('figcaption')) {
+      const figureRect = figure.getBoundingClientRect();
+      if (figureRect.width <= rect.width * 1.5 && figureRect.height <= rect.height + 240 && figureRect.width <= 3000) {
+        target = figure;
+        containerText = clampText(figure.textContent, 500);
+      }
+    }
+    const targetRect = target.getBoundingClientRect();
+    out.push({
+      selector: selectorFor(target),
+      heading_path: headingPathFor(headings, rect.top + window.scrollY),
+      css_size: {width: targetRect.width, height: targetRect.height},
+      aria_label: clampText(el.getAttribute('aria-label'), 200),
+      container_text: containerText,
+      bbox: {x: targetRect.x + window.scrollX, y: targetRect.top + window.scrollY, w: targetRect.width, h: targetRect.height},
+    });
   }
-  elements.sort((a, b) => a.bbox.y - b.bbox.y || a.bbox.x - b.bbox.x);
-  return {
-    viewport: { width: innerWidth, height: innerHeight },
-    device_scale_factor: devicePixelRatio,
-    coordinate_space: 'document-css-px',
-    elements,
-  };
+  return out;
+}
+"""
+
+BACKGROUND_SCAN_JS = r"""
+() => {
+  const out = [];
+  const seen = new Set();
+  if (!document.body) return out;
+  for (const el of document.body.querySelectorAll('*')) {
+    if (out.length >= 12) break;
+    const bg = getComputedStyle(el).backgroundImage || '';
+    if (!bg.includes('url(') || /gradient/i.test(bg)) continue;
+    const match = bg.match(/url\(["']?([^"')]+)["']?\)/);
+    if (!match) continue;
+    let resolved;
+    try {
+      resolved = new URL(match[1], location.href).href;
+    } catch {
+      continue;
+    }
+    if (!resolved.startsWith('http')) continue;
+    if (seen.has(resolved)) continue;
+    seen.add(resolved);
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 200 || rect.height < 150) continue;
+    out.push({
+      url: resolved,
+      css_size: {width: rect.width, height: rect.height},
+      alt: (el.getAttribute('aria-label') || '').slice(0, 200),
+      text: (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 200),
+    });
+  }
+  return out;
 }
 """
 
@@ -404,6 +504,42 @@ def detect_watchable_platform(url: str) -> Optional[str]:
 
 
 
+def _box_contained(inner: Dict[str, Any], outer: Dict[str, Any]) -> bool:
+    return (inner['x'] >= outer['x'] - 1 and inner['y'] >= outer['y'] - 1
+            and inner['x'] + inner['w'] <= outer['x'] + outer['w'] + 1
+            and inner['y'] + inner['h'] <= outer['y'] + outer['h'] + 1)
+
+
+def read_png_size(path: Path) -> Optional[Tuple[int, int]]:
+    try:
+        with path.open('rb') as fh:
+            header = fh.read(24)
+    except OSError:
+        return None
+    if header[:8] == b'\x89PNG\r\n\x1a\n' and header[12:16] == b'IHDR':
+        return int.from_bytes(header[16:20], 'big'), int.from_bytes(header[20:24], 'big')
+    return None
+
+
+def read_image_size(path: Path) -> Optional[Tuple[int, int]]:
+    try:
+        from PIL import Image
+        with Image.open(path) as image:
+            return image.size
+    except Exception:
+        return read_png_size(path)
+
+
+def png_is_uniform(path: Path) -> bool:
+    try:
+        from PIL import Image, ImageStat
+        with Image.open(path) as image:
+            stat = ImageStat.Stat(image.convert('L'))
+    except Exception:
+        return False
+    return stat.stddev[0] < 1.0
+
+
 def guess_image_ext(url: str, content_type: Optional[str]) -> str:
     if content_type:
         ct = content_type.split(';')[0].strip().lower()
@@ -417,7 +553,7 @@ def guess_image_ext(url: str, content_type: Optional[str]) -> str:
     return '.jpg'
 
 
-def download_image(request_ctx, url: str, dest_dir: Path, index: int) -> Optional[Path]:
+def download_image(request_ctx, url: str, dest_dir: Path, index: int, prefix: str = 'img') -> Optional[Path]:
     try:
         resp = request_ctx.get(url, timeout=20000)
         if not resp.ok:
@@ -425,7 +561,7 @@ def download_image(request_ctx, url: str, dest_dir: Path, index: int) -> Optiona
             return None
         content_type = resp.headers.get('content-type', '')
         ext = guess_image_ext(url, content_type)
-        path = dest_dir / f'img_{index:03d}{ext}'
+        path = dest_dir / f'{prefix}_{index:03d}{ext}'
         path.write_bytes(resp.body())
         return path
     except Exception as exc:
@@ -572,7 +708,7 @@ def profile_storage_state(profile_context, origins: Sequence[str] = ()
     return {'cookies': cookies, 'origins': state_origins}, warning
 
 
-def new_harvest_context(browser, viewport: Tuple[int, int],
+def new_harvest_context(browser, viewport: Tuple[int, int], dpr: int = 2,
                         storage_state: Optional[Dict[str, Any]] = None):
     """创建每个 URL 采集用的 browser context。
 
@@ -582,7 +718,7 @@ def new_harvest_context(browser, viewport: Tuple[int, int],
     vp_w, vp_h = viewport
     options: Dict[str, Any] = {
         'viewport': {'width': vp_w, 'height': vp_h},
-        'device_scale_factor': 1,
+        'device_scale_factor': dpr,
         'user_agent': USER_AGENT,
         'locale': 'zh-CN',
         'extra_http_headers': {'Accept-Language': 'zh-CN,en;q=0.9'},
@@ -609,7 +745,7 @@ def harvest_one(browser, url: str, slug: str, slug_dir: Path, args: argparse.Nam
     images_dir.mkdir(parents=True, exist_ok=True)
     videos_dir.mkdir(parents=True, exist_ok=True)
 
-    ctx = new_harvest_context(browser, viewport, storage_state=storage_state)
+    ctx = new_harvest_context(browser, viewport, dpr=args.screenshot_dpr, storage_state=storage_state)
     metrics = {}
     title = ''
     text_excerpt = ''
@@ -636,29 +772,6 @@ def harvest_one(browser, url: str, slug: str, slug_dir: Path, args: argparse.Nam
             page.evaluate(AUTO_SCROLL_JS)
         except Exception as exc:
             log(f'  autoscroll failed: {exc}')
-
-        # Keep screenshots in images[] so catalog/ref/path handling stays unchanged.
-        try:
-            from PIL import Image
-
-            capture = page.evaluate(PAGE_CAPTURE_JS)
-            screenshot = images_dir / 'page.png'
-            page.screenshot(path=str(screenshot), full_page=True, scale='css')
-            with Image.open(screenshot) as image:
-                width, height = image.size
-            images_meta.append({
-                'id': screenshot.stem,
-                'url': url,
-                'local_path': str(screenshot.resolve()),
-                'type': 'page-screenshot',
-                'width': width,
-                'height': height,
-                'alt': page.title(),
-                'capture': capture,
-            })
-            log(f'  full-page PNG: {width}x{height}')
-        except Exception as exc:
-            log(f'  full-page screenshot failed: {exc}')
 
         metrics = page.evaluate(METRICS_JS) or {}
         title = metrics.pop('title', '')
@@ -719,6 +832,134 @@ def harvest_one(browser, url: str, slug: str, slug_dir: Path, args: argparse.Nam
                     meta['downloaded'] = False
                     meta['error'] = 'download failed'
             images_meta.append(meta)
+
+        # CSS 背景内容图：与普通图片同规格下载，但带来源标记
+        try:
+            backgrounds = page.evaluate(BACKGROUND_SCAN_JS) or []
+        except Exception as exc:
+            backgrounds = []
+            log(f'  background scan failed: {exc}')
+        for bg_index, bg in enumerate(backgrounds[:MAX_BACKGROUND_IMAGES], start=1):
+            local = download_image(ctx.request, bg['url'], images_dir, bg_index, prefix='bg')
+            if not local:
+                continue
+            size = read_image_size(local) or (bg['css_size']['width'], bg['css_size']['height'])
+            images_meta.append({
+                'url': bg['url'],
+                'width': size[0],
+                'height': size[1],
+                'alt': bg['alt'] or bg['text'],
+                'type': 'raster',
+                'source': 'css-background',
+                'local_path': str(local.resolve()),
+                'id': local.stem,
+            })
+
+        # 关键 DOM 信息块：独立 2 倍设备像素截图 + DOM 文本语义
+        dpr = args.screenshot_dpr
+        capture_common = {
+            'viewport': {'width': viewport[0], 'height': viewport[1]},
+            'device_scale_factor': dpr,
+        }
+        try:
+            candidates = page.evaluate(BLOCK_SCAN_JS) or []
+        except Exception as exc:
+            candidates = []
+            log(f'  block scan failed: {exc}')
+        candidates.sort(key=lambda c: -(c['bbox']['w'] * c['bbox']['h']))
+        kept_blocks: List[Dict[str, Any]] = []
+        for cand in candidates:
+            if len(kept_blocks) >= MAX_DOM_BLOCKS:
+                break
+            if any(_box_contained(cand['bbox'], kept['bbox']) for kept in kept_blocks):
+                continue
+            kept_blocks.append(cand)
+        kept_blocks.sort(key=lambda c: (c['bbox']['y'], c['bbox']['x']))
+        blocks_captured = 0
+        for cand in kept_blocks:
+            box = cand['bbox']
+            if (box['w'] > MAX_DOM_BLOCK_CSS_SIDE or box['h'] > MAX_DOM_BLOCK_CSS_SIDE
+                    or box['w'] * box['h'] * dpr * dpr > MAX_DOM_BLOCK_PIXELS):
+                log(f"  block skipped (oversize {box['w']:.0f}x{box['h']:.0f} css): {cand['text'][:40]!r}")
+                continue
+            blocks_captured += 1
+            path = images_dir / f'block_{blocks_captured:03d}.png'
+            try:
+                page.locator(cand['selector']).screenshot(path=str(path))
+            except Exception as exc:
+                path.unlink(missing_ok=True)
+                blocks_captured -= 1
+                log(f'  block {path.stem}: screenshot failed: {exc}')
+                continue
+            size = read_image_size(path) or (0, 0)
+            images_meta.append({
+                'id': path.stem,
+                'url': url,
+                'local_path': str(path.resolve()),
+                'type': 'dom-block-screenshot',
+                'width': size[0],
+                'height': size[1],
+                'alt': (cand['heading_path'] or [cand['text'][:120]])[-1],
+                'capture': {
+                    **capture_common,
+                    'css_size': {'width': box['w'], 'height': box['h']},
+                    'pixel_size': {'width': size[0], 'height': size[1]},
+                },
+                'dom_semantics': {
+                    'kind': cand['kind'],
+                    'heading_path': cand['heading_path'],
+                    'text': cand['text'],
+                    'text_px': cand['font_px'],
+                    'children': cand['children'],
+                },
+            })
+        if candidates:
+            log(f'  dom blocks: {len(candidates)} found, {blocks_captured} captured')
+
+        # 内容型 <canvas>：浏览器合成截图，优先连同 figure 标题 / 图例
+        try:
+            canvases = page.evaluate(CANVAS_SCAN_JS) or []
+        except Exception as exc:
+            canvases = []
+            log(f'  canvas scan failed: {exc}')
+        canvases_captured = 0
+        for cand in canvases:
+            canvases_captured += 1
+            path = images_dir / f'canvas_{canvases_captured:03d}.png'
+            try:
+                page.locator(cand['selector']).screenshot(path=str(path))
+            except Exception as exc:
+                path.unlink(missing_ok=True)
+                canvases_captured -= 1
+                log(f'  canvas {path.stem}: screenshot failed: {exc}')
+                continue
+            if png_is_uniform(path):
+                path.unlink()
+                canvases_captured -= 1
+                log(f'  canvas {path.stem}: blank, skipped')
+                continue
+            size = read_image_size(path) or (0, 0)
+            images_meta.append({
+                'id': path.stem,
+                'url': url,
+                'local_path': str(path.resolve()),
+                'type': 'canvas-screenshot',
+                'width': size[0],
+                'height': size[1],
+                'alt': cand['aria_label'] or (cand['heading_path'][-1] if cand['heading_path'] else ''),
+                'capture': {
+                    **capture_common,
+                    'css_size': cand['css_size'],
+                    'pixel_size': {'width': size[0], 'height': size[1]},
+                },
+                'canvas_semantics': {
+                    'aria_label': cand['aria_label'],
+                    'container_text': cand['container_text'],
+                    'heading_path': cand['heading_path'],
+                },
+            })
+        if canvases:
+            log(f'  canvases: {len(canvases)} found, {canvases_captured} captured')
 
         # 抽取视频候选
         raw_vids = page.evaluate(EXTRACT_VIDEOS_JS) or []

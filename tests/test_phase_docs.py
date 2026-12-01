@@ -63,10 +63,12 @@ def test_phase_4_output_examples_are_parseable_and_match_slugs_and_backends():
         'version', 'entries', 'pending_downloads', 'harvest_batches', 'updated_at',
     }
     page_entry, video_entry = manifest['entries']
-    screenshot = page_entry['images'][0]
-    assert screenshot['type'] == 'page-screenshot'
-    assert screenshot['capture']['coordinate_space'] == 'document-css-px'
-    assert screenshot['capture']['viewport'] == {'width': 1680, 'height': 1680}
+    block = page_entry['images'][0]
+    assert block['type'] == 'dom-block-screenshot'
+    assert block['capture']['viewport'] == {'width': 1280, 'height': 1680}
+    assert block['capture']['device_scale_factor'] == 2
+    assert block['capture']['pixel_size'] == {'width': block['width'], 'height': block['height']}
+    assert block['dom_semantics']['kind'] == 'code'
     assert video_entry['images'] == []
     assert video_entry['videos'][0]['download_required'] is True
     assert manifest['pending_downloads'][0]['source_slug'] == video_entry['slug']

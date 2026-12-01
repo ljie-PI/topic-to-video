@@ -57,10 +57,10 @@
 | GitHub 仓库主页 | README 截图、demo gif、社交预览图 | 图片 / 视频 + 长图 |
 | 官方文档落地页 | 架构图、解释性长文 | 图片 / SVG + 长图 |
 | 官方博客 / 发布公告 | 内联图片、嵌入的 YouTube | 图片 / 视频 + 长图 |
-| Wikipedia 词条（成熟话题） | infobox 图片、整洁的散文 | 图片 + 长图 |
+| Wikipedia 词条（成熟话题） | infobox 图片、整洁的散文 | 图片 + 关键信息块截图 |
 | 会议演讲 / keynote 的 YouTube 页 | 通过 yt-dlp 下载 | pending video download |
-| 作者个人站 / about 页 | 头像、横幅 | 图片 + 长图 |
-| 相关的社交帖子 / 作者时间线 | 官方账号发布的截图、演示、公告 | 图片 / 视频 + 长图 |
+| 作者个人站 / about 页 | 头像、横幅 | 图片 + 关键信息块截图 |
+| 相关的社交帖子 / 作者时间线 | 官方账号发布的截图、演示、公告 | 图片 / 视频 + 关键信息块截图 |
 
 社交来源优先选具体帖子而非整条 feed，只采集与主题相关的部分，禁将无关私人动态或他人头像当素材；匿名受限时按受限来源记录并继续。
 
@@ -91,11 +91,10 @@ URL 来源优先级：
 source .venv/bin/activate && python3 scripts/harvest-pages.py \
   --urls-file "{work_dir}/{topic_name}/harvest-urls.txt" \
   --output-dir "{work_dir}/{topic_name}/harvest_page/" \
-  --profile-dir "{work_dir}/chrome_profile" \
-  --viewport 1680x1680
+  --profile-dir "{work_dir}/chrome_profile"
 ```
 
-一律用 `--urls-file` 读文件（`--urls` 仅限两三个 URL 调试）；单 URL 失败继续，文件不可读或为空退出码 `2`。窗口启动与内容 viewport 默认均为 `1680×1680`（DPR 1，full-page 截图）；网页滚动交 Phase 8 演绎，真实动态过程只下源视频，禁二次录屏。
+一律用 `--urls-file` 读文件（`--urls` 仅限两三个 URL 调试）；单 URL 失败继续，文件不可读或为空退出码 `2`。窗口启动与内容 viewport 默认均为 `1280×1680`，DOM 块 / canvas 截图默认 DPR 2（`--screenshot-dpr` 可降回 1）；不再生成整页长图，表格 / 代码 / figure 等关键信息以独立块截图落盘；网页滚动交 Phase 8 演绎，真实动态过程只下源视频，禁二次录屏。
 
 #### harvest-pages.py 的实际输出
 
@@ -107,7 +106,8 @@ harvest_page/
 ├── anthropic-com-news-claude-code-d30296/
 │   ├── metadata.json          # 该 entry 的镜像，内容与 manifest.entries[i] 相同
 │   ├── page-source.html
-│   ├── images/page.png         # 完整网页长图
+│   ├── images/block_001.png   # 关键 DOM 信息块（2x 设备像素）
+│   ├── images/canvas_001.png  # 内容型 <canvas>（2x 设备像素）
 │   ├── images/img_001.png
 │   └── videos/native_001.mp4   # 页面内嵌原生 <video>，4.a 直接下载落盘
 └── www-youtube-com-watch-df2c6f/
@@ -130,17 +130,25 @@ harvest_page/
       "metrics": {"word_count": 812, "video_count": 1},
       "images": [
         {
-          "id": "page",
+          "id": "block_001",
           "url": "https://anthropic.com/news/claude-code",
-          "local_path": "anthropic-com-news-claude-code-d30296/images/page.png",
-          "type": "page-screenshot",
-          "width": 1680,
-          "height": 4800,
+          "local_path": "anthropic-com-news-claude-code-d30296/images/block_001.png",
+          "type": "dom-block-screenshot",
+          "width": 1440,
+          "height": 520,
+          "alt": "Getting started",
           "capture": {
-            "viewport": {"width": 1680, "height": 1680},
-            "device_scale_factor": 1,
-            "coordinate_space": "document-css-px",
-            "elements": [{"selector": "main", "tag": "main", "text": "Claude Code", "bbox": {"x": 280, "y": 160, "w": 1120, "h": 4400}}]
+            "viewport": {"width": 1280, "height": 1680},
+            "device_scale_factor": 2,
+            "css_size": {"width": 720, "height": 260},
+            "pixel_size": {"width": 1440, "height": 520}
+          },
+          "dom_semantics": {
+            "kind": "code",
+            "heading_path": ["Getting started"],
+            "text": "npm install -g @anthropic-ai/claude-code",
+            "text_px": 14,
+            "children": [{"id": "c1", "role": "span", "text": "npm install", "bbox": {"x": 0.04, "y": 0.18, "w": 0.6, "h": 0.2}}]
           }
         },
         {
@@ -211,7 +219,7 @@ harvest_page/
 
 字段要点：
 - `pending_downloads[]` 在磁盘 manifest 中常驻（无待下项时为 `[]`，stdout 无待下项时省略）；同一视频跨多页引用只列一条 pending（附 `also_referenced_by`），只下一次。
-- 长图在 `images[]` 中（`type: "page-screenshot"`），`capture` 记录 viewport / DPR 及按纵向排序的正文、`h1–h3` 与高 ≥48px 节块 / 列表 / 表格 / 代码 / 图片的文档 CSS 像素 bbox；DPR 1 且 `scale=css`，可直接按 bbox 裁图，归一化除以实际 PNG 宽高。截图失败仅告警。
+- 关键 DOM 信息块（`type: "dom-block-screenshot"`，每页 ≤12 个）与内容型 `<canvas>`（`type: "canvas-screenshot"`）各自保存为 2 倍设备像素独立截图：`capture` 记录 viewport / DPR / `css_size` / `pixel_size`；DOM 块另附 `dom_semantics`（`kind`、标题路径、原文、`text_px`、块内归一化子区域坐标），canvas 另附 `canvas_semantics`（容器文字 / aria-label，图例文字随 figure 一同截入）。CSS 背景内容图并入 `images[]`（`type: "raster"`、`source: "css-background"`）。超尺寸块跳过并告警；单块截图失败仅告警。
 - 非 http(s) URL 归入 `rejected[]`；整批全部失败时 `success: false` 且退出码为 `1`。
 
 同一次调用的 stdout（节选）：
