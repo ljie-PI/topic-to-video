@@ -1,6 +1,7 @@
 """composition 渲染前检查的非阻塞启发式画面质量 warnings 分析模块。"""
 from __future__ import annotations
 
+import json
 import math
 import posixpath
 import re
@@ -155,7 +156,38 @@ def canonical_media_key(media_info: dict[str, Any], composition_dir: Path) -> st
         return fs_path.as_posix()
 
 
-def _check_snapshot_entries(sid: str, candidates: list[dict[str, Any]], scene_regions: Any) -> list[WarningEntry]:
+def _load_dom_semantics_index(composition_dir: Path) -> dict[str, dict[str, float]]:
+    """`<slug>/<id>` -> {text_px, css_w}，只收 dom-block-screenshot。
+
+    harvest manifest 与 composition 目录同处一个工作区；缺失（旧工作区、测试
+    fixture）时返回空索引，相关检查随之跳过。
+    """
+    path = composition_dir.parent / 'harvest_page' / 'manifest.json'
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except Exception:
+        return {}
+    index: dict[str, dict[str, float]] = {}
+    for entry in data.get('entries') or []:
+        slug = entry.get('slug')
+        if not slug:
+            continue
+        for image in entry.get('images') or []:
+            if image.get('type') != 'dom-block-screenshot':
+                continue
+            text_px = (image.get('dom_semantics') or {}).get('text_px')
+            css_w = ((image.get('capture') or {}).get('css_size') or {}).get('width')
+            valid = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0  # noqa: E731
+            if not valid(text_px) or not valid(css_w):
+                continue
+            index[f'{slug}/{image.get("id")}'] = {'text_px': float(text_px), 'css_w': float(css_w)}
+    return index
+
+
+def _check_snapshot_entries(
+    sid: str, candidates: list[dict[str, Any]], scene_regions: Any,
+    dom_semantics: dict[str, dict[str, float]] | None = None, reading_min: int | None = None,
+) -> list[WarningEntry]:
     out: list[WarningEntry] = []
     related = lambda a, b: a is b or _is_ancestor_of(a, b) or _is_ancestor_of(b, a)  # noqa: E731
     for el in candidates:
@@ -194,6 +226,28 @@ def _check_snapshot_entries(sid: str, candidates: list[dict[str, Any]], scene_re
             out.append((sid, 'media_blurry_scale', (sel, 'downscale'), f'{sel} downscaled to {scale:.2f}x (< {min_s:.2f}x for {iw:.0f}px source)'))
         elif scale > 1.25:
             out.append((sid, 'media_blurry_scale', (sel, 'upscale'), f'{sel} upscaled to {scale:.2f}x (> 1.25x for {iw:.0f}px source)'))
+
+    for m in media_items:
+        ref = str(m['media'].get('materialRef') or '').strip()
+        sem = (dom_semantics or {}).get(ref)
+        if not ref or sem is None:
+            continue
+        crop_w, display_w = float(m['cropBox']['w']), m['visibleRect']['width']
+        if crop_w <= 0 or display_w <= 0:
+            continue
+        sel = m['element']['selector']
+        shown_css_w = sem['css_w'] * crop_w
+        effective_px = sem['text_px'] * display_w / shown_css_w
+        if reading_min and effective_px < reading_min:
+            out.append((sid, 'material_text_too_small', (sel, ref),
+                        f'{sel} material {ref} effective text {effective_px:.0f}px < {reading_min}px reading floor '
+                        f'(source {sem["text_px"]:.0f}px in {shown_css_w:.0f}/{sem["css_w"]:.0f} css px shown at {display_w:.0f}px); '
+                        'narrow the region, split the display, or re-typeset the extracted text natively'))
+        source_px = m['intrinsicWidth'] * crop_w
+        if source_px / display_w < 0.9:
+            out.append((sid, 'material_source_soft', (sel, ref),
+                        f'{sel} material {ref} displays {display_w:.0f}px from only {source_px:.0f} source pixels; '
+                        'reduce the display size or recapture at higher DPR'))
 
     for m in target_media:
         vis, media_el = m['visibleRect'], m['element']
@@ -253,10 +307,12 @@ def collect_composition_warnings(
     *, scenes: list[dict[str, Any]], snapshot_by_scene: dict[str, list[dict[str, Any]]],
     default_regions: Any, visual_by_id: dict[str, dict[str, Any]], caption_segments: list[dict[str, Any]],
     composition_dir: Path, region_index_factory: Callable[[dict[str, Any]], Any], filter_scene: bool = False,
+    reading_min_font_px: int | None = None,
 ) -> list[str]:
     """按场景中点优先采样收集全部非阻塞质量 warnings 并按场景顺序去重。"""
     entries: list[WarningEntry] = []
     appearances: dict[str, dict[int, list[list[tuple[str, dict[str, float]]]]]] = {}
+    dom_semantics = _load_dom_semantics_index(composition_dir)
     for scene_idx, scene in enumerate(scenes):
         sid = scene['scene_id']
         snaps = snapshot_by_scene.get(sid, [])
@@ -277,7 +333,7 @@ def collect_composition_warnings(
         ]
         mid = len(snap_cands) // 2
         for cands in (snap_cands[mid], *snap_cands[:mid], *snap_cands[mid + 1:]):
-            entries.extend(_check_snapshot_entries(sid, cands, s_regions))
+            entries.extend(_check_snapshot_entries(sid, cands, s_regions, dom_semantics, reading_min_font_px))
         if len(scenes) >= 2:
             for cands in snap_cands:
                 per_snap: dict[str, list[tuple[str, dict[str, float]]]] = {}

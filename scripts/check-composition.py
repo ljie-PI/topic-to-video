@@ -905,6 +905,7 @@ def build_report(
         composition_dir=composition_dir,
         region_index_factory=RegionIndex,
         filter_scene=visual_scenes is not None,
+        reading_min_font_px=font_floors[0],
     )
     all_warnings = [*warnings, *quality_warnings]
     return {
