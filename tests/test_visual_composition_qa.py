@@ -386,6 +386,9 @@ def test_media_size_scale_and_icon_or_zero_intrinsic_width_exclusions(tmp_path: 
         {'x': 820, 'y': 220, 'width': 960, 'height': 540},
         {'x': 120, 'y': 620, 'width': 650, 'height': 320},
     )
+    block_small = {'x': 820, 'y': 620, 'width': 900, 'height': 320}
+    block_ok = {'x': 96, 'y': 220, 'width': 1200, 'height': 400}
+    block_soft = {'x': 620, 'y': 220, 'width': 1200, 'height': 400}
     ws, snaps = scenes_ws(tmp_path, [
         ('s1', 'landscape', [
             make_el('s1', 'single-shot', stamp, media=make_media('shot1.png', stamp, iw=800, ih=480)),
@@ -401,8 +404,22 @@ def test_media_size_scale_and_icon_or_zero_intrinsic_width_exclusions(tmp_path: 
             make_el('s3', 'std-downscale', box_a, media=make_media('a.png', box_a, iw=1600, ih=900, scale=0.40)),
             make_el('s3', 'uhd-ok', box_b, media=make_media('b.png', box_b, iw=2560, ih=1440, scale=0.40)),
             make_el('s3', 'lowres-upscale', box_c, media=make_media('c.png', box_c, iw=480, ih=240, scale=1.35)),
+            make_el('s3', 'dom-block-small', block_small, media=make_media('block_001.png', block_small, iw=1440, ih=520, material_ref='demo/block_001')),
+            make_el('s3', 'dom-block-ok', block_ok, media=make_media('block_002.png', block_ok, iw=1440, ih=520, material_ref='demo/block_002')),
+            make_el('s3', 'dom-block-soft', block_soft, media=make_media('block_003.png', block_soft, iw=1050, ih=520, material_ref='demo/block_003')),
         ], False),
     ])
+    # 16px 文本、720 CSS px 宽的关键块：展示 900px -> 有效 20px < 22px 阅读下限；
+    # 展示 1200px -> 26.7px 达标；源像素 1050/1200 = 0.875 < 0.9 触发源细节不足。
+    write_json(ws / 'harvest_page/manifest.json', {'version': 2, 'entries': [{
+        'slug': 'demo',
+        'images': [
+            {'id': f'block_00{n}', 'type': 'dom-block-screenshot',
+             'dom_semantics': {'kind': 'code', 'text_px': 16},
+             'capture': {'css_size': {'width': 720, 'height': 260}}}
+            for n in (1, 2, 3)
+        ],
+    }]})
 
     _, report = run(ws, snaps)
     assert report['verdict'] == 'pass', report['findings']
@@ -424,6 +441,13 @@ def test_media_size_scale_and_icon_or_zero_intrinsic_width_exclusions(tmp_path: 
     assert any('#std-downscale' in w and 'downscaled' in w for w in blurry)
     assert any('#lowres-upscale' in w and 'upscaled' in w for w in blurry)
     assert not any('#uhd-ok' in w for w in warnings)
+
+    # dom-block materials: effective text below the reading floor and soft sources warn; the compliant block stays clean
+    text_small = [w for w in warnings if w.startswith('[s3] material_text_too_small:')]
+    assert len(text_small) == 1 and '#dom-block-small' in text_small[0] and '20px' in text_small[0]
+    source_soft = [w for w in warnings if w.startswith('[s3] material_source_soft:')]
+    assert len(source_soft) == 1 and '#dom-block-soft' in source_soft[0]
+    assert not any('#dom-block-ok' in w for w in warnings), warnings
 
 
 @pytest.mark.usefixtures('require_ffmpeg')

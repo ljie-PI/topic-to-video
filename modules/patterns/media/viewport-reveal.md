@@ -27,7 +27,7 @@
 
 ## 动效候选与应避免
 
-网页 / 榜单：按 catalog `regions` 或 `capture.elements[].bbox` 定正文裁剪与起止区域（归一化坐标乘实际 PNG 宽高），禁整页微缩上屏；单区域直接定位，跨区域固定可读缩放并用可 seek 的 GSAP `ease: "none"` 沿长轴慢滚（按展示 px/s 计速，条目间停约 1s，首尾停稳），保留相邻上下文，可配位置 marker。
+网页 / 榜单：新采集的素材已是独立关键块（`dom-block-screenshot`），可按 `dom_semantics.children[].bbox` 定子区域；旧工作区长图按 catalog `regions` 或 `capture.elements[].bbox` 定正文裁剪与起止区域（归一化坐标乘实际 PNG 宽高）。禁整页微缩上屏；单区域直接定位，跨区域 / 榜单巡讲固定可读缩放并用可 seek 的 GSAP `ease: "none"` 沿长轴慢滚（按展示 px/s 计速，条目间停约 1s，首尾停稳），保留相邻上下文，可配位置 marker。
 
 避免：按 cue 逐条 zoom；真实滚动网页或二次录屏；只扫局部却称讲完整图；3D 倾斜或过小缩放。
 
