@@ -20,7 +20,7 @@ function drawAxisGrid(svg, plotX, plotW, topY, plotBottom, maxVal, horiz = false
   const g = createSvg("g", { class: "cb-grid", "data-text-role": "ui" }, svg), plotH = plotBottom - topY;
   for (let t = 0; t <= 4; t++) {
     const r = t / 4, pos = Math.round(horiz ? plotX + plotW * r : plotBottom - plotH * r);
-    createSvg("line", { x1: horiz ? pos : plotX, y1: horiz ? topY : pos, x2: horiz ? pos : plotX + plotW, y2: horiz ? plotBottom : pos, stroke: "var(--c-border)", "stroke-width": "1", ...(t > 0 ? { "stroke-dasharray": "4 4", opacity: "0.65" } : {}) }, g);
+    createSvg("line", { x1: horiz ? pos : plotX, y1: horiz ? topY : pos, x2: horiz ? pos : plotX + plotW, y2: horiz ? plotBottom : pos, stroke: "color-mix(in srgb, var(--c-ink2) 45%, var(--c-border))", "stroke-width": "1", ...(t > 0 ? { "stroke-dasharray": "4 4", opacity: "0.65" } : {}) }, g);
     const lbl = formatMetricValue(maxVal * r, { decimals: maxVal < 10 ? 1 : 0, suffix: horiz && t === 4 ? unit : "" });
     appendTextBlock(g, { fontSize: 22, lines: [lbl], lineHeight: 26, height: 24 }, { x: horiz ? pos : plotX - 12, topY: horiz ? plotBottom + 10 : pos - 12, maxWidth: horiz ? Math.floor(plotW / 4) + 24 : yAxisW - 14, anchor: horiz ? (t === 0 ? "start" : t === 4 ? "end" : "middle") : "end", fill: "var(--c-ink2)", weight: 400, mono: true, tabular: true });
   }
@@ -38,7 +38,7 @@ const numNode = (parent, x, y, size, weight, fill, anchor = "start", maxW) => {
 
 export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
   const variant = String(params.variant || data?.variant || "bar").toLowerCase(), title = params.title || (variant !== "metric" && data?.title) || "";
-  return prepareStage(root, params, gsap, { prefix: "cb", padX: 28, baseTop: 26, backdrop: { opacity: 0.72, frame: false, grid: false }, enterDuration: 0.4, easing: "power2.out", title }, ({ tl, uid, svg, defs, width: W, height: H, isPortrait, enterDuration, easing, padX, contentTop }) => {
+  return prepareStage(root, params, gsap, { prefix: "cb", padX: 28, baseTop: 26, enterDuration: 0.4, easing: "power2.out", title }, ({ tl, uid, svg, defs, width: W, height: H, isPortrait, enterDuration, easing, padX, contentTop }) => {
     const series = normSeries(data), prefix = params.prefix != null ? String(params.prefix) : "", unit = params.unit != null ? String(params.unit) : data?.unit ? String(data.unit) : "";
     const fmt = (v, dec, suf = unit) => formatMetricValue(v, { decimals: dec, prefix, suffix: suf });
     const stepText = (it, p, suf = unit) => p >= 0.995 && it.displayValue != null ? it.displayValue : fmt(it.value * p, it.decimals, suf);
