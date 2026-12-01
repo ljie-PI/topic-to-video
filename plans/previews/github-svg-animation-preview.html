@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GitHub SVG 动画：旧版 / 细线单主色版</title>
+  <title>GitHub SVG 动画：旧版 / 场景无框版</title>
   <link rel="stylesheet" href="github-preview-fonts.css">
   <style>
     :root {
@@ -67,7 +67,7 @@
       background: color-mix(in srgb, var(--card) 76%, transparent);
       box-shadow: 0 1px 2px rgb(18 22 28 / 4%), 0 8px 24px rgb(18 22 28 / 4%);
     }
-    .panel.refined { border-color: color-mix(in srgb, var(--focus) 35%, var(--border)); }
+    .panel.refined { border: 0; background: transparent; box-shadow: none; }
     .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 20px 24px 0; }
     h2 { margin: 0; font-size: 24px; font-weight: 600; }
     .tag { color: var(--ink2); font-size: 13px; font-weight: 500; }
@@ -100,7 +100,7 @@
   <header>
     <div class="eyebrow">GitHub design · SVG motion review</div>
     <h1>细线、单主色，让变化本身成为焦点</h1>
-    <p class="lead">同一组三步流程、同一组语音锚点。左侧复现粗框、多色与状态硬切；右侧使用轻框、中性完成态和可任意定位的确定性运动。</p>
+    <p class="lead">同一组三步流程、同一组语音锚点。左侧复现粗框、多色与状态硬切；右侧只去掉场景面板的边框和背景，节点仍保留轻框与纸卡底色。</p>
   </header>
   <main>
     <div class="controls" aria-label="动画控制">
@@ -116,9 +116,9 @@
         <div class="legend"><span><i class="dot"></i>当前焦点</span><span><i class="dot" style="background:var(--done)"></i>完成紫框</span><span><i class="dot green"></i>成功绿框</span></div>
       </section>
       <section class="panel refined">
-        <div class="panel-head"><h2>改后实现</h2><span class="tag">细线 · 蓝主色 · 平滑过渡</span></div>
-        <p>纸面直接承载内容；当前步骤才使用蓝框，语义色缩为 8px 圆点，镜头外的状态变化可以反向重建。</p>
-        <svg id="after" viewBox="0 0 720 350" role="img" aria-label="细线单主色三步流程动画"></svg>
+        <div class="panel-head"><h2>改后实现</h2><span class="tag">场景无框 · 蓝主色 · 平滑过渡</span></div>
+        <p>只有场景面板不加边框或背景；节点保留轻框与纸卡底色，当前步骤使用蓝框，语义色只保留为 8px 圆点。</p>
+        <svg id="after" viewBox="0 0 720 350" role="img" aria-label="场景无框的三步流程动画"></svg>
         <div class="legend"><span><i class="dot"></i>唯一主焦点</span><span><i class="dot neutral"></i>中性完成态</span><span><i class="dot green"></i>局部语义点缀</span></div>
       </section>
     </div>

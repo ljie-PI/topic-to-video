@@ -82,7 +82,7 @@
     #pc-meta .lb span { grid-area: 1 / 1; }
     #pc-meta .t1 { opacity: 0; }
 
-    /* secondary area: x 1184–1824, y 100–622 */
+    /* secondary region: geometry only; no outer border or background */
     #pc-side {
       position: absolute;
       left: 1184px;
@@ -92,9 +92,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--c-card);
-      border: 1px solid var(--c-border);
-      border-radius: 12px;
+      background: transparent;
+      border: 0;
       overflow: hidden;
     }
     #pc-side img { width: 430px; height: 364px; object-fit: contain; border-radius: 8px; }

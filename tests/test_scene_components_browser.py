@@ -500,6 +500,8 @@ def test_migrated_modules_init_and_seek_without_vendor_globals(tmp_path: Path):
                 count: cover.querySelector('#pc-count').textContent,
                 logoRole: cover.querySelector('#pc-side img')?.getAttribute('data-media-role'),
                 starState: cover.querySelector('#pc-meta .s1').style.opacity,
+                transparentRegions: [trending.querySelector('#to-readme'), trending.querySelector('#to-list'), cover.querySelector('#pc-side')].every((el) => getComputedStyle(el).borderTopWidth === '0px' && getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)'),
+                innerSurface: getComputedStyle(trending.querySelector('#to-list .head')).backgroundColor !== 'rgba(0, 0, 0, 0)',
                 captionText: (caption.querySelector('#cb-1 span') || {}).textContent || null,
               };
             }""")
@@ -524,6 +526,7 @@ def test_migrated_modules_init_and_seek_without_vendor_globals(tmp_path: Path):
             assert state['logoRole'] == 'logo'
             assert float(state['starState']) == 1
             assert state['captionText'] == '本周热榜开场'
+            assert state['transparentRegions'] and state['innerSurface']
             assert errors == []
             page.close()
 
@@ -1224,7 +1227,7 @@ def test_default_design_h264_mp4_preserves_thin_lines_and_translucent_paper_text
         idx.write_text(idx.read_text(encoding='utf-8').replace('</style>', f':root{{{tokens};}} #ground{{position:fixed;inset:0;background:var(--ground)}} #card-mix{{position:absolute;left:1368px;top:96px;width:456px;height:560px;border-radius:12px;border:1.5px solid var(--c-border);background:color-mix(in srgb, var(--c-card) 82%, transparent)}} #card-flat{{position:absolute;left:1368px;top:688px;width:456px;height:296px;border-radius:12px;border:1.5px solid var(--c-border);background:var(--c-card)}}</style>').replace('<body>', '<body><div id="ground"></div>').replace('</main>', '<div id="card-mix"></div><div id="card-flat"></div></main>'), encoding='utf-8')
         with chrome_cdp.launch_isolated() as session:
             page, errors = open_component_page(session.browser, url, viewport=(1920, 1080))
-            geom = page.evaluate("""async () => { await window.seek(1.5); const d = document.querySelector('.cb-header line').getBoundingClientRect(); return { div: { l: d.left, r: d.right, y: (d.top + d.bottom) / 2 }, lines: Array.from(document.querySelectorAll('.cb-grid line')).map((l) => { const r = l.getBoundingClientRect(); return { sw: l.getAttribute('stroke-width'), dash: l.getAttribute('stroke-dasharray'), x1: r.left, x2: r.right, y: (r.top + r.bottom) / 2 }; }), bars: Array.from(document.querySelectorAll('.cb-bar-col')).map((g) => { const r = g.getBoundingClientRect(); return { l: r.left, r: r.right }; }) }; }""")
+            geom = page.evaluate("""async () => { await window.seek(1.5); const d = document.querySelector('.cb-header line').getBoundingClientRect(); return { noBackdrop: !document.querySelector('.m-backdrop'), div: { l: d.left, r: d.right, y: (d.top + d.bottom) / 2 }, lines: Array.from(document.querySelectorAll('.cb-grid line')).map((l) => { const r = l.getBoundingClientRect(); return { sw: l.getAttribute('stroke-width'), dash: l.getAttribute('stroke-dasharray'), x1: r.left, x2: r.right, y: (r.top + r.bottom) / 2 }; }), bars: Array.from(document.querySelectorAll('.cb-bar-col')).map((g) => { const r = g.getBoundingClientRect(); return { l: r.left, r: r.right }; }) }; }""")
             for i in range(6):
                 page.evaluate('window.seek', 1.2 + i * 0.05); page.screenshot(path=str(frames / f'f_{i:02d}.png'))
             assert page.evaluate('window.__mountErrors') == [] and errors == []
@@ -1239,6 +1242,7 @@ def test_default_design_h264_mp4_preserves_thin_lines_and_translucent_paper_text
     axis_c = [(px[x, ay - 5] + px[x, ay + 5]) / 2 - min(px[x, ay - 1], px[x, ay], px[x, ay + 1]) for x in range(int(axis['x1']) + 12, int(axis['x2']) - 12) if not any(b['l'] - 8 <= x <= b['r'] + 8 for b in geom['bars'])]
     peaks = [max((px[x, gy - 4] + px[x, gy + 4]) / 2 - min(px[x, gy - 1], px[x, gy], px[x, gy + 1]) for x in range(wx, wx + 16)) for wx in range(int(dash['x1']) + 16, int(geom['bars'][-1]['l']) - 32, 16) if not any(b['l'] - 10 <= wx <= b['r'] + 10 for b in geom['bars'])]
     assert axis['sw'] == '1' and min(div_c) >= 6.0 and min(axis_c) >= 8.0 and min(peaks) >= 3.5, (min(div_c), min(axis_c), min(peaks))
+    assert geom['noBackdrop'] is True
     assert ImageStat.Stat(im.crop((1384, 112, 1808, 640))).stddev[0] > 0.5 and ImageStat.Stat(im.crop((1384, 704, 1808, 968))).stddev[0] < 0.15
 
 
@@ -1388,6 +1392,7 @@ def test_github_svg_preview_fonts_controls_and_reverse_seek():
             a, b, end,
             overflow: document.documentElement.scrollWidth > innerWidth,
             fontStatus: document.fonts.status,
+            framelessPanel: getComputedStyle(document.querySelector('.panel.refined')).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(document.querySelector('.panel.refined')).borderTopWidth === '0px',
             beforeNodes: document.querySelectorAll('#before .preview-node').length,
             afterNodes: document.querySelectorAll('#after .preview-node').length,
           };
@@ -1399,7 +1404,7 @@ def test_github_svg_preview_fonts_controls_and_reverse_seek():
         assert result['beforeNodes'] == result['afterNodes'] == 3
         assert result['end']['nodes'][0]['stroke'] == '#d3d9df'
         assert result['end']['nodes'][2]['stroke'] == '#2f6aa8'
-        assert result['end']['nodes'][2]['dot'] == '#3d8757'
+        assert result['end']['nodes'][2]['dot'] == '#3d8757' and result['framelessPanel']
         assert not result['overflow'] and result['fontStatus'] == 'loaded'
         assert errors == [] and failed == []
         page.close()

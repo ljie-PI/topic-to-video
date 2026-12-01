@@ -19,7 +19,7 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
   const C = (n) => getComputedStyle(root).getPropertyValue(n).trim();
   const num = (v, d) => (v !== "" && v != null && Number.isFinite(Number(v)) ? Number(v) : d);
   const $ = (id) => root.querySelector("#" + id);
-  const FOCUS = C("--c-focus"), MUTED = C("--c-muted"), BORDER = C("--c-border");
+  const FOCUS = C("--c-focus"), MUTED = C("--c-muted");
   const D = data || {};
   const repos = (Array.isArray(D) ? D : D.repos || []).slice(0, 5);
   const cues = repos.map((r, i) => {
@@ -123,8 +123,6 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
     tl.to(s0s[i], { opacity: 0, duration: 0.1 }, c + 0.45);
     tl.fromTo(s1s[i], { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, c + 0.45);
     tl.fromTo(wks[i], { scale: 1 }, { scale: 1.06, duration: 0.125, ease: "power2.out", yoyo: true, repeat: 1 }, c + 0.55);
-    // the README frame flashes the focus colour when it switches
-    tl.fromTo(readmeEl, { borderColor: FOCUS }, { borderColor: BORDER, duration: 0.6, ease: "power2.in" }, c);
   });
 
   return {

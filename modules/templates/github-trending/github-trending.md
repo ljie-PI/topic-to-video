@@ -101,7 +101,7 @@
 
 ## 6. 竖屏版（`portrait-presenter` / `portrait-3x4-presenter`）
 
-场景内置样式（`trending-overview.html`、`project-cover.html`）的默认坐标按横屏定位；竖屏挂载时按 `portrait-presenter.json` / `portrait-3x4-presenter.json` 覆盖主副区坐标（主区放 README / 仓库头，副区放榜单 / logo 卡），元素尺寸遵守 [`designs/designs.md`](../../designs/designs.md) 的竖屏字号阶梯与尺度上限（3:4 副区榜单最多 4 行）。
+场景内置样式（`trending-overview.html`、`project-cover.html`）的默认坐标按横屏定位；竖屏挂载时按 `portrait-presenter.json` / `portrait-3x4-presenter.json` 覆盖主副区坐标（主区放 README / 仓库头，副区放榜单 / logo），元素尺寸遵守 [`designs/designs.md`](../../designs/designs.md) 的竖屏字号阶梯与尺度上限（3:4 副区榜单最多 4 行）。横竖屏的主、副区容器都不画边框或背景，内部标题栏、榜单行和 logo 图形样式仍可独立保留。
 
 | 组件或转场 | 9:16（1080×1920） | 3:4（1080×1440） |
 |---|---|---|

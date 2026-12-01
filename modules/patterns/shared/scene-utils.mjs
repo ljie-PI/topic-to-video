@@ -197,7 +197,7 @@ export function prepareStage(root, params = {}, gsap, opts = {}, renderFn = opts
       const hg = createSvg("g", { class: `${prefix}-header` }, svg);
       appendTextBlock(hg, fit, { x: padX, topY: top, maxWidth: W - padX * 2, fill: "var(--c-ink)", weight: 600 });
       const dy = top + fit.height + 13;
-      createSvg("line", { x1: padX, y1: dy, x2: W - padX, y2: dy, stroke: "var(--c-border)", "stroke-width": "1" }, hg);
+      createSvg("line", { x1: padX, y1: dy, x2: W - padX, y2: dy, stroke: "color-mix(in srgb, var(--c-ink2) 45%, var(--c-border))", "stroke-width": "1" }, hg);
       contentTop = dy + 18;
       tl.fromTo(hg, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: enterDuration, ease: easing }, 0);
     }
