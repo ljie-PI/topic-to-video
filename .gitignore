@@ -16,3 +16,6 @@ chrome_profile/
 /fonts/
 # Staging dirs left by an interrupted `fonts-download.sh --refresh`
 resources/fonts/.*
+
+# Plan docs are working artifacts, not part of the shipped skill
+docs/plans
