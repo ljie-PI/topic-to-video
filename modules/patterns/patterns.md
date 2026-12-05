@@ -12,7 +12,7 @@ patterns 是**文档优先、代码可选**的场景表达库，统一提供媒�
 
 | pattern | 文档 | 一句话 |
 | --- | --- | --- |
-| media-first | `patterns/media/media-first.md` | 单张主图是核心证据，文字少量辅助 |
+| media-first | `patterns/media/media-first.md` | 单张主图是核心证据，文字少量辅助且不覆盖在素材上 |
 | video-first | `patterns/media/video-first.md` | 视频 clip 是主证据，文字只留短解释 |
 | viewport-reveal | `patterns/media/viewport-reveal.md` | 极端比例素材用移动视口沿长轴展示 |
 | band | `patterns/media/band.md` | 超宽素材以足够高的信息横带呈现 |

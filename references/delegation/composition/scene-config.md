@@ -8,7 +8,7 @@ composition agent 产出：它存脚本需要的数据（`scripts/scene_config.p
 `scene_config.load_scene_config(path, *, expected_canvas=None, known_scene_ids=None, modules_root=None)`
 校验后消费，错误会定位到 `scene_id` 和字段。
 
-每个视觉场景**独立**按「用户要求 → 特别匹配模块 → 即时生成」的统一顺序（细则见 `base-instructions.md` 第四部分）定案落盘：优先应用该场景范围内的 `composition_requests`；未指定时仅采用特别匹配的 template（`preferred_layouts` 为建议非门槛）或 layout preset；无特别匹配时即时设计自由布局（`template: null`、`preset: null` 加完整 `regions` / `caption` 是默认正常路径）。
+每个视觉场景**独立**按「用户要求 → 内容驱动方案 → 按需选择可复用实现」的统一顺序（细则见 `base-instructions.md` 第四部分）定案落盘：优先应用该场景范围内的 `composition_requests`；未指定时仅采用特别匹配的 template（`preferred_layouts` 为建议非门槛）或 layout preset；无特别匹配时即时设计自由布局（`template: null`、`preset: null` 加完整 `regions` / `caption` 是默认正常路径）。
 
 ## 根对象
 
