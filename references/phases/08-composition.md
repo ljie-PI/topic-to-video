@@ -77,13 +77,13 @@ Phase 9（成片检查）：运行 `check-render.py` + `make-contact-sheet.py` +
 source .venv/bin/activate && python3 scripts/prepare-handoff.py {work_dir}/{topic_name} composition
 ```
 
-脚本将委派包（`conventions.md` + `composition/`）与整个 `modules/` 物化到工作区（已有副本不覆盖，更新规则传 `--refresh`），并生成绝对路径的 `composition-handoff.md`（含 Inputs、Outputs 命令、按叠加顺序排列的 Required References——含场景表达入口 `patterns/patterns.md`、可选参考 `transitions/`、以及带作用范围的 Additional Instructions；具体 pattern 与 reference 代码按需阅读；返回 JSON 的 `fonts` 为 `null`）。
+脚本将委派包（`conventions.md` + `composition/`）与整个 `modules/` 物化到工作区（已有副本不覆盖，更新规则传 `--refresh`），并生成绝对路径的 `composition-handoff.md`（含 Inputs、Outputs 命令、按叠加顺序排列的 Required References——含场景表达入口 `components/components.md`、可选参考 `transitions/`、以及带作用范围的 Additional Instructions；具体 component 与 reference 代码按需阅读；返回 JSON 的 `fonts` 为 `null`）。
 
 #### 8.2 — 分阶段委派与 Storyboard 硬关卡
 
 按 `prepare-handoff.py` 输出 JSON 的 `coding_agent` / `coding_model` 与 `dispatch_prompt` 分两阶段派发（守 `references/delegation/conventions.md`）：
 
-1. **批次 A（前置硬关卡，写完即停）**：限定仅执行基础指令第 `0–3` 步（选定 design 并装字体写 `design.json`、写 `scene-config.json`、跑 `align-narration.py` 生成字幕与按需模板时间、编写带「组件、参考实现与转场使用表」及逐场景视觉目标、主体关系、时间演进与选择理由的 `storyboard.md`；**禁创建 `composition/compositions/` 下任何文件**）。主 agent 按下方 8.3 第 1 条验收 `storyboard.md` 完备无误后再放行，未达标交回补齐，**禁事后补写**。
+1. **批次 A（前置硬关卡，写完即停）**：限定仅执行基础指令第 `0–3` 步（选定 design 并装字体写 `design.json`、写 `scene-config.json`、跑 `align-narration.py` 生成字幕与按需模板时间、编写带「widgets、component 参考实现与转场使用表」及逐场景视觉目标、主体关系、时间演进与选择理由的 `storyboard.md`；**禁创建 `composition/compositions/` 下任何文件**）。主 agent 按下方 8.3 第 1 条验收 `storyboard.md` 完备无误后再放行，未达标交回补齐，**禁事后补写**。
 2. **批次 B（并行写子合成 + 总装挂载）**：将 `scene-config.json` 拆成若干同构/相邻 `scene_id` 小批并行派发，各自落盘 `composition/compositions/<scene>.{html,mjs}`（不改 `index.html`、不跑检查）；落盘后派轻量总装小批拷入所需 `modules/` 资产并编写 `composition/index.html`。
 
 #### 8.3 — 主 agent 校验与渲染

@@ -1,0 +1,102 @@
+<template>
+  <!--
+    Nav bar — the top chrome of the presenter layout (docs: widgets/nav-bar/nav-bar.md).
+    No content of its own: logo, path and tabs are passed in when the video is assembled; colours and font come from the
+    design theme's tokens (--c-chrome, --c-chrome-ink, --c-chrome-muted, --c-chrome-active, --font-sans).
+    This file is static markup + styles only. Initialisation lives in the sibling nav-bar.mjs
+    (explicit init per modules/modules.md); the video project wires it into its own host/adapter.
+  -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans);
+      pointer-events: none;
+    }
+    #nb-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: var(--nb-h, 72px);
+      background: var(--c-chrome);
+    }
+    #nb-logo {
+      position: absolute;
+      left: var(--nb-pad, 40px);
+      top: calc((var(--nb-h, 72px) - var(--nb-logo, 40px)) / 2);
+      width: var(--nb-logo, 40px);
+      height: var(--nb-logo, 40px);
+      object-fit: contain;
+    }
+    #nb-path {
+      position: absolute;
+      left: calc(var(--nb-pad, 40px) + var(--nb-logo, 40px) + 18px);
+      top: 0;
+      line-height: var(--nb-h, 72px);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--c-chrome-ink);
+      white-space: nowrap;
+    }
+    #nb-path em { font-style: normal; font-weight: 400; color: var(--c-chrome-muted); }
+    #nb-tabs { position: absolute; left: 420px; top: 0; height: var(--nb-h, 72px); display: flex; }
+    /* each tab holds its label twice, idle and current, and crossfades between them */
+    #nb-tabs .tab {
+      display: grid;
+      height: var(--nb-h, 72px);
+      line-height: var(--nb-h, 72px);
+      text-align: center;
+      font-size: 28px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    #nb-tabs .tab span { grid-area: 1 / 1; }
+    #nb-tabs .tab .idle { color: var(--c-chrome-muted); }
+    #nb-tabs .tab .now { color: var(--c-chrome-ink); opacity: 0; }
+    #nb-line {
+      position: absolute;
+      left: 420px;
+      top: calc(var(--nb-h, 72px) - 6px);
+      width: 100px;
+      height: 6px;
+      border-radius: 3px 3px 0 0;
+      background: var(--c-chrome-active);
+      transform-origin: 0 0;
+    }
+    #nb-chapter {
+      position: absolute;
+      right: var(--nb-pad, 40px);
+      top: 0;
+      height: var(--nb-h, 72px);
+      display: none;
+      font-size: 24px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--c-chrome-ink);
+      white-space: nowrap;
+    }
+    #nb-chapter .ch { position: absolute; right: 0; top: 0; line-height: var(--nb-h, 72px); opacity: 0; }
+    #nb-chapter .ch em { font-style: normal; font-weight: 400; color: var(--c-chrome-muted); }
+    #nb-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 6px;
+      background: var(--c-chrome-active);
+      display: none;
+    }
+  </style>
+  <div id="root" data-composition-id="nav-bar" data-width="1920" data-height="1080">
+    <div id="nb-bar">
+      <img id="nb-logo" alt="" />
+      <div id="nb-path"></div>
+      <div id="nb-tabs"></div>
+      <div id="nb-line"></div>
+      <div id="nb-chapter"></div>
+      <div id="nb-progress"></div>
+    </div>
+  </div>
+</template>

@@ -627,12 +627,12 @@ class TestCompositionHandoff:
             ['modules/designs/designs.md'],
             ['modules/layouts/layouts.md'],
             ['modules/templates/templates.md'],
+            ['modules/widgets/widgets.md'],
             ['modules/components/components.md'],
-            ['modules/patterns/patterns.md'],
         ]
 
         assert [rel(absolute_paths(item)) for item in items] == expected
-        assert '组件索引：按需读要挂载的组件文档' in items[6]
+        assert 'widget 索引：按需读要挂载的 widget 文档' in items[6]
         assert '场景表达目录：先读匹配的主文档，reference 代码按需选用' in items[7]
         assert '**可选参考（可跳过）**' in body
         optional = body.split('**可选参考（可跳过）**', 1)[1]
@@ -654,7 +654,7 @@ class TestCompositionMaterialization:
         assert (modules / 'layouts' / 'landscape-presenter.json').is_file()
         assert (modules / 'layouts' / 'portrait-presenter.json').is_file()
         assert (modules / 'layouts' / 'portrait-3x4-presenter.json').is_file()
-        assert (modules / 'components' / 'presenter' / 'presenter.html').is_file()
+        assert (modules / 'widgets' / 'presenter' / 'presenter.html').is_file()
         delegation = ws / 'references' / 'delegation'
         assert (delegation / 'conventions.md').is_file()
         assert (delegation / 'composition' / 'base-instructions.md').is_file()

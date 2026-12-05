@@ -14,7 +14,7 @@
         "width": 1080,
         "height": 1440
       },
-      "component": "ground（视频 index.html 的 #ground，var(--ground)）"
+      "widget": "ground（视频 index.html 的 #ground，var(--ground)）"
     },
     {
       "id": "header",
@@ -45,7 +45,7 @@
         "width": 940,
         "height": 170
       },
-      "component": "caption-bar（或无条字幕遮罩）"
+      "widget": "caption-bar（或无条字幕遮罩）"
     }
   ],
   "caption": {

@@ -290,12 +290,12 @@ def composition_plan(ws: Path, inputs: dict[str, Any], *, refresh: bool) -> Plan
     ]
     sources.append(SKILL_ROOT / 'modules' / 'layouts' / 'layouts.md')
     sources.append(SKILL_ROOT / 'modules' / 'templates' / 'templates.md')
+    sources.append(SKILL_ROOT / 'modules' / 'widgets' / 'widgets.md')
+    widgets_doc = modules / 'widgets' / 'widgets.md'
+    references.append((f'{widgets_doc}（widget 索引：按需读要挂载的 widget 文档）', [widgets_doc]))
     sources.append(SKILL_ROOT / 'modules' / 'components' / 'components.md')
     components_doc = modules / 'components' / 'components.md'
-    references.append((f'{components_doc}（组件索引：按需读要挂载的组件文档）', [components_doc]))
-    sources.append(SKILL_ROOT / 'modules' / 'patterns' / 'patterns.md')
-    patterns_doc = modules / 'patterns' / 'patterns.md'
-    references.append((f'{patterns_doc}（场景表达目录：先读匹配的主文档，reference 代码按需选用）', [patterns_doc]))
+    references.append((f'{components_doc}（场景表达目录：先读匹配的主文档，reference 代码按需选用）', [components_doc]))
     plan = Plan(
         values={
             'required_references': numbered([text for text, _ in references]),
@@ -330,7 +330,7 @@ def composition_plan(ws: Path, inputs: dict[str, Any], *, refresh: bool) -> Plan
 def cover_plan(ws: Path, inputs: dict[str, Any], *, refresh: bool = False) -> Plan:
     delegation = ws / DELEGATION
     base = delegation / 'cover' / 'base-instructions.md'
-    presenter_wave = SKILL_ROOT / 'modules' / 'components' / 'presenter' / 'images' / 'presenter-wave.png'
+    presenter_wave = SKILL_ROOT / 'modules' / 'widgets' / 'presenter' / 'images' / 'presenter-wave.png'
     references: list[Reference] = [
         (
             f'{base}（基础指令：主题一致与点击率优先、钩子与重要数字、关键帧截取、'

@@ -27,7 +27,7 @@
 2. **Pillow 裁净保留区与黑边**：所有预处理文件写入 `{ws}/cover/assets/`，严禁修改上游原文件：
    - 对照 `scene-config.json` 对应场景的 `regions`，裁掉正片 `nav-bar`、`caption-bar` 及内嵌 `presenter` 保留区（避免与封面主持人重影），并切掉录制黑边（逐行/逐列像素均值 `< 12`）；
    - 避开明显遮挡主体的鼠标指针或系统 HUD 残影，按目标构图框用 `PIL.Image` 裁出清晰局部特写（单帧大图，或主次分明的 1–2 帧组合），禁把远景小字原图直接塞进小框。
-3. **准备招手主持人立绘**：将 `modules/components/presenter/images/presenter-wave.png` 原样复制到 `cover/assets/presenter-wave.png`（`1:1` 透明底 PNG，禁止裁切或改比例）。
+3. **准备招手主持人立绘**：将 `modules/widgets/presenter/images/presenter-wave.png` 原样复制到 `cover/assets/presenter-wave.png`（`1:1` 透明底 PNG，禁止裁切或改比例）。
 
 ## 四、分尺寸版式、固定主持人位与 DOM 契约
 

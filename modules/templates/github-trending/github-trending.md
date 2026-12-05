@@ -2,7 +2,7 @@
 
 一类视频：人物主持，盘点 GitHub 上的一批项目（例如本周 Trending Top 5）。整支视频看起来像在浏览 GitHub 页面。
 
-这里写的是**这类视频怎么组装**：用哪个布局、哪些组件与转场、给组件与转场什么参数、GitHub 专属的配色和元素、数据怎么填，以及人物怎么演。
+这里写的是**这类视频怎么组装**：用哪个布局、哪些 widget 与转场、给 widget 与转场什么参数、GitHub 专属的配色和元素、数据怎么填，以及人物怎么演。
 
 ## 1. 组成
 
@@ -10,10 +10,10 @@
 |---|---|---|
 | 设计主题 | `designs/github/github.md`（纸本） | 也可以换成同一套变量的其他主题 |
 | 布局 | 横屏 `layouts/landscape-presenter.md`；竖屏 `layouts/portrait-presenter.md` | 区域位置固定；竖屏参数见第 6 节 |
-| 顶部导航 | 组件 `nav-bar` | 参数和标签写法见第 3、6 节 |
-| 底部字幕 | 组件 `caption-bar` | 字幕取配音的逐句时间 |
+| 顶部导航 | widget `nav-bar` | 参数和标签写法见第 3、6 节 |
+| 底部字幕 | widget `caption-bar` | 字幕取配音的逐句时间 |
 | 场景转场 | 转场 `tile-wipe`（`transitions/tile-wipe/`） | 方格改成贡献图配色，卡片写法见第 3 节 |
-| 主持人 | 组件 `presenter` | 动作写法见第 5 节 |
+| 主持人 | widget `presenter` | 动作写法见第 5 节 |
 | 场景 | `trending-overview`、`project-cover`（文档 `templates/github-trending/<场景>.md`，代码 `templates/github-trending/<场景>.html` + `<场景>.mjs`） | 后面可以继续加：项目演示、注意事项、结尾 |
 
 一支典型视频的场景顺序：
@@ -59,9 +59,9 @@
 - **Trending 标签**：指标色的药丸标签，写作“Trending #名次 · 本周”。
 - **“README.md” 面板**：标题栏是书本图标加等宽的 `README.md`，右侧是仓库名。
 
-## 3. 组件与转场参数
+## 3. widget 与转场参数
 
-| 组件或转场 | 参数（`init` 的 `params`；HyperFrames 工程写在 `data-variable-values`） | `window.VIDEO` 数据（adapter 取出后作为 `init` 的 `data`） |
+| widget 或转场 | 参数（`init` 的 `params`；HyperFrames 工程写在 `data-variable-values`） | `window.VIDEO` 数据（adapter 取出后作为 `init` 的 `data`） |
 |---|---|---|
 | `nav-bar` | `{"logo": "assets/brand/github-mark-white.svg", "path": "github / trending"}` | `tabs`：`概览`（0 秒）、`#1`…`#5`（每个项目段开始的时间）、`趋势`（结尾开始的时间） |
 | `caption-bar` | 不用填，默认就是讲解模式布局的字幕区 | `captions`：配音逐句 `{ start, end, text }` |
@@ -84,14 +84,14 @@
 - **logo**：项目自己的 logo 图片；没有可以不填，封面会显示首字母卡片。
 - **配音与时间**：
   - 字幕的逐句时间就取自配音；
-  - 每个项目的 `cue`，以及封面的 `nameAt` / `taglineAt` / `starsAt`，都必须是旁白里**实际念到**那句话的时间：在 `composition/assets/template-cues.json` 里按 scene-plan 形状声明那句原句，用 `align-narration.py --mode timing` 得到 `composition/assets/template-timeline.json` 里的秒数，再换算成参数（全片组件用视频秒，scene 内的用相对 `data-start` 的秒数）；
-  - 没念到的字段不要编时间：省略 `taglineAt` / `starsAt` 会由组件隐藏相应内容并跳过动画；`nameAt` 与榜单每个项目的 `cue` 必填，没有可用朗读锚点就不用那个场景 / 项目，不能依赖默认秒数；确实无法适配时按 Phase 8 文档写 `template: null` 并说明原因；
-  - 嘴型数据用 `components/presenter/make-envelope.mjs` 从配音生成；
+  - 每个项目的 `cue`，以及封面的 `nameAt` / `taglineAt` / `starsAt`，都必须是旁白里**实际念到**那句话的时间：在 `composition/assets/template-cues.json` 里按 scene-plan 形状声明那句原句，用 `align-narration.py --mode timing` 得到 `composition/assets/template-timeline.json` 里的秒数，再换算成参数（全片 widget 用视频秒，scene 内的用相对 `data-start` 的秒数）；
+  - 没念到的字段不要编时间：省略 `taglineAt` / `starsAt` 会由 widget 隐藏相应内容并跳过动画；`nameAt` 与榜单每个项目的 `cue` 必填，没有可用朗读锚点就不用那个场景 / 项目，不能依赖默认秒数；确实无法适配时按 Phase 8 文档写 `template: null` 并说明原因；
+  - 嘴型数据用 `widgets/presenter/make-envelope.mjs` 从配音生成；
   - 机器可读的模板声明（支持哪些 layout、有哪些场景、每个场景要哪些锚点）在 `templates/github-trending/github-trending.json`，以它为准。
 
 ## 5. 人物怎么演（写在 `VIDEO.presenter`，时间是视频秒）
 
-先按 `components/presenter/presenter.md` 的通用演法，再加下面这些 GitHub 专属的行：
+先按 `widgets/presenter/presenter.md` 的通用演法，再加下面这些 GitHub 专属的行：
 
 | 时刻 | 动作 |
 |---|---|
@@ -103,7 +103,7 @@
 
 场景内置样式（`trending-overview.html`、`project-cover.html`）的默认坐标按横屏定位；竖屏挂载时按 `portrait-presenter.json` / `portrait-3x4-presenter.json` 覆盖主副区坐标（主区放 README / 仓库头，副区放榜单 / logo），元素尺寸遵守 [`designs/designs.md`](../../designs/designs.md) 的竖屏字号阶梯与尺度上限（3:4 副区榜单最多 4 行）。横竖屏的主、副区容器都不画边框或背景，内部标题栏、榜单行和 logo 图形样式仍可独立保留。
 
-| 组件或转场 | 9:16（1080×1920） | 3:4（1080×1440） |
+| widget 或转场 | 9:16（1080×1920） | 3:4（1080×1440） |
 |---|---|---|
 | `nav-bar` | `{"mode": "compact", "logo": "assets/brand/github-mark-white.svg", "path": "github / trending"}` | 同左 |
 | `caption-bar` | 不用填，由 `captionSegments` 按当前 layout 控制 | 同左 |

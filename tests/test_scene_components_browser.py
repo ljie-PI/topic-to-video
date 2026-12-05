@@ -281,17 +281,17 @@ def composition_url_with_mounts(
             f'data-duration="{duration}" data-width="{canvas_w}" data-height="{canvas_h}"{variables}{other} '
             f'style="position:absolute;inset:0"></div>'
         )
-    if any(str(item[0]).startswith('patterns/') and '/reference/' in str(item[0]) for item in mounts_spec):
+    if any(str(item[0]).startswith('components/') and '/reference/' in str(item[0]) for item in mounts_spec):
         for utility in ('scene-utils.mjs', 'craft-shapes.mjs'):
             shutil.copyfile(
-                ROOT / 'modules/patterns/shared' / utility,
+                ROOT / 'modules/components/shared' / utility,
                 composition / 'compositions' / utility,
             )
-    if any(str(item[0]).startswith('components/presenter') for item in mounts_spec):
+    if any(str(item[0]).startswith('widgets/presenter') for item in mounts_spec):
         images = composition / 'assets/presenter'
         images.mkdir(parents=True)
         for name in ('presenter-base.png', 'presenter-wave.png'):
-            shutil.copyfile(ROOT / 'modules/components/presenter/images' / name, images / name)
+            shutil.copyfile(ROOT / 'modules/widgets/presenter/images' / name, images / name)
 
     html = """<!doctype html><html><head><meta charset="utf-8">
       <link rel="icon" href="data:,">
@@ -391,7 +391,7 @@ def test_caption_bar_uses_scene_contract_at_exact_times_and_reverse_seeks(tmp_pa
              'caption': {'width_px': 1166, 'font_size_px': 36, 'max_lines': 1}},
         ],
     }
-    with composition_url(tmp_path, video, 'components/caption-bar') as url:
+    with composition_url(tmp_path, video, 'widgets/caption-bar') as url:
         with chrome_cdp.launch_isolated() as session:
             page, errors = open_component_page(session.browser, url)
 
@@ -464,8 +464,8 @@ def test_migrated_modules_init_and_seek_without_vendor_globals(tmp_path: Path):
         ]},
     }
     mounts = [
-        ('components/caption-bar', None),
-        ('components/nav-bar', {'logo': '', 'path': 'github / trending'}),
+        ('widgets/caption-bar', None),
+        ('widgets/nav-bar', {'logo': '', 'path': 'github / trending'}),
         ('transitions/tile-wipe', None),
         ('templates/github-trending/trending-overview', None),
         ('templates/github-trending/project-cover',
@@ -542,8 +542,8 @@ def test_two_instances_with_different_params_and_data_do_not_interfere(tmp_path:
         'capsB': [{'start': 0, 'end': 3, 'text': 'second line'}],
     }
     mounts = [
-        ('components/caption-bar', {'data': 'capsA', 'layoutData': 'segsA'}),
-        ('components/caption-bar', {'data': 'capsB', 'fontSize': 28}),
+        ('widgets/caption-bar', {'data': 'capsA', 'layoutData': 'segsA'}),
+        ('widgets/caption-bar', {'data': 'capsB', 'fontSize': 28}),
     ]
     with composition_url_with_mounts(tmp_path, video, mounts) as url:
         with chrome_cdp.launch_isolated() as session:
@@ -679,7 +679,7 @@ def test_presenter_single_full_video_mount_follows_presenter_scene_visibility(tm
         {'begin_s': 2, 'end_s': 4, 'visible': False},
         {'begin_s': 4, 'end_s': 6, 'visible': True, 'x': 1294, 'y': 642, 'size': 420},
     ]}}
-    with composition_url(tmp_path, video, 'components/presenter') as url:
+    with composition_url(tmp_path, video, 'widgets/presenter') as url:
         with chrome_cdp.launch_isolated() as session:
             page, errors = open_component_page(session.browser, url)
             init = page.evaluate("""async () => {
@@ -766,7 +766,7 @@ def test_presenter_scene_mount_keeps_local_seconds_for_acts_and_envelope(tmp_pat
             {'begin_s': 2, 'end_s': 6, 'visible': False},
         ],
     }}
-    mounts = [('components/presenter', None, {'data-start': '2.5', 'data-duration': '6'})]
+    mounts = [('widgets/presenter', None, {'data-start': '2.5', 'data-duration': '6'})]
     with composition_url_with_mounts(tmp_path, video, mounts) as url:
         with chrome_cdp.launch_isolated() as session:
             page, errors = open_component_page(session.browser, url)
@@ -823,8 +823,8 @@ def test_two_presenter_instances_with_different_roots_positions_and_data_do_not_
                        ]},
     }
     mounts = [
-        ('components/presenter', {'data': 'presenterA', 'x': 100, 'y': 100, 'size': 300}),
-        ('components/presenter', {'data': 'presenterB', 'x': 900, 'y': 500, 'size': 500, 'fxScale': 1.3}),
+        ('widgets/presenter', {'data': 'presenterA', 'x': 100, 'y': 100, 'size': 300}),
+        ('widgets/presenter', {'data': 'presenterB', 'x': 900, 'y': 500, 'size': 500, 'fxScale': 1.3}),
     ]
     with composition_url_with_mounts(tmp_path, video, mounts) as url:
         with chrome_cdp.launch_isolated() as session:
@@ -892,7 +892,7 @@ def test_two_presenter_instances_with_different_roots_positions_and_data_do_not_
 
 def test_presenter_ready_rejects_when_build_assets_are_missing(tmp_path: Path):
     video = {'presenter': {'duration': 6}}
-    with composition_url(tmp_path, video, 'components/presenter') as url:
+    with composition_url(tmp_path, video, 'widgets/presenter') as url:
         # Break the layer source before the page loads: the asynchronous
         # build must surface the failure through the returned `ready` promise
         # instead of leaving a silently empty character.
@@ -955,8 +955,8 @@ def test_portrait_presenter_switches_bar_character_and_tile_wipe_within_portrait
         'cuts': [{'at': 3.0}],
     }
     mounts = [
-        ('components/caption-bar', None, {'data-track-kind': 'captions'}),
-        ('components/presenter', {'x': 720, 'y': 1476, 'size': 300, 'fxScale': 1.4}),
+        ('widgets/caption-bar', None, {'data-track-kind': 'captions'}),
+        ('widgets/presenter', {'x': 720, 'y': 1476, 'size': 300, 'fxScale': 1.4}),
         ('transitions/tile-wipe', {'originX': 870, 'originY': 1709, 'top': 88, 'bottom': 1776}),
     ]
     with composition_url_with_mounts(tmp_path, video, mounts, canvas=(1080, 1920)) as url:
@@ -1128,7 +1128,7 @@ def test_portrait_presenter_switches_bar_character_and_tile_wipe_within_portrait
     ('landscape', (1920, 1080), {'x': 96, 'y': 196, 'width': 1048, 'height': 788}),
     ('portrait', (1080, 1920), {'x': 70, 'y': 300, 'width': 940, 'height': 1170}),
 ], ids=['landscape', 'portrait'])
-def test_pattern_references_wrap_copy_seek_reversibly_and_pass_qa(
+def test_component_references_wrap_copy_seek_reversibly_and_pass_qa(
     tmp_path: Path, orientation: str, canvas: tuple[int, int], region: dict[str, int], require_ffmpeg,
 ):
     import subprocess
@@ -1143,7 +1143,7 @@ def test_pattern_references_wrap_copy_seek_reversibly_and_pass_qa(
         'focusCallout': {'stops': [{'crop': {'x': 0.0, 'y': 0.0, 'w': 1.0, 'h': 1.0}, 'anchor': {'x': 0.78, 'y': 0.28}, 'label': '全局架构视口概览 CALLOUT_TAIL_1', 'detail': '外沿引线零像素侵入主画面内部', 'at': 0.15}, {'crop': {'x': 0.32, 'y': 0.38, 'w': 0.52, 'h': 0.5}, 'anchor': {'x': 0.88, 'y': 0.68}, 'label': '局部推进稀疏路由核 callout_router_tail_ok', 'detail': '视口平滑推拉并同步切换外置标注焦点', 'at': 1.05}]},
     }
     geom = {'x': region['x'], 'y': region['y'], 'width': region['width'], 'height': region['height']}
-    scenes = [('s_flow', 0.0, 2.0, 'patterns/info/process-flow/reference/flow-path', {**geom, 'title': '流水线 TITLE_FLOW', 'data': 'flowPath'}), ('s_topo', 2.0, 4.0, 'patterns/info/architecture/reference/topology-graph', {**geom, 'title': '系统拓扑 TITLE_TOPO', 'data': 'topologyGraph'}), ('s_bar', 4.0, 6.0, 'patterns/info/chart/reference/chart-build', {**geom, 'variant': 'bar', 'title': '吞吐对比', 'unit': ' fps', 'data': 'chartBar'}), ('s_line', 6.0, 8.0, 'patterns/info/chart/reference/chart-build', {**geom, 'variant': 'line', 'title': '版本趋势', 'unit': ' req/s', 'data': 'chartLine'}), ('s_metric', 8.0, 10.0, 'patterns/info/chart/reference/chart-build', {**geom, 'variant': 'metric', 'unit': '%', 'data': 'chartMetric'}), ('s_callout', 10.0, 12.0, 'patterns/media/detail-callout/reference/focus-callout', {**geom, 'title': '视口推拉标注', 'src': 'assets/diagram.png', 'intrinsicWidth': 1200, 'intrinsicHeight': 800, 'data': 'focusCallout'})]
+    scenes = [('s_flow', 0.0, 2.0, 'components/info/process-flow/reference/flow-path', {**geom, 'title': '流水线 TITLE_FLOW', 'data': 'flowPath'}), ('s_topo', 2.0, 4.0, 'components/info/architecture/reference/topology-graph', {**geom, 'title': '系统拓扑 TITLE_TOPO', 'data': 'topologyGraph'}), ('s_bar', 4.0, 6.0, 'components/info/chart/reference/chart-build', {**geom, 'variant': 'bar', 'title': '吞吐对比', 'unit': ' fps', 'data': 'chartBar'}), ('s_line', 6.0, 8.0, 'components/info/chart/reference/chart-build', {**geom, 'variant': 'line', 'title': '版本趋势', 'unit': ' req/s', 'data': 'chartLine'}), ('s_metric', 8.0, 10.0, 'components/info/chart/reference/chart-build', {**geom, 'variant': 'metric', 'unit': '%', 'data': 'chartMetric'}), ('s_callout', 10.0, 12.0, 'components/media/detail-callout/reference/focus-callout', {**geom, 'title': '视口推拉标注', 'src': 'assets/diagram.png', 'intrinsicWidth': 1200, 'intrinsicHeight': 800, 'data': 'focusCallout'})]
     mounts = [(c, p, {'data-start': str(s), 'data-duration': str(e - s), 'data-scene-id': sid, 'data-scene-start': str(s), 'data-scene-end': str(e)}) for sid, s, e, c, p in scenes]
     tails = ('FLOW_TAIL_1', 'flow_token_alpha_ok', 'unbrokenidentifierwithoutdelimiterstailFLOW3', 'EDGE_2', 'TOPO_TAIL_1', 'TOPO_TAIL_4', 'zero_copy_bar_tail_ok', 'v2.0_readout_tail_ok', 'METRIC_TAIL_OK', 'metric_unbroken_token_tail_ok', 'callout_router_tail_ok', '156 fps', '99.8 %')
 
@@ -1205,7 +1205,7 @@ def test_pattern_references_wrap_copy_seek_reversibly_and_pass_qa(
     cap_spec = {'width_px': 1166, 'font_size_px': 36, 'max_lines': 1} if orientation == 'landscape' else {'width_px': 600, 'font_size_px': 38, 'max_lines': 2}
     cap_rect = {'x': 96, 'y': 1008, 'width': 1166, 'height': 72} if orientation == 'landscape' else {'x': 70, 'y': 1776, 'width': 600, 'height': 144}
     scene_cfg, snaps_path = ws / 'composition/scene-config.json', ws / 'snapshots.json'
-    scene_cfg.write_text(json.dumps({'version': 1, 'canvas': {'width': canvas[0], 'height': canvas[1]}, 'total_s': 12.0, 'scenes': [{'scene_id': sid, 'source_scene_ids': [sid], 'begin_s': s, 'end_s': e, 'template': None, 'layout': {'preset': None, 'regions': [{'id': 'main', 'kind': 'content', 'rect': region}, {'id': 'caption-text', 'kind': 'reserved', 'rect': cap_rect, 'component': 'caption-bar'}], 'caption': cap_spec}} for sid, s, e, _, _ in scenes]}, ensure_ascii=False), encoding='utf-8')
+    scene_cfg.write_text(json.dumps({'version': 1, 'canvas': {'width': canvas[0], 'height': canvas[1]}, 'total_s': 12.0, 'scenes': [{'scene_id': sid, 'source_scene_ids': [sid], 'begin_s': s, 'end_s': e, 'template': None, 'layout': {'preset': None, 'regions': [{'id': 'main', 'kind': 'content', 'rect': region}, {'id': 'caption-text', 'kind': 'reserved', 'rect': cap_rect, 'widget': 'caption-bar'}], 'caption': cap_spec}} for sid, s, e, _, _ in scenes]}, ensure_ascii=False), encoding='utf-8')
     snaps_path.write_text(json.dumps(snapshots, ensure_ascii=False), encoding='utf-8')
     qa = subprocess.run([sys.executable, str(ROOT / 'scripts/check-composition.py'), str(ws / 'composition'), '--scene-config', str(scene_cfg), '--design', str(ROOT / 'modules/designs/default/default.md'), '--snapshots-from', str(snaps_path)], capture_output=True, text=True)
     assert qa.returncode == 0 and json.loads(qa.stdout)['verdict'] == 'pass'
@@ -1218,7 +1218,7 @@ def test_default_design_h264_mp4_preserves_thin_lines_and_translucent_paper_text
 
     video = {'chartBuild': {'items': [{'label': 'Base', 'value': 38, 'at': 0.1}, {'label': 'Cache', 'value': 84, 'at': 0.4}, {'label': 'ZeroCopy', 'value': 148, 'at': 0.7, 'emphasis': True}]}}
     params = {'x': 96, 'y': 96, 'width': 1240, 'height': 888, 'variant': 'bar', 'orientation': 'vertical', 'title': 'H.264 Thin-Line & Paper Grain'}
-    with composition_url_with_mounts(tmp_path, video, [('patterns/info/chart/reference/chart-build', params)]) as url:
+    with composition_url_with_mounts(tmp_path, video, [('components/info/chart/reference/chart-build', params)]) as url:
         comp, frames, mp4, png = tmp_path / 'composition', tmp_path / 'frames', tmp_path / 'out.mp4', tmp_path / 'decoded.png'
         (comp / 'assets/textures').mkdir(parents=True); frames.mkdir()
         shutil.copyfile(ROOT / 'modules/designs/default/textures/paper.jpg', comp / 'assets/textures/paper.jpg')
@@ -1270,7 +1270,7 @@ def _wide_ttf_bytes(family: str = 'WideGlyphTest', advance: int = 1800, upem: in
     return struct.pack('>I4H', 0x10000, 10, 128, 3, 32) + b''.join(entries) + b''.join(body)
 
 
-def test_pattern_references_relayout_on_delayed_wide_font_and_isolate_destroy(tmp_path: Path):
+def test_component_references_relayout_on_delayed_wide_font_and_isolate_destroy(tmp_path: Path):
     font_req, release, wide_ttf = threading.Event(), threading.Event(), _wide_ttf_bytes()
     video = {
         'flow': {'nodes': [{'id': 'a', 'label': 'alpha beta gamma', 'at': 0.1}, {'id': 'b', 'label': 'delta zeta theta', 'at': 0.8}]},
@@ -1280,12 +1280,12 @@ def test_pattern_references_relayout_on_delayed_wide_font_and_isolate_destroy(tm
         'callout': {'targetRect': {'x': 24, 'y': 24, 'width': 420, 'height': 340}, 'stops': [{'anchor': {'x': 0.8, 'y': 0.4}, 'label': 'alpha beta', 'at': 0.5}]},
     }
     mounts = [
-        ('patterns/info/process-flow/reference/flow-path', {'x': 20, 'y': 20, 'width': 540, 'height': 460, 'direction': 'vertical', 'data': 'flow'}),
-        ('patterns/info/architecture/reference/topology-graph', {'x': 580, 'y': 20, 'width': 540, 'height': 460, 'data': 'topo'}),
-        ('patterns/info/chart/reference/chart-build', {'x': 20, 'y': 500, 'width': 540, 'height': 460, 'variant': 'line', 'data': 'lineA'}),
-        ('patterns/info/chart/reference/chart-build', {'x': 1140, 'y': 500, 'width': 740, 'height': 460, 'variant': 'line', 'data': 'lineB'}),
-        ('patterns/media/detail-callout/reference/focus-callout', {'x': 580, 'y': 500, 'width': 820, 'height': 460, 'data': 'callout'}),
-        ('patterns/info/process-flow/reference/flow-path', {'x': 1280, 'y': 20, 'width': 540, 'height': 460, 'direction': 'vertical', 'data': 'flow'}),
+        ('components/info/process-flow/reference/flow-path', {'x': 20, 'y': 20, 'width': 540, 'height': 460, 'direction': 'vertical', 'data': 'flow'}),
+        ('components/info/architecture/reference/topology-graph', {'x': 580, 'y': 20, 'width': 540, 'height': 460, 'data': 'topo'}),
+        ('components/info/chart/reference/chart-build', {'x': 20, 'y': 500, 'width': 540, 'height': 460, 'variant': 'line', 'data': 'lineA'}),
+        ('components/info/chart/reference/chart-build', {'x': 1140, 'y': 500, 'width': 740, 'height': 460, 'variant': 'line', 'data': 'lineB'}),
+        ('components/media/detail-callout/reference/focus-callout', {'x': 580, 'y': 500, 'width': 820, 'height': 460, 'data': 'callout'}),
+        ('components/info/process-flow/reference/flow-path', {'x': 1280, 'y': 20, 'width': 540, 'height': 460, 'direction': 'vertical', 'data': 'flow'}),
     ]
     with composition_url_with_mounts(tmp_path, video, mounts):
         pass

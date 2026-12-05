@@ -595,7 +595,7 @@ def test_cues_match_display_script_within_scene_paragraphs(tmp_path: Path):
     assert any('cue not found' in w and '英伟达发布了 2000 个新模型。' in w for w in warnings)
 
 
-@pytest.mark.parametrize('removed', ['beats', 'pattern_hints', 'template_scene'])
+@pytest.mark.parametrize('removed', ['beats', 'component_hints', 'pattern_hints', 'template_scene'])
 def test_scene_plan_fields_of_composition_are_rejected(tmp_path: Path, removed: str):
     """视觉选择归 composition：旧字段不是被忽略，而是明确报错。"""
     transcript = [

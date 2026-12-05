@@ -36,7 +36,7 @@
 - {{ws}}/composition/design.json：全片 design 机器契约（复用 `tokens` 色板与字体栈，已安装本地字体位于工作区相对路径 `composition/assets/fonts/`）
 - {{ws}}/composition/scene-config.json + {{ws}}/composition/renders/final.mp4：成片与各视觉场景区域（截取前 15 秒与全片最重要的 1–2 帧，并按 `regions` 裁掉 `nav-bar` / `caption-bar` / 原片 `presenter` 保留区）
 - material-catalog.json：{{material_catalog}}（图片 `local_path` 相对 `harvest_page/`，视频片段相对工作区根 `clips/`）
-- 必用招手主持人立绘：{{skill_root}}/modules/components/presenter/images/presenter-wave.png（复制到 `cover/assets/presenter-wave.png`，按各尺寸固定槽位挂载）
+- 必用招手主持人立绘：{{skill_root}}/modules/widgets/presenter/images/presenter-wave.png（复制到 `cover/assets/presenter-wave.png`，按各尺寸固定槽位挂载）
 - {{ws}}/inputs.json：视频朝向 {{orientation}}、语言 {{language}}、input_mode {{input_mode}}；默认产出尺寸为 {{default_sizes}}（Additional Instructions 另有指定尺寸时以用户要求为准）
 
 ## Outputs

@@ -39,7 +39,7 @@
   --scene-plan   可选的场景规划 JSON；scene 带 `cues` 时，它们的秒数会写进
                  timeline.json。`scene_id` / `paragraphs` / `cues` 是全部被读取的
                  字段，所以 composition 自己的 cue 声明也能直接传给这个参数。已
-                 移除的字段（template_scene / pattern_hints / beats）会被拒绝。
+                 移除的字段（template_scene / component_hints / beats）会被拒绝。
 
 对齐：
   两侧都做归一化（NFKC、转小写、只留字母数字、中文数字 -> 阿拉伯数字），再用
@@ -79,7 +79,7 @@
     每个单元：{index, text, begin_ms, end_ms, begin_s, end_s, fallback,
     paragraph} —— 其中 text / begin_s / end_s 字段保持既有的下游字幕单元契约。
     视觉 scenes 模式另含 scene_id（该单元归属的 visual scene）与
-    caption_segments，供组件与 QA 消费同一组派生边界。
+    caption_segments，供 widget 与 QA 消费同一组派生边界。
   timeline.json : {"version": 1, "total_s", "paragraphs": [{index, begin_s,
     end_s}]}；带 --scene-plan 时还会加上 "scenes" 列表 [{scene_id, begin_s,
     end_s}]（场景边界由各 scene 覆盖的段落推导），以及 "cues" 列表
@@ -1169,7 +1169,7 @@ def scene_clock(
 
 
 def load_scene_caption_segments(args: argparse.Namespace) -> list[dict[str, Any]]:
-    """读取 Phase 8 scene-config，并派生字幕工具与组件共用的有效布局区间。"""
+    """读取 Phase 8 scene-config，并派生字幕工具与 widget 共用的有效布局区间。"""
     transcript_path = Path(args.transcript).resolve()
     ws = transcript_path.parent.parent
     audio_path = Path(args.narration_audio).resolve() if args.narration_audio else ws / 'voice_clone' / 'narration.mp3'

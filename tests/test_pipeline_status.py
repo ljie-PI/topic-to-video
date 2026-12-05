@@ -745,6 +745,7 @@ def test_scene_plan_schema_planning_fields_and_removed_fields(tmp_path: Path):
 
     for removed, value in (
         ('template_scene', 'project-cover'),
+        ('component_hints', []),
         ('pattern_hints', []),
         ('beats', []),
     ):

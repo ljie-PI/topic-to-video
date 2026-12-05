@@ -22,7 +22,7 @@ LAYOUT = {
             'id': 'caption-bar',
             'kind': 'reserved',
             'rect': {'x': 900, 'y': 900, 'width': 100, 'height': 100},
-            'component': 'caption-bar',
+            'widget': 'caption-bar',
         },
     ],
 }

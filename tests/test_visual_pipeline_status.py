@@ -110,7 +110,7 @@ def test_visual_scene_config_validation_free_layout_and_templates(tmp_path: Path
         'preset': None,
         'regions': [
             {'id': 'main', 'kind': 'content', 'rect': {'x': 96, 'y': 80, 'width': 1728, 'height': 820}},
-            {'id': 'caption', 'kind': 'reserved', 'component': 'caption-bar',
+            {'id': 'caption', 'kind': 'reserved', 'widget': 'caption-bar',
              'rect': {'x': 96, 'y': 930, 'width': 1728, 'height': 120}},
         ],
         'caption': {'width_px': 1728, 'font_size_px': 36, 'max_lines': 2},

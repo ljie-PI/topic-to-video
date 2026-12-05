@@ -406,12 +406,12 @@ def effective_resource(skill_root: Path, ws: Path, relpath: str, *, refresh: boo
 
 # --- scene-plan.json ---------------------------------------------------------
 #
-# script agent 的场景规划只描述内容与叙事：模板、pattern、动作属于 composition
+# script agent 的场景规划只描述内容与叙事：模板、component、动作属于 composition
 # 的设计空间，因此这些字段已从契约中删除，出现即视为不符合当前契约。完整
 # scene-plan 与 composition 自己的 cue 声明共用这条规则，但只有前者要求
 # intent / content_plan（那由 pipeline-status 检查，对齐器只读 cues）。
 
-REMOVED_SCENE_FIELDS = ('template_scene', 'pattern_hints', 'beats')
+REMOVED_SCENE_FIELDS = ('template_scene', 'component_hints', 'pattern_hints', 'beats')
 
 
 def removed_scene_fields_problem(scenes: list[Any]) -> str | None:
@@ -422,7 +422,7 @@ def removed_scene_fields_problem(scenes: list[Any]) -> str | None:
         for name in REMOVED_SCENE_FIELDS:
             if name in scene:
                 return (
-                    f'scene {index} has removed field {name!r}: template / pattern / act '
+                    f'scene {index} has removed field {name!r}: template / component / act '
                     'choices belong to composition; rewrite the scene plan without it'
                 )
     return None

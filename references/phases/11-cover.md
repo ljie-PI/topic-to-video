@@ -17,7 +17,7 @@
 - `composition/design.json` 与 `composition/assets/fonts/`（Phase 8 落盘的外观 token 基线与本地字体，保证主题一致）；
 - `composition/scene-config.json` 与 `composition/renders/final.mp4`（截取前 15 秒与全片最重要的 1–2 帧，并按 `regions` 裁净播放态保留区）；
 - `material-catalog.json`（catalog 适用时使用；图片 `local_path` 相对 `harvest_page/`，视频片段相对工作区根 `clips/`）；
-- `modules/components/presenter/images/presenter-wave.png`（必用招手主持人透明底立绘，按各尺寸固定槽位挂载）；
+- `modules/widgets/presenter/images/presenter-wave.png`（必用招手主持人透明底立绘，按各尺寸固定槽位挂载）；
 - `inputs.json` 与 `cover-handoff.md`（读取 `orientation`、语言与 `cover_requests`）。
 
 ## 输出

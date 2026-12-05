@@ -183,7 +183,7 @@ def free_layout() -> dict:
         'preset': None,
         'regions': [
             {'id': 'main', 'kind': 'content', 'rect': {'x': 96, 'y': 80, 'width': 1728, 'height': 820}},
-            {'id': 'caption', 'kind': 'reserved', 'component': 'caption-bar',
+            {'id': 'caption', 'kind': 'reserved', 'widget': 'caption-bar',
              'rect': {'x': 96, 'y': 930, 'width': 1728, 'height': 120}},
         ],
         'caption': {'width_px': 1728, 'font_size_px': 36, 'max_lines': 2},
@@ -271,8 +271,8 @@ def test_presenter_visibility_mismatch_against_person_region_is_reported(tmp_pat
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert result['verdict'] == 'fail'
     assert [(f['scene_id'], f['check'], f['issue']) for f in result['findings']] == [
-        ('tpl', 'presenter_component', 'visual scene layout has a presenter region but presenter is not visible'),
-        ('free', 'presenter_component', 'presenter is visible in a visual scene whose layout has no presenter region'),
+        ('tpl', 'presenter_widget', 'visual scene layout has a presenter region but presenter is not visible'),
+        ('free', 'presenter_widget', 'presenter is visible in a visual scene whose layout has no presenter region'),
     ]
 
 

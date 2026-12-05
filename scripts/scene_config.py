@@ -17,7 +17,7 @@ layout 后把它落盘；状态验收（pipeline-status）、字幕（align-narr
   模块库中存在（调用方传 ``modules_root``）。
 - ``layout`` 含可空 ``preset``、完整 ``regions`` 与 ``caption``；检查一律以
   落盘的实际区域为准，不从 preset 名猜坐标。region 有 id、content/reserved
-  kind 与 rect；reserved 区必须写明组件归属；caption 的 width_px /
+  kind 与 rect；reserved 区必须写明 widget 归属；caption 的 width_px /
   font_size_px / max_lines 均为正。
 - 不加入哈希、源文件修改时间、构建版本号或“是否最新”的追踪字段。
 """
@@ -41,7 +41,7 @@ CAPTION_REGION_ID = CAPTION_TEXT_REGION_ID
 CAPTION_CHROME_BAR_REGION_ID = 'caption-bar'
 SCENE_KEYS = {'scene_id', 'source_scene_ids', 'begin_s', 'end_s', 'template', 'layout'}
 LAYOUT_KEYS = {'preset', 'regions', 'caption'}
-REGION_KEYS = {'id', 'kind', 'rect', 'component'}
+REGION_KEYS = {'id', 'kind', 'rect', 'widget'}
 RECT_KEYS = {'x', 'y', 'width', 'height'}
 CAPTION_KEYS = {'width_px', 'font_size_px', 'max_lines'}
 TEMPLATE_KEYS = {'name', 'scene'}
@@ -97,7 +97,7 @@ def _regions_problem(regions: Any, canvas: tuple[int, int]) -> str | None:
     for index, region in enumerate(regions):
         label = f'region {index}'
         if not isinstance(region, dict) or not set(region) <= REGION_KEYS or not {'id', 'kind', 'rect'} <= set(region):
-            return f'{label} must contain id, kind, rect and optional component'
+            return f'{label} must contain id, kind, rect and optional widget'
         region_id = region['id']
         if not isinstance(region_id, str) or not region_id.strip():
             return f'{label} id must be a non-empty string'
@@ -108,12 +108,12 @@ def _regions_problem(regions: Any, canvas: tuple[int, int]) -> str | None:
         kind = region['kind']
         if kind not in REGION_KINDS:
             return f'{label} kind must be one of {", ".join(REGION_KINDS)}, got {kind!r}'
-        component = region.get('component')
+        widget = region.get('widget')
         if kind == 'reserved':
-            if not isinstance(component, str) or not component.strip():
-                return f'{label} (reserved) must declare its component'
-        elif component is not None and (not isinstance(component, str) or not component.strip()):
-            return f'{label} component must be a non-empty string when set'
+            if not isinstance(widget, str) or not widget.strip():
+                return f'{label} (reserved) must declare its widget'
+        elif widget is not None and (not isinstance(widget, str) or not widget.strip()):
+            return f'{label} widget must be a non-empty string when set'
         problem = _rect_problem(region['rect'], canvas)
         if problem:
             return f'{label}: {problem}'
@@ -422,8 +422,8 @@ def total_s_problem(total_s: float, duration_s: Any) -> str | None:
 
 
 def caption_region(layout: dict[str, Any]) -> dict[str, Any] | None:
-    """layout 中字幕所在的保留区域：优先 id ``caption-text``，否则取组件归属
-    以 ``caption`` 开头的 reserved 区（例如 component ``caption-bar``）。"""
+    """layout 中字幕所在的保留区域：优先 id ``caption-text``，否则取 widget 归属
+    以 ``caption`` 开头的 reserved 区（例如 widget ``caption-bar``）。"""
     regions = layout.get('regions')
     if not isinstance(regions, list):
         return None
@@ -433,8 +433,8 @@ def caption_region(layout: dict[str, Any]) -> dict[str, Any] | None:
             continue
         if region.get('id') == CAPTION_REGION_ID:
             return region
-        component = str(region.get('component') or '')
-        if fallback is None and component.startswith('caption'):
+        widget = str(region.get('widget') or '')
+        if fallback is None and widget.startswith('caption'):
             fallback = region
     return fallback
 
