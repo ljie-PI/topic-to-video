@@ -9,7 +9,7 @@
   mlx        mlx-audio Qwen3-TTS 音色克隆 + Qwen3-ForcedAligner 对旁白文本的
              直接对齐。每次运行都产出 narration.mp3 和 transcript.json
              （流水线 schema，毫秒）。
-  qwen3tts   本地 Qwen3-TTS（Apache-2.0）音色克隆 —— 参考 WAV 及其转写文本，
+  qwen3tts   本地 Qwen3-TTS（Apache-2.0）音色克隆 —— 参考音频（wav / mp3）及其转写文本，
              经 Qwen3-TTS-12Hz-1.7B-Base 完成。跑在本地 GPU 上。带
              --emit-transcript 时，会先用 torch 的 Qwen3-ForcedAligner 尝试把
              旁白文本对齐到音频。
@@ -33,7 +33,7 @@
   # auto（默认）—— 只探测决定，不加载任何模型：
   python3 voice-clone.py --resolve-backend
   # 本地（由 auto 选中）
-  export TTS_REF_WAV="/path/to/my_voice.wav"           # 参考音色
+  export TTS_REF_AUDIO="/path/to/my_voice.mp3"         # 参考音色（wav / mp3 均可）
   python3 voice-clone.py --input-file narration.txt --output-dir voice_clone
   # 云端兜底
   export TTS_BACKEND=dashscope
@@ -43,10 +43,10 @@
 
 可选环境变量：
   TTS_BACKEND        auto（默认）| mlx | qwen3tts | dashscope | fake（仅测试）
-  TTS_REF_WAV        用于克隆的参考音频（mlx/qwen3tts 必需；旧别名：
-                     VOXCPM_REF_WAV）
+  TTS_REF_AUDIO      用于克隆的参考音频，wav 或 mp3（mlx/qwen3tts 必需；
+                     旧别名：TTS_REF_WAV、VOXCPM_REF_WAV）
   TTS_REF_TEXT       参考音频的转写文本。对 mlx 可选；对 qwen3tts 会先用同目录的
-                     "<ref>.txt"，否则用 Qwen3-ASR 自动生成一次并缓存在参考 WAV
+                     "<ref>.txt"，否则用 Qwen3-ASR 自动生成一次并缓存在参考音频
                      旁边。（旧别名：VOXCPM_REF_TEXT）
   QWEN3TTS_MODEL     Qwen3-TTS 模型 id 或本地目录
                      （默认：Qwen/Qwen3-TTS-12Hz-1.7B-Base）
@@ -164,28 +164,32 @@ def resolve_backend_name(cli_backend: str | None) -> tuple[str, str, dict[str, o
     )
 
 
-def reference_wav_env() -> str | None:
-    """TTS_REF_WAV 给出的参考 WAV 路径（旧别名 VOXCPM_REF_WAV）。"""
-    return os.environ.get('TTS_REF_WAV') or os.environ.get('VOXCPM_REF_WAV')
+def reference_audio_env() -> str | None:
+    """TTS_REF_AUDIO 给出的参考音频路径（旧别名 TTS_REF_WAV / VOXCPM_REF_WAV）。"""
+    return (
+        os.environ.get('TTS_REF_AUDIO')
+        or os.environ.get('TTS_REF_WAV')
+        or os.environ.get('VOXCPM_REF_WAV')
+    )
 
 
-def default_reference_wav() -> Path | None:
-    """随 skill 分发的参考音色：<repo>/resources/my_voice.wav（存在时）。"""
-    candidate = Path(__file__).resolve().parent.parent / 'resources' / 'my_voice.wav'
+def default_reference_audio() -> Path | None:
+    """随 skill 分发的参考音色：<repo>/resources/my_voice.mp3（存在时）。"""
+    candidate = Path(__file__).resolve().parent.parent / 'resources' / 'my_voice.mp3'
     return candidate if candidate.is_file() else None
 
 
 def resolve_reference_audio(cli_value: str | None) -> Path:
-    """优先级：CLI --reference-wav > TTS_REF_WAV > 分发的 resources/my_voice.wav。"""
-    value = cli_value or reference_wav_env()
+    """优先级：CLI --reference-audio > TTS_REF_AUDIO > 分发的 resources/my_voice.mp3。"""
+    value = cli_value or reference_audio_env()
     if value:
         return Path(value).expanduser()
-    bundled = default_reference_wav()
+    bundled = default_reference_audio()
     if bundled is not None:
         return bundled
     raise EnvironmentError(
-        'reference audio needed. Pass --reference-wav, set TTS_REF_WAV, '
-        'or provide resources/my_voice.wav.'
+        'reference audio needed. Pass --reference-audio, set TTS_REF_AUDIO, '
+        'or provide resources/my_voice.mp3.'
     )
 
 
@@ -204,7 +208,7 @@ def parse_args() -> argparse.Namespace:
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
-            'key env vars: TTS_BACKEND (default auto), TTS_REF_WAV / TTS_REF_TEXT, '
+            'key env vars: TTS_BACKEND (default auto), TTS_REF_AUDIO / TTS_REF_TEXT, '
             'QWEN3TTS_MODEL, QWEN3_ALIGNER_MODEL, TTS_MODEL_MLX '
             f'(default {DEFAULT_TTS_MODEL_MLX}), ALIGNER_MODEL_MLX '
             f'(default {DEFAULT_ALIGNER_MODEL_MLX}), DASHSCOPE_API_KEY, '
@@ -254,10 +258,19 @@ def parse_args() -> argparse.Namespace:
         help='DashScope CosyVoice voice id. Defaults to COSYVOICE_VOICE_ID.',
     )
     parser.add_argument(
-        '--reference-wav',
+        '--reference-audio',
+        dest='reference_audio',
         default=None,
-        help='Reference audio for cloning (mlx / qwen3tts). Defaults to '
-             'TTS_REF_WAV (legacy alias VOXCPM_REF_WAV).',
+        help='Reference audio for cloning, wav or mp3 (mlx / qwen3tts). '
+             'Defaults to TTS_REF_AUDIO (legacy aliases TTS_REF_WAV / '
+             'VOXCPM_REF_WAV).',
+    )
+    # 旧拼写，保留为隐藏别名（参考音频现在可以是 mp3，不再只是 wav）。
+    parser.add_argument(
+        '--reference-wav',
+        dest='reference_audio',
+        default=None,
+        help=argparse.SUPPRESS,
     )
     parser.add_argument(
         '--reference-text',
@@ -325,20 +338,20 @@ def _reference_text_from_raw(raw: str) -> str:
     return stripped
 
 
-def resolve_reference_text(ref_wav: Path, cli_value: str | None) -> str:
+def resolve_reference_text(ref_audio: Path, cli_value: str | None) -> str:
     """返回用于音色克隆的参考音频转写文本。
 
     解析顺序：
       1. --reference-text / TTS_REF_TEXT，若看起来像路径则当作文件路径，
          否则当作内联字符串。
-      2. 缓存在参考 WAV 旁边的同目录 "<ref>.txt"。
+      2. 缓存在参考音频旁边的同目录 "<ref>.txt"。
       3. 用 Qwen3-ASR 自动转写该参考音频一次并缓存。
     """
     raw = cli_value or reference_text_env()
     if raw and raw.strip():
         return _reference_text_from_raw(raw)
 
-    sidecar = ref_wav.with_suffix('.txt')
+    sidecar = ref_audio.with_suffix('.txt')
     if sidecar.is_file():
         text = sidecar.read_text(encoding='utf-8').strip()
         if text:
@@ -346,19 +359,19 @@ def resolve_reference_text(ref_wav: Path, cli_value: str | None) -> str:
             return text
 
     log('reference transcript not found; transcribing reference once with Qwen3-ASR')
-    text = transcribe_reference_plain(ref_wav)
+    text = transcribe_reference_plain(ref_audio)
     sidecar.write_text(text + '\n', encoding='utf-8')
     log(f'cached reference transcript to {sidecar}')
     return text
 
 
-def resolve_reference_text_optional(ref_wav: Path, cli_value: str | None) -> str | None:
+def resolve_reference_text_optional(ref_audio: Path, cli_value: str | None) -> str | None:
     """mlx 变体：同样的解析顺序，减去 torch 自动 ASR 兜底（mlx 的
     Qwen3-TTS Base 没有参考转写也能克隆得很好）。"""
     raw = cli_value or reference_text_env()
     if raw and raw.strip():
         return _reference_text_from_raw(raw)
-    sidecar = ref_wav.with_suffix('.txt')
+    sidecar = ref_audio.with_suffix('.txt')
     if sidecar.is_file():
         text = sidecar.read_text(encoding='utf-8').strip()
         if text:
@@ -367,7 +380,7 @@ def resolve_reference_text_optional(ref_wav: Path, cli_value: str | None) -> str
     return None
 
 
-def transcribe_reference_plain(ref_wav: Path) -> str:
+def transcribe_reference_plain(ref_audio: Path) -> str:
     """参考片段的纯文本转写（不带时间戳）。"""
     import gc
 
@@ -384,7 +397,7 @@ def transcribe_reference_plain(ref_wav: Path) -> str:
         max_new_tokens=512,
     )
     try:
-        results = model.transcribe(audio=str(ref_wav), language=None)
+        results = model.transcribe(audio=str(ref_audio), language=None)
         text = (results[0].text or '').strip()
     finally:
         # 在 TTS 模型加载之前释放 ASR 模型 —— 两者都是多 GB 级，
@@ -433,6 +446,31 @@ def convert_to_mp3(src_path: Path, output_path: Path, atempo: float | None) -> N
     except subprocess.CalledProcessError as exc:
         detail = (exc.stderr or '').strip() or str(exc)
         raise RuntimeError(f'ffmpeg failed: {detail}') from exc
+
+
+def read_reference_waveform(path: Path):
+    """把参考音频读成 (mono waveform, sample_rate)。
+
+    wav / flac / ogg 交给 soundfile 直接读；mp3 需要 libsndfile >= 1.1，读不了
+    （老版本或没编进 mp3 的构建）时退回 ffmpeg 解码成临时 wav 再读。
+    """
+    import soundfile as sf
+
+    try:
+        audio, sr = sf.read(str(path))
+    except Exception:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            decoded = Path(tmpdir) / 'reference.wav'
+            subprocess.run(
+                ['ffmpeg', '-y', '-loglevel', 'error', '-i', str(path),
+                 '-c:a', 'pcm_s16le', str(decoded)],
+                check=True, capture_output=True, text=True, timeout=300,
+            )
+            log(f'decoded reference audio through ffmpeg (soundfile could not read {path.suffix})')
+            audio, sr = sf.read(str(decoded))
+    if getattr(audio, 'ndim', 1) > 1:
+        audio = audio.mean(axis=1)  # 下混为单声道
+    return audio, sr
 
 
 def write_mp3(wav, sample_rate: int, output_path: Path, atempo: float | None) -> None:
@@ -578,10 +616,10 @@ class MLXBackend(TTSBackend):
         """用 mlx-audio TTS 输出到 ``wav_path``（mp3 之前的对齐源）。"""
         from tts_qwen import synthesize as mlx_synthesize  # 惰性：会拉起 mlx-audio
 
-        ref_wav = resolve_reference_audio(self.args.reference_wav)
-        if not ref_wav.is_file():
-            raise FileNotFoundError(f'reference audio not found: {ref_wav}')
-        ref_text = resolve_reference_text_optional(ref_wav, self.args.reference_text)
+        ref_audio = resolve_reference_audio(self.args.reference_audio)
+        if not ref_audio.is_file():
+            raise FileNotFoundError(f'reference audio not found: {ref_audio}')
+        ref_text = resolve_reference_text_optional(ref_audio, self.args.reference_text)
 
         tts_model = os.environ.get('TTS_MODEL_MLX', DEFAULT_TTS_MODEL_MLX)
         tts_language = os.environ.get('TTS_LANGUAGE_MLX', 'auto')
@@ -589,7 +627,7 @@ class MLXBackend(TTSBackend):
         mlx_synthesize(
             text,
             wav_path,
-            voice_path=ref_wav,
+            voice_path=ref_audio,
             model_path=tts_model,
             language=tts_language,
             ref_text=ref_text,
@@ -647,7 +685,7 @@ class MLXBackend(TTSBackend):
 
 
 class Qwen3TTSBackend(TTSBackend):
-    """本地 Qwen3-TTS 音色克隆（参考 WAV + 它的转写文本）。"""
+    """本地 Qwen3-TTS 音色克隆（参考音频 + 它的转写文本）。"""
 
     name = 'qwen3tts'
     has_direct_aligner = True
@@ -658,11 +696,11 @@ class Qwen3TTSBackend(TTSBackend):
         import torch
         from qwen_tts import Qwen3TTSModel
 
-        ref_wav = resolve_reference_audio(self.args.reference_wav)
-        if not ref_wav.is_file():
-            raise FileNotFoundError(f'reference audio not found: {ref_wav}')
+        ref_audio = resolve_reference_audio(self.args.reference_audio)
+        if not ref_audio.is_file():
+            raise FileNotFoundError(f'reference audio not found: {ref_audio}')
 
-        ref_text = resolve_reference_text(ref_wav, self.args.reference_text)
+        ref_text = resolve_reference_text(ref_audio, self.args.reference_text)
 
         model_id = os.environ.get('QWEN3TTS_MODEL', DEFAULT_QWEN3TTS_MODEL)
         language = os.environ.get('QWEN3TTS_LANGUAGE', 'Chinese')
@@ -673,18 +711,14 @@ class Qwen3TTSBackend(TTSBackend):
         log(f'loading Qwen3-TTS model={model_id} device={device} dtype={dtype}')
         model = Qwen3TTSModel.from_pretrained(model_id, device_map=device, dtype=dtype)
 
-        # 通过 soundfile 把参考片段以 (waveform, sr) 元组传入，
-        # 这样音频 I/O 不依赖外部的 SoX 二进制。
-        import soundfile as sf
-        ref_audio, ref_sr = sf.read(str(ref_wav))
-        if getattr(ref_audio, 'ndim', 1) > 1:
-            ref_audio = ref_audio.mean(axis=1)  # 下混为单声道
+        # 把参考片段以 (waveform, sr) 元组传入，音频 I/O 不依赖外部 SoX 二进制。
+        ref_waveform, ref_sr = read_reference_waveform(ref_audio)
 
         log('synthesizing narration with Qwen3-TTS voice clone')
         wavs, sr = model.generate_voice_clone(
             text=text,
             language=language,
-            ref_audio=(ref_audio, ref_sr),
+            ref_audio=(ref_waveform, ref_sr),
             ref_text=ref_text,
         )
         wav = wavs[0]
