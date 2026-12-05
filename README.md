@@ -135,7 +135,7 @@ python3 scripts/transcribe.py --resolve-backend
 
 ### 其他配置
 
-- 参考音色默认用仓库里的 `resources/my_voice.wav`（转写 `resources/my_voice.txt`）；换音色设 `TTS_REF_WAV` / `TTS_REF_TEXT`，或传 `--reference-wav`。
+- 参考音色默认用仓库里的 `resources/my_voice.mp3`（转写 `resources/my_voice.txt`）；换音色设 `TTS_REF_AUDIO` / `TTS_REF_TEXT`（旧别名 `TTS_REF_WAV`），或传 `--reference-audio`（别名 `--reference-wav`）。
 - 后端选择：`TTS_BACKEND` 可设为 `mlx` / `qwen3tts` / `dashscope`，`ASR_BACKEND` 可设为 `qwen3` / `dashscope`；默认 `auto`，显式选择优先于自动检测。
 - 覆盖模型：`TTS_MODEL_MLX`、`ALIGNER_MODEL_MLX`、`QWEN3TTS_MODEL`、`QWEN3_ASR_MODEL`、`QWEN3_ALIGNER_MODEL`、`ASR_MODEL`。
 - 论文解析的 `MINERU_API_TOKEN` 和 vision 分析的 `VLM_API_KEY` 属于各自脚本的可选云端路径，见 `scripts/parse-pdf.py`、`scripts/vision-analyze.py` 顶部说明。
