@@ -44,9 +44,9 @@
 
 ### 展示能力判断标准
 
-这些是素材能力提示，不是最终 layout。标准来自 skill 根目录下 `modules/patterns/media/` 的对应 pattern；catalog 阶段不复制 modules，下面列出执行时需要的要点：
+这些是素材能力提示，不是最终 layout。标准来自 skill 根目录下 `modules/components/media/` 的对应 component；catalog 阶段不复制 modules，下面列出执行时需要的要点：
 
-| affordance | 可标注的条件 | 对应 pattern |
+| affordance | 可标注的条件 | 对应 component |
 |---|---|---|
 | `media_first` | 一张图能作为主要证据，等比放大后主体可读，文字只需少量辅助 | `media-first.md` |
 | `video_first` | 动作、操作或时间变化本身是主要证据，关键动作 / UI 在所选片段内可见 | `video-first.md` |

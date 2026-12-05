@@ -940,7 +940,7 @@ def check_scene_plan_product(ws: Path, relpath: str) -> CheckResult:
     """scene-plan.json：一个非空的 scene JSON 列表；每个 scene 都有 scene_id、
     非空的 paragraphs 列表，以及描述内容与演绎的 intent / content_plan（来自
     被委派的写脚本 agent 的叙事级规划）。对照 script.txt，所有 scene 的段落
-    必须恰好覆盖它的段落。模板 / pattern / 动作选择属于 composition，因此
+    必须恰好覆盖它的段落。模板 / component / 动作选择属于 composition，因此
     已移除的字段出现即视为不符合当前契约。"""
     result, data = read_json_product(ws, relpath)
     if not result.ok:

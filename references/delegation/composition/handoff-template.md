@@ -14,7 +14,7 @@
 | `{{coding_agent}}` / `{{coding_model_instruction}}` | 按 `inputs.json.delegation.composition` 与全局 `coding_agent` 解析的有效 agent / model；未指定 model 时模型说明为空 |
 | `{{orientation}}` | 全片固定的画布朝向约束；全片 design 与逐场景 template / layout 不是准备前提，均由本阶段根据内容决定 |
 | `{{material_catalog}}` | catalog 适用时（联网抓素材，或论文模式）：catalog 的路径；否则“无（无可用素材）” |
-| `{{required_references}}` | 按叠加顺序编号：基础指令 → scene-config 数据契约 → `modules.md` → `designs.md` 目录与共享契约 → layout 目录（`layouts.md`，可借用的 preset）→ 模板目录（`templates.md`，按场景借用）→ 组件索引（`components.md`，按需读要挂载的组件文档）→ 场景表达入口（`patterns/patterns.md`，主文档与 reference 代码按需阅读）。具体 `<主题>.md` 与模块文档在选定后按需阅读。它们是发现入口，不是采用清单；全部指向工作区副本；transitions 单独列为可选参考 |
+| `{{required_references}}` | 按叠加顺序编号：基础指令 → scene-config 数据契约 → `modules.md` → `designs.md` 目录与共享契约 → layout 目录（`layouts.md`，可借用的 preset）→ 模板目录（`templates.md`，按场景借用）→ widget 索引（`widgets/widgets.md`，按需读要挂载的 widget 文档）→ 场景表达入口（`components/components.md`，主文档与 reference 代码按需阅读）。具体 `<主题>.md` 与模块文档在选定后按需阅读。它们是发现入口，不是采用清单；全部指向工作区副本；transitions 单独列为可选参考 |
 | `{{additional_instructions}}` | `inputs.json` 的 `composition_requests` 逐条列出；没有写 `None`。各条要求的作用范围以用户表述为准（某个叙事场景 / 某个视觉场景 / 整片），未说明时按整片应用 |
 | `{{transcript_q}}` / `{{narration_q}}` / `{{offsets_q}}` / `{{script_txt_q}}` | 确定性字幕生成的四个上游 |
 | `{{subtitle_units_q}}` | 字幕单元的最终位置：`{{ws}}/composition/assets/subtitle-units.json` |
@@ -58,7 +58,7 @@
 - {{design_json_q}}：全片 design 机器契约（`version` / `source` / `preset` / `tokens` / `min_font_px`，规则见 `modules/designs/designs.md`）
 - {{scene_config_q}}：最终视觉场景机器配置（schema 见 scene-config 契约文档；按「用户要求 → 特别匹配模块 → 即时生成」逐视觉场景定方案后落盘完整 `regions` / `caption`）
 - {{subtitle_units_q}}：最终字幕单元（在 `scene-config` 写出后由下方命令按各 scene 落盘 `caption` 生成；保留已有用户编辑，仅改画面 / 重渲染不覆盖）
-- {{ws}}/composition/storyboard.md：storyboard（含开头的「组件与转场使用表」、逐视觉 scene 的方案/区域/素材分配或动画演绎说明，以及必用素材覆盖表；细则见基础指令）
+- {{ws}}/composition/storyboard.md：storyboard（含开头的「widgets、component 与转场使用表」、逐视觉 scene 的方案/区域/素材分配或动画演绎说明，以及必用素材覆盖表；细则见基础指令）
 - {{ws}}/composition/index.html + {{ws}}/composition/compositions/：HyperFrames 工程与逐场景拆分的子合成（`compositions/<scene>.{html,mjs}` 逐个落盘，防巨型单文件超限）
 - {{ws}}/composition/check-composition.json：渲染前检查报告（最终 `verdict` 必须为 `pass`，并逐条复核处理 `warnings`）
 - {{ws}}/composition/renders/final.mp4：渲染产物
@@ -107,7 +107,7 @@
 
 {{required_references}}
 
-**可选参考（可跳过）**：{{ws}}/modules/transitions/。查阅条件见基础指令第四部分；`patterns/patterns.md` 已在 Required References 中，具体 pattern 主文档与 reference 代码按需阅读；需要转场时先读 `transitions.md` 再读具体的 `<tr>/<tr>.md`，不要求所有 scene 使用转场。
+**可选参考（可跳过）**：{{ws}}/modules/transitions/。查阅条件见基础指令第四部分；`components/components.md` 已在 Required References 中，具体 component 主文档与 reference 代码按需阅读；需要转场时先读 `transitions.md` 再读具体的 `<tr>/<tr>.md`，不要求所有 scene 使用转场。
 
 ## Additional Instructions
 

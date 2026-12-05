@@ -105,7 +105,7 @@ def test_an_unfittable_token_fails_instead_of_being_broken(tmp_path: Path):
         'preset': None,
         'regions': [
             {'id': 'main', 'kind': 'content', 'rect': {'x': 96, 'y': 100, 'width': 1048, 'height': 800}},
-            {'id': 'caption', 'kind': 'reserved', 'component': 'caption-bar',
+            {'id': 'caption', 'kind': 'reserved', 'widget': 'caption-bar',
              'rect': {'x': 96, 'y': 1008, 'width': 120, 'height': 72}},
         ],
         'caption': {'width_px': 120, 'font_size_px': 40, 'max_lines': 1},
@@ -129,7 +129,7 @@ def free_layout(width_px: int = 1728, font_size_px: int = 36, max_lines: int = 2
         'preset': None,
         'regions': [
             {'id': 'main', 'kind': 'content', 'rect': {'x': 96, 'y': 80, 'width': 1728, 'height': 820}},
-            {'id': 'caption', 'kind': 'reserved', 'component': 'caption-bar',
+            {'id': 'caption', 'kind': 'reserved', 'widget': 'caption-bar',
              'rect': {'x': 96, 'y': 930, 'width': 1728, 'height': 120}},
         ],
         'caption': {'width_px': width_px, 'font_size_px': font_size_px, 'max_lines': max_lines},

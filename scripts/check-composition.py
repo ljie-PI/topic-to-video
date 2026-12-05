@@ -5,7 +5,7 @@
 默认在每个 scene 内均匀采 8 个时间点依次 seek 并测量当前时刻的 DOM，对每个采样快照执行全部检查项：
 
   - outside_content_regions : 某个可见内容元素没有完全落在 layout 的内容区域内；
-  - reserved_region_intrusion : 某个元素侵入保留区域，却不属于该区域的组件；
+  - reserved_region_intrusion : 某个元素侵入保留区域，却不属于该区域的 widget；
   - text_overflow : HTML 文本元素的 scroll 尺寸超出 client 尺寸（含被裁剪及未设
     overflow:hidden 的定宽/定高容器溢出）；
   - panel_escape  : 文字元素与场景内大面板容器相交或位于其内部，却探出面板边界；
@@ -297,8 +297,8 @@ Rect = Dict[str, float]  # 矩形：{x, y, width, height}
 def region_tokens(region: Dict[str, Any]) -> List[str]:
     """元素可用来匹配、从而归属某个保留区域的标识符。"""
     tokens = [str(region.get('id') or '')]
-    component = str(region.get('component') or '')
-    match = re.match(r'^[\w-]+', component)
+    widget = str(region.get('widget') or '')
+    match = re.match(r'^[\w-]+', widget)
     if match:
         tokens.append(match.group(0))
     return [token.lower() for token in tokens if token]
@@ -426,7 +426,7 @@ class RegionIndex:
             entry = {
                 'id': str(region.get('id') or ''),
                 'rect': {key: float(value) for key, value in region['rect'].items()},
-                'component': str(region.get('component') or ''),
+                'widget': str(region.get('widget') or ''),
             }
             if region.get('kind') == 'reserved':
                 self.reserved.append(entry)
@@ -435,11 +435,11 @@ class RegionIndex:
         # 'ground' 是画布底色：它覆盖一切，且不拥有任何可检查的东西。
         self.reserved = [r for r in self.reserved if r['id'] != 'ground']
         self.reserved_tokens = {r['id']: region_tokens(r) for r in self.reserved}
-        # 按 component token 给保留区域分组（例如 caption-bar + caption-text）
-        self.component_groups: Dict[str, List[str]] = {}
+        # 按 widget token 给保留区域分组（例如 caption-bar + caption-text）
+        self.widget_groups: Dict[str, List[str]] = {}
         for region in self.reserved:
             for token in region_tokens(region):
-                self.component_groups.setdefault(token, []).append(region['id'])
+                self.widget_groups.setdefault(token, []).append(region['id'])
 
     def allowed_rects_for(self, owner: Optional[str]) -> List[Rect]:
         allowed = [region['rect'] for region in self.content]
@@ -469,9 +469,9 @@ def check_region_containment(
 def check_reserved_intrusion(
     element: Dict[str, Any], owner: Optional[str], regions: RegionIndex
 ) -> List[str]:
-    """只有该区域自己的组件才能落在保留区域内。
+    """只有该区域自己的 widget 才能落在保留区域内。
 
-    layout 区域之间可能互相重叠（例如 presenter 人像 x 字幕条），因此某个组件
+    layout 区域之间可能互相重叠（例如 presenter 人像 x 字幕条），因此某个 widget
     完全落在它自己的保留区域内，是 layout 自己的事。
     """
     owner_tokens = set(regions.reserved_tokens.get(owner, [])) if owner else set()
@@ -482,7 +482,7 @@ def check_reserved_intrusion(
     for region in regions.reserved:
         tokens = set(regions.reserved_tokens[region['id']])
         if tokens & owner_tokens:
-            continue  # 同一个组件组
+            continue  # 同一个 widget 组
         overlap = intersection_area(element['rect'], region['rect'])
         if overlap > MIN_INTRUSION_AREA_PX2:
             details.append(
@@ -879,7 +879,7 @@ def build_report(
             ))
             if visual_scenes and caption_segment and snapshot['scene_id'] == caption_segment['scene_id']:
                 has_person_region = any(
-                    isinstance(region, dict) and region.get('component') == 'presenter'
+                    isinstance(region, dict) and region.get('widget') == 'presenter'
                     for region in caption_segment['layout_data']['regions']
                 )
                 presenter_visible = bool(snapshot.get('presenterVisible'))
@@ -890,7 +890,7 @@ def build_report(
                     issue = 'presenter is visible in a visual scene whose layout has no presenter region'
                 if issue:
                     findings.append({
-                        'scene_id': snapshot['scene_id'], 'check': 'presenter_component',
+                        'scene_id': snapshot['scene_id'], 'check': 'presenter_widget',
                         'issue': issue, 'time_s': float(snapshot['time']), 'frame': None,
                     })
 

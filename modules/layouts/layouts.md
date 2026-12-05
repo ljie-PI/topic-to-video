@@ -15,14 +15,14 @@
 | `portrait-presenter` | 1080×1920 | 9:16 竖屏，人物在右下角主持；88px 顶部导航栏、全宽页眉与主展示区、主展示区下方左侧副展示区、底部全宽双行字幕条 | 940 / 38 / 2 | [portrait-presenter.md](portrait-presenter.md) | [portrait-presenter.json](portrait-presenter.json) |
 | `portrait-3x4-presenter` | 1080×1440 | 3:4 竖屏，人物在右下角主持；88px 顶部导航栏、全宽页眉与主展示区、主展示区下方左侧副展示区、底部全宽双行字幕条 | 940 / 36 / 2 | [portrait-presenter.md](portrait-presenter.md)（同一文档的 3:4 节） | [portrait-3x4-presenter.json](portrait-3x4-presenter.json) |
 
-每份 JSON 都有 `canvas` / `regions` / `caption`。`regions[]` 的 `rect` 是 `{x, y, width, height}`；`kind: "content"` 是可放场景内容的区域，`kind: "reserved"` 是保留区域，并由 `component` 指定谁可以填。`caption` 是 `{width_px, font_size_px, max_lines}`；`id: "caption-text"` 区域的 `rect` 同时决定字幕在画布上的实际位置和外框。
+每份 JSON 都有 `canvas` / `regions` / `caption`。`regions[]` 的 `rect` 是 `{x, y, width, height}`；`kind: "content"` 是可放场景内容的区域，`kind: "reserved"` 是保留区域，并由 `widget` 指定谁可以填。`caption` 是 `{width_px, font_size_px, max_lines}`；`id: "caption-text"` 区域的 `rect` 同时决定字幕在画布上的实际位置和外框。
 
 ## 全片画布固定，视觉 scene 的布局可变
 
 - **画布由 `inputs.json` 的 `orientation` 在全片固定**：`landscape` = 1920×1080，`portrait` = 1080×1920，`portrait-3:4` = 1080×1440。同一个视频不能逐 scene 改画布尺寸或朝向。
 - `composition/scene-config.json` 中每个视觉 scene 落盘自己的 `layout`（可空 `preset` + 完整 `regions` / `caption`）；因此**区域坐标、保留区域和字幕规格可以随视觉 scene 改变**，rect 不得超出全片朝向固定的画布。
 - 不要回到 `inputs.json` 指定全片 `layout`：preset 是逐 scene 的可选借用，也可以自主设计自由布局（`preset: null`，无需注册）。视觉 scene 的 `begin_s` / `end_s` 使用视频秒；合法配置必须主区间有序、不重叠，从 0 覆盖到 `total_s`。
-- `landscape`、`portrait` 和 `portrait-3x4` 没有人物区；`landscape-presenter`、`portrait-presenter` 和 `portrait-3x4-presenter` 声明人物区并显示 `presenter` 组件。字幕与人物组件仍全片只挂一次，分别通过 `VIDEO.captionSegments` 与 `VIDEO.presenter.placements` 在视觉 scene 边界切换区域、显隐和字幕规格。
+- `landscape`、`portrait` 和 `portrait-3x4` 没有人物区；`landscape-presenter`、`portrait-presenter` 和 `portrait-3x4-presenter` 声明人物区并显示 `presenter` widget。字幕与人物 widget 仍全片只挂一次，分别通过 `VIDEO.captionSegments` 与 `VIDEO.presenter.placements` 在视觉 scene 边界切换区域、显隐和字幕规格。
 
 示例：
 
@@ -40,24 +40,24 @@ scene 的 `layout` 必须落盘完整 `regions` / `caption`（下面是借用 `l
   "layout": {
     "preset": "landscape",
     "regions": [
-      {"id": "ground", "kind": "reserved", "component": "ground", "rect": {"x": 0, "y": 0, "width": 1920, "height": 1080}},
-      {"id": "nav-bar", "kind": "reserved", "component": "nav-bar", "rect": {"x": 0, "y": 0, "width": 1920, "height": 72}},
+      {"id": "ground", "kind": "reserved", "widget": "ground", "rect": {"x": 0, "y": 0, "width": 1920, "height": 1080}},
+      {"id": "nav-bar", "kind": "reserved", "widget": "nav-bar", "rect": {"x": 0, "y": 0, "width": 1920, "height": 72}},
       {"id": "header", "kind": "content", "rect": {"x": 96, "y": 100, "width": 1728, "height": 72}},
       {"id": "main", "kind": "content", "rect": {"x": 96, "y": 196, "width": 1728, "height": 764}},
-      {"id": "caption-bar", "kind": "reserved", "component": "caption-bar", "rect": {"x": 0, "y": 1008, "width": 1920, "height": 72}},
-      {"id": "caption-text", "kind": "reserved", "component": "caption-bar", "rect": {"x": 96, "y": 1008, "width": 1728, "height": 72}}
+      {"id": "caption-bar", "kind": "reserved", "widget": "caption-bar", "rect": {"x": 0, "y": 1008, "width": 1920, "height": 72}},
+      {"id": "caption-text", "kind": "reserved", "widget": "caption-bar", "rect": {"x": 96, "y": 1008, "width": 1728, "height": 72}}
     ],
     "caption": {"width_px": 1728, "font_size_px": 36, "max_lines": 1}
   }
 }
 ```
 
-## 数据产物与组件的对应关系
+## 数据产物与 widget 的对应关系
 
-用 `align-narration.py --mode subtitles --scene-config composition/scene-config.json` 生成 `composition/assets/subtitle-units.json`，不要在组装脚本里重新推导字幕边界或容量。产物直接映射到常驻组件数据：
+用 `align-narration.py --mode subtitles --scene-config composition/scene-config.json` 生成 `composition/assets/subtitle-units.json`，不要在组装脚本里重新推导字幕边界或容量。产物直接映射到常驻 widget 数据：
 
 - `subtitle-units.json` 的 `units[]` → `VIDEO.captions[]`：`begin_s` → `start`，`end_s` → `end`，`text` 原样复制；
 - `caption_segments[]` → `VIDEO.captionSegments[]`：整项原样复制，保留 `begin_s` / `end_s`、`caption_rect`、`caption_bar_rect` 和 `caption`；
-- scene-config 的 `scenes[]` → `VIDEO.presenter.placements[]`：`begin_s` / `end_s` 原样复制，仅 regions 有人物区（`component` 为 `presenter` 的 reserved 区）的 scene 为 `visible: true`，其余为 `visible: false`。可见项的位置取该 scene 人物区 rect：`x = rect.x`、`y = rect.y`、`size = rect.width`。
+- scene-config 的 `scenes[]` → `VIDEO.presenter.placements[]`：`begin_s` / `end_s` 原样复制，仅 regions 有人物区（`widget` 为 `presenter` 的 reserved 区）的 scene 为 `visible: true`，其余为 `visible: false`。可见项的位置取该 scene 人物区 rect：`x = rect.x`、`y = rect.y`、`size = rect.width`。
 
-完整字段、缺省行为和动画边界见 [caption-bar 组件文档](../components/caption-bar/caption-bar.md) 与 [presenter 组件文档](../components/presenter/presenter.md)。
+完整字段、缺省行为和动画边界见 [caption-bar widget 文档](../widgets/caption-bar/caption-bar.md) 与 [presenter widget 文档](../widgets/presenter/presenter.md)。

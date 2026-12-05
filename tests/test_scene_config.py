@@ -21,10 +21,10 @@ DOC = ROOT / 'references' / 'delegation' / 'composition' / 'scene-config.md'
 LANDSCAPE = (1920, 1080)
 
 
-def region(region_id: str, kind: str, rect: dict, component: str | None = None) -> dict:
+def region(region_id: str, kind: str, rect: dict, widget: str | None = None) -> dict:
     item = {'id': region_id, 'kind': kind, 'rect': rect}
-    if component is not None:
-        item['component'] = component
+    if widget is not None:
+        item['widget'] = widget
     return item
 
 
@@ -149,7 +149,8 @@ def test_region_geometry_caption_specs_and_template_resources_are_validated():
         (lambda l: l['regions'][0].update(id='caption'), 'duplicate region id'),
         (lambda l: l['regions'][0].pop('rect'), 'must contain id, kind, rect'),
         (lambda l: l['regions'][0].update(kind='floating'), 'kind must be one of'),
-        (lambda l: l['regions'][1].pop('component'), 'must declare its component'),
+        (lambda l: l['regions'][1].pop('widget'), 'must declare its widget'),
+        (lambda l: l['regions'][1].update(component=l['regions'][1].pop('widget')), 'must contain id, kind, rect'),
         (lambda l: l['regions'][0]['rect'].update(width=0), 'width / height must be positive'),
         (lambda l: l['regions'][0]['rect'].update(x=-1), 'x / y must be >= 0'),
         (lambda l: l['regions'][0]['rect'].update(width=3000), 'beyond the 1920x1080 canvas'),

@@ -14,7 +14,7 @@ from cli_helpers import load_script_module, parse_stdout
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = REPO_ROOT / 'scripts' / 'render-cover.py'
-PRESENTER_WAVE = REPO_ROOT / 'modules' / 'components' / 'presenter' / 'images' / 'presenter-wave.png'
+PRESENTER_WAVE = REPO_ROOT / 'modules' / 'widgets' / 'presenter' / 'images' / 'presenter-wave.png'
 
 render_mod = load_script_module('render-cover.py', 'render_cover_test_mod')
 video_contract = load_script_module('video_contract.py', 'video_contract_cover_test_mod')

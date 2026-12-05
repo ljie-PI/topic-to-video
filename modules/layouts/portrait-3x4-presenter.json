@@ -6,13 +6,13 @@
       "id": "ground",
       "kind": "reserved",
       "rect": { "x": 0, "y": 0, "width": 1080, "height": 1440 },
-      "component": "ground（视频 index.html 的 #ground，var(--ground)）"
+      "widget": "ground（视频 index.html 的 #ground，var(--ground)）"
     },
     {
       "id": "nav-bar",
       "kind": "reserved",
       "rect": { "x": 0, "y": 0, "width": 1080, "height": 88 },
-      "component": "nav-bar"
+      "widget": "nav-bar"
     },
     {
       "id": "header",
@@ -33,19 +33,19 @@
       "id": "person",
       "kind": "reserved",
       "rect": { "x": 760, "y": 1036, "width": 260, "height": 260 },
-      "component": "presenter"
+      "widget": "presenter"
     },
     {
       "id": "caption-bar",
       "kind": "reserved",
       "rect": { "x": 0, "y": 1296, "width": 1080, "height": 144 },
-      "component": "caption-bar"
+      "widget": "caption-bar"
     },
     {
       "id": "caption-text",
       "kind": "reserved",
       "rect": { "x": 70, "y": 1296, "width": 940, "height": 144 },
-      "component": "caption-bar"
+      "widget": "caption-bar"
     }
   ],
   "caption": { "width_px": 940, "font_size_px": 36, "max_lines": 2 }
