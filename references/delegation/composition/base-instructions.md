@@ -41,17 +41,30 @@
 
 ## 四、内容演绎与模板选择
 
-`scene-plan.json` 的 `intent`、`content_plan` 与 `material_candidates` 提供叙事意图、分步展开逻辑与候选素材（可合并 / 拆分视觉 scene 或从 catalog 改选更贴合的素材；素材必用、优先选用与单场景分配规则守第一部分）。
+`scene-plan.json` 的 `intent`、`content_plan` 与 `material_candidates` 提供每个叙事场景的意图、分步展开逻辑与候选素材（可合并 / 拆分视觉 scene 或从 catalog 改选更贴合的素材；素材必用、优先选用与单场景分配规则守第一部分）。
 
-先从旁白中识别本镜头的主体、关系、状态变化与因果，明确观众应当看见“什么在怎样发生”，再选择能直接呈现这一过程的视觉形态、空间组织与运动方式。让承载信息的对象随讲述发生可追踪的变化，并为关键状态保留清晰的阅读停留。默认即时生成，components 与其 reference 都是按需参考；阅读目录不等于采用模块。对每个视觉 scene 按 **「用户要求 → 内容驱动方案 → 按需选择可复用实现」** 执行：
+**核心原则：先为单个场景充分想象画面，再按需结合 `modules/`；`components/` 与 `motions/` 均非必需。**
+不要一上来就拿模块清单往旁白上套壳。针对当前视觉场景，先从其 `intent`（要让观众形成什么认知或情绪）和 `content_plan`（信息如何一步步展开、主体间是什么因果/对比/结构关系）出发，自主构思最贴切的画面形态、空间层次与随旁白演进的动态变化，写出该场景的**详细表现计划**，再对照 `modules/` 决定表达路径：
+
+- **路径 1 — 全场景即时生成（同等一等路径）**：不依赖任何 `components/`，直接按该场景的详细表现计划，用 `SVG`、`Canvas 2D`、`Three.js` 或 `GSAP` 原创绘制画面与动效；需要节奏或动作参考时，仍可独立查阅 `modules/motions/*.md`。
+- **路径 2 — 单场景组合多个 `components/`（及同类型多方案任选）**：同一个视觉场景可以在不同区域或不同阶段自由组合多个 `components/`（例如左区用 `media/media-first.md` 展示实机窗口、右区用 `info/big-number.md` 方案 C 做大字 KPI 卡、底部用 `chrome/source-credits.md` 做来源归属）；同类型组件包含多种来自不同原视频的方案（方案 A / B / C…），按内容气质自由挑选，不必迁就单一方案。
+- **路径 3 — 混合模式**：以某个 `components/` 配方或 `components/scene-blueprints/` 整页蓝图作骨架，同时在关键机制/数据/素材段做即时原创绘制。
+
+对每个视觉 scene 按 **「用户要求 → 读 `intent`/`content_plan` 做画面想象与详案 → 按需结合 `modules/` 实现」** 执行：
 
 1. **先应用用户要求及其作用范围。** `composition_requests` 指定某 scene 或全片使用某模块时在该范围内采用；与朝向、事实或另一条要求冲突时报告冲突，禁静默替换。
-2. **先形成内容驱动方案，再评估已有资产是否“特别匹配”。** 预定义模块（template、layout preset、widget、component、transition）或 component 参考实现须同时满足四项才采用：① 表达关系与叙事目标一致；② 素材形态、数据、画布、可读性与交互匹配；③ 无需改旁白、视觉 scene、orientation 或用户要求来迁就；④ 比即时生成更清晰可靠（而非只为省代码）。
-   - **采用前必读对应具体 `.md` 文档**（禁只看 `.json` / `.html` / `.mjs` 猜参数、`window.VIDEO` 键或资源路径，统一按 `modules/modules.md` 的 `init(...)` 接线）：采用模板场景须读齐 `modules/templates/<t>/<t>.md`、`<t>.json` 与 `<scene>.md`（`preferred_layouts` 为建议非硬门槛）；采用 widget 读 `widgets/widgets.md` → `<w>/<w>.md`；采用 component 读 `components/components.md` → `<category>/<name>/<name>.md`；需要画面形态参考时读 `components/components.md` 及匹配的主文档，只有准备复用代码时才继续读对应 `reference/<名>.md`；需要转场时读 `transitions.md` → `<tr>/<tr>.md`（自由布局与简单接缝不强制用转场）。
-3. **现成实现不能提升表达时就即时生成（默认路径）。** 围绕旁白语义、素材与可用区域自主构思构图、视觉隐喻与动效：
+2. **先形成内容驱动的详细表现计划，再评估已有模块是否能增强表达。** 预定义模块（`templates/`、`layouts/` preset、`widgets/`、`components/`、`motions/`、`transitions/`）或 component 参考实现满足以下四项才选用：① 表达关系与叙事目标一致；② 素材形态、数据、画布、可读性与交互匹配；③ 无需改旁白、视觉 scene、orientation 或用户要求来迁就；④ 能切实提升清晰度或表现力（而非只为省代码）。
+   - **采用前必读对应具体 `.md` 文档**（禁只看 `.json` / `.html` / `.mjs` 猜参数、`window.VIDEO` 键或资源路径，统一按 `modules/modules.md` 的 `init(...)` 接线）：
+     - 借用注册模板场景：读齐 `modules/templates/<t>/<t>.md`、`<t>.json` 与 `<scene>.md`（`preferred_layouts` 为建议非硬门槛）；
+     - 挂载 `widgets/`：读 `widgets/widgets.md` → `<w>/<w>.md`；
+     - 选用或组合 `components/`：读 `components/components.md` → 对应 `<category>/<name>.md`（含 `info/`、`media/`、`chrome/`、`scene-blueprints/`），准备复用示例代码时再读其 `reference/<名>.md`；**每个 component 文档末尾列出了原视频中实际搭配的 `modules/motions/<名>.md` 链接，可顺链读入以复现一致的节奏手感**；
+     - 选用 `motions/`：既可顺着 component 链接读入，也可**独立**打开 `modules/motions/motions.md` 挑选任意动效原语作用于完全自创的元素；
+     - 选用 `transitions/`：读 `transitions/transitions.md` → `<tr>/<tr>.md`。全部 9 个固化转场同时支持**全画布整场切换**与 **`params.region` 局部展示区切换**（例如在 `presenter` 布局下把转场精确限制在 `main` 区域内，做到人物与字幕稳固常驻、主舞台平滑翻页/停靠/蓝图切换）；简单接缝或连续技术深讲不强制用转场。
+   - **严禁复刻原视频事实**：从 `modules/` 中只复用视觉结构、版式机制、动效节奏与代码接口，绝不照抄来源视频中的品牌名、模型名、数字或文案。
+3. **技术载体与动态表达基线（无论即时生成还是结合 `components/` 均须遵守）**：
    - **不用真实素材的视觉场景（及非图片 / 视频素材元素的动画处理）**：**必须使用 `SVG`、`Canvas 2D`、`Three.js` 做视觉动画来生动讲述 `content_plan`**（例如用 `1:1` 像素 `SVG` 绘制图示结构与分步状态演进，用 `Canvas 2D` 自绘高密度点列、波形或连续轨迹，涉及真实三维空间、深度相机或着色器模拟时用 `Three.js`），把登场对象、结构关系、因果链路、对比差异或分步变化画出来并随旁白推进（保留必要的阅读停留，不做无意义晃动），全部遵循第二节 `designs` 的静态外观规范；文字与 HTML 排版仅作辅助，以视觉目标、主体关系和时间演进是否清晰可追踪来检验表达效果。
    - **采用真实素材的视觉场景**：**图片 / 视频素材的控制使用 `GSAP` 动画特效**（围绕素材组织视口平移、慢滚、单次局部放大或外置标注联动，遵循 `designs` 的配色等静态外观规范；素材本身已清晰直观时简洁稳定呈现即可；连续深讲同一张技术图按第一部分保持无过场视口衔接）。
-4. **按实际采用落盘并保持依赖完整。** 不用模板写 `template: null`；不借 layout preset 写 `preset: null` 并落盘完整 `regions` / `caption`；已采用的 template / layout 所声明的 reserved 必要 widget 不可拆毁（不适合则判定整套方案不匹配）。
+4. **按实际采用落盘并保持依赖完整。** 不用注册模板写 `template: null`（借用 `components/scene-blueprints/` 纯文本蓝图同样写 `template: null`）；不借 layout preset 写 `preset: null` 并落盘完整 `regions` / `caption`；已采用的 template / layout 所声明的 reserved 必要 widget 不可拆毁（不适合则判定整套方案不匹配）。
 
 ### 表达与事实边界
 
@@ -70,13 +83,17 @@
 
 ## 工作顺序（按派发批次边界执行）
 
-本节只定顺序、批次边界与关卡，不重复规则（规则以第一~五部分为准）。默认拆为「前置规划关卡（`0–3`）」与「分批代码实现（`4`）」，检查与渲染（`5–6`）默认由主会话执行：
+本节只定顺序、批次边界与关卡，不重复规则（规则以第一~五部分为准）。默认拆为「阶段 A：全局定调与规划骨架（`0–3`）」→「阶段 B：逐场景想象、详案与生成（`4`）」→「阶段 C：总装挂载、自查与渲染（`5–6`）」，检查与渲染默认由主会话执行：
 
 0. **选定全片 design，初始化工程并装字体**：先读 `script.txt`、`scene-plan.json`、`timeline.json`、素材目录、`composition_requests` 与 `modules/modules.md`；按第二部分选定 design 并落盘 `composition/design.json`，按第一部分「字体」初始化工程并安装字体。
-1. **决定视觉 scenes，逐场景定方案，写 scene-config。** 根据上一步读取的输入，按实际画面需要合并 / 拆分叙事 scene；每个视觉场景按第四部分的固定顺序定方案（layout preset 的借用与必读文档规则守第三、四部分），结果写进 `composition/scene-config.json`（契约见第一部分），并选定 storyboard 的骨架。
-2. **生成字幕单元**：按第一部分「字幕」运行 handoff 的 `align-narration.py --mode subtitles` 命令生成 `composition/assets/subtitle-units.json`；用到模板时按第五部分一并生成 `template-timeline.json`。
-3. **编写 `storyboard.md`（前置硬关卡，写完即停）**：开头先列「widgets、component 参考实现与转场使用表」（逐项记录实际采用的 widget / component reference / 转场、所依据的具体 `.md` 路径与匹配理由、挂载参数及 `window.VIDEO` 数据来源，含转场 `cuts`；reserved 必要 widget 须在表内；未借用参考实现时不列，无需列未使用清单，模板选择不写回 `inputs.json`）。随后逐个视觉 scene 记录视觉目标、主体与关系、时间演进、选择理由、叙事 `intent` / `content_plan`、template / layout 方案、所用 content 区域与 reserved 区挂载 widget、实际素材 `ref`（守第一部分单场景分配与连续技术深讲视口衔接要求）或无素材时选用的动画演绎方案（**严格遵守** 第四部分第 3 条），以及必用素材覆盖表（第一部分）与偏离说明（第四部分）。**`storyboard.md` 经主会话验收前严禁创建 `composition/compositions/` 下任何文件**（若事后补录，须逐条核对真实代码并在首行注明「事后补录」及原因）。
-4. **分批拆分子合成编写画面与总装挂载**：对照落盘 design、各 scene 区域、`storyboard.md` 与所读模块 `.md` 文档实现（`init(...)` 接线守第四部分）。**场景子批只写本批指定的 `composition/compositions/<scene>.{html,mjs}`（独立落盘防 `413` 超限，不改其他文件与 `index.html`）**；总装批将选用的 textures、widgets、component reference（含实际 import 的 `modules/components/shared/` 工具）、转场与模板资产从工作区 `modules/` 拷入 `composition/` 并编写 `composition/index.html`（未明确要求时不跑全局检查或渲染）。
+1. **决定视觉 scenes 切分与布局，写 `scene-config.json`**：根据上一步读取的输入，按实际画面需要合并 / 拆分叙事 scene，确定每个视觉场景的 `[begin_s, end_s)`、`source_scene_ids`、layout（preset 或自由 `regions`）与可选注册模板，落盘 `composition/scene-config.json`（契约见第一部分）。
+2. **生成字幕单元**：按第一部分「字幕」运行 handoff 的 `align-narration.py --mode subtitles` 命令生成 `composition/assets/subtitle-units.json`；用到注册模板时按第五部分一并生成 `template-timeline.json`。
+3. **编写 `storyboard.md` 全局总览（前置硬关卡，写完即停）**：编写 `composition/storyboard.md` 的全局部分，包含：①「widgets、component 参考实现与转场使用表」（逐项记录全片常驻 widget、转场——写明是全画布还是限定在某个局部 `region` 如 presenter 的 `main` 区、切点 `cuts`、依据的 `.md` 路径与匹配理由，reserved 必要 widget 须在表内）；② 必用素材覆盖表（第一部分）与全片真实素材单场景分配总表；③ 视觉场景切分总览与跨场风格衔接说明（模板选择不写回 `inputs.json`）。**全局总览经主会话验收前严禁创建 `composition/compositions/` 下任何文件**（若事后补录，须逐条核对真实代码并在首行注明「事后补录」及原因）。
+4. **逐场景生成循环（先想象写详案，再结合 `modules/` 写该场景代码）**：按 `scene-config.json` 顺序，**一次聚焦一个视觉场景**（极短相连过场最多 2 个），严格执行三步闭环：
+   - **4.1 读入当前场景上游上下文**：读该视觉场景 `source_scene_ids` 对应的 `scene-plan.json` 条目（重点消化 **`content_plan`** 与 **`intent`**）、该段旁白文本、真实时间戳（`timeline.json` / `subtitle-units.json`）、分配的真实素材元数据及落盘 `regions`。
+   - **4.2 先想象画面，写出该场景的详细表现计划（追加落盘至 `storyboard.md` 对应场景节，先于代码）**：在动笔写代码之前，基于 `intent` 与 `content_plan` 展开合理画面想象，写明：① 核心视觉隐喻、主次构图与各区域（`main`/`side`/`header`）分工；② 登场主体对象、空间结构与视觉关系；③ 绑定真实旁白秒数的分拍时间演进与阅读停留点；④ 表达路径与模块决策——写清本场是**全场景即时生成**、**单场组合多个 `components/`**（写明每个 component `.md` 与所选方案 A/B/C）、还是**混合模式**，写清搭配的 `modules/motions/*.md` 与技术载体（`SVG` / `Canvas 2D` / `Three.js` / `GSAP`），以及任何偏离 `intent`/`content_plan` 的说明。
+   - **4.3 结合 `modules/` 生成该场景代码**：严格对照刚落盘的本场景详细表现计划、`design.json`、`regions` 及选读的具体 `.md` 文档，写出 `composition/compositions/<scene_id>.{html,mjs}`（独立落盘防 `413` 超限，本轮不修改其他场景与 `index.html`）。
+   - 完成全部视觉场景后，执行轻量**总装批**：将选用的 `textures/`、`widgets/`、`transitions/`（含 `transitions/shared/transition-region.mjs`）、`components/shared/` 及按需 `reference/`/`templates/` 从工作区 `modules/` 拷入 `composition/` 并编写 `composition/index.html`（未明确要求时不跑全局检查或渲染）。
 5. **渲染前自查（默认主会话执行，全过再渲染）**：
    - 运行 `npx hyperframes check` 并清零错误；
    - 运行 handoff 的 `check-composition.py --scene-config ... --output composition/check-composition.json`：清零全部阻塞 `findings`（越界、侵入 reserved 区、文字溢出、资源/字体失败、字号低于下限、字幕不一致），并**逐条核对非阻塞 `warnings`**（`svg_text_overflow`、`media_too_small`、`media_blurry_scale`、`material_text_too_small`、`material_source_soft`、`element_overlap`、`material_occlusion`、`region_text_duplication`、`media_reuse`——属意外问题的当场修掉，确属设计意图的在 `storyboard.md` 写明理由）；改过配置或画面必须重跑，确保最终保存报告 `verdict == "pass"`；

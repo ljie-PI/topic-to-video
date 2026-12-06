@@ -15,7 +15,11 @@ WarningEntry = tuple[str, str, Any, str]  # (scene_id, check, dedup_key, detail)
 
 def _discover_transition_tokens() -> frozenset[str]:
     root = Path(__file__).resolve().parent.parent / 'modules' / 'transitions'
-    discovered = {p.name.lower() for p in root.iterdir() if p.is_dir()} if root.is_dir() else set()
+    discovered = {
+        p.name.lower()
+        for p in root.iterdir()
+        if p.is_dir() and p.name.lower() != 'shared' and (p / f'{p.name}.mjs').is_file()
+    } if root.is_dir() else set()
     return frozenset({'tile-wipe', *discovered})
 
 

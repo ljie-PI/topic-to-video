@@ -136,10 +136,33 @@ def test_requests_and_removed_scene_fields():
 
 
 def test_library_discovery_and_effective_resource_policy(tmp_path: Path):
-    assert video_contract.available_designs(REPO_ROOT) == ['default', 'github', 'producthunt']
+    assert video_contract.available_designs(REPO_ROOT) == [
+        'blueprint-grid',
+        'blueprint-sketch',
+        'brand-gradient',
+        'chalkboard-green',
+        'circuit-teal',
+        'clay-serif',
+        'cream-orange',
+        'dark-dev',
+        'default',
+        'editorial-paper',
+        'github',
+        'neon-plum',
+        'paper-blue',
+        'pastel-chapter',
+        'producthunt',
+        'signal-white',
+    ]
     assert video_contract.available_layouts(REPO_ROOT) == [
         'landscape',
+        'landscape-chapter',
+        'landscape-deck',
+        'landscape-demo-review',
+        'landscape-editorial',
         'landscape-presenter',
+        'landscape-split-diagram',
+        'landscape-tall-stage',
         'portrait',
         'portrait-3x4',
         'portrait-3x4-presenter',

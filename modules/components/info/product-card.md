@@ -40,6 +40,10 @@
 | github | eyebrow 按身份用 `--c-focus` / `--c-positive` / `--c-done`；仓库路径用 `--font-mono` + `--c-ink`。 |
 | producthunt | 产品名用 `--c-ink`；发布 / 排名 / CTA 文字用 `--c-focus`；`--c-highlight` 只做 upvote 形状和标记；tagline 用 `--c-ink2`。 |
 
+## 扩展方案（源自讲义与发布实践）
+
+- **方案 B：平台 / 版本 / 入口 chip 行（源自 `v1`/`v5` `platform-chips`）**：置于身份卡下方或右侧的 `4–6` 枚小 chip（仅图标宽 `40–48px`，图+文宽 `96–160px`，高 `36–44px`，圆角 `10–12px`，间距 `8–12px`），覆盖四类形态：平台图标行、文字标签（`测试版 · Mac · Windows`）、版本演进（`v3 → v4`，箭头用 `motions/draw-connector.md`）、能力入口行。统一单色 `--c-ink` / `--c-focus`（主角项用 `--c-focus-tint` 底 + `1.5px --c-focus` 描边），同行不混排图标 chip 与长文字 chip；整行 `motions/rise-fade.md` + `motions/stagger-reveal.md`（`0.05–0.07s`）。
+
 ## 已有实现
 
 - `templates/github-trending/project-cover.md`：上榜项目的封面场景，绿色排名标签、仓库路径、一句话介绍、star 数滚动、语言和 Star 按钮。

@@ -1,0 +1,67 @@
+{
+  "layout": "landscape-editorial",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "regions": [
+    {
+      "id": "ground",
+      "kind": "reserved",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080
+      },
+      "widget": "ground（视频 index.html 的 #ground，var(--ground)）"
+    },
+    {
+      "id": "header",
+      "kind": "content",
+      "rect": {
+        "x": 56,
+        "y": 30,
+        "width": 1808,
+        "height": 66
+      }
+    },
+    {
+      "id": "main",
+      "kind": "content",
+      "rect": {
+        "x": 56,
+        "y": 116,
+        "width": 1808,
+        "height": 820
+      }
+    },
+    {
+      "id": "caption-bar",
+      "kind": "reserved",
+      "rect": {
+        "x": 420,
+        "y": 990,
+        "width": 1080,
+        "height": 54
+      },
+      "widget": "caption-bar"
+    },
+    {
+      "id": "caption-text",
+      "kind": "reserved",
+      "rect": {
+        "x": 420,
+        "y": 990,
+        "width": 1080,
+        "height": 54
+      },
+      "widget": "caption-bar"
+    }
+  ],
+  "caption": {
+    "width_px": 1080,
+    "font_size_px": 32,
+    "max_lines": 1
+  }
+}

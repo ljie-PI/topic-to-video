@@ -8,7 +8,8 @@
 // timelines globally. The caller owns the returned timeline.
 //
 //   init(root, { params, data, duration, gsap })
-//     params: { originX, originY, cardX, cardY, top, bottom }
+//     params: { width, height, region, originX, originY, cardX, cardY, top, bottom, left, right }
+//       region (optional): { x, y, width, height } or [x, y, width, height] — clips tiles & plate to a partial region
 //     data:   [{ at, label, title, emphasis, meta: [{ dot, strong, text }] }]
 //             — "at" is the cut in local seconds
 //     All times are local seconds: 0 = the mount's start, i.e. video seconds
@@ -23,16 +24,43 @@ export function init(root, { params = {}, data = [], duration = 0, gsap }) {
   // defaults are the landscape-presenter layout: tiles between the two 72 px bars, spreading from the character's laptop
   const W = num(params.width, root.clientWidth || 1920);
   const H = num(params.height, root.clientHeight || 1080);
-  const OX = num(params.originX, 1504), OY = num(params.originY, 968);
-  const CX = num(params.cardX, 240), CY = num(params.cardY, 410);
-  const TOP = num(params.top, 72), BOTTOM = num(params.bottom, H), SPEED = 6500;
-  const PITCH = 56, CELL = 48, COLS = Math.ceil(W / PITCH), X0 = Math.round((W - COLS * PITCH) / 2) + (PITCH - CELL) / 2;
-  const ROWS = Math.ceil((BOTTOM - TOP) / PITCH), Y0 = TOP + (PITCH - CELL) / 2;
+  const rawRegion = params.region ?? params.rect ?? null;
+  let LEFT = num(params.left, 0);
+  let TOP = num(params.top, 72);
+  let RIGHT = num(params.right, W);
+  let BOTTOM = num(params.bottom, H);
+  if (Array.isArray(rawRegion) && rawRegion.length >= 4) {
+    LEFT = Math.round(num(rawRegion[0], 0));
+    TOP = Math.round(num(rawRegion[1], 0));
+    RIGHT = LEFT + Math.max(1, Math.round(num(rawRegion[2], W - LEFT)));
+    BOTTOM = TOP + Math.max(1, Math.round(num(rawRegion[3], H - TOP)));
+  } else if (rawRegion && typeof rawRegion === "object") {
+    LEFT = Math.round(num(rawRegion.x ?? rawRegion.left, 0));
+    TOP = Math.round(num(rawRegion.y ?? rawRegion.top, 0));
+    RIGHT = rawRegion.width != null
+      ? LEFT + Math.max(1, Math.round(num(rawRegion.width, W - LEFT)))
+      : Math.round(num(rawRegion.right, W));
+    BOTTOM = rawRegion.height != null
+      ? TOP + Math.max(1, Math.round(num(rawRegion.height, H - TOP)))
+      : Math.round(num(rawRegion.bottom, H));
+  }
+  const RW = Math.max(1, RIGHT - LEFT);
+  const RH = Math.max(1, BOTTOM - TOP);
+  const OX = num(params.originX, rawRegion ? LEFT + Math.round(RW * 0.78) : 1504);
+  const OY = num(params.originY, rawRegion ? TOP + Math.round(RH * 0.88) : 968);
+  const CX = num(params.cardX, rawRegion ? LEFT + Math.round(RW * 0.12) : 240);
+  const CY = num(params.cardY, rawRegion ? TOP + Math.round(RH * 0.38) : 410);
+  const SPEED = 6500;
+  const PITCH = 56, CELL = 48;
+  const COLS = Math.ceil(RW / PITCH), X0 = LEFT + Math.round((RW - COLS * PITCH) / 2) + (PITCH - CELL) / 2;
+  const ROWS = Math.ceil(RH / PITCH), Y0 = TOP + (PITCH - CELL) / 2;
   const PALETTE = [0, 1, 2, 3, 4].map((i) => C(`--c-tile${i}`));
   const plate = root.querySelector("#tw-plate");
+  plate.style.left = LEFT + "px";
   plate.style.top = TOP + "px";
-  plate.style.height = BOTTOM - TOP + "px";
-  const disc = (r) => `circle(${r}px at ${OX}px ${OY - TOP}px)`;
+  plate.style.width = RW + "px";
+  plate.style.height = RH + "px";
+  const disc = (r) => `circle(${r}px at ${OX - LEFT}px ${OY - TOP}px)`;
   plate.style.clipPath = disc(0);
 
   // tiles: denser near the origin; seeded so every render is the same
@@ -44,6 +72,15 @@ export function init(root, { params = {}, data = [], duration = 0, gsap }) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
   const host = root.querySelector("#tw-tiles");
+  if (rawRegion || LEFT > 0 || RIGHT < W) {
+    host.style.left = LEFT + "px";
+    host.style.top = TOP + "px";
+    host.style.width = RW + "px";
+    host.style.height = RH + "px";
+    host.style.overflow = "hidden";
+  }
+  const hostOffsetX = (rawRegion || LEFT > 0 || RIGHT < W) ? LEFT : 0;
+  const hostOffsetY = (rawRegion || LEFT > 0 || RIGHT < W) ? TOP : 0;
   const tiles = [], dist = [], jit = [];
   let far = 0;
   for (let r = 0; r < ROWS; r++) {
@@ -54,8 +91,8 @@ export function init(root, { params = {}, data = [], duration = 0, gsap }) {
       const score = rand() * 0.85 + (1 - d / 1800) * 0.45;
       const lvl = score < 0.3 ? 0 : score < 0.52 ? 1 : score < 0.72 ? 2 : score < 0.88 ? 3 : 4;
       const el = document.createElement("i");
-      el.style.left = x + "px";
-      el.style.top = y + "px";
+      el.style.left = (x - hostOffsetX) + "px";
+      el.style.top = (y - hostOffsetY) + "px";
       el.style.background = PALETTE[lvl];
       host.appendChild(el);
       tiles.push(el);
@@ -66,12 +103,29 @@ export function init(root, { params = {}, data = [], duration = 0, gsap }) {
   const R = far + 60;
 
   // a card: big label | title + emphasis, then a meta line of { dot, strong, text } parts
+  let cardHost = root;
+  if (rawRegion || LEFT > 0 || RIGHT < W) {
+    cardHost = document.createElement("div");
+    cardHost.style.position = "absolute";
+    cardHost.style.left = LEFT + "px";
+    cardHost.style.top = TOP + "px";
+    cardHost.style.width = RW + "px";
+    cardHost.style.height = RH + "px";
+    cardHost.style.overflow = "hidden";
+    cardHost.style.pointerEvents = "none";
+    root.appendChild(cardHost);
+  }
+  const cardScale = (rawRegion || LEFT > 0 || RIGHT < W) ? Math.min(1, RW / 1920, RH / 1080) : 1;
   const makeCard = (cut, i) => {
     const card = document.createElement("div");
     card.className = "tw-card";
     card.id = `tw-card${i + 1}`;
-    card.style.left = CX + "px";
-    card.style.top = CY + "px";
+    card.style.left = (CX - hostOffsetX) + "px";
+    card.style.top = (CY - hostOffsetY) + "px";
+    if (cardScale < 0.99) {
+      card.style.transformOrigin = "left top";
+      card.style.maxWidth = `${Math.round((RW - (CX - hostOffsetX) - 32) / cardScale)}px`;
+    }
     const lb = document.createElement("div");
     lb.className = "lb";
     lb.textContent = cut.label;
@@ -98,7 +152,7 @@ export function init(root, { params = {}, data = [], duration = 0, gsap }) {
       }
       card.appendChild(col);
     }
-    root.appendChild(card);
+    cardHost.appendChild(card);
     return card;
   };
 
@@ -113,8 +167,8 @@ export function init(root, { params = {}, data = [], duration = 0, gsap }) {
     tl.fromTo(plate, { clipPath: disc(0) }, { clipPath: disc(R), duration: R / SPEED, ease: "none" }, s + 0.16);
     if (cut.label) {
       const card = makeCard(cut, i);
-      tl.fromTo(card, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, s + 0.42);
-      tl.to(card, { opacity: 0, scale: 0.97, duration: 0.15, ease: "power2.in" }, e - 0.1);
+      tl.fromTo(card, { opacity: 0, scale: 0.94 * cardScale }, { opacity: 1, scale: cardScale, duration: 0.25, ease: "power2.out" }, s + 0.42);
+      tl.to(card, { opacity: 0, scale: 0.97 * cardScale, duration: 0.15, ease: "power2.in" }, e - 0.1);
     }
     // the tiles drain back toward the origin
     tl.to(plate, { clipPath: disc(0), duration: R / SPEED, ease: "none" }, e);

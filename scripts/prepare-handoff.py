@@ -295,7 +295,13 @@ def composition_plan(ws: Path, inputs: dict[str, Any], *, refresh: bool) -> Plan
     references.append((f'{widgets_doc}（widget 索引：按需读要挂载的 widget 文档）', [widgets_doc]))
     sources.append(SKILL_ROOT / 'modules' / 'components' / 'components.md')
     components_doc = modules / 'components' / 'components.md'
-    references.append((f'{components_doc}（场景表达目录：先读匹配的主文档，reference 代码按需选用）', [components_doc]))
+    references.append((f'{components_doc}（场景表达目录：多方案可选、非必需，单场可自由组合或完全即时生成）', [components_doc]))
+    sources.append(SKILL_ROOT / 'modules' / 'motions' / 'motions.md')
+    motions_doc = modules / 'motions' / 'motions.md'
+    references.append((f'{motions_doc}（动效原语目录：可独立作用于任意自创元素，也可顺着 component 文档链接选用）', [motions_doc]))
+    sources.append(SKILL_ROOT / 'modules' / 'transitions' / 'transitions.md')
+    transitions_doc = modules / 'transitions' / 'transitions.md'
+    references.append((f'{transitions_doc}（转场模块目录：9 个固化代码转场，均支持全屏与 params.region 局部展示区）', [transitions_doc]))
     plan = Plan(
         values={
             'required_references': numbered([text for text, _ in references]),

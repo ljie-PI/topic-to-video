@@ -40,9 +40,10 @@
 | 参数 | 默认 | 说明 |
 |---|---|---|
 | `width`, `height` | 挂载根节点宽高（回退 `1920, 1080`） | 画布铺格宽高，单位 px。正常挂载在全画布宿主上时自动读取宿主尺寸，也可显式覆盖 |
-| `originX`, `originY` | 1504, 968 | 方格扩散的起点，单位 px：人物区左上角 + `0.5 × 边长`、`+ 0.775 × 边长`（竖屏取值见 `layouts/portrait-presenter.md`） |
-| `top`, `bottom` | 72, `height` | 方格铺设的上下范围，单位 px：`top` 取导航栏区下沿（无导航栏传 `0`），`bottom` 取底部字幕条区上沿 |
-| `cardX`, `cardY` | 240, 410 | 预告卡片左上角，单位 px。内置卡片（150px 大标签 + 单行标题）按 1920px 横屏尺寸设计；1080px 竖屏画布建议省略 `cuts[].label` 只做纯方格转场，若出卡须减小 `cardX`（如 `70`）并控制文案长度以免横向越界 |
+| `region` | 省略（全画布） | 可选局部区域 `{ x, y, width, height }` 或 `[x, y, width, height]`：只在指定矩形内铺格、裁切底板并避开外部常驻区域（如只盖 `main` 区，不盖侧栏/主持人和上下界面条） |
+| `left`, `right`, `top`, `bottom` | `0`, `width`, `72`, `height` | 铺设的上下左右边界，单位 px（传 `region` 时以 `region` 为准）；`top` 默认取导航栏区下沿，`bottom` 取底部字幕条区上沿 |
+| `originX`, `originY` | 1504, 968（传 `region` 时取区域右下 78%/88%） | 方格扩散的起点，单位 px：人物区左上角 + `0.5 × 边长`、`+ 0.775 × 边长`（竖屏取值见 `layouts/portrait-presenter.md`） |
+| `cardX`, `cardY` | 240, 410（传 `region` 时取区域 12%/38%） | 预告卡片左上角，单位 px。内置卡片（150px 大标签 + 单行标题）按 1920px 横屏尺寸设计；1080px 竖屏画布或窄局部区域建议省略 `cuts[].label` 只做纯方格转场，若出卡须减小 `cardX`（如 `70`）并控制文案长度以免横向越界 |
 | `data` | `"cuts"` | 工程数据（`window.VIDEO`）里哪个键是切点，adapter 取出后作为 `init` 的 `data` |
 
 ## 数据（`init` 的 `data`，工程里通常来自 `window.VIDEO.cuts`）

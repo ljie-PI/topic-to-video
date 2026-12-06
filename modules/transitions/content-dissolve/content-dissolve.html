@@ -1,0 +1,37 @@
+<template>
+  <!--
+    content-dissolve — 保留背景与常驻条稳定，只替换主内容区的短时长交叉淡化。
+    支持全屏与 region 局部区域（局部区域模式天然不触碰区域外背景与进度条）。
+  -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans);
+      color: var(--c-ink);
+      pointer-events: none;
+    }
+    #dsd-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #dsd-from,
+    #dsd-to,
+    #dsd-preserve {
+      position: absolute;
+      inset: 0;
+    }
+    #dsd-preserve {
+      z-index: 3;
+      pointer-events: none;
+    }
+  </style>
+  <div id="root" data-composition-id="content-dissolve" data-width="1920" data-height="1080">
+    <div id="dsd-stage" data-layout-ignore>
+      <div id="dsd-from" data-layout-ignore></div>
+      <div id="dsd-to" data-layout-ignore></div>
+      <div id="dsd-preserve" data-layout-ignore></div>
+    </div>
+  </div>
+</template>

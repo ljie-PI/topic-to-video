@@ -59,7 +59,7 @@ Phase 9（成片检查）：运行 `check-render.py` + `make-contact-sheet.py` +
 
 - **字体由 composition agent 选定 design 后通过脚本安装到 `composition/assets/fonts/`**，写入 `composition/design.json` 并引入字体 CSS，禁用系统字体，主 agent 不介入字体与 HTML 编写。
 - **字幕默认脚本生成，已有用户编辑不覆盖。** 仅改画面或重渲染时不重跑覆盖已编辑字幕；禁止跨不同版面切点切断英文词或数字。
-- **Storyboard 前置硬关卡与分批并行委派**：画面设计委派给 coding agent（仅加载 `hyperframes` 与 `hyperframes-cli` 两个外部 skill，见 `references/delegation/conventions.md`），主 agent 禁手写或修补 `composition/index.html` 与 `compositions/*`；**须先独立派发规划批落盘并通过 `storyboard.md` 验收，再分批并行写场景代码**，确定性检查与渲染由主 agent 执行。
+- **Storyboard 硬关卡与逐场景聚焦生成**：画面设计委派给 coding agent（仅加载 `hyperframes` 与 `hyperframes-cli` 两个外部 skill，见 `references/delegation/conventions.md`），主 agent 禁手写或修补 `composition/index.html` 与 `compositions/*`；**须先独立派发全局定调批落盘 `design.json`、`scene-config.json`、字幕与 `storyboard.md` 全局总览并验收，再逐场景聚焦派发（每场必先读入该场 `content_plan` 与 `intent`，先做画面想象落盘详细表现计划，再结合 `modules/` 写该场景代码）**，最后总装挂载；确定性检查与渲染由主 agent 执行。
 - **优先消费 catalog 元数据，严格控图。** 默认优先读取 `material-catalog.json` 的尺寸、语义与 `regions` / `focal_region`，仅在元数据不足以确定裁剪边界时按需裁局部或单张查看缩至 `≤ 640px` 宽的参考图，禁批量打开 `harvest_page/` 全部原图触发多模态 `400` / `413` 上限。
 
 ---
@@ -77,19 +77,20 @@ Phase 9（成片检查）：运行 `check-render.py` + `make-contact-sheet.py` +
 source .venv/bin/activate && python3 scripts/prepare-handoff.py {work_dir}/{topic_name} composition
 ```
 
-脚本将委派包（`conventions.md` + `composition/`）与整个 `modules/` 物化到工作区（已有副本不覆盖，更新规则传 `--refresh`），并生成绝对路径的 `composition-handoff.md`（含 Inputs、Outputs 命令、按叠加顺序排列的 Required References——含场景表达入口 `components/components.md`、可选参考 `transitions/`、以及带作用范围的 Additional Instructions；具体 component 与 reference 代码按需阅读；返回 JSON 的 `fonts` 为 `null`）。
+脚本将委派包（`conventions.md` + `composition/`）与整个 `modules/` 物化到工作区（已有副本不覆盖，更新规则传 `--refresh`），并生成绝对路径的 `composition-handoff.md`（含 Inputs、Outputs 命令、按叠加顺序排列的 Required References——含 `components/components.md`、`motions/motions.md`、`transitions/transitions.md` 及带作用范围的 Additional Instructions；各模块与 reference 代码按需阅读；返回 JSON 的 `fonts` 为 `null`）。
 
-#### 8.2 — 分阶段委派与 Storyboard 硬关卡
+#### 8.2 — 分阶段委派、Storyboard 硬关卡与逐场景生成
 
-按 `prepare-handoff.py` 输出 JSON 的 `coding_agent` / `coding_model` 与 `dispatch_prompt` 分两阶段派发（守 `references/delegation/conventions.md`）：
+按 `prepare-handoff.py` 输出 JSON 的 `coding_agent` / `coding_model` 与 `dispatch_prompt` 分三步派发（守 `references/delegation/conventions.md`）：
 
-1. **批次 A（前置硬关卡，写完即停）**：限定仅执行基础指令第 `0–3` 步（选定 design 并装字体写 `design.json`、写 `scene-config.json`、跑 `align-narration.py` 生成字幕与按需模板时间、编写带「widgets、component 参考实现与转场使用表」及逐场景视觉目标、主体关系、时间演进与选择理由的 `storyboard.md`；**禁创建 `composition/compositions/` 下任何文件**）。主 agent 按下方 8.3 第 1 条验收 `storyboard.md` 完备无误后再放行，未达标交回补齐，**禁事后补写**。
-2. **批次 B（并行写子合成 + 总装挂载）**：将 `scene-config.json` 拆成若干同构/相邻 `scene_id` 小批并行派发，各自落盘 `composition/compositions/<scene>.{html,mjs}`（不改 `index.html`、不跑检查）；落盘后派轻量总装小批拷入所需 `modules/` 资产并编写 `composition/index.html`。
+1. **阶段 A（全局定调与总览硬关卡，写完即停）**：限定仅执行基础指令第 `0–3` 步（选定 design 并装字体写 `design.json`、写 `scene-config.json`、跑 `align-narration.py` 生成字幕与按需模板时间、编写 `storyboard.md` 全局总览——含「widgets、component 参考实现与转场使用表（标注全屏或局部 `region`）」「必用素材覆盖表与单场景分配表」「视觉场景切分总览」；**禁创建 `composition/compositions/` 下任何文件**）。主 agent 验收 `design.json`、`scene-config.json` 与 `storyboard.md` 全局总览完备后再放行，未达标交回补齐。
+2. **阶段 B（逐场景生成循环：先想象写详案，再写该场代码）**：按 `scene-config.json` 顺序，**每次聚焦 1 个视觉场景**（极短相连过场最多 2 个）派发：要求子 agent 完整读入该场对应的 `scene-plan.json` 的 **`content_plan`** 与 **`intent`** 及旁白/时间戳/素材，**先做合理画面想象并将本场景详细表现计划追加落盘至 `storyboard.md`**（明确视觉隐喻、区域分工、时间演进、是全场景即时生成 / 单场组合多个 `components/` / 混合路径、搭配的 `motions/` 与技术载体），再据此写出 `composition/compositions/<scene>.{html,mjs}`（不改其他场景与 `index.html`、不跑检查）。主 agent 核验上场详案与代码均落盘后再推进下一场，**禁事后补写详案**。
+3. **阶段 C（总装挂载）**：全部视觉场景落盘后，派轻量总装小批拷入所需 `modules/` 资产（含 `widgets/`、`transitions/`、`transitions/shared/transition-region.mjs`、`components/shared/`、`textures/` 等）并编写 `composition/index.html`。
 
 #### 8.3 — 主 agent 校验与渲染
 
 1. **Storyboard 与素材演绎核对**（catalog 适用时含素材核对）：
-   - `storyboard.md` 逐场景完整记录了视觉目标、主体与关系、时间演进、选择理由、template / layout 方案、content 区域、素材分配 / 动画演绎方案及实际借用的模块或 reference `.md` 路径；
+   - `storyboard.md` 包含全局总览与逐场景详细表现计划，明确每场的 `intent`/`content_plan` 对应画面构思、视觉隐喻、主体关系、时间演进、表达路径（全场景即时生成 / 多 component 组合 / 混合）、实际读入的 `components/`/`motions/`/`transitions/` `.md` 路径与匹配理由，以及 template / layout / 区域分配；
    - 论文模式 `required_material_refs` 关键图 / 表在 storyboard 覆盖表与实际画面中全部出现（禁以“选为候选”冒充已上屏）；
    - 符合场景内容的通用素材已优先考虑采用；真实素材遵守单场景分配（非技术深讲未跨场重复；同一张技术图深入讲解已合并延长场景，或在相邻连续场景间保持无过场视口衔接）；
    - 无真实素材的视觉场景均使用 `SVG`、`Canvas 2D`、`Three.js` 演绎 `content_plan`（真实素材控制使用 `GSAP` 动画特效），静态外观遵循落盘 design，画面中的主体关系与状态变化清晰可追踪。
