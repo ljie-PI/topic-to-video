@@ -9,7 +9,7 @@ modules/
   designs/                        ← 设计：配色、字体、底纹（16 套注册主题，均为 30 token）
     designs.md                    ← 设计总表与共享契约
     <主题>/<主题>.md              ← 单套设计：完整 :root tokens、字体、质感与原视频适用场景
-    <主题>/textures/              ← 可选底纹贴图（如 paper.jpg）
+    textures/                     ← 可选底纹（如 paper.css）
   layouts/                        ← 布局：横屏 / 竖屏 / 讲义 / 评测 / 蓝图（12 套注册布局）
     layouts.md                    ← 布局总表与自由布局规则
     <布局>.md / <布局>.json       ← 各套布局的坐标表与机器配置
@@ -64,12 +64,10 @@ modules/
   compositions/
     <scene-id>.html / .mjs    ← 逐场景生成的视频场景
     <widget>.html / .mjs      ← 从 modules/widgets/ 复制并接线
-  transitions/
-    <transition>/<transition>.html / .mjs  ← 从 modules/transitions/ 复制，保持 <transition>/ 与 shared/ 的相对结构
-    shared/transition-region.mjs           ← 8 个转场的 .mjs 写死 import "../shared/transition-region.mjs"，勿扁平化进 compositions/
+    <transition>.html / .mjs  ← 从 modules/transitions/ 复制并接线（按需附 shared/transition-region.mjs）
   assets/
     fonts/                    ← 从 resources/fonts/ 离线安装
-    textures/                 ← 按需从 modules/designs/<主题>/textures/ 复制
+    textures/                 ← 按需从 modules/designs/textures/ 复制
     subtitle-units.json       ← 由 align-narration.py 生成
 ```
 
@@ -109,35 +107,6 @@ export function init(root, { params, data, duration, gsap }) {
   </div>
 </template>
 ```
-
-### 视频工程怎么接线（adapter 职责）
-
-模块自己不认识 HyperFrames：不读 `window.__hyperframes`、不从 host 推断参数或时长、不向 `window.__timelines` 注册。接线代码驻留在工程里（`index.html`），不属于模块库：
-
-```js
-import { init } from './compositions/caption-bar.mjs';
-const host = document.querySelector('[data-composition-id="caption-bar"]');
-const root = host.appendChild(template.content.cloneNode(true)).querySelector('#root')
-  || host.querySelector('#root');
-const params = JSON.parse(host.dataset.variableValues || '{}');
-const { timeline, ready, seek, destroy } = init(root, {
-  params,
-  data: {
-    captions: window.VIDEO[params.data || 'captions'],
-    captionSegments: window.VIDEO[params.layoutData || 'captionSegments'],
-  },
-  duration: Number(host.dataset.duration) || 0,
-  gsap,
-});
-// 工程侧按 HyperFrames 核心协议把 timeline 注册进 scene host；
-// 在 hf-seek 时 seek(timeline) 后 await ready，再调 seek?.(t)。
-```
-
-同一模块挂多次时，每次克隆一份干净模板、各调一次 `init`，各自的 timeline 互不共享。`ready` 与 `seek` 都是**可选**返回值：只有返回它们的模块（component 参考实现、`presenter`、自绘转场）才需要等待与补帧，调用方一律写成 `await ready` 与 `seek?.(t)`，不要无条件调用 `seek(t)`。
-
-时间语义是**局部秒**：`timeline` 上的 0 秒 = 挂载点的开始（常驻 widget 挂在 `data-start="0"` 时就是视频秒；场景挂在场景开始时就是场景秒），视频秒到局部秒的换算由调用方做。
-
-路径约定：正文（散文、表格、行内代码）里的路径引用相对 `modules/`；**Markdown 链接目标相对当前 Markdown 文件所在目录**；可以直接照抄运行的 shell 命令从 skill 根目录（仓库根）写相对路径，例如 `bash scripts/fonts-download.sh <工程>/assets/fonts --theme modules/designs/github`。
 
 ### 转场的整场与局部展示区契约
 

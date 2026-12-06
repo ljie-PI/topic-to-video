@@ -18,9 +18,9 @@
 
 ## 统一契约与局部区域（`params.region`）
 
-除 `tile-wipe` 外的 8 个转场共享 [shared/transition-region.mjs](shared/transition-region.mjs) 工具（`tile-wipe` 自带等价实现，不 import 它），并遵守同一契约：
+所有转场共享 [shared/transition-region.mjs](shared/transition-region.mjs) 工具，并遵守同一契约：
 
-- **统一导出**：`export function init(root, { params, data, duration, gsap })`，返回 `{ timeline, ready?, seek(t), destroy() }`；`tile-wipe` 只返回 `{ timeline, destroy }`（没有 `ready` / `seek`），所以调用方必须写成 `await ready` 与 `seek?.(t)` 的可选调用，不能无条件调 `seek(t)`。
+- **统一导出**：`export function init(root, { params, data, duration, gsap })`，返回 `{ timeline, ready?, seek(t), destroy() }`。
 - **全屏默认，局部可选**：省略 `params.region` 时覆满 `width × height`（默认取挂载节点尺寸或 `1920 × 1080`）；传入 `params.region = { x, y, width, height }` 或 `[x, y, width, height]` 时，转场只在该矩形内裁切与运动，不遮挡区域外的导航栏、主讲人、字幕或常驻进度条。
 - **主题解耦**：默认读取当前 `design` 提供的 `--c-*` 与 `--font-*` CSS 变量，也可通过 `params`/`data` 覆写局部表面色或网格色。
 - **确定性与可逆**：时间线全部使用局部秒、暂停态构造、支持任意 `seek(t)` 正反跳转，`destroy()` 清理时间线并把借用的 DOM 节点归还原父节点。

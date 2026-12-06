@@ -57,7 +57,7 @@
    - **采用前必读对应具体 `.md` 文档**（禁只看 `.json` / `.html` / `.mjs` 猜参数、`window.VIDEO` 键或资源路径，统一按 `modules/modules.md` 的 `init(...)` 接线）：
      - 借用注册模板场景：读齐 `modules/templates/<t>/<t>.md`、`<t>.json` 与 `<scene>.md`（`preferred_layouts` 为建议非硬门槛）；
      - 挂载 `widgets/`：读 `widgets/widgets.md` → `<w>/<w>.md`；
-     - 选用或组合 `components/`：读 `components/components.md` → 对应 `<category>/<name>.md`（含 `info/`、`media/`、`chrome/`、`scene-blueprints/`），准备复用示例代码时再读其 `reference/<名>.md`；**多数 component 主文档末尾列出了原视频中实际搭配的 `modules/motions/<名>.md` 链接，可顺链读入以复现一致的节奏手感**（部分既有主文档、`reference/` 文档与少数整页蓝图没有这类链接，此时直接到 `motions/motions.md` 按语义挑选）；
+     - 选用或组合 `components/`：读 `components/components.md` → 对应 `<category>/<name>.md`（含 `info/`、`media/`、`chrome/`、`scene-blueprints/`），准备复用示例代码时再读其 `reference/<名>.md`；**每个 component 文档末尾列出了原视频中实际搭配的 `modules/motions/<名>.md` 链接，可顺链读入以复现一致的节奏手感**；
      - 选用 `motions/`：既可顺着 component 链接读入，也可**独立**打开 `modules/motions/motions.md` 挑选任意动效原语作用于完全自创的元素；
      - 选用 `transitions/`：读 `transitions/transitions.md` → `<tr>/<tr>.md`。全部 9 个固化转场同时支持**全画布整场切换**与 **`params.region` 局部展示区切换**（例如在 `presenter` 布局下把转场精确限制在 `main` 区域内，做到人物与字幕稳固常驻、主舞台平滑翻页/停靠/蓝图切换）；简单接缝或连续技术深讲不强制用转场。
    - **严禁复刻原视频事实**：从 `modules/` 中只复用视觉结构、版式机制、动效节奏与代码接口，绝不照抄来源视频中的品牌名、模型名、数字或文案。
@@ -93,7 +93,7 @@
    - **4.1 读入当前场景上游上下文**：读该视觉场景 `source_scene_ids` 对应的 `scene-plan.json` 条目（重点消化 **`content_plan`** 与 **`intent`**）、该段旁白文本、真实时间戳（`timeline.json` / `subtitle-units.json`）、分配的真实素材元数据及落盘 `regions`。
    - **4.2 先想象画面，写出该场景的详细表现计划（追加落盘至 `storyboard.md` 对应场景节，先于代码）**：在动笔写代码之前，基于 `intent` 与 `content_plan` 展开合理画面想象，写明：① 核心视觉隐喻、主次构图与各区域（`main`/`side`/`header`）分工；② 登场主体对象、空间结构与视觉关系；③ 绑定真实旁白秒数的分拍时间演进与阅读停留点；④ 表达路径与模块决策——写清本场是**全场景即时生成**、**单场组合多个 `components/`**（写明每个 component `.md` 与所选方案 A/B/C）、还是**混合模式**，写清搭配的 `modules/motions/*.md` 与技术载体（`SVG` / `Canvas 2D` / `Three.js` / `GSAP`），以及任何偏离 `intent`/`content_plan` 的说明。
    - **4.3 结合 `modules/` 生成该场景代码**：严格对照刚落盘的本场景详细表现计划、`design.json`、`regions` 及选读的具体 `.md` 文档，写出 `composition/compositions/<scene_id>.{html,mjs}`（独立落盘防 `413` 超限，本轮不修改其他场景与 `index.html`）。
-   - 完成全部视觉场景后，执行轻量**总装批**：将选用的 `textures/`、`widgets/`、`transitions/`（含 `transitions/shared/transition-region.mjs`）、`components/shared/` 及按需 `reference/`/`templates/` 从工作区 `modules/` 拷入 `composition/` 并编写 `composition/index.html`（未明确要求时不跑全局检查或渲染）。**转场按 `composition/transitions/<tr>/` 与 `composition/transitions/shared/transition-region.mjs` 的原结构落盘**：除 `tile-wipe` 外的 8 个转场 `.mjs` 写死 `import "../shared/transition-region.mjs"`，扁平化进 `compositions/` 会让该导入断链。
+   - 完成全部视觉场景后，执行轻量**总装批**：将选用的 `textures/`、`widgets/`、`transitions/`（含 `transitions/shared/transition-region.mjs`）、`components/shared/` 及按需 `reference/`/`templates/` 从工作区 `modules/` 拷入 `composition/` 并编写 `composition/index.html`（未明确要求时不跑全局检查或渲染）。
 5. **渲染前自查（默认主会话执行，全过再渲染）**：
    - 运行 `npx hyperframes check` 并清零错误；
    - 运行 handoff 的 `check-composition.py --scene-config ... --output composition/check-composition.json`：清零全部阻塞 `findings`（越界、侵入 reserved 区、文字溢出、资源/字体失败、字号低于下限、字幕不一致），并**逐条核对非阻塞 `warnings`**（`svg_text_overflow`、`media_too_small`、`media_blurry_scale`、`material_text_too_small`、`material_source_soft`、`element_overlap`、`material_occlusion`、`region_text_duplication`、`media_reuse`——属意外问题的当场修掉，确属设计意图的在 `storyboard.md` 写明理由）；改过配置或画面必须重跑，确保最终保存报告 `verdict == "pass"`；

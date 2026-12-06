@@ -85,7 +85,7 @@ source .venv/bin/activate && python3 scripts/prepare-handoff.py {work_dir}/{topi
 
 1. **阶段 A（全局定调与总览硬关卡，写完即停）**：限定仅执行基础指令第 `0–3` 步（选定 design 并装字体写 `design.json`、写 `scene-config.json`、跑 `align-narration.py` 生成字幕与按需模板时间、编写 `storyboard.md` 全局总览——含「widgets、component 参考实现与转场使用表（标注全屏或局部 `region`）」「必用素材覆盖表与单场景分配表」「视觉场景切分总览」；**禁创建 `composition/compositions/` 下任何文件**）。主 agent 验收 `design.json`、`scene-config.json` 与 `storyboard.md` 全局总览完备后再放行，未达标交回补齐。
 2. **阶段 B（逐场景生成循环：先想象写详案，再写该场代码）**：按 `scene-config.json` 顺序，**每次聚焦 1 个视觉场景**（极短相连过场最多 2 个）派发：要求子 agent 完整读入该场对应的 `scene-plan.json` 的 **`content_plan`** 与 **`intent`** 及旁白/时间戳/素材，**先做合理画面想象并将本场景详细表现计划追加落盘至 `storyboard.md`**（明确视觉隐喻、区域分工、时间演进、是全场景即时生成 / 单场组合多个 `components/` / 混合路径、搭配的 `motions/` 与技术载体），再据此写出 `composition/compositions/<scene>.{html,mjs}`（不改其他场景与 `index.html`、不跑检查）。主 agent 核验上场详案与代码均落盘后再推进下一场，**禁事后补写详案**。
-3. **阶段 C（总装挂载）**：全部视觉场景落盘后，派轻量总装小批拷入所需 `modules/` 资产（含 `widgets/`、`transitions/`、`transitions/shared/transition-region.mjs`、`components/shared/`、`textures/` 等）并编写 `composition/index.html`；转场保持 `composition/transitions/<tr>/` 与 `composition/transitions/shared/` 的相对结构，勿扁平化进 `compositions/`（8 个转场的 `.mjs` 依赖 `../shared/transition-region.mjs`）。
+3. **阶段 C（总装挂载）**：全部视觉场景落盘后，派轻量总装小批拷入所需 `modules/` 资产（含 `widgets/`、`transitions/`、`transitions/shared/transition-region.mjs`、`components/shared/`、`textures/` 等）并编写 `composition/index.html`。
 
 #### 8.3 — 主 agent 校验与渲染
 
