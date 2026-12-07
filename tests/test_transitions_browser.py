@@ -216,10 +216,10 @@ def serve_transitions_fixture(tmp_path: Path):
 </head>
 <body>
   <div id="host"></div>
-  <div id="borrowed-origin" style="display:none;">
-    <div id="borrowed-old">OLD DOM NODE</div>
-    <div id="borrowed-new">NEW DOM NODE</div>
-  </div>
+  <!-- Borrowable siblings are intentionally ADJACENT (no whitespace text nodes between
+       them): a text node between two borrowed siblings would act as a stable restore
+       anchor and hide the ordering bug. -->
+  <div id="borrowed-origin" style="display:none;"><div id="borrowed-old">OLD DOM NODE</div><div id="borrowed-new">NEW DOM NODE</div><div id="borrowed-keep">PRESERVED DOM NODE</div></div>
 </body>
 </html>
 """
@@ -420,3 +420,127 @@ def test_transition_full_and_region_seek_determinism_in_chrome(tmp_path: Path, n
                 'w': region['width'],
                 'h': region['height'],
             }, f'{name} region rect mismatch: {result["regRect"]}'
+
+
+@pytest.mark.parametrize('name', ['crossfade', 'content-dissolve'])
+def test_destroy_restores_borrowed_siblings_in_original_order(tmp_path: Path, name: str):
+    """Borrowing several siblings from one parent must restore the original order.
+
+    Regression: recording only ``nextSibling`` and running cleanups in acquisition
+    order left the last-borrowed sibling pushed to the end (A, B, C -> B, C, A).
+    """
+    with serve_transitions_fixture(tmp_path) as url:
+        with chrome_cdp.launch_isolated() as session:
+            page = session.browser.new_page(viewport={'width': 1920, 'height': 1080})
+            errors: list[str] = []
+            page.on('pageerror', lambda err: errors.append(str(err)))
+            page.goto(url, wait_until='domcontentloaded', timeout=30000)
+
+            result = page.evaluate(
+                """async ({ name }) => {
+                  const host = document.getElementById('host');
+                  const origin = document.getElementById('borrowed-origin');
+                  const describe = (parent) => Array.from(parent.childNodes)
+                    .map((n) => `${n.nodeName}:${n.id || ''}`);
+
+                  const before = describe(origin);
+                  const a = document.getElementById('borrowed-old');
+                  const b = document.getElementById('borrowed-new');
+                  const c = document.getElementById('borrowed-keep');
+
+                  const htmlText = await (await fetch(`./transitions/${name}/${name}.html`)).text();
+                  const mod = await import(`./transitions/${name}/${name}.mjs`);
+                  const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+                  const wrap = document.createElement('div');
+                  wrap.style.cssText = 'position:absolute;inset:0;';
+                  wrap.appendChild(doc.querySelector('template').content.cloneNode(true));
+                  host.appendChild(wrap);
+                  const root = wrap.querySelector('#root') || wrap.firstElementChild;
+
+                  const data = name === 'content-dissolve'
+                    ? { outgoing: a, incoming: b, preserve: [c] }
+                    : { outgoing: a, incoming: b };
+
+                  const inst = mod.init(root, {
+                    params: { width: 1920, height: 1080 },
+                    data,
+                    duration: 2,
+                    gsap: window.gsap,
+                  });
+                  const borrowed = { a: a.parentNode !== origin, b: b.parentNode !== origin };
+                  inst.destroy();
+
+                  return { before, after: describe(origin), borrowed };
+                }""",
+                {'name': name},
+            )
+
+            assert errors == [], f'{name} pageerrors: {errors}'
+            assert result['borrowed'] == {'a': True, 'b': True}, (
+                f'{name} did not move the real DOM nodes into its layer hosts'
+            )
+            assert result['after'] == result['before'], (
+                f'{name} destroy() did not restore the original sibling order: '
+                f'before={result["before"]} after={result["after"]}'
+            )
+
+
+def test_page_slide_over_rejects_partial_region_outside_template_mode(tmp_path: Path):
+    """Direct-root / params.target mode cannot clip, so a partial region must fail loudly.
+
+    Regression: a 1920px-wide root with a 1120px region still travelled 1920px with no
+    clipping, letting the page cover presenter / navigation areas outside the rectangle.
+    """
+    with serve_transitions_fixture(tmp_path) as url:
+        with chrome_cdp.launch_isolated() as session:
+            page = session.browser.new_page(viewport={'width': 1920, 'height': 1080})
+            page.goto(url, wait_until='domcontentloaded', timeout=30000)
+
+            result = page.evaluate(
+                """async () => {
+                  const host = document.getElementById('host');
+                  const mod = await import('./transitions/page-slide-over/page-slide-over.mjs');
+                  const region = { x: 120, y: 140, width: 1120, height: 680 };
+                  const bare = () => {
+                    const el = document.createElement('div');
+                    el.style.cssText = 'position:absolute;inset:0;';
+                    host.appendChild(el);
+                    return el;
+                  };
+                  const attempt = async (fn) => {
+                    try { await fn(); return 'ok'; } catch (err) { return String(err.message || err); }
+                  };
+
+                  const outcomes = {};
+                  outcomes.partialRegion = await attempt(() => mod.init(bare(), {
+                    params: { width: 1920, height: 1080, region },
+                    data: {}, duration: 2, gsap: window.gsap,
+                  }));
+                  outcomes.fullCanvas = await attempt(() => {
+                    const inst = mod.init(bare(), {
+                      params: { width: 1920, height: 1080 },
+                      data: {}, duration: 2, gsap: window.gsap,
+                    });
+                    inst.destroy();
+                  });
+                  outcomes.template = await attempt(async () => {
+                    const htmlText = await (await fetch('./transitions/page-slide-over/page-slide-over.html')).text();
+                    const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+                    const wrap = document.createElement('div');
+                    wrap.style.cssText = 'position:absolute;inset:0;';
+                    wrap.appendChild(doc.querySelector('template').content.cloneNode(true));
+                    host.appendChild(wrap);
+                    const root = wrap.querySelector('#root') || wrap.firstElementChild;
+                    const inst = mod.init(root, {
+                      params: { width: 1920, height: 1080, region },
+                      data: {}, duration: 2, gsap: window.gsap,
+                    });
+                    inst.destroy();
+                  });
+                  return outcomes;
+                }""",
+            )
+
+            assert 'params.region requires the template mount' in result['partialRegion'], result
+            assert result['fullCanvas'] == 'ok', result
+            assert result['template'] == 'ok', result

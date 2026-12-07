@@ -22,7 +22,7 @@
 | 参数 | 默认 | 说明 |
 | --- | --- | --- |
 | `width`, `height` | 挂载根节点宽高（回退 `1920, 1080`） | 画布尺寸，单位 px |
-| `region` | 省略（全画布） | 可选局部区域 `{ x, y, width, height }` 或 `[x, y, width, height]`；滑入位移和裁切严格限制在区域内 |
+| `region` | 省略（全画布） | 可选局部区域 `{ x, y, width, height }` 或 `[x, y, width, height]`；滑入位移和裁切严格限制在区域内。**仅模板模式可用**（见下方「局部区域的挂载前提」） |
 | `at` | `0` | 滑入开始时刻（局部秒） |
 | `duration` | `0.33` | 换页时长（建议不超过 `0.4 s`） |
 | `ease` | `"power2.inOut"` | GSAP 缓动名 |
@@ -35,6 +35,14 @@
 
 1. 把 `transitions/page-slide-over/page-slide-over.html`、`page-slide-over.mjs` 以及 `transitions/shared/transition-region.mjs` 复制到工程（保持相对路径 `../shared/transition-region.mjs` 或调整 import）。
 2. 全屏页换页可直接把 `page-slide-over.mjs` 的 `init` 绑定到新页面根节点，或挂载 `page-slide-over.html` 传入 `data.incoming`；局部换页时传入 `params.region`（例如某 layout 的 `main` 矩形）。
+
+### 局部区域的挂载前提
+
+`params.region` 的裁切由模板里的 `#pso-stage` 容器承担，因此**局部区域必须用模板模式**（挂载 `page-slide-over.html`，由 `init` 接管 `#pso-stage` / `#pso-incoming`）。
+
+- **直接根模式**（`init` 直接绑在既有页面根节点上）与 **`params.target` 模式**滑入的是宿主既有节点，模块不重新挂载宿主，也就无法把运动裁切在子矩形内。这两种模式下传入局部 `region`（或 `left` / `top` / `right` / `bottom`）会**直接抛错**，而不是静默按整幅位移盖住 region 之外的导航栏 / 主讲人 / 字幕。
+- 这两种模式只能用于全画布换页：省略 `region`，让位移等于整幅画布宽度。
+- 需要「人物与字幕稳固常驻、只翻主舞台」时，改用模板模式并传 `params.region = <layout 的 main 矩形>`。
 
 ## 避免
 

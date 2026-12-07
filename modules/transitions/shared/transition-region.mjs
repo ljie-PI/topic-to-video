@@ -86,9 +86,20 @@ export function buildLayerContent(descriptor, { mediaReady = [], cleanups = [], 
     : null;
   if (rawNode) {
     const parent = rawNode.parentNode;
-    const next = rawNode.nextSibling;
+    // 在原位留下占位锚点，destroy() 时用原节点替换锚点即可精确归位。
+    // 相比记录 nextSibling，锚点方案与 cleanups 的执行顺序无关：同一父节点的多个
+    // 兄弟被借出时，无论按获取顺序还是逆序归还，都还原原始文档顺序
+    // （只记 nextSibling 时，按获取顺序归还会把后借出的兄弟挤到末尾）。
+    const anchor = parent ? document.createComment("tr-borrowed") : null;
+    if (anchor) parent.insertBefore(anchor, rawNode);
     cleanups.push(() => {
-      if (parent) parent.insertBefore(rawNode, next && next.parentNode === parent ? next : null);
+      if (!parent) return;
+      if (anchor && anchor.parentNode === parent) {
+        parent.replaceChild(rawNode, anchor);
+        return;
+      }
+      // 锚点已被外部移除（父节点被清空等）：退化为追加回原父节点。
+      parent.appendChild(rawNode);
     });
     return rawNode;
   }

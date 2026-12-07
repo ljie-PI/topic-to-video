@@ -46,9 +46,22 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap } = {}) 
       incomingHost.style.background = payload.surface || params.surface;
     }
     if (!slideTarget) slideTarget = incomingHost;
-  } else if (!slideTarget) {
-    slideTarget = root;
-    travel = Math.max(1, num(params.width, root?.clientWidth || region.width));
+  } else {
+    // 没有 #pso-stage 裁切容器时，滑入的是宿主既有节点（root 或 params.target），
+    // 在不重新挂载宿主的前提下无法把运动限制在局部矩形内；若仍按整幅位移，
+    // 页面会盖住 region 之外的导航栏 / 主讲人 / 字幕。显式报错而不是静默越界。
+    if (region.isPartial) {
+      throw new Error(
+        "page-slide-over: params.region requires the template mount "
+        + "(modules/transitions/page-slide-over/page-slide-over.html, which provides #pso-stage / #pso-incoming). "
+        + "Direct-root / params.target mode slides an existing host node and cannot clip to a sub-rectangle. "
+        + "Mount the template instead, or drop params.region to slide the full canvas.",
+      );
+    }
+    if (!slideTarget) {
+      slideTarget = root;
+      travel = Math.max(1, num(params.width, root?.clientWidth || region.width));
+    }
   }
 
   const fromProps = direction === "right"
