@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -235,6 +236,25 @@ CSS_DECLARATION = re.compile(r'(--[\w-]+)\s*:\s*([^;]+);')
 DESIGN_META_KEYS = frozenset({'min_font_px', 'fonts'})
 DESIGN_FLOOR_KEYS = frozenset({'reading', 'ui'})
 DESIGN_FONT_KEYS = frozenset({'css_filename', 'rename', 'css2_families'})
+
+# 一份字体来源（css2_families + rename）只 vendor 一份 CSS，文件名由来源内容哈希
+# 决定，因此声明同一套字体的主题共用同一个文件，不再各自拷一份。
+FONT_SOURCES_PATH = 'shared'
+
+
+def font_source_key(fonts: dict[str, Any]) -> str:
+    """一份字体来源（``css2_families`` + ``rename``）对应的共享 CSS 文件名。
+
+    ``fonts`` 是主题 ``fonts`` 块。同一来源的任意两个主题得到同一个键，所以
+    ``resources/fonts/shared/`` 里只存一份；安装时仍按各主题自己的
+    ``css_filename`` 落盘，工程侧 ``<link>`` 路径不变。
+    """
+    payload = json.dumps(
+        {'css2_families': fonts['css2_families'], 'rename': fonts['rename']},
+        sort_keys=True,
+        ensure_ascii=False,
+    )
+    return hashlib.sha256(payload.encode('utf-8')).hexdigest()[:12] + '.css'
 
 
 def _positive_int(value: Any) -> bool:

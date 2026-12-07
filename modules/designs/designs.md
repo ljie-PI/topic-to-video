@@ -129,7 +129,7 @@
 }
 ```
 
-仓库已将各主题字体提交在 `resources/fonts/`：`resources/fonts/<主题>/<css_filename>` 存 CSS，共用的 WOFF2 存在 `resources/fonts/files/`（按 URL 哈希去重，SIL OFL 1.1 许可在 `resources/fonts/licenses/`）。视频工程安装已提交字体（不联网、不用系统字体）：
+仓库已将各主题字体提交在 `resources/fonts/`：每套**字体来源**（`css2_families` + `rename`）只存一份 CSS 于 `resources/fonts/shared/<来源哈希>.css`，声明同一套字体的主题共用这一份，不再按主题各拷一份；安装时仍按各主题自己的 `css_filename` 落盘，所以工程侧 `<link href="assets/fonts/<主题>-fonts.css">` 不变。共用的 WOFF2 存在 `resources/fonts/files/`（按 URL 哈希去重，SIL OFL 1.1 许可在 `resources/fonts/licenses/`）。视频工程安装已提交字体（不联网、不用系统字体）：
 
 ```bash
 bash scripts/fonts-download.sh <目标目录> --theme modules/designs/<主题>
@@ -142,6 +142,8 @@ bash scripts/fonts-download.sh <目标目录> --theme modules/designs/<主题>
 ```bash
 bash scripts/fonts-download.sh --refresh --theme <主题>
 ```
+
+`--refresh` 写的是该主题**字体来源**对应的 `resources/fonts/shared/<来源哈希>.css`，所以改动 `css2_families` 或 `rename` 会换一个新键（旧来源的 CSS 若不再被任何主题引用，连同它独占的池文件会在 prune 时清掉）；只改 `css_filename` 不影响共享 CSS，只改安装后的文件名。
 
 ## Custom design 配色草案
 

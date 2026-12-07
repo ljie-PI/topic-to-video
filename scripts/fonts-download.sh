@@ -10,16 +10,18 @@
 # not accepted, so a project copy of a theme cannot be picked up by accident and
 # the installed fonts always come from the current library.
 #
-# Fonts are committed under resources/fonts/: each theme keeps only its CSS in
-# resources/fonts/<theme>/<fonts.css_filename>, and the WOFF2 files it
-# references live once, named by the hash of their Google Fonts URL, in the
-# shared pool resources/fonts/files/. Themes using the same families therefore
-# share the same files. Installing copies the theme's CSS plus the pool files
-# it references into target_dir and never touches the network. --refresh is
-# the maintenance path: it re-downloads the families in
-# modules/designs/<theme>/<theme>.md from Google Fonts, replaces the theme's
-# CSS, adds only the pool files that are missing, and prunes pool files no
-# theme references any more, so the result can be committed.
+# Fonts are committed under resources/fonts/: one CSS per distinct font source
+# lives in resources/fonts/shared/<key>.css, where <key> is a hash of that
+# source's css2_families + rename, and the WOFF2 files it references live once,
+# named by the hash of their Google Fonts URL, in the shared pool
+# resources/fonts/files/. Themes that declare the same families therefore share
+# one CSS file instead of each vendoring a copy. Installing copies the source's
+# CSS under the theme's own fonts.css_filename plus the pool files it references
+# into target_dir, and never touches the network. --refresh is the maintenance
+# path: it re-downloads the families in modules/designs/<theme>/<theme>.md from
+# Google Fonts, replaces that source's CSS, adds only the pool files that are
+# missing, and prunes pool files no source references any more, so the result
+# can be committed.
 #
 # Output: one JSON document on stdout, logs on stderr; exit 0 = success,
 # 1 = runtime error, 2 = invalid arguments.
@@ -51,6 +53,7 @@ import video_contract
 DESIGNS = REPO / 'modules' / 'designs'
 RESOURCES = Path(os.environ.get('FONTS_RESOURCES_DIR') or REPO / 'resources' / 'fonts')
 POOL = RESOURCES / 'files'
+SHARED = RESOURCES / 'shared'
 CSS2_URL = os.environ.get('FONTS_CSS2_URL') or 'https://fonts.googleapis.com/css2'
 # A modern browser UA makes Google Fonts serve real WOFF2 (unicode-range
 # subsets, variable axes kept); a bare UA gets static TrueType per instance.
@@ -136,12 +139,25 @@ def css_refs(css: str) -> list[str]:
     return list(dict.fromkeys(refs))
 
 
-def theme_files(theme: str, manifest: dict) -> list[Path]:
-    """The vendored CSS of a theme followed by the pool files it references."""
-    css = RESOURCES / theme / manifest['css_filename']
+def font_source_key(manifest: dict) -> str:
+    """File name of the vendored CSS for a font source (css2_families + rename).
+
+    Themes declaring the same families and renames resolve to one file, so a
+    shared font source is vendored once instead of once per theme.
+    """
+    return video_contract.font_source_key(manifest)
+
+
+def shared_css(manifest: dict) -> Path:
+    return SHARED / font_source_key(manifest)
+
+
+def theme_files(theme: str, manifest: dict) -> tuple[Path, list[Path]]:
+    """The vendored CSS of the theme's font source plus the pool files it references."""
+    css = shared_css(manifest)
     if not css.is_file():
         raise FileNotFoundError(
-            f'no vendored fonts for theme {theme} in {css.parent}; '
+            f'no vendored fonts for theme {theme} in {css}; '
             f'run: bash scripts/fonts-download.sh --refresh --theme {theme}'
         )
     refs = css_refs(css.read_text(encoding='utf-8'))
@@ -151,27 +167,31 @@ def theme_files(theme: str, manifest: dict) -> list[Path]:
             f'theme {theme} references fonts missing from the shared pool {POOL}: {", ".join(missing)}; '
             f'run: bash scripts/fonts-download.sh --refresh --theme {theme}'
         )
-    return [css, *sorted(POOL / ref for ref in refs)]
+    return css, sorted(POOL / ref for ref in refs)
 
 
 def install(manifest_path: Path, target: Path, dry_run: bool) -> list[str]:
     theme = manifest_path.parent.name
-    files = theme_files(theme, load_manifest(manifest_path))
+    manifest = load_manifest(manifest_path)
+    css, fonts = theme_files(theme, manifest)
+    # The shared CSS is installed under the theme's own css_filename, so a
+    # project still links assets/fonts/<theme>-fonts.css.
+    files = [(css, manifest['css_filename']), *((font, font.name) for font in fonts)]
     if not dry_run:
         target.mkdir(parents=True, exist_ok=True)
-        for file in files:
-            shutil.copyfile(file, target / file.name)
+        for source, name in files:
+            shutil.copyfile(source, target / name)
     log(f"{'would install' if dry_run else 'installed'} {len(files)} files for {theme} into {target}")
-    return [str((target / file.name).resolve()) for file in files]
+    return [str((target / name).resolve()) for _source, name in files]
 
 
 def prune_pool() -> None:
-    """Delete pool files that no theme CSS references (a refresh can orphan them)."""
+    """Delete pool files that no font source CSS references (a refresh can orphan them)."""
     if not POOL.is_dir():
         return
     referenced = {
         ref
-        for css in RESOURCES.glob('[!.]*/*.css')
+        for css in sorted(SHARED.glob('*.css')) if SHARED.is_dir()
         for ref in css_refs(css.read_text(encoding='utf-8'))
     }
     for file in sorted(POOL.iterdir()):
@@ -204,7 +224,7 @@ def refresh(manifest_path: Path, dry_run: bool) -> list[str]:
     theme = manifest_path.parent.name
     manifest = load_manifest(manifest_path)
     css_url = CSS2_URL + '?family=' + '&family='.join(manifest['css2_families']) + '&display=swap'
-    out = RESOURCES / theme
+    out = shared_css(manifest)
     if dry_run:
         log(f'dry-run {theme} css: {css_url}')
         log(f'dry-run {theme} output: {out}')
@@ -215,10 +235,9 @@ def refresh(manifest_path: Path, dry_run: bool) -> list[str]:
         raise ValueError(f'no font URLs found in the CSS for {theme}')
     # Download into a hidden staging dir and swap it in only when complete, so
     # a failed refresh leaves the committed fonts untouched and no debris.
-    # staging/fonts holds the pool files this theme adds, staging/css the new
-    # theme dir.
+    # staging/fonts holds the pool files this source adds, staging/css the new
+    # CSS under its shared key.
     staging = RESOURCES / f'.{theme}.partial'
-    previous = RESOURCES / f'.{theme}.previous'
     shutil.rmtree(staging, ignore_errors=True)
     (staging / 'fonts').mkdir(parents=True)
     (staging / 'css').mkdir()
@@ -233,26 +252,19 @@ def refresh(manifest_path: Path, dry_run: bool) -> list[str]:
             css = css.replace(url, filename)
         for old, new in manifest['rename'].items():
             css = css.replace(f"'{old}'", f"'{new}'")
-        (staging / 'css' / manifest['css_filename']).write_text(css, encoding='utf-8')
+        (staging / 'css' / out.name).write_text(css, encoding='utf-8')
         POOL.mkdir(parents=True, exist_ok=True)
         for file in (staging / 'fonts').iterdir():
             file.replace(POOL / file.name)
-        shutil.rmtree(previous, ignore_errors=True)
-        if out.exists():
-            out.rename(previous)
-        try:
-            (staging / 'css').rename(out)
-        except OSError:
-            if previous.exists() and not out.exists():
-                previous.rename(out)
-            raise
-        shutil.rmtree(previous, ignore_errors=True)
+        SHARED.mkdir(parents=True, exist_ok=True)
+        # os.replace keeps the committed CSS readable until the new one is complete.
+        (staging / 'css' / out.name).replace(out)
     finally:
         shutil.rmtree(staging, ignore_errors=True)
     prune_pool()
-    files = theme_files(theme, manifest)
+    css_file, fonts = theme_files(theme, manifest)
     log(f'refreshed {theme}: {len(urls)} font files in {POOL}, css in {out}')
-    return [str(file.resolve()) for file in files]
+    return [str(file.resolve()) for file in [css_file, *fonts]]
 
 
 def main(argv: list[str]) -> int:
