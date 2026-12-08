@@ -1,6 +1,6 @@
 # 布局：横屏编辑图解模式（landscape-editorial）
 
-深度技术图解布局（不绑定特定底色）：顶栏章节标与双语标题、宽敞无遮挡中央图解区与底部居中短字幕（源自 `GLM` 白底全段，见 `modules/source-scene.md`）。所有区域数值与同目录 `landscape-editorial.json` 严格一一对应。
+深度技术图解布局（不绑定特定底色）：顶栏章节标与双语标题、宽敞无遮挡中央图解区与底部居中短字幕（源自 `GLM` 白底全段）。所有区域数值与同目录 `landscape-editorial.json` 严格一一对应。
 
 画布 1920×1080，30 fps。
 

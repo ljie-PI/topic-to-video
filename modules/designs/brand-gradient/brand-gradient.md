@@ -1,6 +1,6 @@
 # 设计主题：brand-gradient（品牌暖色渐变）
 
-红粉到浅橙的 135° 暖色海报渐变配高对比纯白卡片与深墨正文；适合产品发布、能力清单与强情绪开场。信息密集的技术拆解页应切换至 `blueprint-sketch`。源自 `v2`（见 `modules/source-scene.md`）。共享基线见 [`../designs.md`](../designs.md)。
+红粉到浅橙的 135° 暖色海报渐变配高对比纯白卡片与深墨正文；适合产品发布、能力清单与强情绪开场。信息密集的技术拆解页应切换至 `blueprint-sketch`。源自 `v2`。共享基线见 [`../designs.md`](../designs.md)。
 
 ---
 

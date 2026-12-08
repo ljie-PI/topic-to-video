@@ -5,7 +5,6 @@
 ```
 modules/
   modules.md                      ← 本文件：目录结构和组装方式
-  source-scene.md                 ← 全部 8 支源视频与合并落点追溯总表
   designs/                        ← 设计：配色、字体、底纹（16 套注册主题，均为 30 token）
     designs.md                    ← 设计总表与共享契约
     <主题>/<主题>.md              ← 单套设计：完整 :root tokens、字体、质感与原视频适用场景
@@ -156,4 +155,3 @@ const { timeline, ready, seek, destroy } = init(root, {
 - 给自创元素或组件挑动效与节奏基线（可选） → [motions/motions.md](motions/motions.md)
 - 加全屏或局部区域转场 → [transitions/transitions.md](transitions/transitions.md)
 - 判断是否借用专用模板 → [templates/templates.md](templates/templates.md)
-- 查全部 8 支原片来源、时间段与合并落点 → [source-scene.md](source-scene.md)
