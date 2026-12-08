@@ -8,7 +8,7 @@
 
 ### Composition agent 阅读与使用
 
-- `voice_clone/narration.mp3`（Phase 7 配音，唯一音频来源）；
+- `voice_clone/narration.mp3`（旁白音频来源）；
 - `transcribe/timeline.json`（含 `total_s` / `paragraphs` 及可选 `scenes` / `cues` 秒数；本阶段只读不改）；
 - `material-catalog.json`（catalog 适用时使用；含 `entries` 与论文模式 `required_material_refs`；图片 `local_path` 相对工作区 `harvest_page/`，视频只用相对工作区根的无音轨 `selected_clips[].clip_path`）；
 - `clips/`（`selected_clips[].clip_path` 指向的无音轨视频片段）；
@@ -59,8 +59,8 @@ Phase 9（成片检查）：运行 `check-render.py` + `make-contact-sheet.py` +
 
 - **字体由 composition agent 选定 design 后通过脚本安装到 `composition/assets/fonts/`**，写入 `composition/design.json` 并引入字体 CSS，禁用系统字体，主 agent 不介入字体与 HTML 编写。
 - **字幕默认脚本生成，已有用户编辑不覆盖。** 仅改画面或重渲染时不重跑覆盖已编辑字幕；禁止跨不同版面切点切断英文词或数字。
-- **Storyboard 硬关卡与逐场景聚焦生成**：画面设计委派给 coding agent（仅加载 `hyperframes` 与 `hyperframes-cli` 两个外部 skill，见 `references/delegation/conventions.md`），主 agent 禁手写或修补 `composition/index.html` 与 `compositions/*`；**须先独立派发全局定调批落盘 `design.json`、`scene-config.json`、字幕与 `storyboard.md` 全局总览并验收，再逐场景聚焦派发（每场必先读入该场 `content_plan` 与 `intent`，先做画面想象落盘详细表现计划，再结合 `modules/` 写该场景代码）**，最后总装挂载；确定性检查与渲染由主 agent 执行。
-- **优先消费 catalog 元数据，严格控图。** 默认优先读取 `material-catalog.json` 的尺寸、语义与 `regions` / `focal_region`，仅在元数据不足以确定裁剪边界时按需裁局部或单张查看缩至 `≤ 640px` 宽的参考图，禁批量打开 `harvest_page/` 全部原图触发多模态 `400` / `413` 上限。
+- **Storyboard 硬关卡与逐场景聚焦生成**：画面设计委派给 coding agent，主 agent 禁手写或修补 `composition/index.html` 与 `compositions/*`；**须先独立派发全局定调批落盘 `design.json`、`scene-config.json`、字幕与 `storyboard.md` 全局总览并验收，再逐场景聚焦派发（每场必先读入该场 `content_plan` 与 `intent`，先做画面想象落盘详细表现计划，再结合 `modules/` 写该场景代码）**，最后总装挂载；确定性检查与渲染由主 agent 执行。
+- **优先消费 catalog 元数据，严格控图。** 默认优先读取 `material-catalog.json` 的尺寸、语义与 `regions` / `focal_region`，禁批量打开 `harvest_page/` 全部原图触发多模态 `400` / `413` 上限。
 
 ---
 
