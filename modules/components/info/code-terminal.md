@@ -41,9 +41,9 @@
 | github | 浅面板上，成功输出用 `--c-positive`，提示用 `--c-info`。 |
 | producthunt | 无特殊覆盖。 |
 
-## 扩展方案（源自讲义终端与代码解读实践）
+## 扩展方案
 
-- **方案 B：深色代码 / 终端逐行演绎（源自 `v1/v2/v3` `code-terminal`）**：圆角 `12–14px`、内边距 `24–32px`、行高 `1.5`、`24–26px` 等宽字，单屏控制在 `6–12` 行（可选复古 CRT 外框或桌面窗口外框，底部附 `20–22px` 单行状态条如 `online`）。容器 `motions/rise-fade.md` 入场后按旁白逐行 `motions/type-on.md`（每行 `0.15–0.4s`，不超过 `0.5s`），关键行用左侧 `4px --c-focus` 色条或浅底纹高亮（其余行 `motions/dim-highlight.md` 退暗），执行结果在行尾 `motions/pop-badge.md` 挂 `✓ / ✗`，必要时可局部 `scale 1.0→1.15` 停留 `1.5s` 后复原。
+- **方案 B：代码 / 终端逐行演绎**：圆角 `12–14px`、内边距 `24–32px`、行高 `1.5`、`24–26px` 等宽字，单屏控制在 `6–12` 行（可选复古 CRT 外框或桌面窗口外框，底部附 `20–22px` 单行状态条如 `online`）。容器 `motions/rise-fade.md` 入场后按旁白逐行 `motions/type-on.md`（每行 `0.15–0.4s`，不超过 `0.5s`），关键行用左侧 `4px --c-focus` 色条或 `--c-focus-tint` 底纹高亮（其余行 `motions/dim-highlight.md` 退暗），执行结果在行尾 `motions/pop-badge.md` 挂 `✓ / ✗`，必要时可局部 `scale 1.0→1.15` 停留 `1.5s` 后复原。
 
 ## 已有实现
 

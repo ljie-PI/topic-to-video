@@ -1,6 +1,6 @@
 # Scene Blueprint：explainer-source-slide（讲义片尾来源页）
 
-全片最后一页：清晰交代文章、开源仓库、官网与作者出处（源自 `v1–v5` 片尾实测）。本蓝图是纯文本场景编排参考。
+全片最后一页：清晰交代文章、开源仓库、官网与作者出处。本蓝图是纯文本场景编排参考。
 
 ## 适用场景和触发信号
 
@@ -13,13 +13,13 @@
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
 | `ground` | 主主题底色 | 任意 `designs/<主题>` |
-| `header` | 可选：末尾章节标签（`v1` 保留，`v4/v5` 省略） | `components/chrome/section-heading.md`（方案 A） |
-| `main` | 居中来源卡（或左官网截图窗口 + 右侧来源白卡） | `components/chrome/source-credits.md`（方案 A）、可选 `components/media/media-first.md`（方案 B） |
+| `header` | 可选：末尾章节标签（ 保留， 省略） | `components/chrome/section-heading.md`（方案 A） |
+| `main` | 居中来源卡（或左官网截图窗口 + 右侧来源卡） | `components/chrome/source-credits.md`（方案 A）、可选 `components/media/media-first.md`（方案 B） |
 | `caption-bar` | 复述出处的单行字幕 | `widgets/caption-bar/` |
 
 ## 实测结构与几何（1920×1080）
 
-- 居中大卡宽 `1200–1600px`、高 `470–710px`（垂直中心 `y 440–560`，避开底部字幕）；双栏版左官网截图 `1070px` + 右白卡 `540×620px`。
+- 居中大卡宽 `1200–1600px`、高 `470–710px`（垂直中心 `y 440–560`，避开底部字幕）；双栏版左官网截图 `1070px` + 右卡 `540×620px`。
 - 圆角 `16–20px`、内边距 `32–40px`，机构名 + 原文标题 + 「作者 · 机构」+ 链接/仓库 chip 一应俱全。
 
 ## 真实朗读锚点

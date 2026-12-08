@@ -21,7 +21,7 @@ components 是**文档优先、代码可选**的场景表达库，统一提供�
 | continuation | `components/media/continuation.md` | 同一张技术图深入拆解时的无过场连续镜头与分区 zoom |
 | illustration-scene | `components/media/illustration-scene.md` | 缺可读实拍时，用等距插画/蓝图线稿 + 外置编号标注呈现空间结构 |
 | logo-lockup | `components/media/logo-lockup.md` | 品牌标识 + 正式名称 + 定位行 + 属性 chip 的紧凑身份组合 |
-| pixel-scene | `components/media/pixel-scene.md` | 严格整数像素栅格场景叙事与角色舞台，配正文白卡与状态条 |
+| pixel-scene | `components/media/pixel-scene.md` | 严格整数像素栅格场景叙事与角色舞台，配正文卡与状态条 |
 | document-stack | `components/media/document-stack.md` | 扇形展开报表/文档纸堆 + 跨页指标折线 + 规模验证数字 |
 
 ## 信息形态（info/）
