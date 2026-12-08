@@ -43,19 +43,21 @@
 
 `scene-plan.json` 的 `intent`、`content_plan` 与 `material_candidates` 提供每个叙事场景的意图、分步展开逻辑与候选素材（可合并 / 拆分视觉 scene 或从 catalog 改选更贴合的素材；素材必用、优先选用与单场景分配规则守第一部分）。
 
-**核心原则：先为单个场景充分想象画面，再按需结合 `modules/`；`components/` 与 `motions/` 均非必需。**
+**核心原则：先为单个场景充分想象画面，再按需结合 `modules/`（含 `components/` 与 `motions/`）。**
 不要一上来就拿模块清单往旁白上套壳。针对当前视觉场景，先从其 `intent`（要让观众形成什么认知或情绪）和 `content_plan`（信息如何一步步展开、主体间是什么因果/对比/结构关系）出发，自主构思最贴切的画面形态、空间层次与随旁白演进的动态变化，写出该场景的**详细表现计划**，再对照 `modules/` 决定表达路径：
 
 - **路径 1 — 全场景即时生成（同等一等路径）**：不依赖任何 `components/`，直接按该场景的详细表现计划，用 `SVG`、`Canvas 2D`、`Three.js` 或 `GSAP` 原创绘制画面与动效；需要节奏或动作参考时，仍可独立查阅 `modules/motions/*.md`。
-- **路径 2 — 单场景组合多个 `components/`（及同类型多方案任选）**：同一个视觉场景可以在不同区域或不同阶段自由组合多个 `components/`（例如左区用 `media/media-first.md` 展示实机窗口、右区用 `info/big-number.md` 方案 C 做大字 KPI 卡、底部用 `chrome/source-credits.md` 做来源归属）；同类型组件包含多种来自不同原视频的方案（方案 A / B / C…），按内容气质自由挑选，不必迁就单一方案。
+- **路径 2 — 单场景组合多个 `components/`（及同类型多方案任选）**：同一个视觉场景可以在不同区域或不同阶段自由组合多个 `components/`；同类型组件包含多种来自不同原视频的方案（方案 A / B / C…），按内容气质自由挑选，不必迁就单一方案。
 - **路径 3 — 混合模式**：以某个 `components/` 配方或 `components/scene-blueprints/` 整页蓝图作骨架，同时在关键机制/数据/素材段做即时原创绘制。
+
+三条路径地位等同，按内容形态与可复用程度取舍：内容或视觉隐喻没有现成组件能匹配、需要全原创时走路径 1；内容能清晰拆解并对应多个现成组件时走路径 2；整页蓝图骨架贴合、但关键机制 / 数据 / 素材段需原创补绘时走路径 3。
 
 对每个视觉 scene 按 **「用户要求 → 读 `intent`/`content_plan` 做画面想象与详案 → 按需结合 `modules/` 实现」** 执行：
 
 1. **先应用用户要求及其作用范围。** `composition_requests` 指定某 scene 或全片使用某模块时在该范围内采用；与朝向、事实或另一条要求冲突时报告冲突，禁静默替换。
 2. **先形成内容驱动的详细表现计划，再评估已有模块是否能增强表达。** 预定义模块（`templates/`、`layouts/` preset、`widgets/`、`components/`、`motions/`、`transitions/`）或 component 参考实现满足以下四项才选用：① 表达关系与叙事目标一致；② 素材形态、数据、画布、可读性与交互匹配；③ 无需改旁白、视觉 scene、orientation 或用户要求来迁就；④ 能切实提升清晰度或表现力（而非只为省代码）。
    - **采用前必读对应具体 `.md` 文档**（禁只看 `.json` / `.html` / `.mjs` 猜参数、`window.VIDEO` 键或资源路径，统一按 `modules/modules.md` 的 `init(...)` 接线）：
-     - 借用注册模板场景：读齐 `modules/templates/<t>/<t>.md`、`<t>.json` 与 `<scene>.md`（`preferred_layouts` 为建议非硬门槛）；
+     - 借用注册模板场景：读 `templates/templates.md` → 读齐 `modules/templates/<t>/<t>.md`、`<t>.json` 与 `<scene>.md`（`preferred_layouts` 为建议非硬门槛）；
      - 挂载 `widgets/`：读 `widgets/widgets.md` → `<w>/<w>.md`；
      - 选用或组合 `components/`：读 `components/components.md` → 对应 `<category>/<name>.md`（含 `info/`、`media/`、`chrome/`、`scene-blueprints/`），准备复用示例代码时再读其 `reference/<名>.md`；**多数 component 主文档末尾列出了原视频中实际搭配的 `modules/motions/<名>.md` 链接，可顺链读入以复现一致的节奏手感**（部分既有主文档、`reference/` 文档与少数整页蓝图没有这类链接，此时直接到 `motions/motions.md` 按语义挑选）；
      - 选用 `motions/`：既可顺着 component 链接读入，也可**独立**打开 `modules/motions/motions.md` 挑选任意动效原语作用于完全自创的元素；
