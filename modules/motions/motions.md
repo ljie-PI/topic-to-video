@@ -73,7 +73,7 @@
 | --- | --- | --- | --- | --- |
 | `camera-journey` | `motions/camera-journey.md` | 确定性 3D 相机位置/目标/FOV 关键帧旅程 | 大轨道 3–8 s；推近 1.2–3 s | QW S06 黑洞 / S09 体素城市、GLM S18–S21 3D 演示 |
 | `sprite-move` | `motions/sprite-move.md` | 像素角色按整数栅格离散步进与换姿 | 每 2–4 帧步进 12/24 px | v4 夜班机器人、v2 指示牌、v3 像素对比 |
-| `bg-drift` | `motions/bg-drift.md` | 渐变主题底层的羽化色块极慢漂移 | 8–15 s 往返（≤40 px/s） | v2 `brand-gradient` / `pastel-chapter` 渐变背景 |
+| `bg-drift` | `motions/bg-drift.md` | 渐变主题底层的羽化色块极慢漂移 | 8–15 s 往返（≤40 px/s） | `pastel-chapter` 渐变背景 |
 
 ---
 
