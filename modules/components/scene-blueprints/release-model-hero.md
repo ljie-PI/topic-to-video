@@ -12,7 +12,7 @@
 
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
-| `main` | 左：品牌短标签 + 超大型号 + 一句差异；右：芯片/层叠模型/颗粒主视觉；底：一条可用性说明 | `components/media/logo-lockup.md`、`components/info/mechanism-loop.md`、`components/info/product-card.md` |
+| `main` | 左：品牌短标签 + 超大型号 + 一句差异；右：芯片/层叠模型/颗粒主视觉；底：一条可用性说明 | `components/media/logo-lockup.md`、`components/info/product-card.md` |
 | `caption-bar` | 字幕条（可选） | `widgets/caption-bar/` |
 
 ## 真实朗读锚点

@@ -41,10 +41,6 @@ components 是**文档优先、代码可选**的场景表达库，统一提供�
 | comparison-matrix | `components/info/comparison-matrix.md` | 多维对比矩阵、左右并排指标卡、✓/✗ 清单、同尺度对照证据、任务扩展矩阵 |
 | code-terminal | `components/info/code-terminal.md` | 代码块、深色终端逐行演绎、目录文件树 |
 | callout-quote | `components/info/callout-quote.md` | 要点警示标注、原文引述、术语定义、问答 |
-| mechanism-loop | `components/info/mechanism-loop.md` | 循环调用、共享权重、多轮精修与硬件—软件验证闭环图 |
-| expert-routing | `components/info/expert-routing.md` | MoE 稀疏路由、总参数池与 Top-k 激活专家网格对照图 |
-| memory-pipeline | `components/info/memory-pipeline.md` | KV 缓存驻留、GPU/SSD 页对齐与跨层异步预取流水线 |
-| fanout-aggregation | `components/info/fanout-aggregation.md` | 多领域/多教师扇出分发再汇聚到统一结果模型的双向映射图 |
 
 ## 整页场景编排蓝图（scene-blueprints/）
 
@@ -87,7 +83,6 @@ components 是**文档优先、代码可选**的场景表达库，统一提供�
 - **流程与机制类**：
   - 通用线性步骤、页内步骤切换 chip、排队与里程碑 → 看 `info/process-flow/process-flow.md`；
   - 系统分层与多节点依赖网络 → 看 `info/architecture/architecture.md`；
-  - 特定算法/硬件深层机理（循环共享权重、MoE 稀疏路由、KV 缓存预取、扇出汇聚） → 直接看对应专图：`mechanism-loop` / `expert-routing` / `memory-pipeline` / `fanout-aggregation`。
 - **整页蓝图 vs 局部 component**：
   - `scene-blueprints/` 提供的是整页级别的组合起点（可照整页参考，也可拆解局部）；若场景有独特叙事结构，直接组合上面的 `media/`、`info/` 局部条目或即时自创更合适。
 

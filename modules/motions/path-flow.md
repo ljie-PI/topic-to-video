@@ -21,7 +21,7 @@
 1. `0–20%`：起点端口显现；`0–70%`：曲线生长，后半段出箭头。
 2. `10–100%`：信号严格通过 `getPointAtLength` 或参数方程贴曲线移动，绝不走直线抄近路。
 3. 到达目标节点可触发一次 `motions/focus-pulse.md`；循环机制仅演示有语义的 1–2 轮（每轮更新 `Pass 1 / Pass 2` 标签）然后停稳，严禁无限循环。
-4. 常被 `components/info/mechanism-loop.md`、`components/info/memory-pipeline.md`、`components/info/expert-routing.md`、`components/info/fanout-aggregation.md`、`components/info/process-flow/process-flow.md` 引用。
+4. 常被 `components/info/process-flow/process-flow.md` 引用。
 
 ## 应避免
 

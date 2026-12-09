@@ -22,7 +22,11 @@
   - **竖屏**
     - 纵向堆叠：名字、tagline、指标逐层向下，避免贴顶小字。
     - 指标超过 2 个时只保留最重要的，其余交给相邻 scene。
-- **方案 B：平台 / 版本 / 入口 chip 行**：置于身份卡下方或右侧的 `4–6` 枚小 chip（仅图标宽 `40–48px`，图+文宽 `96–160px`，高 `36–44px`，圆角 `10–12px`，间距 `8–12px`），覆盖四类形态：平台图标行、文字标签（`测试版 · Mac · Windows`）、版本演进（`v3 → v4`，箭头用 `motions/draw-connector.md`）、能力入口行。统一单色 `--c-ink` / `--c-focus`（主角项用 `--c-focus-tint` 底 + `1.5px --c-focus` 描边），同行不混排图标 chip 与长文字 chip；整行 `motions/rise-fade.md` + `motions/stagger-reveal.md`（`0.05–0.07s`）。
+- **方案 B：平台 / 版本 / 入口 chip 行**
+  - **横屏**
+    - 置于身份卡下方或右侧的 `4–6` 枚小 chip（仅图标宽 `40–48px`，图+文宽 `96–160px`，高 `36–44px`，圆角 `10–12px`，间距 `8–12px`），覆盖四类形态：平台图标行、文字标签（`测试版 · Mac · Windows`）、版本演进（`v3 → v4`，箭头用 `motions/draw-connector.md`）、能力入口行。统一单色 `--c-ink` / `--c-focus`（主角项用 `--c-focus-tint` 底 + `1.5px --c-focus` 描边），同行不混排图标 chip 与长文字 chip；整行 `motions/rise-fade.md` + `motions/stagger-reveal.md`（`0.05–0.07s`）。
+  - **竖屏**
+    - chip 行移到身份卡正下方并强制换行成两行（每行 `2–3` 枚），仅图标 chip 保持 `40–48px`、图+文 chip 收窄到 `88–140px`；整行左对齐跟随名字左边界，不居中；版本演进这类带箭头的 chip 压成单枚 `v3→v4` 或改为纵向两枚；入场仍用 `motions/rise-fade.md` + `motions/stagger-reveal.md`，错峰拉长到 `0.08–0.1s` 让两行依次落位。
 
 ## 动效候选与应避免
 

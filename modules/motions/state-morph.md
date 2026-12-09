@@ -18,7 +18,7 @@
 ## 组合与用法
 
 - 窗口焦点切换时，新窗口从边缘平移覆盖并提升明度，旧窗口退居底层仍保留位置关系。
-- 常被 `components/info/mechanism-loop.md`、`components/info/memory-pipeline.md`、`components/info/leaderboard.md`、`components/info/comparison-matrix.md`、`components/info/list-grid.md` 引用。
+- 常被 `components/info/leaderboard.md`、`components/info/comparison-matrix.md`、`components/info/list-grid.md` 引用。
 
 ## 应避免
 
