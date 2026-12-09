@@ -11,7 +11,7 @@
 ## 区域尺寸建议
 
 - 主图按当前 scene 内容区（见 `layouts/layouts.md` 或 `scene-config.json` 落盘的 `regions`）的可用宽高共同计算尺寸：先算内容区里能放下的最大等比矩形，再给外置信息留位置。
-- 竖屏：主素材宽度占满全屏，左右不留 padding / margin；素材是视频时铺满的等比放大不超过 `1.2×`，超限改用 `components/media/viewport-reveal.md`。
+- 竖屏：**只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才做通栏**——宽度占满画布（`x = 0–1080`，左右不留 padding / margin），纵向仍守主展示区下沿（见 `layouts/portrait.md` 的「通栏素材场景」；带主持人时见 `layouts/portrait-presenter.md`，副展示区与人物区不变）；该 scene 需在 `layout.regions` 落盘覆盖素材范围的内容区。图片与视频用同一把尺子：`1.2×` 是相对完整显示（contain）的放大倍数。铺不满就不通栏——按内容区可用宽高摆放，比例极端时改用 `components/media/viewport-reveal.md`。
 - 标题、信息块不适合压得主媒体过小；文字放不下的处理顺序建议：换行（区域允许时）→ 区域内缩小 → 删减次要文字。
 
 ## 多方案形态（任选其一）
@@ -22,12 +22,12 @@
   - **横屏**
     - 外框圆角 `12–14px`、标题栏高 `36–44px`（左侧三枚 `12px` 交通灯圆点，间距 `8px`，可统一 `--c-muted`；居中/左对齐 `14–16px` 标题）、内容区四边 `0px` 内嵌、轻投影，窗口宽 `1000–1500px`（多图并排时两窗各 `700–900px` 等高，不做三等分小宫格）。入场 `motions/rise-fade.md`（可微落定 `scale 0.96→1`，不旋转），旁白指到局部时做**单次**平移/缩放（`1.0→1.15`，`0.5–0.8s`）配 `motions/draw-connector.md` 外置引线与 `240–360px` 标签卡；严禁窗口套窗口。
   - **竖屏**
-    - 窗口宽取画布全宽（`1080px`，左右不留 padding / margin），标题栏高 `36–44px` 与三枚交通灯保留；外置引线标签卡改为引线指向素材上 / 下方的外置信息带（通栏、每条 ≤ 2 行），不再放右侧；入场与旁白指到局部时的单次平移 / 缩放（`1.0→1.15`，`0.5–0.8s`）不变；仍严禁窗口套窗口。
+    - 窗口宽取画布全宽（`1080px`，左右不留 padding / margin）**仅当素材能在不超过 `1.2×` 等比放大内铺满**，否则窗口回到内容区宽度；通栏时该 scene 需在 `layout.regions` 把 `main` 落盘成通栏（见 `layouts/portrait.md` 的「通栏素材场景」），标题栏高 `36–44px` 与三枚交通灯保留；外置引线标签卡改为引线指向素材上 / 下方的外置信息带（内容区全宽、每条 ≤ 2 行，仍守 70px 边距），不再放右侧；入场与旁白指到局部时的单次平移 / 缩放（`1.0→1.15`，`0.5–0.8s`）不变；仍严禁窗口套窗口。
 - **纸面浏览器框 + 实机演示停靠回顾**
   - **横屏**
     - 近直角（`0–8px`）`--c-card` 纸框 + `1px --c-border` 细线 + 轻微右下投影 + 内留 `8–16px` 边距（`minimal` 细框或 `browser` 极简三点顶栏），严格 `contain` / 有明确焦点的 `cover` 保原比例，不拉伸。演示期占画布宽 `85%+`；转点评/打分时借助 `transitions/demo-review-dock/` 将**同一个媒体框**作为整体缩停至左侧约 `2/3` 宽（内部不重排），右侧滑出 `score-panel` 或结论；结尾借助 `transitions/recap-gallery/` 等比收拢成横排缩略画廊。
   - **竖屏**
-    - 演示期媒体框占画布全宽（左右不留 padding / margin）、高约 `55–60%`；转点评 / 打分时改为上下停靠——同一个媒体框整体缩到上方约 `2/3` 高（内部不重排），`score-panel` 或结论从下方滑出；结尾 `transitions/recap-gallery/` 收成纵向缩略画廊（`2–4` 个等高缩略框纵向排）；`contain` / 有明确焦点的 `cover` 保原比例不拉伸的规则不变。
+    - 演示期媒体框占画布全宽（左右不留 padding / margin）**仅当素材能在不超过 `1.2×` 等比放大内铺满**，否则回到内容区宽度；通栏时该 scene 需在 `layout.regions` 把 `main` 落盘成通栏（见 `layouts/portrait.md` 的「通栏素材场景」）、高约 `55–60%`；转点评 / 打分时改为上下停靠——同一个媒体框整体缩到上方约 `2/3` 高（内部不重排），`score-panel` 或结论从下方滑出；结尾 `transitions/recap-gallery/` 收成纵向缩略画廊（`2–4` 个等高缩略框纵向排）；`contain` / 有明确焦点的 `cover` 保原比例不拉伸的规则不变。
 - **通用摆法（兜底）**
   - **横屏**
     - 宽幅图：主体 + 外置信息区 / metadata band / 分时解释区，不要压缩素材。
@@ -35,11 +35,11 @@
     - 论文 figure / 表格 / 图表类素材：保留来源图形、轴线、图例、caption、关键曲线 / 行，外置解释 1–3 个结论。
     - 动效与配色：主体 `motions/rise-fade.md` 入场，外置信息 `motions/stagger-reveal.md` 错峰出现，指认局部时用 `motions/draw-connector.md` 引线。标注 pin 用 `--c-focus`，标注文字保持 `--c-ink` / `--c-ink2`，边框用 `--c-border`。
   - **竖屏**
-    - 素材宽度占满全屏，左右不留 padding / margin；横图 / 横截图按原比例放上部或中上部。
+    - 素材能在不超过 `1.2×` 等比放大内铺满时，宽度占满画布（左右不留 padding / margin），纵向守主展示区下沿（见 `layouts/portrait.md` 的「通栏素材场景」）；铺不满就按内容区可用宽高摆放，不强行通栏。横图 / 横截图按原比例放上部或中上部。
     - 竖图：宽度驱动，必要时改用 `components/media/viewport-reveal.md` 沿长轴 reveal。
     - 横屏竖图想做侧栏时，建议要么配足够的短 callout / data units 填满侧栏，要么收窄侧栏改用 reveal；避免只放一个小标题造成大留白。
     - 内容区先扣除底部字幕区再规划（见 `layouts/portrait.md`）。
-    - 动效与配色（竖屏）：竖屏主素材放上部或中上部、外置信息改到素材下方通栏：主体仍用 `motions/rise-fade.md` 入场，外置信息 `motions/stagger-reveal.md` 错峰出现，指认局部时用 `motions/draw-connector.md` 把引线指向素材上 / 下方的外置信息带（不再放右侧）。标注 pin `--c-focus`、标注文字 `--c-ink` / `--c-ink2`、边框 `--c-border` 不变。
+    - 动效与配色（竖屏）：竖屏主素材放上部或中上部、外置信息改到素材下方的内容区全宽信息带：主体仍用 `motions/rise-fade.md` 入场，外置信息 `motions/stagger-reveal.md` 错峰出现，指认局部时用 `motions/draw-connector.md` 把引线指向素材上 / 下方的外置信息带（不再放右侧）。标注 pin `--c-focus`、标注文字 `--c-ink` / `--c-ink2`、边框 `--c-border` 不变。
 
 ## 动效候选与应避免
 
