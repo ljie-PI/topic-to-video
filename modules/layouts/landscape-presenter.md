@@ -79,18 +79,18 @@
 
 ## 全屏素材场景（去掉主持人）
 
-采用 `components/media/video-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，该 scene 可以**去掉主持人**并让素材左右铺满画布（`x = 0–1920`，不留 padding / margin）。
+采用 `components/media/video-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，素材能在 `1.2×` 等比 `cover` 内铺满才允许越出主展示区、左右铺满画布（`x = 0–1920`，不留 padding / margin），该 scene 去掉主持人。
 
-- 去掉主持人：该 scene 的 `layout.regions` 不声明人物区（`person`），`VIDEO.presenter.placements` 就会按映射规则把这一段置为 `visible: false`（见 [presenter 文档](../widgets/presenter/presenter.md)）；副展示区（`side`）也一并去掉，不要留一块会被素材盖住的空区。
-- 上下仍要让出两条保留区：`nav-bar` 没有按 scene 显隐的能力，素材上沿停在 `y = 72`；字幕条不能拆，素材下沿停在 `y = 1008`。字幕文字区与 `caption` 规格保持 preset 原样。
-- 铺满只做等比 `cover`（放大 + 裁切），相对完整显示（contain）的放大倍数不超过 `1.2×`；超限改用 `components/media/viewport-reveal.md`（它内部缩放不受该上限约束）。
-- 该 scene 落盘的内容区必须覆盖素材范围，否则 `check-composition` 判 `outside_content_regions`；侵入保留区会判 `reserved_region_intrusion`：
+- 去掉主持人：该 scene 的 `layout.regions` 不声明人物区（`person`），`VIDEO.presenter.placements` 相应置 `visible: false`（见 [presenter 文档](../widgets/presenter/presenter.md)）；副展示区（`side`）一并去掉。
+- 上下让出两条保留区：`nav-bar` 没有按 scene 显隐的能力，素材上沿停在 `y = 72`；素材下沿停在 `y = 1008`。字幕文字区与 `caption` 规格保持 preset 原样。
+- 超限改用 `components/media/viewport-reveal.md`。
+- 该 scene 在 `layout.regions` 落盘覆盖素材的内容区，否则 `check-composition` 判 `outside_content_regions`；侵入保留区判 `reserved_region_intrusion`：
 
 ```json
 {"id": "main", "kind": "content", "rect": {"x": 0, "y": 72, "width": 1920, "height": 936}}
 ```
 
-- 借用 preset 名的同时改写 `regions` 是允许的（检查不看 preset 名猜坐标），但该 scene 的 `regions` 因此与 `landscape-presenter.json` 不再逐项相同，`storyboard.md` 里要写明原因。
+- 借用 preset 名同时改写 `regions` 是允许的；该 scene 的 `regions` 与 `landscape-presenter.json` 不再逐项相同，`storyboard.md` 写明原因。
 
 ## 不要做
 

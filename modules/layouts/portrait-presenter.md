@@ -129,11 +129,11 @@
 
 ## 主展示区通栏素材场景（大尺寸图片 / 视频）
 
-采用 `components/media/video-first.md`、`components/media/media-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，主展示区的素材**允许越出左右边界**，宽度铺满画布（`x = 0–1080`，左右不留 padding / margin）；9:16 与 3:4 都适用。副展示区（`side`）、人物区（`person`）、导航栏与字幕条**保持原样不动**。
+采用 `components/media/video-first.md`、`components/media/media-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，主展示区素材能在 `1.2×` 等比 `cover` 内铺满才允许越出左右边界，宽度铺满画布（`x = 0–1080`，左右不留 padding / margin）；9:16 与 3:4 都适用。副展示区（`side`）、人物区（`person`）、导航栏与字幕条保持原样。
 
-- 铺满只做等比 `cover`（放大 + 裁切），相对完整显示（contain）的放大倍数不超过 `1.2×`；超限改用 `components/media/viewport-reveal.md`（它内部缩放不受该上限约束）。
-- 纵向不放宽：素材底边仍不得越过主展示区下沿（9:16 为 `y = 1200`，3:4 为 `y = 880`），不得侵入副展示区、人物区、导航栏（`y < 88`）与字幕条。
-- 该 scene 必须在 `layout.regions` 里把 `main` 落盘成通栏，否则 `check-composition` 判 `outside_content_regions` 越界：
+- 超限改用 `components/media/viewport-reveal.md`。
+- 纵向不放宽：素材底边不得越过主展示区下沿（9:16 为 `y = 1200`，3:4 为 `y = 880`），不得侵入副展示区、人物区、导航栏（`y < 88`）与字幕条。
+- 该 scene 在 `layout.regions` 把 `main` 落盘成通栏，否则 `check-composition` 判 `outside_content_regions`：
 
 ```json
 {"id": "main", "kind": "content", "rect": {"x": 0, "y": 300, "width": 1080, "height": 900}}
@@ -141,7 +141,7 @@
 
 3:4 画布把 `rect` 换成 `{"x": 0, "y": 250, "width": 1080, "height": 630}`。
 
-- 借用 preset 名的同时改写 `regions` 是允许的（检查不看 preset 名猜坐标），但该 scene 的 `regions` 因此与 `portrait-presenter.json` / `portrait-3x4-presenter.json` 不再逐项相同，`storyboard.md` 里要写明原因。
+- 借用 preset 名同时改写 `regions` 是允许的；该 scene 的 `regions` 与 `portrait-presenter.json` / `portrait-3x4-presenter.json` 不再逐项相同，`storyboard.md` 写明原因。
 
 ## 不要做
 

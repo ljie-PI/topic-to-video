@@ -81,11 +81,11 @@
 
 ## 通栏素材场景（大尺寸图片 / 视频）
 
-采用 `components/media/video-first.md`、`components/media/media-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，**只有在不超过 `1.2×` 等比 `cover` 放大内就能铺满的素材**才允许越出主展示区的左右边界，宽度铺满画布（`x = 0–1080`，左右不留 padding / margin）。9:16 与 3:4 两种画布都适用；铺不满的素材不通栏，按内容区可用宽高摆放。
+采用 `components/media/video-first.md`、`components/media/media-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，素材能在 `1.2×` 等比 `cover` 内铺满才允许越出主展示区左右边界，宽度铺满画布（`x = 0–1080`，左右不留 padding / margin）；9:16 与 3:4 都适用，超限不通栏。
 
-- 铺满只做等比 `cover`（放大 + 裁切），相对完整显示（contain）的放大倍数不超过 `1.2×`；需要超过 `1.2×` 才能铺满即素材尺寸不匹配，改用 `components/media/viewport-reveal.md`（它内部缩放不受该上限约束）。
-- 通栏只放宽左右，**不放宽纵向**：素材底边仍不得越过主展示区下沿（9:16 为 `y = 1540`，3:4 为 `y = 1130`）；页眉、外置信息带 / 标签带仍守 70px 边距。
-- `check-composition` 一律以 scene-config 里实际落盘的 `regions` 为准，因此通栏素材必须先在该 scene 的 `layout.regions` 里落盘覆盖素材范围的内容区，否则判 `outside_content_regions` 越界：
+- 超限（要超过 `1.2×` 才能铺满）改用 `components/media/viewport-reveal.md`。
+- 通栏只放宽左右：素材底边不得越过主展示区下沿（9:16 为 `y = 1540`，3:4 为 `y = 1130`）；页眉、外置信息带 / 标签带仍守 70px 边距。
+- 该 scene 在 `layout.regions` 落盘覆盖素材的内容区，否则 `check-composition` 判 `outside_content_regions`：
 
 ```json
 {"id": "main", "kind": "content", "rect": {"x": 0, "y": 300, "width": 1080, "height": 1240}}
@@ -93,8 +93,8 @@
 
 3:4 画布把 `rect` 换成 `{"x": 0, "y": 250, "width": 1080, "height": 880}`。
 
-- 只在真正铺通栏素材的 scene 里这样落盘；其余 scene 保持 preset 原样。
-- 借用 preset 名的同时改写 `regions` 是允许的（preset 只是可借用项，检查不看 preset 名猜坐标），但该 scene 的 `regions` 因此与 `portrait.json` / `portrait-3x4.json` 不再逐项相同，`storyboard.md` 里要写明原因。
+- 只在铺通栏素材的 scene 落盘；其余 scene 保持 preset 原样。
+- 借用 preset 名同时改写 `regions` 是允许的；该 scene 的 `regions` 与 `portrait.json` / `portrait-3x4.json` 不再逐项相同，`storyboard.md` 写明原因。
 
 ## 不要做
 

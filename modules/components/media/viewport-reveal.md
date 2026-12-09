@@ -11,7 +11,7 @@
 ## 区域尺寸建议
 
 - 视口按素材的重点区域与当前 scene 内容区尺寸（见 `layouts/layouts.md` 或 `scene-config.json`）定大小：建议视口的短边不小于内容区对应边的 1/2，窗口内的一切（含叠上去的文字）保持可读。
-- 尺寸不匹配的素材（`video-first` / `media-first` 需要超过 `1.2×` 才能铺满时改用本 component）：视口左右铺满画布（不留 padding / margin），上下让出保留区（横屏导航栏与字幕条、竖屏主展示区下沿），见 `layouts/landscape.md` 的「全屏素材场景」与 `layouts/portrait.md` 的「通栏素材场景」（带主持人时见 `layouts/landscape-presenter.md` 与 `layouts/portrait-presenter.md`）；该 scene 需在 `layout.regions` 落盘覆盖视口范围的内容区。铺满的是**视口框**，视口内素材按可读缩放沿长轴 pan，不受 `1.2×` 约束。此时不在视口外留信息列，短标签 / 关键区域 marker 叠在视口内的角落（不压当前讲解的局部）。视口内素材仍按可读缩放沿长轴 pan——本 component 就是 `1.2×` 铺满上限够不到时的出口，内部缩放不受该上限约束。
+- 尺寸不匹配的素材（`video-first` / `media-first` 超限 `1.2×` 才铺满时改用本 component）：视口左右铺满画布（不留 padding / margin），上下让出保留区（横屏导航栏与字幕条、竖屏主展示区下沿），见 `layouts/landscape.md` 的「全屏素材场景」与 `layouts/portrait.md` 的「通栏素材场景」（带主持人时见 `layouts/landscape-presenter.md` 与 `layouts/portrait-presenter.md`）；该 scene 在 `layout.regions` 落盘覆盖视口的内容区。视口内素材按可读缩放沿长轴 pan，不受 `1.2×` 约束；不配视口外信息列，短标签 / 关键区域 marker 叠在视口内的角落（不压当前讲解的局部）。
 - 其余素材：视口之外建议配一个外置信息区（文本列、callout 列），与 reveal 的 start / mid / end 关键区域对应。
 
 ## 横屏摆法

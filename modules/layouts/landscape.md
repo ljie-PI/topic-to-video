@@ -65,18 +65,18 @@ landscape 就是横屏无主持人通用布局：信息形态自由，但密度�
 
 ## 全屏素材场景（大尺寸视频）
 
-采用 `components/media/video-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，**只有在不超过 `1.2×` 等比 `cover` 放大内就能铺满的素材**才允许越出主展示区、左右铺满画布（`x = 0–1920`，不留 padding / margin）；铺不满的素材不做全屏，按内容区可用宽高摆放。上下仍要让出两条保留区：`nav-bar` 没有按 scene 显隐的能力（见 [nav-bar 文档](../widgets/nav-bar/nav-bar.md)），字幕条也不能拆。
+采用 `components/media/video-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，素材能在 `1.2×` 等比 `cover` 内铺满才允许越出主展示区、左右铺满画布（`x = 0–1920`，不留 padding / margin）；超限不做全屏。上下让出两条保留区：`nav-bar` 没有按 scene 显隐的能力（见 [nav-bar 文档](../widgets/nav-bar/nav-bar.md)），字幕条不能拆。
 
-- 整片挂 `nav-bar` 时素材上沿停在导航栏下沿 `y = 72`；整片不挂 `nav-bar` 时素材可从 `y = 0` 起。两种情况素材下沿都停在字幕条上沿 `y = 1008`。
-- 铺满只做等比 `cover`（放大 + 裁切），相对完整显示（contain）的放大倍数不超过 `1.2×`；需要超过 `1.2×` 才能铺满即素材尺寸不匹配，改用 `components/media/viewport-reveal.md`（它内部缩放不受该上限约束）。
-- 素材必须完全落在该 scene 落盘的内容区内，否则 `check-composition` 判 `outside_content_regions`；侵入 `nav-bar` / `caption-bar` / `caption-text` 保留区会判 `reserved_region_intrusion`：
+- 整片挂 `nav-bar` 时素材上沿停在 `y = 72`，不挂时可从 `y = 0` 起；两种情况素材下沿都停在 `y = 1008`。
+- 超限改用 `components/media/viewport-reveal.md`。
+- 该 scene 在 `layout.regions` 落盘覆盖素材的内容区，否则 `check-composition` 判 `outside_content_regions`；侵入 `nav-bar` / `caption-bar` / `caption-text` 判 `reserved_region_intrusion`：
 
 ```json
 {"id": "main", "kind": "content", "rect": {"x": 0, "y": 72, "width": 1920, "height": 936}}
 ```
 
-- 只在真正铺全屏素材的 scene 里这样落盘；其余 scene 保持 preset 原样。
-- 借用 preset 名的同时改写 `regions` 是允许的（preset 只是可借用项，检查不看 preset 名猜坐标），但该 scene 的 `regions` 因此与 `landscape.json` 不再逐项相同，`storyboard.md` 里要写明原因。
+- 只在铺全屏素材的 scene 落盘；其余 scene 保持 preset 原样。
+- 借用 preset 名同时改写 `regions` 是允许的；该 scene 的 `regions` 与 `landscape.json` 不再逐项相同，`storyboard.md` 写明原因。
 
 ## 不要做
 
