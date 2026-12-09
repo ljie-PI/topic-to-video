@@ -41,6 +41,7 @@
   - **竖屏**
     - 单 chart 纵向拉长，避免 3 个以上小图挤一屏。
     - 多 series 时突出主 series，其余降透明度，必要时拆 scene。
+    - 动效与配色（竖屏）：竖屏图区改为内容区全宽并纵向拉长：坐标轴 `motions/rise-fade.md` 入场、系列 `motions/draw-connector.md` 或 `motions/grow-bar.md` 构建、关键点 `motions/pop-badge.md` 出标的顺序不变；图例移到图下方一行，scrub 读数固定在图上方。主 series `--c-focus`、辅助 series `--c-ink2` / `--c-muted` 不变。
 
 ## 动效候选与应避免
 

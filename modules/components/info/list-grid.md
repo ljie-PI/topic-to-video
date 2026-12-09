@@ -41,6 +41,7 @@
   - **竖屏**
     - 纵向卡片或最多 2 列；过密时轮换次要条目到后续时间点。
     - 指标 / 数据块最多 2 列；不靠缩字号塞指标。
+    - 动效与配色（竖屏）：竖屏把 2–4 张指标卡收成 2 列或纵向堆叠，整组仍用 `motions/rise-fade.md` + `motions/stagger-reveal.md` 入场（错峰可略拉长让两行依次落位），讲到某项仍用 `motions/dim-highlight.md` 且只变状态不位移。item label `--c-ink` / `--c-ink2`、当前项 `--c-focus-tint` 底 + `2px --c-focus` 描边不变。
 
 ## 动效候选与应避免
 

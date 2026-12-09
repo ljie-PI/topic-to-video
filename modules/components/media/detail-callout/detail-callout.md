@@ -31,6 +31,7 @@
   - **竖屏**
     - 局部窗口 / 素材 slab 在上，一次一个 callout 在下，纵向堆叠。
     - 避免窄 side rail：竖屏的 callout 上下排列比左右排列更易读。
+    - 动效与配色（竖屏）：竖屏局部窗口 / 素材 slab 在上、callout 在下纵向堆叠：局部框与引线仍用 `motions/draw-connector.md` 生长，标注卡 `motions/rise-fade.md` 入场，一次只亮一个 marker；避免窄 side rail，callout 上下排列比左右更易读。pin / marker `--c-focus`、说明文字 `--c-ink` / `--c-ink2` 不变。
 
 ## 动效候选与应避免
 

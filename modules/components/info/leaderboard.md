@@ -34,6 +34,7 @@
   - **竖屏**
     - 纵向榜单：一次突出一个条目，其余收进分页 Top N。
     - 避免左右窄栏；当前条目放大 + 简短 metric，其余条目小字纵向排列。
+    - 动效与配色（竖屏）：竖屏榜单改纵向慢滚：逐行 `motions/stagger-reveal.md` 入场后用 `motions/tracked-scroll.md` 纵向平移定位当前行并停稳，当前条目仍用 `motions/dim-highlight.md` 只变状态不位移，说明放榜单上方通栏。当前行 `--c-focus-tint` 底 + 左侧 `2px --c-focus` 线、其余行 `--c-ink2` 不变。
 
 ## 动效候选与应避免
 

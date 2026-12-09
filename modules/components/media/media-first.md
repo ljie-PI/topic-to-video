@@ -38,6 +38,7 @@
     - 竖图：宽度驱动，必要时改用 `components/media/viewport-reveal.md` 沿长轴 reveal。
     - 横屏竖图想做侧栏时，建议要么配足够的短 callout / data units 填满侧栏，要么收窄侧栏改用 reveal；避免只放一个小标题造成大留白。
     - 内容区先扣除底部字幕区再规划（见 `layouts/portrait.md`）。
+    - 动效与配色（竖屏）：竖屏主素材放上部或中上部、外置信息改到素材下方通栏：主体仍用 `motions/rise-fade.md` 入场，外置信息 `motions/stagger-reveal.md` 错峰出现，指认局部时用 `motions/draw-connector.md` 把引线指向素材上 / 下方的外置信息带（不再放右侧）。标注 pin `--c-focus`、标注文字 `--c-ink` / `--c-ink2`、边框 `--c-border` 不变。
 
 ## 动效候选与应避免
 

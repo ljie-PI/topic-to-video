@@ -32,6 +32,7 @@
     - 横视频：上部或中上部的 wide media slab，下面接解释区。
     - 也可做安全的近全幅背景，前景只放极少量 shrink-to-fit 的短 overlay。
     - overlay 只放短标签 / 状态 / 时间点 callout，不放长段文字。
+    - 动效与配色（竖屏）：竖屏横视频放中上部 wide media slab、竖视频可近全幅：视频自身承担主要运动，外置短标签 `motions/rise-fade.md` 入场并放画面下方外置带（不压主体），不再贴底部边缘。overlay 文字 `--c-chrome-ink`（深底）或 `--c-ink`（浅底）、状态标签用真实语义色不变。
 
 ## 动效候选与应避免
 

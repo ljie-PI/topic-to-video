@@ -30,6 +30,7 @@
   - **竖屏**
     - 纵向堆叠：名字、tagline、指标逐层向下，避免贴顶小字。
     - 指标超过 2 个时只保留最重要的，其余交给相邻 scene。
+    - 动效与配色（竖屏）：竖屏把次要元素收成名字下方的纵向堆叠：卡面仍用 `motions/rise-fade.md` 入场，次要元素 `motions/stagger-reveal.md` 错峰可拉长到 `0.08–0.1s` 让各层依次落位。名字 `--c-ink`、eyebrow / 关键词 `--c-focus`、tagline `--c-ink2` 不变。
 
 ## 动效候选与应避免
 
