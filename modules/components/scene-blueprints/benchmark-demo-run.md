@@ -13,7 +13,7 @@
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
 | `header` | 持续可读的章节号 + 任务名 | — |
-| `main` | 大幅浏览器/媒体框（占宽 ≥ 85%）内嵌可 seek 真实录屏或确定性轨道 | `components/media/media-first.md`（方案 C）、`components/media/video-first.md` |
+| `main` | 大幅浏览器/媒体框（占宽 ≥ 85%）内嵌可 seek 真实录屏或确定性轨道 | `components/media/media-first.md`（纸面浏览器框 + 实机演示停靠回顾）、`components/media/video-first.md` |
 
 ## 真实朗读锚点
 

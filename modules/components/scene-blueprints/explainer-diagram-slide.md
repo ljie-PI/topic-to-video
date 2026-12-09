@@ -13,7 +13,7 @@
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
 | `header` | 章节编号/名 + 页主标题（论点句） | — |
-| `main` | 节点 + 连线（可选窗口外框或页内步骤 chip） | `components/info/process-flow/process-flow.md`（方案 B/C）、`components/info/architecture/architecture.md`、`components/media/media-first.md`（方案 B） |
+| `main` | 节点 + 连线（可选窗口外框或页内步骤 chip） | `components/info/process-flow/process-flow.md`（有向流程图 / 页内步骤 chip 组 + 累积演示）、`components/info/architecture/architecture.md`、`components/media/media-first.md`（桌面窗口外框 + 外置引线解读） |
 | `caption-bar` | 单行字幕 | `widgets/caption-bar/` |
 
 ## 结构与几何

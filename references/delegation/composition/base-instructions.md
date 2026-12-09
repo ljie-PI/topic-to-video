@@ -47,7 +47,7 @@
 不要一上来就拿模块清单往旁白上套壳。针对当前视觉场景，先从其 `intent`（要让观众形成什么认知或情绪）和 `content_plan`（信息如何一步步展开、主体间是什么因果/对比/结构关系）出发，自主构思最贴切的画面形态、空间层次与随旁白演进的动态变化，写出该场景的**详细表现计划**，再对照 `modules/` 决定表达路径：
 
 - **路径 1 — 全场景即时生成（同等一等路径）**：不依赖任何 `components/`，直接按该场景的详细表现计划，用 `SVG`、`Canvas 2D`、`Three.js` 或 `GSAP` 原创绘制画面与动效；需要节奏或动作参考时，仍可独立查阅 `modules/motions/*.md`。
-- **路径 2 — 单场景组合多个 `components/`（及同类型多方案任选）**：同一个视觉场景可以在不同区域或不同阶段自由组合多个 `components/`；同类型组件包含多种来自不同原视频的方案（方案 A / B / C…），按内容气质自由挑选，不必迁就单一方案。
+- **路径 2 — 单场景组合多个 `components/`（及同类型多方案任选）**：同一个视觉场景可以在不同区域或不同阶段自由组合多个 `components/`；同类型组件包含多种来自不同原视频的配方（文档内按配方名列出，如「卡片网格与编号墙」「桌面窗口外框 + 外置引线解读」），按内容气质优先挑选最贴合的具体配方，都不贴合时才用文档末尾的通用摆法（兜底），不必迁就单一配方。
 - **路径 3 — 混合模式**：以某个 `components/` 配方或 `components/scene-blueprints/` 整页蓝图作骨架，同时在关键机制/数据/素材段做即时原创绘制。
 
 三条路径地位等同，按内容形态与可复用程度取舍：内容或视觉隐喻没有现成组件能匹配、需要全原创时走路径 1；内容能清晰拆解并对应多个现成组件时走路径 2；整页蓝图骨架贴合、但关键机制 / 数据 / 素材段需原创补绘时走路径 3。
@@ -93,7 +93,7 @@
 3. **编写 `storyboard.md` 全局总览（前置硬关卡，写完即停）**：编写 `composition/storyboard.md` 的全局部分，包含：①「widgets、component 参考实现与转场使用表」（逐项记录全片常驻 widget、转场——写明是全画布还是限定在某个局部 `region` 如 presenter 的 `main` 区、切点 `cuts`、依据的 `.md` 路径与匹配理由，reserved 必要 widget 须在表内）；② 必用素材覆盖表（第一部分）与全片真实素材单场景分配总表；③ 视觉场景切分总览与跨场风格衔接说明（模板选择不写回 `inputs.json`）。**全局总览经主会话验收前严禁创建 `composition/compositions/` 下任何文件**（若事后补录，须逐条核对真实代码并在首行注明「事后补录」及原因）。
 4. **逐场景生成循环（先想象写详案，再结合 `modules/` 写该场景代码）**：按 `scene-config.json` 顺序，**一次聚焦一个视觉场景**（极短相连过场最多 2 个），严格执行三步闭环：
    - **4.1 读入当前场景上游上下文**：读该视觉场景 `source_scene_ids` 对应的 `scene-plan.json` 条目（重点消化 **`content_plan`** 与 **`intent`**）、该段旁白文本、真实时间戳（`timeline.json` / `subtitle-units.json`）、分配的真实素材元数据及落盘 `regions`。
-   - **4.2 先想象画面，写出该场景的详细表现计划（追加落盘至 `storyboard.md` 对应场景节，先于代码）**：在动笔写代码之前，基于 `intent` 与 `content_plan` 展开合理画面想象，写明：① 核心视觉隐喻、主次构图与各区域（`main`/`side`/`header`）分工；② 登场主体对象、空间结构与视觉关系；③ 绑定真实旁白秒数的分拍时间演进与阅读停留点；④ 表达路径与模块决策——写清本场是**全场景即时生成**、**单场组合多个 `components/`**（写明每个 component `.md` 与所选方案 A/B/C）、还是**混合模式**，写清搭配的 `modules/motions/*.md` 与技术载体（`SVG` / `Canvas 2D` / `Three.js` / `GSAP`），以及任何偏离 `intent`/`content_plan` 的说明。
+   - **4.2 先想象画面，写出该场景的详细表现计划（追加落盘至 `storyboard.md` 对应场景节，先于代码）**：在动笔写代码之前，基于 `intent` 与 `content_plan` 展开合理画面想象，写明：① 核心视觉隐喻、主次构图与各区域（`main`/`side`/`header`）分工；② 登场主体对象、空间结构与视觉关系；③ 绑定真实旁白秒数的分拍时间演进与阅读停留点；④ 表达路径与模块决策——写清本场是**全场景即时生成**、**单场组合多个 `components/`**（写明每个 component `.md` 与所选配方名）、还是**混合模式**，写清搭配的 `modules/motions/*.md` 与技术载体（`SVG` / `Canvas 2D` / `Three.js` / `GSAP`），以及任何偏离 `intent`/`content_plan` 的说明。
    - **4.3 结合 `modules/` 生成该场景代码**：严格对照刚落盘的本场景详细表现计划、`design.json`、`regions` 及选读的具体 `.md` 文档，写出 `composition/compositions/<scene_id>.{html,mjs}`（独立落盘防 `413` 超限，本轮不修改其他场景与 `index.html`）。
    - 完成全部视觉场景后，执行轻量**总装批**：将选用的 `textures/`、`widgets/`、`transitions/`（含 `transitions/shared/transition-region.mjs`）、`components/shared/` 及按需 `reference/`/`templates/` 从工作区 `modules/` 拷入 `composition/` 并编写 `composition/index.html`（未明确要求时不跑全局检查或渲染）。**转场按 `composition/transitions/<tr>/` 与 `composition/transitions/shared/transition-region.mjs` 的原结构落盘**：除 `tile-wipe` 外的 8 个转场 `.mjs` 写死 `import "../shared/transition-region.mjs"`，扁平化进 `compositions/` 会让该导入断链。
 5. **渲染前自查（默认主会话执行，全过再渲染）**：

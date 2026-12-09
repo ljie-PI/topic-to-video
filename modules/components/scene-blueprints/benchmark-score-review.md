@@ -12,8 +12,8 @@
 
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
-| `main`（左 ~2/3） | 上一段演示框原样缩停（保留最终帧/慢放证据） | `components/media/media-first.md`（方案 C）+ `transitions/demo-review-dock/` |
-| `side`（右 ~1/3） | 纸卡式单项总分 + 可滚动排名榜（当前主角唯一高亮） | `components/info/leaderboard.md`（方案 C） |
+| `main`（左 ~2/3） | 上一段演示框原样缩停（保留最终帧/慢放证据） | `components/media/media-first.md`（纸面浏览器框 + 实机演示停靠回顾）+ `transitions/demo-review-dock/` |
+| `side`（右 ~1/3） | 纸卡式单项总分 + 可滚动排名榜（当前主角唯一高亮） | `components/info/leaderboard.md`（杂志式单任务评分纸卡与综合总榜） |
 
 ## 真实朗读锚点
 

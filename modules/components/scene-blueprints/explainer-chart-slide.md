@@ -13,7 +13,7 @@
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
 | `header` | 章节标签 + 页主标题（论点句） | — |
-| `main` | 1–3 张图表 + 关键数值 + 结论 chip | `components/info/chart/chart.md`（方案 B/C）、`components/info/big-number.md`（方案 C） |
+| `main` | 1–3 张图表 + 关键数值 + 结论 chip | `components/info/chart/chart.md`（折线 / 面积 / 柱状分步构建 / 横向指标条与结论放大）、`components/info/big-number.md`（紧凑指标卡行） |
 | `caption-bar` | 单行字幕 | `widgets/caption-bar/` |
 
 ## 结构与几何

@@ -13,7 +13,7 @@
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
 | `header` | 总榜标题、满分/单位与参评模型集合说明 | — |
-| `main` / `side` | 左：焦点模型总分与各任务小分摘要卡；右：完整可滚动排名表 | `components/info/leaderboard.md`（方案 C）、`components/info/big-number.md` |
+| `main` / `side` | 左：焦点模型总分与各任务小分摘要卡；右：完整可滚动排名表 | `components/info/leaderboard.md`（杂志式单任务评分纸卡与综合总榜）、`components/info/big-number.md` |
 
 ## 真实朗读锚点
 

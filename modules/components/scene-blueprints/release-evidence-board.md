@@ -13,7 +13,7 @@
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
 | `header` | 证据标题与单位/口径眉标 | — |
-| `main` | 完整比较范围图表/计分板/双仪表/规模阶梯 + 空白区单一放大结论 + 来源小字 | `components/info/leaderboard.md`（方案 B）、`components/info/comparison-matrix.md`（方案 D）、`components/info/chart/chart.md`（方案 D）、`components/info/big-number.md`（方案 D） |
+| `main` | 完整比较范围图表/计分板/双仪表/规模阶梯 + 空白区单一放大结论 + 来源小字 | `components/info/leaderboard.md`（完整基准计分板 + 焦点差值放大）、`components/info/comparison-matrix.md`（同尺度机制 / 阶梯 / 双仪表对照证据）、`components/info/chart/chart.md`（多档基准曲线与双仪表同步）、`components/info/big-number.md`（基线对照证据锁组） |
 
 ## 真实朗读锚点
 

@@ -13,7 +13,7 @@
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
 | `header` | 章节标签 + 页主标题（论点句） | — |
-| `main` | 左右两栏等宽对比（指标卡 / 窗口截图 / 勾选清单 / 2×2 卡片）+ 可选顶部维度 chip | `components/info/comparison-matrix.md`（方案 B/C）、`components/info/process-flow/process-flow.md`（方案 C）、`components/media/media-first.md`（方案 B） |
+| `main` | 左右两栏等宽对比（指标卡 / 窗口截图 / 勾选清单 / 2×2 卡片）+ 可选顶部维度 chip | `components/info/comparison-matrix.md`（左右并排指标卡 / ✓ / ✗ 勾选清单与支持矩阵）、`components/info/process-flow/process-flow.md`（页内步骤 chip 组 + 累积演示）、`components/media/media-first.md`（桌面窗口外框 + 外置引线解读） |
 | `caption-bar` | 单行字幕 | `widgets/caption-bar/` |
 
 ## 结构与几何

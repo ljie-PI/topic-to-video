@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | `ground` | 主主题底色 | 任意 `designs/<主题>` |
 | `header` | 可选：末尾章节标签（ 保留， 省略） | — |
-| `main` | 居中来源卡（或左官网截图窗口 + 右侧来源卡） | 可选 `components/media/media-first.md`（方案 B） |
+| `main` | 居中来源卡（或左官网截图窗口 + 右侧来源卡） | 可选 `components/media/media-first.md`（桌面窗口外框 + 外置引线解读） |
 | `caption-bar` | 复述出处的单行字幕 | `widgets/caption-bar/` |
 
 ## 实测结构与几何（1920×1080）

@@ -12,7 +12,7 @@
 
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
-| `main` | 真实片段蒙太奇 / 浏览器框演示 / 扇形文档堆 / 地图+高程曲线 + 验证结论条 | `components/media/video-first.md`（方案 B）、`components/media/media-first.md`（方案 C）、`components/media/document-stack.md`、`components/media/detail-callout/detail-callout.md`（方案 B） |
+| `main` | 真实片段蒙太奇 / 浏览器框演示 / 扇形文档堆 / 地图+高程曲线 + 验证结论条 | `components/media/video-first.md`（真实片段能力蒙太奇）、`components/media/media-first.md`（纸面浏览器框 + 实机演示停靠回顾）、`components/media/document-stack.md`、`components/media/detail-callout/detail-callout.md`（地图路线 + 同轴高程/误差证据） |
 
 ## 真实朗读锚点
 
