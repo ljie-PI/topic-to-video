@@ -12,8 +12,8 @@
 
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
-| `header` | 计费单位与地区/币种说明 | `components/chrome/section-heading.md` |
-| `main` | 2–4 列价格/可用性锁组 + 一行限制说明 + 结尾来源卡 | `components/info/list-grid.md`（方案 D）、`components/chrome/source-credits.md`（方案 B） |
+| `header` | 计费单位与地区/币种说明 | — |
+| `main` | 2–4 列价格/可用性锁组 + 一行限制说明 + 结尾来源卡 | `components/info/list-grid.md`（方案 D） |
 
 ## 真实朗读锚点
 

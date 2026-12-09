@@ -12,7 +12,7 @@
 
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
-| `header` | 统一背景与项目名标题 | `components/chrome/section-heading.md` |
+| `header` | 统一背景与项目名标题 | — |
 | `main` | 2–4 个等宽等比媒体缩略框 + 章节号与短标题 | `components/media/media-first.md`（方案 C）+ `transitions/recap-gallery/` |
 
 ## 真实朗读锚点

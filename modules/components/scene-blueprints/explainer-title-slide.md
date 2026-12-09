@@ -13,8 +13,8 @@
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
 | `ground` | 主主题底色 + 纹理（网格 / 渐变 / 纯色） | 任意 `designs/<主题>` |
-| `main` | 眉标 + 主标题 + 副标题（+ 可选低对比插画 / `logo-lockup` / 平台 chip） | `components/chrome/section-heading.md`（方案 C）、`components/media/logo-lockup.md`、`components/info/product-card.md`（方案 B） |
-| `caption-bar` | 单行字幕 | `widgets/caption-bar/` 或 `components/chrome/caption-and-progress.md` |
+| `main` | 眉标 + 主标题 + 副标题（+ 可选低对比插画 / `logo-lockup` / 平台 chip） | `components/media/logo-lockup.md`、`components/info/product-card.md`（方案 B） |
+| `caption-bar` | 单行字幕 | `widgets/caption-bar/` |
 
 ## 实测结构与几何（1920×1080）
 

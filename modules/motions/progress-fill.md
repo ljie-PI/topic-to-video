@@ -19,7 +19,7 @@
 ## 组合与用法
 
 - 与 `motions/count-up.md` 共享同一时间进度 `p` 同步推进百分比和填充宽度。
-- 常被 `components/info/big-number.md`、`components/info/chart/chart.md`、`components/chrome/caption-and-progress.md` 引用。
+- 常被 `components/info/big-number.md`、`components/info/chart/chart.md` 引用。
 
 ## 应避免
 

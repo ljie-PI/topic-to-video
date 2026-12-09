@@ -21,7 +21,7 @@
 ## 组合与用法
 
 - 徽标必须依附于已落位的所属卡片/行/节点，绝不早于主体出现。
-- 多条勾选列表与 `motions/stagger-reveal.md` 搭配；常被 `components/info/comparison-matrix.md`、`components/info/big-number.md`、`components/chrome/source-credits.md` 引用。
+- 多条勾选列表与 `motions/stagger-reveal.md` 搭配；常被 `components/info/comparison-matrix.md`、`components/info/big-number.md` 引用。
 
 ## 应避免
 

@@ -13,8 +13,8 @@
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
 | `ground` | 主主题底色（实测用主底而非强行换色） | 任意 `designs/<主题>` |
-| `main` | 编号 + 大标题，整块水平居中 | `components/chrome/section-heading.md`（方案 C） |
-| `caption-bar` | 单行字幕 | `widgets/caption-bar/` 或 `components/chrome/caption-and-progress.md` |
+| `main` | 编号 + 大标题，整块水平居中 | — |
+| `caption-bar` | 单行字幕 | `widgets/caption-bar/` |
 
 ## 实测结构与几何（1920×1080）
 

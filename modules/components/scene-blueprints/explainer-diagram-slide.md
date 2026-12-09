@@ -12,7 +12,7 @@
 
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
-| `header` | 章节编号/名 + 页主标题（论点句） | `components/chrome/section-heading.md`（方案 A + B） |
+| `header` | 章节编号/名 + 页主标题（论点句） | — |
 | `main` | 节点 + 连线（可选窗口外框或页内步骤 chip） | `components/info/process-flow/process-flow.md`（方案 B/C）、`components/info/architecture/architecture.md`、`components/media/media-first.md`（方案 B） |
 | `caption-bar` | 单行字幕 | `widgets/caption-bar/` |
 

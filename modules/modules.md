@@ -18,10 +18,9 @@ modules/
     caption-bar/                  ← 底部同步字幕条
     presenter/                    ← 主讲人立绘（状态切换、嘴型同步、呼吸与淡入淡出）
   components/                     ← 纯文本场景表达配方（非必需，可自由组合或全场景即时生成）
-    components.md                 ← 总表：信息型、媒体型、页内结构件、整页编排蓝图与 shared
+    components.md                 ← 总表：信息型、媒体型、整页编排蓝图与 shared
     info/                         ← 信息类表达（多方案并列，含 4 篇可选 reference/ 示例实现）
     media/                        ← 真实素材 / 图文 / 像素 / 文档类表达（多方案并列）
-    chrome/                       ← 页内标题、来源归属、局部字幕与进度条配方
     scene-blueprints/             ← 17 篇纯文本整页场景编排蓝图（非强制 template）
     shared/                       ← 可选共享辅助脚本（scene-utils.mjs, craft-shapes.mjs）
   motions/                        ← 独立可复用动效原语（21 篇纯文本，可独立用也可由 components 链接引用）

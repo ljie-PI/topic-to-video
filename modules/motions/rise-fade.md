@@ -22,7 +22,7 @@
 
 - 同组多元素搭配 `motions/stagger-reveal.md`（快档 `0.05–0.10 s` 错峰）。
 - 副标题或补充说明与主标题同步或仅晚 1–2 帧，不要明显拖后。
-- 常被 `components/chrome/section-heading.md`、`components/info/big-number.md`、`components/media/media-first.md`、`components/chrome/source-credits.md` 引用。
+- 常被 `components/info/big-number.md`、`components/media/media-first.md` 引用。
 
 ## 应避免
 

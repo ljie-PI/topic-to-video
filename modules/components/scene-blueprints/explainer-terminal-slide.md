@@ -12,7 +12,7 @@
 
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
-| `header` | 章节标签 + 页主标题（论点句） | `components/chrome/section-heading.md` |
+| `header` | 章节标签 + 页主标题（论点句） | — |
 | `main` | 终端/代码容器（可套窗口或复古显示器外框，可左图右码并排） | `components/info/code-terminal.md`（方案 B）、`components/media/media-first.md`（方案 B） |
 | `caption-bar` | 单行字幕 | `widgets/caption-bar/` |
 

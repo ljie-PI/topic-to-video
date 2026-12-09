@@ -12,7 +12,7 @@
 
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
-| `main` | 左：项目标识 + 衬线/编辑风大标题 + 一句评测范围；右：可选固定种子聚形主视觉；下：短章节线索卡 | `components/media/logo-lockup.md`、`components/chrome/section-heading.md` |
+| `main` | 左：项目标识 + 衬线/编辑风大标题 + 一句评测范围；右：可选固定种子聚形主视觉；下：短章节线索卡 | `components/media/logo-lockup.md` |
 | `caption-bar` | 字幕条（可选） | `widgets/caption-bar/` |
 
 ## 真实朗读锚点

@@ -24,7 +24,7 @@
 - 严格按阅读顺序（左→右、上→下）或旁白提及顺序排列，禁止随机顺序。
 - 若第一项位于场景起点 `at = 0`，允许初始即处于可见终态，避免片头空闪。
 - 已出现项不再重复入场；后续焦点切换交给 `motions/dim-highlight.md` 或 `motions/state-morph.md`。
-- 常被 `components/info/list-grid.md`、`components/info/comparison-matrix.md`、`components/info/big-number.md`、`components/chrome/source-credits.md` 引用。
+- 常被 `components/info/list-grid.md`、`components/info/comparison-matrix.md`、`components/info/big-number.md` 引用。
 
 ## 应避免
 

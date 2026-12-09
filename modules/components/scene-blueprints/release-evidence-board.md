@@ -12,7 +12,7 @@
 
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
-| `header` | 证据标题与单位/口径眉标 | `components/chrome/section-heading.md` |
+| `header` | 证据标题与单位/口径眉标 | — |
 | `main` | 完整比较范围图表/计分板/双仪表/规模阶梯 + 空白区单一放大结论 + 来源小字 | `components/info/leaderboard.md`（方案 B）、`components/info/comparison-matrix.md`（方案 D）、`components/info/chart/chart.md`（方案 D）、`components/info/big-number.md`（方案 D） |
 
 ## 真实朗读锚点

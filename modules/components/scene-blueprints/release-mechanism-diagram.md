@@ -12,7 +12,7 @@
 
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
-| `header` | 小节眉标与机制标题 | `components/chrome/section-heading.md`（方案 D） |
+| `header` | 小节眉标与机制标题 | — |
 | `main` / `side` | 稳定结构图（循环/路由/显存流水/扇出汇聚）+ 右侧或下方当前步骤说明卡 | `components/info/mechanism-loop.md`、`components/info/expert-routing.md`、`components/info/memory-pipeline.md`、`components/info/fanout-aggregation.md` |
 
 ## 真实朗读锚点

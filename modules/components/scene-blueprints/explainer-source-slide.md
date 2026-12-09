@@ -13,8 +13,8 @@
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
 | `ground` | 主主题底色 | 任意 `designs/<主题>` |
-| `header` | 可选：末尾章节标签（ 保留， 省略） | `components/chrome/section-heading.md`（方案 A） |
-| `main` | 居中来源卡（或左官网截图窗口 + 右侧来源卡） | `components/chrome/source-credits.md`（方案 A）、可选 `components/media/media-first.md`（方案 B） |
+| `header` | 可选：末尾章节标签（ 保留， 省略） | — |
+| `main` | 居中来源卡（或左官网截图窗口 + 右侧来源卡） | 可选 `components/media/media-first.md`（方案 B） |
 | `caption-bar` | 复述出处的单行字幕 | `widgets/caption-bar/` |
 
 ## 实测结构与几何（1920×1080）

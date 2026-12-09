@@ -59,7 +59,7 @@
    - **采用前必读对应具体 `.md` 文档**（禁只看 `.json` / `.html` / `.mjs` 猜参数、`window.VIDEO` 键或资源路径，统一按 `modules/modules.md` 的 `init(...)` 接线）：
      - 借用注册模板场景：读 `templates/templates.md` → 读齐 `modules/templates/<t>/<t>.md`、`<t>.json` 与 `<scene>.md`（`preferred_layouts` 为建议非硬门槛）；
      - 挂载 `widgets/`：读 `widgets/widgets.md` → `<w>/<w>.md`；
-     - 选用或组合 `components/`：读 `components/components.md` → 对应 `<category>/<name>.md`（含 `info/`、`media/`、`chrome/`、`scene-blueprints/`），准备复用示例代码时再读其 `reference/<名>.md`；**多数 component 主文档末尾列出了原视频中实际搭配的 `modules/motions/<名>.md` 链接，可顺链读入以复现一致的节奏手感**（部分既有主文档、`reference/` 文档与少数整页蓝图没有这类链接，此时直接到 `motions/motions.md` 按语义挑选）；
+     - 选用或组合 `components/`：读 `components/components.md` → 对应 `<category>/<name>.md`（含 `info/`、`media/`、`scene-blueprints/`），准备复用示例代码时再读其 `reference/<名>.md`；**多数 component 主文档末尾列出了原视频中实际搭配的 `modules/motions/<名>.md` 链接，可顺链读入以复现一致的节奏手感**（部分既有主文档、`reference/` 文档与少数整页蓝图没有这类链接，此时直接到 `motions/motions.md` 按语义挑选）；
      - 选用 `motions/`：既可顺着 component 链接读入，也可**独立**打开 `modules/motions/motions.md` 挑选任意动效原语作用于完全自创的元素；
      - 选用 `transitions/`：读 `transitions/transitions.md` → `<tr>/<tr>.md`。全部 9 个固化转场同时支持**全画布整场切换**与 **`params.region` 局部展示区切换**（例如在 `presenter` 布局下把转场精确限制在 `main` 区域内，做到人物与字幕稳固常驻、主舞台平滑翻页/停靠/蓝图切换）；简单接缝或连续技术深讲不强制用转场。
    - **严禁复刻原视频事实**：从 `modules/` 中只复用视觉结构、版式机制、动效节奏与代码接口，绝不照抄来源视频中的品牌名、模型名、数字或文案。

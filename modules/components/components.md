@@ -46,16 +46,6 @@ components 是**文档优先、代码可选**的场景表达库，统一提供�
 | memory-pipeline | `components/info/memory-pipeline.md` | KV 缓存驻留、GPU/SSD 页对齐与跨层异步预取流水线 |
 | fanout-aggregation | `components/info/fanout-aggregation.md` | 多领域/多教师扇出分发再汇聚到统一结果模型的双向映射图 |
 
-## 页内辅助与标注（chrome/）
-
-仅负责场景内部的页眉、来源说明或覆盖式字幕/进度视觉规范；全局常驻控件代码仍由 `widgets/` 提供：
-
-| component | 文档 | 适用形态 |
-| --- | --- | --- |
-| section-heading | `components/chrome/section-heading.md` | 页眉章节标签、论点主标题、眉标/大标题锁组、杂志式章节标记 |
-| caption-and-progress | `components/chrome/caption-and-progress.md` | 浮动圆角胶囊字幕（瞬时切句）、纯文字无底字幕与极细底部进度线 |
-| source-credits | `components/chrome/source-credits.md` | 片尾居中/双栏大来源卡与技术发布收尾引用条 |
-
 ## 整页场景编排蓝图（scene-blueprints/）
 
 按典型讲义、模型发布、前端评测整理的整页组合参考（纯文本规格，不含固定代码；每个蓝图可单独借用，不绑定全片模板或风格）：
@@ -85,7 +75,6 @@ components 是**文档优先、代码可选**的场景表达库，统一提供�
 部分场景会同时命中两个以上条目，或单份主文档内含多套可选方案（文档内按「扩展方案」列出，任选最贴合当前旁白的一套即可，禁止堆叠全部方案）：
 
 - **标题与身份类**：
-  - 页面顶部眉标、章节编号 + 论点主标题、杂志式章节角标 → 看 `chrome/section-heading.md`（页内页眉骨架）；
   - 独立主体卡片（产品/开源项目/论文摘要卡、平台与版本 chip 列表） → 看 `info/product-card.md`；
   - 品牌 Logo + 正式名称 + 一句话定位的居中/焦点视觉锁组 → 看 `media/logo-lockup.md`。
 - **对比类**：
@@ -100,11 +89,11 @@ components 是**文档优先、代码可选**的场景表达库，统一提供�
   - 系统分层与多节点依赖网络 → 看 `info/architecture/architecture.md`；
   - 特定算法/硬件深层机理（循环共享权重、MoE 稀疏路由、KV 缓存预取、扇出汇聚） → 直接看对应专图：`mechanism-loop` / `expert-routing` / `memory-pipeline` / `fanout-aggregation`。
 - **整页蓝图 vs 局部 component**：
-  - `scene-blueprints/` 提供的是整页级别的组合起点（可照整页参考，也可拆解局部）；若场景有独特叙事结构，直接组合上面的 `media/`、`info/`、`chrome/` 局部条目或即时自创更合适。
+  - `scene-blueprints/` 提供的是整页级别的组合起点（可照整页参考，也可拆解局部）；若场景有独特叙事结构，直接组合上面的 `media/`、`info/` 局部条目或即时自创更合适。
 
 ## 决定参考后怎么查
 
-1. 带着已经构思的画面或具体问题，从 `media/`、`info/`、`chrome/` 或 `scene-blueprints/` 定位主文档，只读匹配的条目。
+1. 带着已经构思的画面或具体问题，从 `media/`、`info/` 或 `scene-blueprints/` 定位主文档，只读匹配的条目。
 2. 用「适用场景和触发信号」核对适用性；摆法与动效候选都可局部借用、组合或改写，坐标仍以所选 layout 的区域表（`layouts/`）为准。
 3. 只有准备复用现成实现时，才继续读对应 `reference/<名>.md`，核对参数、数据形状、时间行为与适用边界；没有参考实现不妨碍完成场景。
 4. 「用色」里的分主题写法覆盖在主题 token 之上；没有特殊覆盖时全部颜色只用主题 token（`designs/designs.md`）。

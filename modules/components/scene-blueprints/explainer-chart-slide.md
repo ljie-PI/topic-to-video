@@ -12,7 +12,7 @@
 
 | 区域 | 放什么 | 建议模块 |
 | --- | --- | --- |
-| `header` | 章节标签 + 页主标题（论点句） | `components/chrome/section-heading.md` |
+| `header` | 章节标签 + 页主标题（论点句） | — |
 | `main` | 1–3 张图表 + 关键数值 + 结论 chip | `components/info/chart/chart.md`（方案 B/C）、`components/info/big-number.md`（方案 C） |
 | `caption-bar` | 单行字幕 | `widgets/caption-bar/` |
 
