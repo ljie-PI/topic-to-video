@@ -1374,7 +1374,7 @@ def test_component_references_relayout_on_delayed_wide_font_and_isolate_destroy(
 
 
 def test_github_svg_preview_fonts_controls_and_reverse_seek():
-    url = (ROOT / 'plans/previews/github-svg-animation-preview.html').as_uri()
+    url = (ROOT / 'tests/fixtures/github-svg-animation-preview.html').as_uri()
     with chrome_cdp.launch_isolated() as session:
         page = session.browser.new_page(viewport={'width': 1600, 'height': 1000})
         errors, failed = [], []
