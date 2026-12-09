@@ -9,13 +9,18 @@
 
 ### 现有主题
 
-| 主题 | 文档 | 气质与适用内容 |
-|---|---|---|
-| default | `designs/default/default.md` | 暖燕麦棉纸 + 低饱和墨灰与灰薰衣草；内容优先、界面退后的安静编辑风，无特定专题时的通用默认 |
-| github | `designs/github/github.md` | 冷灰棉纸 + 低饱和 GitHub 灰、蓝、绿；技术解读、开源仓库与工程页面感 |
-| producthunt | `designs/producthunt/producthunt.md` | 粉调亚麻纸 + 低饱和墨蓝、陶土橙与 maker 绿；新产品发布、SaaS 与周榜的温暖对话感 |
+| 主题 | 文档 | 配色事实 | 气质与适用内容 |
+|---|---|---|---|
+| default | `designs/default/default.md` | 燕麦棉纸 + 墨灰 + 低饱和薰衣草，卡片与底反差只有 1.08 | 中性的编辑纸感，画面不预设领域；适合讲解式、评论式的泛选题，以及不匹配任何专类的视频 |
+| github | `designs/github/github.md` | 冷灰棉纸 + GitHub 灰/蓝/绿，状态色只作点缀 | 干净的技术页面与开发者工具感；适合开源仓库、代码、终端与协作流程类选题 |
+| producthunt | `designs/producthunt/producthunt.md` | 亚麻纸 + 墨蓝 + 陶土橙 + maker 绿，暖商业调 | 温暖、有对话感的发布气质；适合新产品、消费级应用、榜单与增长类选题 |
+| editorial-paper | `designs/editorial-paper/editorial-paper.md` | 暖米杂志纸 + 砖红标尺，次级文字对比 4.76（亮场最低） | 杂志跨页般的权威感；适合横评、榜单、打分与专题报道类选题 |
+| blueprint-grid | `designs/blueprint-grid/blueprint-grid.md` | 深蓝 56px 网格 + 青色主路径 + 明黄当前标记，描边对比 3.1 最强 | 深色工程与开发者界面，网格和路径感清晰；适合架构、算法、性能分析与系统内部机制类选题 |
+| neon-plum | `designs/neon-plum/neon-plum.md` | 近黑梅紫 + 粉紫轨迹 + 中心光晕，卡与底反差 1.07 | 带舞台光的高级感，情绪先于细节；适合新品发布、科技快讯与年度回顾类选题 |
+| chalkboard-green | `designs/chalkboard-green/chalkboard-green.md` | 墨绿黑板 + 粉笔白/淡黄，暗场里底最亮 | 板书与手推的教学感；适合论文、原理讲解、公式推导与经验复盘类选题 |
+| pastel-chapter | `designs/pastel-chapter/pastel-chapter.md` | 淡彩底（蓝/粉/黄/紫）+ 白卡，库内唯一多色相 tile，描边对比 1.19 最弱 | 轻快、低压力的分类与汇总感；适合科普入门、分类盘点、系列与合集类选题 |
 
-三个注册主题共用同一套纸感基底（静态 `textures/paper.jpg`、低饱和配色、透出纸纹的半透明层叠与克制微投影、`1–2px` 精细线宽阶梯与相同字号下限），区别在纸色、焦点色与圆角。widget、参考实现和模板不认识具体颜色和字体，只读下面这套**主题变量**。
+前三个基础主题共用静态纸纹基底（`textures/paper.jpg`），其余 5 个以纯 CSS 背景、网格或渐变实现（不依赖额外大体积贴图文件）；所有 8 个注册主题共享完全一致的 30 个主题变量名与本地打包字体池。widget、参考实现、转场和模板不认识具体颜色和字体，只读下面这套**主题变量**。
 
 ## 主题变量约定
 
@@ -116,7 +121,7 @@
 }
 ```
 
-仓库已将各主题字体提交在 `resources/fonts/`：`resources/fonts/<主题>/<css_filename>` 存 CSS，共用的 WOFF2 存在 `resources/fonts/files/`（按 URL 哈希去重，SIL OFL 1.1 许可在 `resources/fonts/licenses/`）。视频工程安装已提交字体（不联网、不用系统字体）：
+仓库已将各主题字体提交在 `resources/fonts/`：每套**字体来源**（`css2_families` + `rename`）只存一份 CSS 于 `resources/fonts/shared/<来源哈希>.css`，声明同一套字体的主题共用这一份，不再按主题各拷一份；安装时仍按各主题自己的 `css_filename` 落盘，所以工程侧 `<link href="assets/fonts/<主题>-fonts.css">` 不变。共用的 WOFF2 存在 `resources/fonts/files/`（按 URL 哈希去重，SIL OFL 1.1 许可在 `resources/fonts/licenses/`）。视频工程安装已提交字体（不联网、不用系统字体）：
 
 ```bash
 bash scripts/fonts-download.sh <目标目录> --theme modules/designs/<主题>
@@ -129,6 +134,8 @@ bash scripts/fonts-download.sh <目标目录> --theme modules/designs/<主题>
 ```bash
 bash scripts/fonts-download.sh --refresh --theme <主题>
 ```
+
+`--refresh` 写的是该主题**字体来源**对应的 `resources/fonts/shared/<来源哈希>.css`，所以改动 `css2_families` 或 `rename` 会换一个新键（旧来源的 CSS 若不再被任何主题引用，连同它独占的池文件会在 prune 时清掉）；只改 `css_filename` 不影响共享 CSS，只改安装后的文件名。
 
 ## Custom design 配色草案
 

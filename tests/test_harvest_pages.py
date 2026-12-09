@@ -560,7 +560,15 @@ def test_harvest_inherits_the_profile_login_state_for_pages_and_media(
         assert block['capture']['viewport'] == {'width': 1280, 'height': 1680}
         assert block['capture']['device_scale_factor'] == 2
         assert block['capture']['css_size']['width'] == 720
-        assert block['width'] == 720 * 2
+        # Playwright snaps an element screenshot outward to whole CSS pixels, so a
+        # block whose box lands on a fractional CSS pixel comes out up to one CSS
+        # pixel (two device pixels) larger than css_size × DPR. Here the vertical
+        # scrollbar narrows the layout viewport to 1265px, so `margin:auto` puts
+        # the 720px main at x=272.5 and the capture is 721 CSS px wide. Assert the
+        # 2× DPR relation with that documented slack instead of device-exact
+        # equality, which only holds where the page has no classic scrollbar.
+        assert abs(block['width'] - 720 * 2) <= 2
+        assert block['capture']['pixel_size'] == {'width': block['width'], 'height': block['height']}
         semantics = block['dom_semantics']
         assert semantics['kind'] == 'code'
         assert semantics['heading_path'] == ['logged-in']

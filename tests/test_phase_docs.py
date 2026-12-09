@@ -100,10 +100,16 @@ def test_phase_4_output_examples_are_parseable_and_match_slugs_and_backends():
     assert updated['id'] in updated['local_path']
 
 
-def test_scene_expression_library_has_one_doc_first_entry():
+def test_scene_expression_library_has_doc_first_entries_and_motions_layer():
     modules = REPO_ROOT / 'modules'
-    assert not (modules / 'motions').exists()
     assert (modules / 'components/components.md').is_file()
+    assert (modules / 'motions/motions.md').is_file()
+    assert (modules / 'transitions/transitions.md').is_file()
+    motion_docs = sorted(p.stem for p in (modules / 'motions').glob('*.md') if p.name != 'motions.md')
+    assert len(motion_docs) == 21
+    motions_index = (modules / 'motions/motions.md').read_text(encoding='utf-8')
+    for stem in motion_docs:
+        assert f'{stem}.md' in motions_index
     references = {
         'info/process-flow/process-flow.md': 'flow-path',
         'info/architecture/architecture.md': 'topology-graph',
@@ -134,6 +140,8 @@ def test_composition_reference_links_resolve_from_the_markdown_file():
         'modules/layouts/layouts.md',
         'modules/widgets/widgets.md',
         'modules/components/components.md',
+        'modules/motions/motions.md',
+        'modules/transitions/transitions.md',
     )
     expected_target = (REPO_ROOT / 'references/delegation/composition/base-instructions.md').resolve()
     for doc in docs:

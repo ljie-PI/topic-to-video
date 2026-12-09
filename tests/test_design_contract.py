@@ -14,7 +14,8 @@ from cli_helpers import parse_stdout
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CHECK_COMPOSITION = REPO_ROOT / 'scripts' / 'check-composition.py'
 DESIGNS_ROOT = REPO_ROOT / 'modules' / 'designs'
-DESIGN_NAMES = ['default', 'github', 'producthunt']
+# 全部注册主题都要过契约，不只是最初三个。
+DESIGN_NAMES = video_contract.available_designs(REPO_ROOT)
 
 
 def design_dir(name: str) -> Path:
@@ -29,26 +30,26 @@ def contract_tokens() -> set[str]:
     return set(video_contract.DESIGN_TOKEN_NAMES)
 
 
-EXPECTED_FONTS = {
-    'default': {
-        'css_filename': 'default-fonts.css',
-        'rename': {'Noto Sans SC': 'NotoSansSC', 'IBM Plex Mono': 'IBMPlexMono'},
+def font_source(fonts: dict) -> tuple:
+    """主题字体来源的可比较签名：(css2_families 顺序, rename 键值对)。"""
+    return (tuple(fonts['css2_families']), tuple(sorted(fonts['rename'].items())))
+
+
+# 允许的字体来源只有这两套；新增来源要在这里登记，并跑
+# bash scripts/fonts-download.sh --refresh --theme <主题> 把它的共享 CSS vendor 进来。
+REGISTERED_FONT_SOURCES = {
+    font_source({
         'css2_families': ['Noto+Sans+SC:wght@100..900', 'IBM+Plex+Mono:wght@400;500;600;700'],
-    },
-    'github': {
-        'css_filename': 'github-fonts.css',
-        'rename': {},
+        'rename': {'Noto Sans SC': 'NotoSansSC', 'IBM Plex Mono': 'IBMPlexMono'},
+    }),
+    font_source({
         'css2_families': [
             'Noto+Sans:wdth,wght@62.5..100,100..900',
             'Noto+Sans+SC:wght@100..900',
             'Noto+Sans+Mono:wdth,wght@62.5..100,100..900',
         ],
-    },
-    'producthunt': {
-        'css_filename': 'producthunt-fonts.css',
-        'rename': {'Noto Sans SC': 'NotoSansSC', 'IBM Plex Mono': 'IBMPlexMono'},
-        'css2_families': ['Noto+Sans+SC:wght@100..900', 'IBM+Plex+Mono:wght@400;500;600;700'],
-    },
+        'rename': {},
+    }),
 }
 
 
@@ -60,7 +61,11 @@ def test_theme_markdown_contract_tokens_floors_fonts_and_links(name: str):
 
     assert contract['design'] == name
     assert set(contract['tokens']) == contract_tokens()
-    assert contract['fonts'] == EXPECTED_FONTS[name]
+    assert contract['fonts']['css_filename'] == f'{name}-fonts.css'
+    assert font_source(contract['fonts']) in REGISTERED_FONT_SOURCES, (
+        f'{name}: font source is not registered; add it to REGISTERED_FONT_SOURCES and vendor it with '
+        f'bash scripts/fonts-download.sh --refresh --theme {name}'
+    )
 
     floor_line = next(line for line in text.splitlines() if '字号下限' in line and '阅读文字不小于' in line)
     reading = int(re.search(r'阅读文字不小于\s*(\d+)px', floor_line).group(1))

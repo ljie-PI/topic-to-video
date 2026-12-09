@@ -125,11 +125,27 @@
 
 ## 竖屏摆法与信息密度
 
-内容组织遵循 [portrait.md](portrait.md) 的「竖屏摆法与信息密度」：主展示区保持 940px 全宽上下堆叠与分时轮换，不塞左右窄栏；纵向条目数按主展示区高度（900px / 630px）克制安排，超出时优先分页、轮换或拆场景。
+内容组织遵循 [portrait.md](portrait.md) 的「竖屏摆法与信息密度」：主展示区保持 940px 全宽上下堆叠与分时轮换（大尺寸素材可通栏，见「主展示区通栏素材场景」），不塞左右窄栏；纵向条目数按主展示区高度（900px / 630px）克制安排，超出时优先分页、轮换或拆场景。
+
+## 主展示区通栏素材场景（大尺寸图片 / 视频）
+
+采用 `components/media/video-first.md`、`components/media/media-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，主展示区的素材**允许越出左右边界**，宽度铺满画布（`x = 0–1080`，左右不留 padding / margin）；9:16 与 3:4 都适用。副展示区（`side`）、人物区（`person`）、导航栏与字幕条**保持原样不动**。
+
+- 铺满只做等比 `cover`（放大 + 裁切），相对完整显示（contain）的放大倍数不超过 `1.2×`；超限改用 `components/media/viewport-reveal.md`（它内部缩放不受该上限约束）。
+- 纵向不放宽：素材底边仍不得越过主展示区下沿（9:16 为 `y = 1200`，3:4 为 `y = 880`），不得侵入副展示区、人物区、导航栏（`y < 88`）与字幕条。
+- 该 scene 必须在 `layout.regions` 里把 `main` 落盘成通栏，否则 `check-composition` 判 `outside_content_regions` 越界：
+
+```json
+{"id": "main", "kind": "content", "rect": {"x": 0, "y": 300, "width": 1080, "height": 900}}
+```
+
+3:4 画布把 `rect` 换成 `{"x": 0, "y": 250, "width": 1080, "height": 630}`。
+
+- 借用 preset 名的同时改写 `regions` 是允许的（检查不看 preset 名猜坐标），但该 scene 的 `regions` 因此与 `portrait-presenter.json` / `portrait-3x4-presenter.json` 不再逐项相同，`storyboard.md` 里要写明原因。
 
 ## 不要做
 
 - 不要把内容画进导航栏（`y < 88`）或字幕条（`y ≥ 1776` / `1296`）。
-- 不要把主展示区内容越过 `y = 1200` / `880`，也不要让副展示区越过 `y = 1752` / `1272` 或压到人物区。
+- 不要把主展示区内容越过 `y = 1200` / `880`，也不要让副展示区越过 `y = 1752` / `1272` 或压到人物区；通栏素材只放宽主展示区的左右边界（见「主展示区通栏素材场景」）。
 - 不要在人物区上方或右侧另塞文字块，也不要用单个图标或大数字填满副展示区。
 - 字幕不要超过 `caption.width_px`（940px）对应的显示宽度，不要超过两行。

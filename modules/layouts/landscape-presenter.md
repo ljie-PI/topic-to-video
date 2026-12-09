@@ -77,8 +77,23 @@
 - **`side` 副展示区**：`side` 放与 `main` / `header` 互补的独立内容（多项目排行、对比清单、指标卡、要点列表、小图等，如主区展示画面证据、副区列出独立指标）；不得把 `main` / `header` 的文案在 `side` 重复抄写一遍，也不为“填满格子”塞无信息量的占位卡片。
 - **唯一例外**：确实没有合适内容可放时才允许只排页眉行 + 主展示区（`header` + `main`），此时 `side` 作为人物上方的背景留白，并须在 storyboard 写明理由。
 
+## 全屏素材场景（去掉主持人）
+
+采用 `components/media/video-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，该 scene 可以**去掉主持人**并让素材左右铺满画布（`x = 0–1920`，不留 padding / margin）。
+
+- 去掉主持人：该 scene 的 `layout.regions` 不声明人物区（`person`），`VIDEO.presenter.placements` 就会按映射规则把这一段置为 `visible: false`（见 [presenter 文档](../widgets/presenter/presenter.md)）；副展示区（`side`）也一并去掉，不要留一块会被素材盖住的空区。
+- 上下仍要让出两条保留区：`nav-bar` 没有按 scene 显隐的能力，素材上沿停在 `y = 72`；字幕条不能拆，素材下沿停在 `y = 1008`。字幕文字区与 `caption` 规格保持 preset 原样。
+- 铺满只做等比 `cover`（放大 + 裁切），相对完整显示（contain）的放大倍数不超过 `1.2×`；超限改用 `components/media/viewport-reveal.md`（它内部缩放不受该上限约束）。
+- 该 scene 落盘的内容区必须覆盖素材范围，否则 `check-composition` 判 `outside_content_regions`；侵入保留区会判 `reserved_region_intrusion`：
+
+```json
+{"id": "main", "kind": "content", "rect": {"x": 0, "y": 72, "width": 1920, "height": 936}}
+```
+
+- 借用 preset 名的同时改写 `regions` 是允许的（检查不看 preset 名猜坐标），但该 scene 的 `regions` 因此与 `landscape-presenter.json` 不再逐项相同，`storyboard.md` 里要写明原因。
+
 ## 不要做
 
-- 不要把主展示区或副展示区内容画出区域边界，尤其不要压到人物区和字幕条上。
+- 不要把主展示区或副展示区内容画出该 scene 落盘的内容区，尤其不要压到人物区和字幕条上；全屏素材场景按「全屏素材场景（去掉主持人）」处理。
 - 不要在人物区上方放会被人物遮挡的文字（副展示区底边 622 与人物头顶约 652 之间仅留 30px）。
 - 字幕不要超过 1166px 宽，不要折成两行。

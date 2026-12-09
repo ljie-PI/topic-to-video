@@ -1,0 +1,35 @@
+<template>
+  <!--
+    crossfade — 原地交叉溶解（无位移、无缩放），支持全屏与 region 局部区域。
+    静态模板 + 样式；行为在同目录 crossfade.mjs。
+  -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans);
+      color: var(--c-ink);
+      pointer-events: none;
+    }
+    #cf-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #cf-from,
+    #cf-to {
+      position: absolute;
+      inset: 0;
+    }
+    #cf-stage .tr-layer-placeholder {
+      font: 700 32px/1.3 var(--font-sans);
+      color: var(--c-muted);
+    }
+  </style>
+  <div id="root" data-composition-id="crossfade" data-width="1920" data-height="1080">
+    <div id="cf-stage" data-layout-ignore>
+      <div id="cf-from" data-layout-ignore></div>
+      <div id="cf-to" data-layout-ignore></div>
+    </div>
+  </div>
+</template>

@@ -1,0 +1,34 @@
+<template>
+  <!--
+    page-slide-over — 新页从一侧滑入覆盖旧页（旧页保持静止），支持全屏与 region 局部区域。
+    静态模板 + 样式；行为在同目录 page-slide-over.mjs（显式 init 契约见 modules/modules.md）。
+  -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans);
+      color: var(--c-ink);
+      pointer-events: none;
+    }
+    #pso-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #pso-incoming {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+    #pso-stage .tr-layer-placeholder {
+      font: 700 32px/1.3 var(--font-sans);
+      color: var(--c-muted);
+    }
+  </style>
+  <div id="root" data-composition-id="page-slide-over" data-width="1920" data-height="1080">
+    <div id="pso-stage" data-layout-ignore>
+      <div id="pso-incoming" data-layout-ignore></div>
+    </div>
+  </div>
+</template>

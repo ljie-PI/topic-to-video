@@ -76,12 +76,29 @@
 - 流程、时间线、状态机用纵向节点链；禁止 3 个以上横向窄节点。
 - 架构图 / 网络图用模块层级、focus window 或 primary path，避免 dense full graph。
 - 指标 / 数据块最多 2 列；list / grid 用纵向卡片或最多 2 列，每项短 label + 一行 detail。
-- 横宽视频 / 图片放上半屏或中上部的清晰 slab；极端比例素材宽度驱动 reveal，沿长轴覆盖重点。
+- 横宽视频 / 图片放上半屏或中上部的清晰 slab（大尺寸素材可通栏，见「通栏素材场景」）；极端比例素材宽度驱动 reveal，沿长轴覆盖重点。
 - 信息过密时优先轮换、分页、降级次要信息或拆场景；**不得**缩字号、缩素材或侵入字幕文字区。遇到文本框过窄、label 多次换行或节点 / 行 / 卡片不可读时，按上面的形态降级，仍不可读就拆场景。
+
+## 通栏素材场景（大尺寸图片 / 视频）
+
+采用 `components/media/video-first.md`、`components/media/media-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，**只有在不超过 `1.2×` 等比 `cover` 放大内就能铺满的素材**才允许越出主展示区的左右边界，宽度铺满画布（`x = 0–1080`，左右不留 padding / margin）。9:16 与 3:4 两种画布都适用；铺不满的素材不通栏，按内容区可用宽高摆放。
+
+- 铺满只做等比 `cover`（放大 + 裁切），相对完整显示（contain）的放大倍数不超过 `1.2×`；需要超过 `1.2×` 才能铺满即素材尺寸不匹配，改用 `components/media/viewport-reveal.md`（它内部缩放不受该上限约束）。
+- 通栏只放宽左右，**不放宽纵向**：素材底边仍不得越过主展示区下沿（9:16 为 `y = 1540`，3:4 为 `y = 1130`）；页眉、外置信息带 / 标签带仍守 70px 边距。
+- `check-composition` 一律以 scene-config 里实际落盘的 `regions` 为准，因此通栏素材必须先在该 scene 的 `layout.regions` 里落盘覆盖素材范围的内容区，否则判 `outside_content_regions` 越界：
+
+```json
+{"id": "main", "kind": "content", "rect": {"x": 0, "y": 300, "width": 1080, "height": 1240}}
+```
+
+3:4 画布把 `rect` 换成 `{"x": 0, "y": 250, "width": 1080, "height": 880}`。
+
+- 只在真正铺通栏素材的 scene 里这样落盘；其余 scene 保持 preset 原样。
+- 借用 preset 名的同时改写 `regions` 是允许的（preset 只是可借用项，检查不看 preset 名猜坐标），但该 scene 的 `regions` 因此与 `portrait.json` / `portrait-3x4.json` 不再逐项相同，`storyboard.md` 里要写明原因。
 
 ## 不要做
 
-- 不要把主展示区内容画出区域外，尤其不要压到字幕文字区。
+- 不要把内容画出该 scene 落盘的内容区，尤其不要压到字幕文字区；通栏素材只放宽左右边界（见「通栏素材场景」），不放宽底边。
 - 字幕不要超过 `caption.width_px` 对应的显示宽度，不要超过两行。
 - 不要在竖屏左侧或右侧塞横屏式 side rail。
 - 不要在没有主持人的画面上叠加人物 widget；竖屏需要人物主持时用 `portrait-presenter` / `portrait-3x4-presenter`（见 [portrait-presenter.md](portrait-presenter.md)）。

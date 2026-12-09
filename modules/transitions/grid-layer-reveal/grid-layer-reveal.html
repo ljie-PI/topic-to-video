@@ -1,0 +1,68 @@
+<template>
+  <!--
+    grid-layer-reveal — 概览层与工程网格细节层（或两套主题层次）之间的三段式交接。
+    零硬编码色值：所有表面色、网格色、携带轮廓色、标题色均从主题变量或调用方 params/data 传入。
+    支持全屏与 region 局部区域。
+  -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans);
+      color: var(--c-ink);
+      pointer-events: none;
+    }
+    #bc-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #bc-from,
+    #bc-surface,
+    #bc-to {
+      position: absolute;
+      inset: 0;
+    }
+    #bc-surface {
+      opacity: 0;
+    }
+    #bc-carry {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--c-canvas) 84%, transparent);
+      border: 1.5px solid var(--c-focus);
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 1.35;
+      color: var(--c-focus);
+      white-space: nowrap;
+      z-index: 3;
+      opacity: 0;
+    }
+    #bc-next-title {
+      position: absolute;
+      left: 108px;
+      top: 112px;
+      font-weight: 750;
+      font-size: 54px;
+      line-height: 1.15;
+      color: var(--c-ink);
+      z-index: 3;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="grid-layer-reveal" data-width="1920" data-height="1080">
+    <div id="bc-stage" data-layout-ignore>
+      <div id="bc-from" data-layout-ignore></div>
+      <div id="bc-surface" data-layout-ignore>
+        <div id="bc-to" data-layout-ignore></div>
+      </div>
+      <div id="bc-carry" data-layout-ignore></div>
+      <div id="bc-next-title" data-layout-ignore></div>
+    </div>
+  </div>
+</template>

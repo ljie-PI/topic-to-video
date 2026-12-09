@@ -1,0 +1,94 @@
+<template>
+  <!--
+    chapter-card — 章节卡与媒体框交接：旧媒体缩回中央小卡 → 切换章节标记与新媒体 → 等比扩展到目标主演示区。
+    全部颜色和字体读取当前主题 CSS 变量，支持全屏与 region 局部区域。
+  -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans);
+      color: var(--c-ink);
+      pointer-events: none;
+    }
+    #cc-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--cc-bg, transparent);
+    }
+    #cc-prev-marker,
+    #cc-next-marker {
+      position: absolute;
+      left: 48px;
+      top: 32px;
+      right: 48px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      z-index: 3;
+    }
+    .cc-marker-left {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .cc-marker-index {
+      font-weight: 700;
+      font-size: 32px;
+      color: var(--c-focus);
+      font-variant-numeric: tabular-nums;
+    }
+    .cc-marker-title {
+      font-weight: 600;
+      font-size: 28px;
+      color: var(--c-ink);
+    }
+    .cc-marker-project {
+      font-weight: 500;
+      font-size: 24px;
+      color: var(--c-ink2);
+    }
+    #cc-center-label {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 1.25;
+      color: var(--c-focus);
+      white-space: nowrap;
+      z-index: 4;
+      opacity: 0;
+    }
+    #cc-frame {
+      position: absolute;
+      background: var(--c-card);
+      border: 1.5px solid var(--c-border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-sizing: border-box;
+      z-index: 2;
+    }
+    #cc-old-media,
+    #cc-new-media {
+      position: absolute;
+      inset: 0;
+    }
+    #cc-new-media {
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="chapter-card" data-width="1920" data-height="1080">
+    <div id="cc-stage" data-layout-ignore>
+      <div id="cc-prev-marker" data-layout-ignore></div>
+      <div id="cc-next-marker" data-layout-ignore></div>
+      <div id="cc-center-label" data-layout-ignore></div>
+      <div id="cc-frame" data-layout-ignore>
+        <div id="cc-old-media" data-layout-ignore></div>
+        <div id="cc-new-media" data-layout-ignore></div>
+      </div>
+    </div>
+  </div>
+</template>

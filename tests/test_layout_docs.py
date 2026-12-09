@@ -59,6 +59,42 @@ LAYOUT_DOC_SPECS: tuple[LayoutDocSpec, ...] = (
         md_file='portrait-presenter.md',
         section_heading='## 画布 1080×1440',
     ),
+    LayoutDocSpec(
+        layout='landscape-deck',
+        json_file='landscape-deck.json',
+        md_file='landscape-deck.md',
+        section_heading='## 区域',
+    ),
+    LayoutDocSpec(
+        layout='landscape-chapter',
+        json_file='landscape-chapter.json',
+        md_file='landscape-chapter.md',
+        section_heading='## 区域',
+    ),
+    LayoutDocSpec(
+        layout='landscape-editorial',
+        json_file='landscape-editorial.json',
+        md_file='landscape-editorial.md',
+        section_heading='## 区域',
+    ),
+    LayoutDocSpec(
+        layout='landscape-split-diagram',
+        json_file='landscape-split-diagram.json',
+        md_file='landscape-split-diagram.md',
+        section_heading='## 区域',
+    ),
+    LayoutDocSpec(
+        layout='landscape-demo-review',
+        json_file='landscape-demo-review.json',
+        md_file='landscape-demo-review.md',
+        section_heading='## 区域',
+    ),
+    LayoutDocSpec(
+        layout='landscape-tall-stage',
+        json_file='landscape-tall-stage.json',
+        md_file='landscape-tall-stage.md',
+        section_heading='## 区域',
+    ),
 )
 
 POSITION_COLUMN = '位置（左, 上）'

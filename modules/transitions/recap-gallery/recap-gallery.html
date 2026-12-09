@@ -1,0 +1,81 @@
+<template>
+  <!--
+    recap-gallery — 尾声多图回放拼贴：先退场收束旧层，再依次平铺历史代表帧并浮出总结标题。
+    全部色彩与字体读主题 CSS 变量，支持全屏与 region 局部区域。
+  -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans);
+      color: var(--c-ink);
+      pointer-events: none;
+    }
+    #rg-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #rg-from {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    #rg-grid {
+      position: absolute;
+      inset: 0;
+      padding: 132px 72px 72px 72px;
+      display: grid;
+      gap: 24px;
+      box-sizing: border-box;
+      z-index: 2;
+    }
+    .rg-card {
+      position: relative;
+      background: var(--c-card);
+      border: 1.5px solid var(--c-border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+    }
+    .rg-thumb {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      background: var(--c-surface);
+      overflow: hidden;
+    }
+    .rg-caption {
+      padding: 12px 16px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--c-ink);
+      background: var(--c-card);
+      border-top: 1px solid var(--c-border);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #rg-summary {
+      position: absolute;
+      left: 72px;
+      top: 44px;
+      right: 72px;
+      font-size: 42px;
+      font-weight: 750;
+      line-height: 1.2;
+      color: var(--c-ink);
+      z-index: 3;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="recap-gallery" data-width="1920" data-height="1080">
+    <div id="rg-stage" data-layout-ignore>
+      <div id="rg-from" data-layout-ignore></div>
+      <div id="rg-grid" data-layout-ignore></div>
+      <div id="rg-summary" data-layout-ignore></div>
+    </div>
+  </div>
+</template>

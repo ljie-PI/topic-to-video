@@ -1,6 +1,6 @@
 # 设计主题：producthunt（亚麻纸）
 
-粉调亚麻纸配低饱和墨蓝文字与陶土橙焦点色，温暖、有对话感的产品发布看板气质，适合新产品发布、Product Hunt 周榜与 SaaS 类视频。Product Hunt 专属品牌元素（P 字标、猫、Logotype）归模板，不放进本主题。共享变量语义、字号阶梯、纸面与通用元素基线见 [`../designs.md`](../designs.md)，本文只列本主题的专属设定。
+粉调亚麻纸配低饱和墨蓝文字与陶土橙焦点色，温暖、有对话感的发布气质；适合新产品、消费级应用、榜单与增长类选题。Product Hunt 专属品牌元素（P 字标、猫、Logotype）归模板，不放进本主题。共享变量语义、字号阶梯、纸面与通用元素基线见 [`../designs.md`](../designs.md)。
 
 背景贴图 `designs/producthunt/textures/paper.jpg`（粉调亚麻纸，1920×1080），使用时复制到视频工程的 `assets/textures/`。主题变量代码见 1.3，字体与字号配置见第 2 节。
 

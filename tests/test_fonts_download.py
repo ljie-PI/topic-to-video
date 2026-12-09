@@ -1,11 +1,12 @@
 """CLI tests for scripts/fonts-download.sh.
 
-Each theme commits only its CSS under resources/fonts/<theme>/; the WOFF2 files
-it references live once in the shared pool resources/fonts/files/. Installing
-copies the CSS plus the pool files it references and never touches the
-network; --refresh re-downloads a theme's families and is tested against a
-local HTTP server standing in for Google Fonts (FONTS_CSS2_URL), writing into a
-tmp resources dir (FONTS_RESOURCES_DIR).
+One CSS per distinct font source lives in resources/fonts/shared/<key>.css; the
+WOFF2 files it references live once in the shared pool resources/fonts/files/.
+Installing copies that CSS under the theme's own fonts.css_filename plus the
+pool files it references, and never touches the network; --refresh re-downloads
+a theme's families and is tested against a local HTTP server standing in for
+Google Fonts (FONTS_CSS2_URL), writing into a tmp resources dir
+(FONTS_RESOURCES_DIR).
 """
 from __future__ import annotations
 
@@ -52,34 +53,34 @@ def css_references(css: str) -> list[str]:
 
 FONTS = REPO_ROOT / 'resources' / 'fonts'
 POOL = FONTS / 'files'
+SHARED = FONTS / 'shared'
 
 
 def vendored_css(design: str) -> str:
-    return (FONTS / design / load_fonts(design)['css_filename']).read_text()
+    return (SHARED / video_contract.font_source_key(load_fonts(design))).read_text()
 
 
-def test_vendored_font_pool_and_design_dirs_are_complete_and_deduplicated():
+def test_vendored_font_pool_and_shared_sources_are_complete_and_deduplicated():
     referenced: set[str] = set()
-    by_source: dict[str, list[list[str]]] = {}
+    keys: set[str] = set()
     for design in DESIGNS:
         manifest = load_fonts(design)
-        assert [p.name for p in (FONTS / design).iterdir()] == [manifest['css_filename']]
+        keys.add(video_contract.font_source_key(manifest))
         refs = css_references(vendored_css(design))
         assert refs, design
         for ref in refs:
             assert re.fullmatch(r'[0-9a-f]{12}\.woff2', ref), (design, ref)
             assert (POOL / ref).is_file(), (design, ref)
         referenced.update(refs)
-        source = json.dumps({k: manifest[k] for k in ('css2_families', 'rename')}, sort_keys=True)
-        by_source.setdefault(source, []).append(refs)
 
+    # 同一字体来源只 vendor 一份 CSS：共享目录里恰好是各来源的键，没有按主题的副本。
+    assert {p.name for p in SHARED.iterdir()} == keys
+    assert sorted(p.name for p in FONTS.iterdir()) == ['files', 'licenses', 'shared']
     assert {p.name for p in POOL.iterdir()} == referenced
     by_content: dict[str, list[str]] = {}
     for font in POOL.iterdir():
         by_content.setdefault(hashlib.sha256(font.read_bytes()).hexdigest(), []).append(font.name)
     assert [names for names in by_content.values() if len(names) > 1] == []
-    for refs in by_source.values():
-        assert all(r == refs[0] for r in refs)
 
 
 @pytest.mark.parametrize('theme, design', [
@@ -142,8 +143,9 @@ def test_missing_vendored_fonts_point_at_refresh(tmp_path: Path):
 
 def make_resources(root: Path, css: str, pool: dict[str, bytes]) -> Path:
     resources = root / 'resources'
-    (resources / 'github').mkdir(parents=True)
-    (resources / 'github' / 'github-fonts.css').write_text(css)
+    key = video_contract.font_source_key(load_fonts('github'))
+    (resources / 'shared').mkdir(parents=True)
+    (resources / 'shared' / key).write_text(css)
     if pool:
         (resources / 'files').mkdir()
     for name, data in pool.items():
@@ -270,8 +272,9 @@ def test_failed_refresh_keeps_committed_fonts_and_leaves_no_debris(tmp_path: Pat
     server = ThreadingHTTPServer(('127.0.0.1', 0), FakeGoogleFontsMissingFont)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     resources = tmp_path / 'resources'
-    (resources / 'default').mkdir(parents=True)
-    (resources / 'default' / 'default-fonts.css').write_text('kept')
+    key = video_contract.font_source_key(load_fonts('default'))
+    (resources / 'shared').mkdir(parents=True)
+    (resources / 'shared' / key).write_text('kept')
     try:
         proc, result = run('--refresh', '--theme', 'default', env={
             'FONTS_RESOURCES_DIR': str(resources),
@@ -280,8 +283,8 @@ def test_failed_refresh_keeps_committed_fonts_and_leaves_no_debris(tmp_path: Pat
     finally:
         server.shutdown()
     assert proc.returncode == 1 and result['success'] is False
-    assert (resources / 'default' / 'default-fonts.css').read_text() == 'kept'
-    assert sorted(p.name for p in resources.iterdir()) == ['default']
+    assert (resources / 'shared' / key).read_text() == 'kept'
+    assert sorted(p.name for p in resources.iterdir()) == ['shared']
 
 
 @pytest.fixture
@@ -302,13 +305,13 @@ def refresh_env(resources: Path, server: ThreadingHTTPServer) -> dict[str, str]:
 
 def test_refresh_downloads_replaces_reuses_and_prunes_pool(tmp_path: Path, google_fonts):
     resources = tmp_path / 'resources'
-    (resources / 'default').mkdir(parents=True)
-    (resources / 'default' / 'stale.woff2').write_bytes(b'old')
+    key = video_contract.font_source_key(load_fonts('default'))
+    (resources / 'shared').mkdir(parents=True)
+    (resources / 'shared' / key).write_text('@font-face { src: url(stale.woff2); }')
     (resources / 'files').mkdir(parents=True)
     (resources / 'files' / 'orphan.woff2').write_bytes(b'unused')
-    (resources / 'files' / 'other.woff2').write_bytes(b'used by another theme')
-    (resources / 'other').mkdir()
-    (resources / 'other' / 'other-fonts.css').write_text('@font-face { src: url(other.woff2); }')
+    (resources / 'files' / 'other.woff2').write_bytes(b'used by another source')
+    (resources / 'shared' / 'otherkey.css').write_text('@font-face { src: url(other.woff2); }')
     env = refresh_env(resources, google_fonts)
 
     proc, result = run('--refresh', '--theme', 'default', env=env)
@@ -316,9 +319,7 @@ def test_refresh_downloads_replaces_reuses_and_prunes_pool(tmp_path: Path, googl
     assert proc.returncode == 0, proc.stderr
     assert result['mode'] == 'refresh'
     assert len(google_fonts.font_requests) == 2
-    out = resources / 'default'
-    assert [p.name for p in out.iterdir()] == ['default-fonts.css']
-    css = (out / 'default-fonts.css').read_text()
+    css = (resources / 'shared' / key).read_text()
     assert "'NotoSansSC'" in css and "'IBMPlexMono'" in css  # default renames families
     refs = css_references(css)
     assert len(refs) == 2
@@ -326,13 +327,15 @@ def test_refresh_downloads_replaces_reuses_and_prunes_pool(tmp_path: Path, googl
         assert (resources / 'files' / ref).read_bytes() == FakeGoogleFonts.font_bytes
     assert {p.name for p in (resources / 'files').iterdir()} == {*refs, 'other.woff2'}
     assert sorted(result['files']) == sorted(
-        str(p.resolve()) for p in [out / 'default-fonts.css', *(resources / 'files' / r for r in refs)]
+        str(p.resolve()) for p in [resources / 'shared' / key, *(resources / 'files' / r for r in refs)]
     )
-    assert sorted(p.name for p in resources.iterdir()) == ['default', 'files', 'other']  # no staging debris
+    assert sorted(p.name for p in resources.iterdir()) == ['files', 'shared']  # no staging debris
 
     proc2, _ = run('--refresh', '--theme', 'producthunt', env=env)
 
     assert proc2.returncode == 0, proc2.stderr
-    assert len(google_fonts.font_requests) == 2  # producthunt downloaded nothing new
-    assert css_references((resources / 'producthunt' / 'producthunt-fonts.css').read_text()) == refs
+    # producthunt 与 default 是同一字体来源：复用同一个共享 CSS，不再下载也不新增文件。
+    assert len(google_fonts.font_requests) == 2
+    assert sorted(p.name for p in (resources / 'shared').iterdir()) == sorted([key, 'otherkey.css'])
+    assert css_references((resources / 'shared' / key).read_text()) == refs
     assert {p.name for p in (resources / 'files').iterdir()} == {*refs, 'other.woff2'}

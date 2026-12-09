@@ -1,0 +1,59 @@
+<template>
+  <!--
+    title-morph — 居中大标题（与可选独立编号/眉标）以左上角为轴平滑缩小飞入页眉。
+    底色与字体完全读取当前主题 CSS 变量，支持全屏与 region 局部区域。
+  -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans);
+      color: var(--c-ink);
+      pointer-events: none;
+    }
+    #tm-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #tm-from,
+    #tm-to {
+      position: absolute;
+      inset: 0;
+    }
+    #tm-kicker,
+    #tm-title,
+    #tm-subtitle {
+      position: absolute;
+      transform-origin: left top;
+      white-space: nowrap;
+      line-height: 1.08;
+      z-index: 3;
+    }
+    #tm-kicker {
+      font-weight: 700;
+      color: var(--c-focus);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+    #tm-title {
+      font-weight: 800;
+      color: var(--c-ink);
+      letter-spacing: -0.02em;
+    }
+    #tm-subtitle {
+      font-weight: 500;
+      color: var(--c-ink2);
+      z-index: 2;
+    }
+  </style>
+  <div id="root" data-composition-id="title-morph" data-width="1920" data-height="1080">
+    <div id="tm-stage" data-layout-ignore>
+      <div id="tm-from" data-layout-ignore></div>
+      <div id="tm-to" data-layout-ignore></div>
+      <div id="tm-kicker" data-layout-ignore></div>
+      <div id="tm-title" data-layout-ignore></div>
+      <div id="tm-subtitle" data-layout-ignore></div>
+    </div>
+  </div>
+</template>

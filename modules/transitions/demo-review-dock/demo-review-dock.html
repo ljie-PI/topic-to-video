@@ -1,0 +1,150 @@
+<template>
+  <!--
+    demo-review-dock — 演示框等比缩停左侧作为证据，右侧淡入单项评分与滚动排名卡。
+    全部色彩与字体读主题 CSS 变量，支持全屏与 region 局部区域。
+  -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans);
+      color: var(--c-ink);
+      pointer-events: none;
+    }
+    #drd-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #drd-chapter {
+      position: absolute;
+      left: 48px;
+      top: 32px;
+      right: 48px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      z-index: 3;
+    }
+    .drd-ch-left {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .drd-ch-idx {
+      font-weight: 700;
+      font-size: 30px;
+      color: var(--c-focus);
+      font-variant-numeric: tabular-nums;
+    }
+    .drd-ch-title {
+      font-weight: 600;
+      font-size: 26px;
+      color: var(--c-ink);
+    }
+    .drd-ch-proj {
+      font-weight: 500;
+      font-size: 22px;
+      color: var(--c-ink2);
+    }
+    #drd-media {
+      position: absolute;
+      background: var(--c-card);
+      border: 1.5px solid var(--c-border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-sizing: border-box;
+      z-index: 2;
+    }
+    #drd-review {
+      position: absolute;
+      background: var(--c-card);
+      border: 1.5px solid var(--c-border);
+      border-radius: 12px;
+      padding: 28px 30px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow: hidden;
+      z-index: 2;
+      opacity: 0;
+    }
+    .drd-rev-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1.5px solid var(--c-border);
+      padding-bottom: 12px;
+    }
+    .drd-rev-title {
+      font-weight: 700;
+      font-size: 26px;
+      color: var(--c-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .drd-rev-score {
+      font-weight: 800;
+      font-size: clamp(32px, 3.2vw, 60px);
+      line-height: 1;
+      color: var(--c-focus);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .drd-rev-sub {
+      font-size: 20px;
+      color: var(--c-ink2);
+      line-height: 1.4;
+    }
+    .drd-rows-viewport {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .drd-rows-track {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      will-change: transform;
+    }
+    .drd-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--c-surface);
+      font-size: 22px;
+      color: var(--c-ink2);
+    }
+    .drd-row.is-focus {
+      background: var(--c-focus-tint);
+      color: var(--c-ink);
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1.5px var(--c-focus);
+    }
+    .drd-row-rank,
+    .drd-row-val {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+    .drd-row-val {
+      color: var(--c-ink);
+      font-weight: 700;
+    }
+  </style>
+  <div id="root" data-composition-id="demo-review-dock" data-width="1920" data-height="1080">
+    <div id="drd-stage" data-layout-ignore>
+      <div id="drd-chapter" data-layout-ignore></div>
+      <div id="drd-media" data-layout-ignore></div>
+      <div id="drd-review" data-layout-ignore></div>
+    </div>
+  </div>
+</template>

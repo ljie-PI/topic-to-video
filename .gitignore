@@ -19,3 +19,6 @@ resources/fonts/.*
 
 # Plan docs are working artifacts, not part of the shipped skill
 docs/plans
+
+# Temporary planning and preview artifacts
+/plans/
