@@ -1,7 +1,5 @@
 # 可选参考实现：focus-callout（局部 zoom-in 推近放大与外沿引线标注）
 
-先阅读 `components/media/detail-callout/detail-callout.md` 判断内容是否适合这类表达；本文只描述一种可运行实现，不要求所有标注场景采用。
-
 **用于真实图片素材的大图小焦点单次 zoom-in 推近强调，或围绕目标区域外框做零遮挡引线标注（对应 `components/media/detail-callout/detail-callout.md`）。**
 
 1. 舞台自动划分**主视口区**与**外置标注带**（横屏默认左图右标注列，竖屏默认上图下标注带，也可显式传入 `targetRect` 与 `stops[].side`），保证标注卡与引线始终位于视口外侧，**不遮挡主画面内部任何关键像素**。

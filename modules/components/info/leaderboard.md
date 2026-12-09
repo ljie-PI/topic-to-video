@@ -1,6 +1,6 @@
 # Component：leaderboard（榜单）
 
-排名类内容：Top N、周榜、产品榜、repo 榜。本文件是建议，不是规则。
+排名类内容：Top N、周榜、产品榜、repo 榜。
 
 ## 适用场景和触发信号
 

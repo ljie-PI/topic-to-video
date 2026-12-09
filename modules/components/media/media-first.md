@@ -1,6 +1,6 @@
 # Component：media-first（媒体优先）
 
-一张主图（screenshot、figure、照片）是这个 scene 的核心证据，文字只作少量辅助。本文件是建议，不是规则。
+一张主图（screenshot、figure、照片）是这个 scene 的核心证据，文字只作少量辅助。
 
 ## 适用场景和触发信号
 

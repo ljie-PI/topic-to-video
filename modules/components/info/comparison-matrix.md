@@ -1,6 +1,6 @@
 # Component：comparison-matrix（对比矩阵 / 优缺点）
 
-竞品对比、before / after、方法对比，以及单一主体的正反两面（pros / cons）。本文件是建议，不是规则。
+竞品对比、before / after、方法对比，以及单一主体的正反两面（pros / cons）。
 
 ## 适用场景和触发信号
 

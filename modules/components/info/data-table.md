@@ -1,6 +1,6 @@
 # Component：data-table（表格）
 
-成本表、硬件表、benchmark 表、pricing 表等结构化多行多列内容。本文件是建议，不是规则。
+成本表、硬件表、benchmark 表、pricing 表等结构化多行多列内容。
 
 ## 适用场景和触发信号
 

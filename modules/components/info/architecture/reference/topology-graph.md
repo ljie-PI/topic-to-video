@@ -1,7 +1,5 @@
 # 可选参考实现：topology-graph（分层架构与拓扑关系图）
 
-先阅读 `components/info/architecture/architecture.md` 判断内容是否适合这类表达；本文只描述一种可运行实现，不要求所有架构场景采用。
-
 **用于演绎系统分层架构、模块依赖网络、请求路由与局部焦点切换。**
 
 1. 内容直接使用 `#ground` 纸纹与 `1:1` 像素 SVG `viewBox`，不默认叠加舞台外框或微网格。
