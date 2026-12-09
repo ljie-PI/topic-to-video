@@ -1,6 +1,6 @@
 # 布局：演示与评分重排模式（landscape-demo-review）
 
-支持全宽实机演示与「左演示 + 右评分侧栏」原地重排的评测布局（源自 `QW` S01–S12）。所有区域数值与同目录 `landscape-demo-review.json` 严格一一对应。
+支持全宽实机演示与「左演示 + 右评分侧栏」原地重排的评测布局。所有区域数值与同目录 `landscape-demo-review.json` 严格一一对应。
 
 画布 1920×1080，30 fps。
 

@@ -13,15 +13,16 @@
 - 身份卡需要足够的字号落差：名字最大（建议 60px 以上），tagline 次之，指标和标签再次。
 - 卡内元素多时优先纵向堆叠：标签 → 名字 → tagline → topic / metric → CTA；横屏可名字居左、指标居右。
 
-## 横屏摆法
+## 多方案形态（任选其一）
 
-- 大号产品卡放主展示区，配一个次要元素（logo 卡、短 metric）在副展示区。
-- 名字太长时自动缩小字号（例如 72px 缩到能放下的尺寸），不换行溢出。
-
-## 竖屏摆法
-
-- 纵向堆叠：名字、tagline、指标逐层向下，避免贴顶小字。
-- 指标超过 2 个时只保留最重要的，其余交给相邻 scene。
+- **方案 A：通用摆法**
+  - **横屏**
+    - 大号产品卡放主展示区，配一个次要元素（logo 卡、短 metric）在副展示区。
+    - 名字太长时自动缩小字号（例如 72px 缩到能放下的尺寸），不换行溢出。
+  - **竖屏**
+    - 纵向堆叠：名字、tagline、指标逐层向下，避免贴顶小字。
+    - 指标超过 2 个时只保留最重要的，其余交给相邻 scene。
+- **方案 B：平台 / 版本 / 入口 chip 行**：置于身份卡下方或右侧的 `4–6` 枚小 chip（仅图标宽 `40–48px`，图+文宽 `96–160px`，高 `36–44px`，圆角 `10–12px`，间距 `8–12px`），覆盖四类形态：平台图标行、文字标签（`测试版 · Mac · Windows`）、版本演进（`v3 → v4`，箭头用 `motions/draw-connector.md`）、能力入口行。统一单色 `--c-ink` / `--c-focus`（主角项用 `--c-focus-tint` 底 + `1.5px --c-focus` 描边），同行不混排图标 chip 与长文字 chip；整行 `motions/rise-fade.md` + `motions/stagger-reveal.md`（`0.05–0.07s`）。
 
 ## 动效候选与应避免
 
@@ -39,10 +40,6 @@
 | default | 无特殊覆盖。 |
 | github | eyebrow 按身份用 `--c-focus` / `--c-positive` / `--c-done`；仓库路径用 `--font-mono` + `--c-ink`。 |
 | producthunt | 产品名用 `--c-ink`；发布 / 排名 / CTA 文字用 `--c-focus`；`--c-highlight` 只做 upvote 形状和标记；tagline 用 `--c-ink2`。 |
-
-## 扩展方案（源自讲义与发布实践）
-
-- **方案 B：平台 / 版本 / 入口 chip 行（源自 `v1`/`v5` `platform-chips`）**：置于身份卡下方或右侧的 `4–6` 枚小 chip（仅图标宽 `40–48px`，图+文宽 `96–160px`，高 `36–44px`，圆角 `10–12px`，间距 `8–12px`），覆盖四类形态：平台图标行、文字标签（`测试版 · Mac · Windows`）、版本演进（`v3 → v4`，箭头用 `motions/draw-connector.md`）、能力入口行。统一单色 `--c-ink` / `--c-focus`（主角项用 `--c-focus-tint` 底 + `1.5px --c-focus` 描边），同行不混排图标 chip 与长文字 chip；整行 `motions/rise-fade.md` + `motions/stagger-reveal.md`（`0.05–0.07s`）。
 
 ## 已有实现
 

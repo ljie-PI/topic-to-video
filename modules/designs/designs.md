@@ -14,19 +14,19 @@
 | default | `designs/default/default.md` | 暖燕麦棉纸 + 低饱和墨灰与灰薰衣草；内容优先、界面退后的安静编辑风，无特定专题时的通用默认 |
 | github | `designs/github/github.md` | 冷灰棉纸 + 低饱和 GitHub 灰、蓝、绿；技术解读、开源仓库与工程页面感 |
 | producthunt | `designs/producthunt/producthunt.md` | 粉调亚麻纸 + 低饱和墨蓝、陶土橙与 maker 绿；新产品发布、SaaS 与周榜的温暖对话感 |
-| paper-blue | `designs/paper-blue/paper-blue.md` | 40px 浅方格纸 + 深墨 + 工程蓝；论文/系统原理与高密度框线图解（源自 `v1`） |
-| brand-gradient | `designs/brand-gradient/brand-gradient.md` | 粉橙暖色对角渐变 + 纯白卡片；产品发布会与强情绪开场清单（源自 `v2`） |
+| paper-blue | `designs/paper-blue/paper-blue.md` | 40px 浅方格纸 + 深墨 + 工程蓝；论文/系统原理与高密度框线图解 |
+| brand-gradient | `designs/brand-gradient/brand-gradient.md` | 粉橙暖色对角渐变 + 纯白卡片；产品发布会与强情绪开场清单 |
 | blueprint-sketch | `designs/blueprint-sketch/blueprint-sketch.md` | 深蓝图纸 + 48px 白网格 + 白色线稿与暖黄编号；结构拆解与硬件清单章节 |
-| dark-dev | `designs/dark-dev/dark-dev.md` | 近黑分层面板 + 焦点紫；IDE、渲染器、终端与开发者性能评测（源自 `v3`） |
-| cream-orange | `designs/cream-orange/cream-orange.md` | 暖米纸底 + 焦糖橙光晕焦点；官方文档解读、方法论与长文拆解（源自 `v4`） |
-| chalkboard-green | `designs/chalkboard-green/chalkboard-green.md` | 深墨绿黑板 + 粉笔白/淡黄；权限边界、风险警示与制度板书章节（源自 `v4`） |
-| clay-serif | `designs/clay-serif/clay-serif.md` | 陶土红杂志底 + 高对比白卡；消费级/创作类新功能大众解读（源自 `v5`） |
-| pastel-chapter | `designs/pastel-chapter/pastel-chapter.md` | 淡蓝/粉/黄/紫换气底色 + 白卡；章节内容页节奏换气（源自 `v1`/`v4`） |
-| signal-white | `designs/signal-white/signal-white.md` | 极简工程白底 + 粗黑标题 + 信号蓝路径；大模型架构与基准报告（源自 `GLM`） |
+| dark-dev | `designs/dark-dev/dark-dev.md` | 近黑分层面板 + 焦点紫；IDE、渲染器、终端与开发者性能评测 |
+| cream-orange | `designs/cream-orange/cream-orange.md` | 暖米纸底 + 焦糖橙光晕焦点；官方文档解读、方法论与长文拆解 |
+| chalkboard-green | `designs/chalkboard-green/chalkboard-green.md` | 深墨绿黑板 + 粉笔白/淡黄；权限边界、风险警示与制度板书章节 |
+| clay-serif | `designs/clay-serif/clay-serif.md` | 陶土红杂志底 + 高对比白卡；消费级/创作类新功能大众解读 |
+| pastel-chapter | `designs/pastel-chapter/pastel-chapter.md` | 淡蓝/粉/黄/紫换气底色 + 白卡；章节内容页节奏换气 |
+| signal-white | `designs/signal-white/signal-white.md` | 极简工程白底 + 粗黑标题 + 信号蓝路径；大模型架构与基准报告 |
 | blueprint-grid | `designs/blueprint-grid/blueprint-grid.md` | 深蓝 56px 细网格 + 青色主路径 + 明黄焦点标记；门控、KV 缓存与底层机制剖析 |
-| editorial-paper | `designs/editorial-paper/editorial-paper.md` | 暖米杂志纸 + 暗红标尺 + 近直角白卡；审美品评、演示打分与横评榜单（源自 `QW`） |
-| neon-plum | `designs/neon-plum/neon-plum.md` | 近黑梅紫 + 粉紫轨迹 + 暗红中心微光；大模型发布与训练/推理全链路解析（源自 `MM`） |
-| circuit-teal | `designs/circuit-teal/circuit-teal.md` | 深青黑底 + 浅青芯片线框 + 陶土走线；芯片、FPGA/GPU 协同与硬件算力验证（源自 `MM`） |
+| editorial-paper | `designs/editorial-paper/editorial-paper.md` | 暖米杂志纸 + 暗红标尺 + 近直角白卡；审美品评、演示打分与横评榜单 |
+| neon-plum | `designs/neon-plum/neon-plum.md` | 近黑梅紫 + 粉紫轨迹 + 暗红中心微光；大模型发布与训练/推理全链路解析 |
+| circuit-teal | `designs/circuit-teal/circuit-teal.md` | 深青黑底 + 浅青芯片线框 + 陶土走线；芯片、FPGA/GPU 协同与硬件算力验证 |
 
 前三个基础主题共用静态纸纹基底（`textures/paper.jpg`），其余 13 个主题以纯 CSS 背景、网格或渐变实现（不依赖额外大体积贴图文件）；所有 16 个注册主题共享完全一致的 30 个主题变量名与本地打包字体池。widget、参考实现、转场和模板不认识具体颜色和字体，只读下面这套**主题变量**。
 
