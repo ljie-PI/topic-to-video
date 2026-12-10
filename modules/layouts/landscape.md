@@ -65,7 +65,7 @@ landscape 就是横屏无主持人通用布局：信息形态自由，但密度�
 
 ## 全屏素材场景（大尺寸视频）
 
-采用 `components/media/video-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，素材能在 `1.2×` 等比 `cover` 内铺满才允许越出主展示区、左右铺满画布（`x = 0–1920`，不留 padding / margin）；超限不做全屏。上下让出两条保留区：`nav-bar` 没有按 scene 显隐的能力（见 [nav-bar 文档](../widgets/nav-bar/nav-bar.md)），字幕条不能拆。
+采用 `components/media/video-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才允许越出主展示区、左右铺满画布（`x = 0–1920`，不留 padding / margin）；其余素材不做全屏。上下让出两条保留区：`nav-bar` 没有按 scene 显隐的能力（见 [nav-bar 文档](../widgets/nav-bar/nav-bar.md)），字幕条不能拆。
 
 - 整片挂 `nav-bar` 时素材上沿停在 `y = 72`，不挂时可从 `y = 0` 起；两种情况素材下沿都停在 `y = 1008`。
 - 超限改用 `components/media/viewport-reveal.md`。

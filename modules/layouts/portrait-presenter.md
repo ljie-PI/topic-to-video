@@ -129,7 +129,7 @@
 
 ## 主展示区通栏素材场景（大尺寸图片 / 视频）
 
-采用 `components/media/video-first.md`、`components/media/media-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，主展示区素材能在 `1.2×` 等比 `cover` 内铺满才允许越出左右边界，宽度铺满画布（`x = 0–1080`，左右不留 padding / margin）；9:16 与 3:4 都适用。副展示区（`side`）、人物区（`person`）、导航栏与字幕条保持原样。
+采用 `components/media/video-first.md`、`components/media/media-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才允许主展示区越出左右边界，宽度铺满画布（`x = 0–1080`，左右不留 padding / margin）；9:16 与 3:4 都适用。副展示区（`side`）、人物区（`person`）、导航栏与字幕条保持原样。
 
 - 超限改用 `components/media/viewport-reveal.md`。
 - 纵向不放宽：素材底边不得越过主展示区下沿（9:16 为 `y = 1200`，3:4 为 `y = 880`），不得侵入副展示区、人物区、导航栏（`y < 88`）与字幕条。
