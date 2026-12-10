@@ -11,7 +11,7 @@
 ## 区域尺寸建议
 
 - 主图按当前 scene 内容区（见 `layouts/layouts.md` 或 `scene-config.json` 落盘的 `regions`）的可用宽高共同计算尺寸：先算内容区里能放下的最大等比矩形，再给外置信息留位置。
-- 竖屏：只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才宽度占满画布（`x = 0–1080`，左右不留 padding / margin），纵向守主展示区下沿（见 `layouts/portrait.md` 的「通栏素材场景」；带主持人时见 `layouts/portrait-presenter.md`）；该 scene 在 `layout.regions` 落盘覆盖素材的内容区。其余素材按内容区可用宽高摆放，比例极端时改用 `components/media/viewport-reveal.md`。
+- 竖屏：**只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才做通栏**——宽度占满画布（`x = 0–1080`，左右不留 padding / margin），纵向守主展示区下沿（见 `layouts/portrait.md` 的「通栏素材场景」；带主持人时见 `layouts/portrait-presenter.md`）；该 scene 在 `layout.regions` 落盘覆盖素材的内容区。其余素材按内容区可用宽高摆放，比例极端时改用 `components/media/viewport-reveal.md`。
 - 标题、信息块不适合压得主媒体过小；文字放不下的处理顺序建议：换行（区域允许时）→ 区域内缩小 → 删减次要文字。
 
 ## 多方案形态（任选其一）

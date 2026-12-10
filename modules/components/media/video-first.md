@@ -10,8 +10,8 @@
 
 ## 区域尺寸建议
 
-- 横屏：只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才左右铺满画布（`x = 0–1920`，不留 padding / margin），上下让出导航栏与字幕条（见 `layouts/landscape.md` 的「全屏素材场景」）；该 scene 在 `layout.regions` 落盘覆盖素材的内容区。其余视频按内容区可用宽高摆放，留少量位置给短 label / 状态说明；尺寸不匹配改用 `components/media/viewport-reveal.md`。
-- 竖屏：只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才宽度占满画布（`x = 0–1080`，左右不留 padding / margin），纵向守主展示区下沿（见 `layouts/portrait.md` 的「通栏素材场景」；带主持人时见 `layouts/portrait-presenter.md`）；该 scene 在 `layout.regions` 落盘覆盖素材的内容区。横视频放中上部、竖视频可近全幅；尺寸不匹配改用 `components/media/viewport-reveal.md`。
+- 横屏：**只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才做全屏**——左右铺满画布（`x = 0–1920`，不留 padding / margin），上下让出导航栏与字幕条（见 `layouts/landscape.md` 的「全屏素材场景」）；该 scene 在 `layout.regions` 落盘覆盖素材的内容区。其余视频按内容区可用宽高摆放，留少量位置给短 label / 状态说明；尺寸不匹配改用 `components/media/viewport-reveal.md`。
+- 竖屏：**只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才做通栏**——宽度占满画布（`x = 0–1080`，左右不留 padding / margin），纵向守主展示区下沿（见 `layouts/portrait.md` 的「通栏素材场景」；带主持人时见 `layouts/portrait-presenter.md`）；该 scene 在 `layout.regions` 落盘覆盖素材的内容区。横视频放中上部、竖视频可近全幅；尺寸不匹配改用 `components/media/viewport-reveal.md`。
 - 复杂结构性的信息（表格、流程图等）建议拆到相邻 scene，不要压在视频上。
 
 ## 多方案形态（任选其一）
