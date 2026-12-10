@@ -10,8 +10,8 @@
 
 ## 区域尺寸建议
 
-- 横屏：素材能在 `1.2×` 等比 `cover` 内铺满时，左右铺满画布（`x = 0–1920`，不留 padding / margin），上下让出导航栏与字幕条（见 `layouts/landscape.md` 的「全屏素材场景」）；该 scene 在 `layout.regions` 落盘覆盖素材的内容区。超限不做全屏，改用 `components/media/viewport-reveal.md`；其余视频按内容区可用宽高摆放，留少量位置给短 label / 状态说明。
-- 竖屏：素材能在 `1.2×` 等比 `cover` 内铺满时，宽度占满画布（`x = 0–1080`，左右不留 padding / margin），纵向守主展示区下沿（见 `layouts/portrait.md` 的「通栏素材场景」；带主持人时见 `layouts/portrait-presenter.md`）；该 scene 在 `layout.regions` 落盘覆盖素材的内容区。横视频放中上部、竖视频可近全幅；超限不通栏，改用 `components/media/viewport-reveal.md`。
+- 横屏：只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才左右铺满画布（`x = 0–1920`，不留 padding / margin），上下让出导航栏与字幕条（见 `layouts/landscape.md` 的「全屏素材场景」）；该 scene 在 `layout.regions` 落盘覆盖素材的内容区。其余视频按内容区可用宽高摆放，留少量位置给短 label / 状态说明；尺寸不匹配改用 `components/media/viewport-reveal.md`。
+- 竖屏：只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才宽度占满画布（`x = 0–1080`，左右不留 padding / margin），纵向守主展示区下沿（见 `layouts/portrait.md` 的「通栏素材场景」；带主持人时见 `layouts/portrait-presenter.md`）；该 scene 在 `layout.regions` 落盘覆盖素材的内容区。横视频放中上部、竖视频可近全幅；尺寸不匹配改用 `components/media/viewport-reveal.md`。
 - 复杂结构性的信息（表格、流程图等）建议拆到相邻 scene，不要压在视频上。
 
 ## 多方案形态（任选其一）
@@ -22,15 +22,15 @@
   - **横屏**
     - 多个真实生成/录屏案例按旁白顺序连续全幅播放，严格保持原比例，每个片段仅在边缘保留一行极短案例/来源标签（不盖主体），片间采用硬切或 `0.2–0.5s` 短溶解（画面动态快时优先硬切），**严禁**为每段叠加缩放旋转或粒子干扰观众判断真实质量；无声素材须明确配音/旁白处理，不伪装同期声。
   - **竖屏**
-    - 素材能在 `1.2×` 等比 `cover` 内铺满时，宽度占满画布（左右不留 padding / margin）、纵向守主展示区下沿（见 `layouts/portrait.md` 的「通栏素材场景」）；超限不通栏，改用 `components/media/viewport-reveal.md`：横视频放中上部 wide media slab、竖视频近全幅，严格保持原比例连续播放；每段的一行极短案例 / 来源标签改放画面下方外置带（不压主体），不再贴底部边缘；硬切或 `0.2–0.5s` 短溶解、严禁叠加缩放旋转粒子、无声素材须明确配音处理的规则不变。
+    - 只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才宽度占满画布（左右不留 padding / margin）、纵向守主展示区下沿（见 `layouts/portrait.md` 的「通栏素材场景」），尺寸不匹配改用 `components/media/viewport-reveal.md`：横视频放中上部 wide media slab、竖视频近全幅，严格保持原比例连续播放；每段的一行极短案例 / 来源标签改放画面下方外置带（不压主体），不再贴底部边缘；硬切或 `0.2–0.5s` 短溶解、严禁叠加缩放旋转粒子、无声素材须明确配音处理的规则不变。
 - **通用摆法（兜底）**
   - **横屏**
     - 视频主体优先，占据内容区大部分面积；文本控制为短标签、关键数字或一句短结论。
-    - 素材能在 `1.2×` 等比 `cover` 内铺满时，左右铺满画布（不留 padding / margin）、上下让出导航栏与字幕条（见 `layouts/landscape.md` 的「全屏素材场景」）；超限不做全屏，改用 `components/media/viewport-reveal.md`。
+    - 只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才左右铺满画布（不留 padding / margin）、上下让出导航栏与字幕条（见 `layouts/landscape.md` 的「全屏素材场景」）；尺寸不匹配改用 `components/media/viewport-reveal.md`。
     - 文字与视频的比例失衡时，优先减文字而不是缩小视频。
     - 动效与配色：视频自身承担主要运动，外置短标签 `motions/rise-fade.md` 入场即可。overlay 文字用 `--c-chrome-ink`（深底）或 `--c-ink`（浅底），状态标签用真实语义色。
   - **竖屏**
-    - 素材能在 `1.2×` 等比 `cover` 内铺满时，宽度占满画布（左右不留 padding / margin），纵向守主展示区下沿（见 `layouts/portrait.md` 的「通栏素材场景」）；超限不通栏，改用 `components/media/viewport-reveal.md`。横视频放上部或中上部的 wide media slab，下面接解释区。
+    - 只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才宽度占满画布（左右不留 padding / margin），纵向守主展示区下沿（见 `layouts/portrait.md` 的「通栏素材场景」）；尺寸不匹配改用 `components/media/viewport-reveal.md`。横视频放上部或中上部的 wide media slab，下面接解释区。
     - 也可做安全的近全幅背景，前景只放极少量 shrink-to-fit 的短 overlay。
     - overlay 只放短标签 / 状态 / 时间点 callout，不放长段文字。
     - 动效与配色（竖屏）：竖屏横视频放中上部 wide media slab、竖视频可近全幅：视频自身承担主要运动，外置短标签 `motions/rise-fade.md` 入场并放画面下方外置带（不压主体），不再贴底部边缘。overlay 文字 `--c-chrome-ink`（深底）或 `--c-ink`（浅底）、状态标签用真实语义色不变。
