@@ -67,6 +67,9 @@
 
 - cd {{ws_q}} && npx hyperframes init composition/（仅当 `composition/` 目录不存在时）
 - bash {{skill_root_q}}/scripts/fonts-download.sh {{composition_dir_q}}/assets/fonts --theme {{ws_q}}/modules/designs/<design>
+- 品牌徽标（可选，仅展示已收录第三方品牌标志时按需离线安装，上屏标 `data-media-role="logo"`）：
+  - 查询：source {{venv_activate_q}} && python3 {{skill_root_q}}/scripts/install-logos.py --list --search <kw>
+  - 安装：source {{venv_activate_q}} && python3 {{skill_root_q}}/scripts/install-logos.py {{composition_dir_q}}/assets/logos --names <id1,id2> --mode light
 
 然后写 {{scene_config_q}}，再生成字幕单元（排版参数由各 scene 落盘的 caption 决定，分段由脚本完成）：
 

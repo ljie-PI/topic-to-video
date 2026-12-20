@@ -1,0 +1,555 @@
+{
+  "version": 1,
+  "description": "Offline pool of verified third-party brand SVG logos for composition use via scripts/install-logos.py. Every mark remains the trademark of its respective owner; display unaltered with data-media-role=\"logo\".",
+  "logos": {
+    "airtable": {
+      "name": "Airtable",
+      "light": "airtable.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#18BFFF",
+      "license": "CC0-1.0",
+      "owner": "Formagrid, Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/airtable.svg"
+    },
+    "android": {
+      "name": "Android",
+      "light": "android.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": null,
+      "license": "CC0-1.0",
+      "owner": "Google LLC",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/android-icon.svg"
+    },
+    "apple": {
+      "name": "Apple",
+      "light": "apple.svg",
+      "dark": "apple.dark.svg",
+      "aliases": [],
+      "hex": "#000000",
+      "license": "CC0-1.0",
+      "owner": "Apple Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/apple.svg"
+    },
+    "asana": {
+      "name": "Asana",
+      "light": "asana.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#F06A6A",
+      "license": "CC0-1.0",
+      "owner": "Asana, Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/asana-icon.svg"
+    },
+    "chatgpt": {
+      "name": "ChatGPT",
+      "light": "chatgpt.svg",
+      "dark": "chatgpt.dark.svg",
+      "aliases": [],
+      "hex": null,
+      "license": "MIT",
+      "owner": "OpenAI",
+      "source": "https://svgl.app/library/openai.svg"
+    },
+    "claude": {
+      "name": "Claude",
+      "light": "claude.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#D97757",
+      "license": "CC0-1.0",
+      "owner": "Anthropic PBC",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/claude-icon.svg"
+    },
+    "cursor": {
+      "name": "Cursor",
+      "light": "cursor.svg",
+      "dark": "cursor.dark.svg",
+      "aliases": [],
+      "hex": "#000000",
+      "license": "MIT",
+      "owner": "Anysphere, Inc.",
+      "source": "https://svgl.app/library/cursor_light.svg"
+    },
+    "discord": {
+      "name": "Discord",
+      "light": "discord.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#5865F2",
+      "license": "CC0-1.0",
+      "owner": "Discord Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/discord-icon.svg"
+    },
+    "docker": {
+      "name": "Docker",
+      "light": "docker.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#2496ED",
+      "license": "CC0-1.0",
+      "owner": "Docker, Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/docker-icon.svg"
+    },
+    "dropbox": {
+      "name": "Dropbox",
+      "light": "dropbox.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#0061FF",
+      "license": "CC0-1.0",
+      "owner": "Dropbox, Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/dropbox.svg"
+    },
+    "figma": {
+      "name": "Figma",
+      "light": "figma.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#F24E1E",
+      "license": "CC0-1.0",
+      "owner": "Figma, Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/figma.svg"
+    },
+    "gemini": {
+      "name": "Gemini",
+      "light": "gemini.svg",
+      "dark": null,
+      "aliases": [
+        "googlegemini"
+      ],
+      "hex": "#8E75B2",
+      "license": "CC0-1.0",
+      "owner": "Google LLC",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/google-gemini-icon.svg"
+    },
+    "github": {
+      "name": "GitHub",
+      "light": "github.svg",
+      "dark": "github.dark.svg",
+      "aliases": [],
+      "hex": "#181717",
+      "license": "CC0-1.0",
+      "owner": "GitHub, Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/github-icon.svg"
+    },
+    "gitlab": {
+      "name": "GitLab",
+      "light": "gitlab.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#FC6D26",
+      "license": "CC0-1.0",
+      "owner": "GitLab Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/gitlab-icon.svg"
+    },
+    "gmail": {
+      "name": "Gmail",
+      "light": "gmail.svg",
+      "dark": null,
+      "aliases": [
+        "googlegmail"
+      ],
+      "hex": "#EA4335",
+      "license": "CC0-1.0",
+      "owner": "Google LLC",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/google-gmail.svg"
+    },
+    "google": {
+      "name": "Google",
+      "light": "google.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#4285F4",
+      "license": "MIT",
+      "owner": "Google LLC",
+      "source": "https://svgl.app/library/google.svg"
+    },
+    "google-calendar": {
+      "name": "Google Calendar",
+      "light": "google-calendar.svg",
+      "dark": null,
+      "aliases": [
+        "googlecalendar"
+      ],
+      "hex": "#4285F4",
+      "license": "CC0-1.0",
+      "owner": "Google LLC",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/google-calendar.svg"
+    },
+    "google-chrome": {
+      "name": "Google Chrome",
+      "light": "google-chrome.svg",
+      "dark": null,
+      "aliases": [
+        "chrome",
+        "googlechrome"
+      ],
+      "hex": "#4285F4",
+      "license": "CC0-1.0",
+      "owner": "Google LLC",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/chrome.svg"
+    },
+    "google-docs": {
+      "name": "Google Docs",
+      "light": "google-docs.svg",
+      "dark": null,
+      "aliases": [
+        "googledocs"
+      ],
+      "hex": "#4285F4",
+      "license": "PD",
+      "owner": "Google LLC",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/1/18/Google_Docs_icon_%282026%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    "google-drive": {
+      "name": "Google Drive",
+      "light": "google-drive.svg",
+      "dark": null,
+      "aliases": [
+        "googledrive"
+      ],
+      "hex": "#4285F4",
+      "license": "CC0-1.0",
+      "owner": "Google LLC",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/google-drive.svg"
+    },
+    "google-meet": {
+      "name": "Google Meet",
+      "light": "google-meet.svg",
+      "dark": null,
+      "aliases": [
+        "googlemeet"
+      ],
+      "hex": "#00897B",
+      "license": "CC0-1.0",
+      "owner": "Google LLC",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/google-meet.svg"
+    },
+    "google-sheets": {
+      "name": "Google Sheets",
+      "light": "google-sheets.svg",
+      "dark": null,
+      "aliases": [
+        "googlesheets"
+      ],
+      "hex": "#34A853",
+      "license": "PD",
+      "owner": "Google LLC",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/8/86/Google_Sheets_icon_%28August_2026%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    "google-slides": {
+      "name": "Google Slides",
+      "light": "google-slides.svg",
+      "dark": null,
+      "aliases": [
+        "googleslides"
+      ],
+      "hex": "#FBBC04",
+      "license": "PD",
+      "owner": "Google LLC",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Google_Slides_icon_%282026%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    "hubspot": {
+      "name": "HubSpot",
+      "light": "hubspot.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#FF7A59",
+      "license": "owner-supplied",
+      "owner": "HubSpot, Inc.",
+      "source": "https://www.hubspot.com/ (the site's own logo files)"
+    },
+    "hugging-face": {
+      "name": "Hugging Face",
+      "light": "hugging-face.svg",
+      "dark": null,
+      "aliases": [
+        "huggingface"
+      ],
+      "hex": "#FFD21E",
+      "license": "CC0-1.0",
+      "owner": "Hugging Face, Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/hugging-face-icon.svg"
+    },
+    "instagram": {
+      "name": "Instagram",
+      "light": "instagram.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#FF0069",
+      "license": "MIT",
+      "owner": "Meta Platforms, Inc.",
+      "source": "https://svgl.app/library/instagram-icon.svg"
+    },
+    "jira": {
+      "name": "Jira",
+      "light": "jira.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#0052CC",
+      "license": "owner-supplied",
+      "owner": "Atlassian",
+      "source": "https://atlassian.design/assets/efec7753a0cb/logos/jira_app.zip"
+    },
+    "linear": {
+      "name": "Linear",
+      "light": "linear.svg",
+      "dark": "linear.dark.svg",
+      "aliases": [],
+      "hex": "#5E6AD2",
+      "license": "owner-supplied",
+      "owner": "Linear Orbit, Inc.",
+      "source": "https://static.linear.app/design-assets/Linear-Brand-Assets.zip"
+    },
+    "microsoft-excel": {
+      "name": "Microsoft Excel",
+      "light": "microsoft-excel.svg",
+      "dark": null,
+      "aliases": [
+        "excel",
+        "microsoftexcel"
+      ],
+      "hex": null,
+      "license": "MIT",
+      "owner": "Microsoft Corporation",
+      "source": "https://svgl.app/library/microsoft-excel.svg"
+    },
+    "microsoft-outlook": {
+      "name": "Microsoft Outlook",
+      "light": "microsoft-outlook.svg",
+      "dark": null,
+      "aliases": [
+        "microsoftoutlook",
+        "outlook"
+      ],
+      "hex": null,
+      "license": "MIT",
+      "owner": "Microsoft Corporation",
+      "source": "https://svgl.app/library/microsoft-outlook.svg"
+    },
+    "microsoft-teams": {
+      "name": "Microsoft Teams",
+      "light": "microsoft-teams.svg",
+      "dark": null,
+      "aliases": [
+        "microsoftteams",
+        "teams"
+      ],
+      "hex": null,
+      "license": "MIT",
+      "owner": "Microsoft Corporation",
+      "source": "https://svgl.app/library/microsoft-teams.svg"
+    },
+    "microsoft-word": {
+      "name": "Microsoft Word",
+      "light": "microsoft-word.svg",
+      "dark": null,
+      "aliases": [
+        "microsoftword",
+        "word"
+      ],
+      "hex": null,
+      "license": "MIT",
+      "owner": "Microsoft Corporation",
+      "source": "https://svgl.app/library/microsoft-word.svg"
+    },
+    "notion": {
+      "name": "Notion",
+      "light": "notion.svg",
+      "dark": "notion.dark.svg",
+      "aliases": [],
+      "hex": "#000000",
+      "license": "CC0-1.0",
+      "owner": "Notion Labs, Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/notion-icon.svg"
+    },
+    "nvidia": {
+      "name": "NVIDIA",
+      "light": "nvidia.svg",
+      "dark": "nvidia.dark.svg",
+      "aliases": [],
+      "hex": "#76B900",
+      "license": "MIT",
+      "owner": "NVIDIA Corporation",
+      "source": "https://svgl.app/library/nvidia-icon-light.svg"
+    },
+    "obsidian": {
+      "name": "Obsidian",
+      "light": "obsidian.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#7C3AED",
+      "license": "CC0-1.0",
+      "owner": "Dynalist Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/obsidian-icon.svg"
+    },
+    "openai": {
+      "name": "OpenAI",
+      "light": "openai.svg",
+      "dark": "openai.dark.svg",
+      "aliases": [],
+      "hex": null,
+      "license": "MIT",
+      "owner": "OpenAI",
+      "source": "https://svgl.app/library/openai.svg"
+    },
+    "safari": {
+      "name": "Safari",
+      "light": "safari.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#006CFF",
+      "license": "MIT",
+      "owner": "Apple Inc.",
+      "source": "https://svgl.app/library/safari.svg"
+    },
+    "salesforce": {
+      "name": "Salesforce",
+      "light": "salesforce.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": null,
+      "license": "CC0-1.0",
+      "owner": "Salesforce, Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/salesforce.svg"
+    },
+    "shopify": {
+      "name": "Shopify",
+      "light": "shopify.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#7AB55C",
+      "license": "CC0-1.0",
+      "owner": "Shopify Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/shopify.svg"
+    },
+    "slack": {
+      "name": "Slack",
+      "light": "slack.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": null,
+      "license": "CC0-1.0",
+      "owner": "Slack Technologies, LLC",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/slack-icon.svg"
+    },
+    "spotify": {
+      "name": "Spotify",
+      "light": "spotify.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#1ED760",
+      "license": "CC0-1.0",
+      "owner": "Spotify AB",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/spotify-icon.svg"
+    },
+    "stripe": {
+      "name": "Stripe",
+      "light": "stripe.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#635BFF",
+      "license": "owner-supplied",
+      "owner": "Stripe, Inc.",
+      "source": "https://images.stripeassets.com/fzn2n1nzq965/1hgcBNd12BfT9VLgbId7By/01d91920114b124fb4cf6d448f9f06eb/favicon.svg"
+    },
+    "telegram": {
+      "name": "Telegram",
+      "light": "telegram.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#26A5E4",
+      "license": "CC0-1.0",
+      "owner": "Telegram FZ-LLC",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/telegram.svg"
+    },
+    "trello": {
+      "name": "Trello",
+      "light": "trello.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#0052CC",
+      "license": "owner-supplied",
+      "owner": "Atlassian",
+      "source": "https://atlassian.design/assets/efec7753a0cb/logos/trello_app.zip"
+    },
+    "vercel": {
+      "name": "Vercel",
+      "light": "vercel.svg",
+      "dark": "vercel.dark.svg",
+      "aliases": [],
+      "hex": "#000000",
+      "license": "CC0-1.0",
+      "owner": "Vercel Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/vercel-icon.svg"
+    },
+    "visual-studio-code": {
+      "name": "Visual Studio Code",
+      "light": "visual-studio-code.svg",
+      "dark": null,
+      "aliases": [
+        "visualstudiocode",
+        "vscode"
+      ],
+      "hex": null,
+      "license": "CC0-1.0",
+      "owner": "Microsoft Corporation",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/visual-studio-code.svg"
+    },
+    "whatsapp": {
+      "name": "WhatsApp",
+      "light": "whatsapp.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#25D366",
+      "license": "CC0-1.0",
+      "owner": "Meta Platforms, Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/whatsapp-icon.svg"
+    },
+    "x": {
+      "name": "X",
+      "light": "x.svg",
+      "dark": "x.dark.svg",
+      "aliases": [
+        "twitter",
+        "xformerlytwitter"
+      ],
+      "hex": "#000000",
+      "license": "CC0-1.0",
+      "owner": "X Corp.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/x.svg"
+    },
+    "youtube": {
+      "name": "YouTube",
+      "light": "youtube.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#FF0000",
+      "license": "PD",
+      "owner": "Google LLC",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/f/fd/YouTube_full-color_icon_%282024%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    "zapier": {
+      "name": "Zapier",
+      "light": "zapier.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#FF4F00",
+      "license": "CC0-1.0",
+      "owner": "Zapier, Inc.",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/zapier.svg"
+    },
+    "zoom": {
+      "name": "Zoom",
+      "light": "zoom.wordmark.svg",
+      "dark": null,
+      "aliases": [],
+      "hex": "#0B5CFF",
+      "license": "CC0-1.0",
+      "owner": "Zoom Communications, Inc.",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/main/logos/zoom.svg"
+    }
+  }
+}

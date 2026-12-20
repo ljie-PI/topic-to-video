@@ -52,7 +52,7 @@ description: 当用户提供一个主题、文章 URL、论文 PDF 或链接、�
 2. **进度只看 `pipeline-status`。** 禁自行扫描工作区猜进度、拿 Scratchpad 当进度记录或手改 `.pipeline/`。
 3. **每步做内容自检，不把脚本退出码 `0` 当内容合格。** 文件、格式、时长、字数、引用以脚本为准；事实、叙事、素材贴合度、音画对应由执行者按阶段文档核对，不合格按 `references/pipeline-control.md` 登记重做，禁改无关文件绕过检查或放行不合格产物。
 4. **委派步骤（Phase 5 / 6 / 8 / 11）由 sub-agent 产出。** 主 agent 只准备 handoff、派发并验收，禁手写旁白、composition HTML、封面 HTML 或（可委派时的）catalog。唯一例外：Phase 5 未指定 agent / model，且环境既无 sub-agent 工具也不能运行目标 CLI 时，主 agent 按 `references/phases/05-material-catalog.md` 兜底生成；指定 agent / model 不可用时先说明，禁自动替换。
-5. **屏幕上的每个素材都必须可追溯到 `material-catalog.json`。** 无 catalog 引用的资源禁止上屏。
+5. **屏幕上的每个内容素材都必须可追溯到 `material-catalog.json`。** 无 catalog 引用的内容资源禁止上屏（仅展示已收录第三方科技/AI 品牌识别徽标时，允许通过 `scripts/install-logos.py` 从离线池 `resources/logos/` 安装并标注 `data-media-role="logo"`，不得替代内容素材）。
 6. **运行项目脚本前一律 `source .venv/bin/activate` 并用 `python3`。** 禁在未激活项目 `.venv` 的 shell 中运行脚本或改用 `python`。
 
 ## 输出约定
