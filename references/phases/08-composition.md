@@ -90,7 +90,7 @@ source .venv/bin/activate && python3 scripts/prepare-handoff.py {work_dir}/{topi
 #### 8.3 — 主 agent 校验与渲染
 
 1. **Storyboard 与素材演绎核对**（catalog 适用时含素材核对）：
-   - `storyboard.md` 包含全局总览与逐场景详细表现计划，明确每场的 `intent`/`content_plan` 对应画面构思、视觉隐喻、主体关系、时间演进、表达路径（全场景即时生成 / 多 component 组合 / 混合）、实际读入的 `components/`/`motions/`/`transitions/` `.md` 路径与匹配理由，以及 template / layout / 区域分配；
+   - `storyboard.md` 包含全局总览与逐场景详细表现计划，明确每场的 `intent`/`content_plan` 对应画面构思、视觉隐喻、与上一场的跨场衔接（`carry`）、主体关系、时间演进、表达路径（全场景即时生成 / 多 component 组合 / 混合）、实际读入的 `components/`/`motions/`/`transitions/` `.md` 路径与匹配理由，以及 template / layout / 区域分配与已安装的第三方品牌徽标清单（如有，须经 `scripts/install-logos.py` 安装并标 `data-media-role="logo"`）；
    - 论文模式 `required_material_refs` 关键图 / 表在 storyboard 覆盖表与实际画面中全部出现（禁以“选为候选”冒充已上屏）；
    - 符合场景内容的通用素材已优先考虑采用；真实素材遵守单场景分配（非技术深讲未跨场重复；同一张技术图深入讲解已合并延长场景，或在相邻连续场景间保持无过场视口衔接）；
    - 无真实素材的视觉场景均使用 `SVG`、`Canvas 2D`、`Three.js` 演绎 `content_plan`（真实素材控制使用 `GSAP` 动画特效），静态外观遵循落盘 design，画面中的主体关系与状态变化清晰可追踪。
