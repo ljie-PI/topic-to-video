@@ -57,13 +57,16 @@ python3 scripts/check-render.py \
   --timeline {work_dir}/{topic_name}/composition/scene-config.json
 ```
 
-脚本一次输出三类检查结果 JSON（`verdict` 为 `pass` / `fail`）：
+脚本一次输出四类检查结果 JSON（`verdict` 为 `pass` / `fail`，另附非阻塞 `warnings`）：
 
 - **ffprobe 容器检查**：含音轨；容器与音轨时长差 ≤ 0.5s；分辨率精确匹配 `orientation`（横屏 `1920×1080`、9:16 竖屏 `1080×1920`、3:4 竖屏 `1080×1440`，两档竖屏不互代）。
 - **黑屏检测**：ffmpeg `blackdetect`（默认 ≥ 0.5s 报警，另报片尾黑尾）。
 - **冻结检测**：ffmpeg `freezedetect`（默认 ≥ 4s 报警，`--freeze-threshold` 可调）。
+- **轻量像素 QA**（单次低分辨率灰度流解码，可用 `--skip-pixel-qa` 跳过）：
+  - `local_flash`（阻塞 finding）：检测前后帧一致、仅中间单帧局部突变（≥ 4×4 缩略块）的单帧闪黑/闪白/渲染坏块；
+  - `content_freeze`（非阻塞 warning）：按 `scene-config.json` 的 `content` 区域掩码（无 `regions` 时默认排除底部 15% 字幕带）检测主体长时间静止（默认 ≥ 6.0s，`--content-freeze-threshold` 可调，忽略片尾 1.2s），用于捕获被滚动字幕掩盖的静默场景。
 
-黑屏 / 冻结按 `composition/scene-config.json` 的 `[begin_s, end_s)` 归属 `scene_id`（落点在区间外时取中点最近的 scene）。
+黑屏 / 冻结 / 像素检测结果均按 `composition/scene-config.json` 的 `[begin_s, end_s)` 归属 `scene_id`（落点在区间外时取中点最近的 scene）。
 
 #### 9.2 — contact sheet（所有档位都生成，quick 到此为止）
 
@@ -82,10 +85,10 @@ python3 scripts/make-contact-sheet.py \
 
 #### 9.3 — vision 检查（`vision_check_required` 为 true 时，主 agent 执行）
 
-结合 `composition/check-composition.json` 的 `warnings` 与 `composition/storyboard.md`，用看图工具逐张检查 `qa/sheet_NNN.jpg`（同时交用户过目），核对 5 项：
+结合 `composition/check-composition.json` 的 `warnings`、`check-render.py` 的 `content_freeze` `warnings` 与 `composition/storyboard.md`，用看图工具逐张检查 `qa/sheet_NNN.jpg`（同时交用户过目），核对 5 项：
 
-1. **渲染完整性**：无缺帧或渲染中断残帧；
-2. **内容与动画演绎**：画面符合旁白与 `content_plan`；无真实素材场景已使用 `SVG`、`Canvas 2D`、`Three.js` 以具体视觉图示与分步动画生动演进，真实素材控制使用 `GSAP` 动画特效（均遵循 `design.json` 规范），未退化为静态文字卡片、纯排版列表或无关装饰图形；
+1. **渲染完整性**：无缺帧、单帧闪块或渲染中断残帧；
+2. **内容与动画演绎**：画面符合旁白与 `content_plan`；无真实素材场景已使用 `SVG`、`Canvas 2D`、`Three.js` 以具体视觉图示与分步动画生动演进，真实素材控制使用 `GSAP` 动画特效（均遵循 `design.json` 规范），未退化为静态文字卡片、纯排版列表或无关装饰图形；若 `check-render.py` 报出 `content_freeze` 提示，须重点核对该 scene 确属有意阅读停留而非无动画死屏；
 3. **素材清晰度与单场景分配**：复核 `warnings` 中的可视占比、源片失焦/压缩马赛克或过度缩放模糊；非技术深讲未跨场重复素材；连续深讲同一张技术图的相邻场景切点无打断性过场，并推进局部 zoom 焦点（而非整图静止只换文字）；
 4. **主题质感与作用域**：符合 `composition/design.json` 的配色、细线层级与透纸纹质感，单 scene 限定的 token 覆盖未外泄；
 5. **版式清爽无复读**：无明显空洞、错位、文字出框/遮挡，主副展示区（`main` / `side`）无重复文案堆砌。

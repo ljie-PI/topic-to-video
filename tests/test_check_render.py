@@ -279,3 +279,136 @@ def test_missing_video_exits_1(workspace: Path):
     assert proc.returncode == 1
     result = parse_result(proc)
     assert result['success'] is False
+
+
+def test_single_frame_local_flash_is_blocking_finding_and_skippable(tmp_path: Path):
+    """单帧局部白块无法被 0.5s blackdetect 捕获，但必须被 local_flash 阻塞拦截。"""
+    video = tmp_path / 'flash.mp4'
+    # 5s 1920x1080 10fps 深灰平稳底，仅在 n=25 (t=2.5s) 局部画一个亮白块。
+    ffmpeg(
+        '-f', 'lavfi', '-i', 'color=c=#202020:size=1920x1080:rate=10:duration=5',
+        '-f', 'lavfi', '-i', 'sine=frequency=440:duration=5',
+        '-vf', "drawbox=x=600:y=240:w=420:h=300:color=white:t=fill:enable='eq(n,25)'",
+        '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', '-c:a', 'aac',
+        str(video),
+    )
+    write_json(tmp_path / 'inputs.json', {'orientation': 'landscape'})
+    write_json(tmp_path / 'timeline.json', {
+        'total_s': 5.0,
+        'scenes': [
+            {'scene_id': 's1', 'begin_s': 0.0, 'end_s': 2.0},
+            {'scene_id': 's2', 'begin_s': 2.0, 'end_s': 5.0},
+        ],
+    })
+
+    result = parse_result(run_cli(
+        '--video', str(video),
+        '--inputs', str(tmp_path / 'inputs.json'),
+        '--timeline', str(tmp_path / 'timeline.json'),
+        '--freeze-threshold', '10',
+    ))
+    assert result['verdict'] == 'fail'
+    flashes = [f for f in result['findings'] if f['check'] == 'local_flash']
+    assert len(flashes) == 1
+    assert flashes[0]['scene_id'] == 's2'
+    assert flashes[0]['time_s'] == pytest.approx(2.5, abs=0.15)
+    assert flashes[0]['frame'] is None
+
+    skipped = parse_result(run_cli(
+        '--video', str(video),
+        '--inputs', str(tmp_path / 'inputs.json'),
+        '--timeline', str(tmp_path / 'timeline.json'),
+        '--freeze-threshold', '10',
+        '--skip-pixel-qa',
+    ))
+    assert skipped['verdict'] == 'pass'
+    assert skipped['findings'] == []
+    assert skipped['warnings'] == []
+
+
+def test_content_freeze_catches_static_content_masked_by_moving_caption_bar(tmp_path: Path):
+    """主体 8s 完全静止、仅底部字幕带持续跳变时：freezedetect 不会报，但 content_freeze 给出非阻塞 warning。"""
+    video = tmp_path / 'caption_only_motion.mp4'
+    # 10s 1920x1080 10fps：顶部主体保持平稳灰底，底部 y=1008..1080 字幕条每 1s 切亮暗
+    # （模拟正常滚动字幕），足以让全局 freezedetect（4s 阈值）认为画面一直在动。
+    ffmpeg(
+        '-f', 'lavfi', '-i', 'color=c=#303030:size=1920x1080:rate=10:duration=10',
+        '-f', 'lavfi', '-i', 'sine=frequency=440:duration=10',
+        '-vf', "drawbox=x=0:y=1008:w=1920:h=72:color=white:t=fill:enable='lt(mod(n,20),10)'",
+        '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', '-c:a', 'aac',
+        str(video),
+    )
+    write_json(tmp_path / 'inputs.json', {'orientation': 'landscape'})
+    scene_cfg = tmp_path / 'scene-config.json'
+    write_json(scene_cfg, {
+        'version': 1,
+        'canvas': {'width': 1920, 'height': 1080},
+        'total_s': 10.0,
+        'scenes': [
+            {
+                'scene_id': 'static_main',
+                'source_scene_ids': ['scene_1'],
+                'begin_s': 0.0,
+                'end_s': 10.0,
+                'template': None,
+                'layout': {
+                    'preset': 'landscape',
+                    'regions': [
+                        {'id': 'ground', 'kind': 'reserved', 'rect': {'x': 0, 'y': 0, 'width': 1920, 'height': 1080}, 'widget': 'ground'},
+                        {'id': 'main', 'kind': 'content', 'rect': {'x': 96, 'y': 140, 'width': 1728, 'height': 820}},
+                        {'id': 'caption-bar', 'kind': 'reserved', 'rect': {'x': 0, 'y': 1008, 'width': 1920, 'height': 72}, 'widget': 'caption-bar'},
+                    ],
+                    'caption': {'width_px': 1600, 'font_size_px': 36, 'max_lines': 1},
+                },
+            },
+        ],
+    })
+
+    result = parse_result(run_cli(
+        '--video', str(video),
+        '--inputs', str(tmp_path / 'inputs.json'),
+        '--timeline', str(scene_cfg),
+    ))
+    assert result['verdict'] == 'pass'
+    assert result['findings'] == []
+    cf = [w for w in result['warnings'] if w['check'] == 'content_freeze']
+    assert len(cf) == 1
+    assert cf[0]['scene_id'] == 'static_main'
+    assert cf[0]['duration_s'] >= 6.0
+
+    # 无 layout.regions 的旧 timeline.json 回退到排除底部 15% 字幕带，同样可检出。
+    legacy_tl = tmp_path / 'legacy_timeline.json'
+    write_json(legacy_tl, {'total_s': 10.0, 'scenes': [{'scene_id': 'legacy_s1', 'begin_s': 0.0, 'end_s': 10.0}]})
+    legacy_result = parse_result(run_cli(
+        '--video', str(video),
+        '--inputs', str(tmp_path / 'inputs.json'),
+        '--timeline', str(legacy_tl),
+    ))
+    assert legacy_result['verdict'] == 'pass'
+    assert [w['scene_id'] for w in legacy_result['warnings'] if w['check'] == 'content_freeze'] == ['legacy_s1']
+
+
+def test_content_freeze_deduplicates_against_blocking_freeze_finding(workspace: Path):
+    """已被 freezedetect 报成阻塞 freeze 的整屏定格段，不重复报 content_freeze warning。"""
+    video = workspace / 'freeze_dedup.mp4'
+    make_freeze_video(video)
+    result = parse_result(run_cli(
+        '--video', str(video),
+        '--inputs', str(workspace / 'inputs.json'),
+        '--timeline', str(workspace / 'timeline.json'),
+        '--freeze-threshold', '3.0',
+        '--content-freeze-threshold', '2.0',
+    ))
+    assert any(f['check'] == 'freeze' for f in result['findings'])
+    assert [w for w in result['warnings'] if w['check'] == 'content_freeze'] == []
+
+
+def test_invalid_content_freeze_threshold_exits_2(workspace: Path):
+    proc = run_cli(
+        '--video', str(workspace / 'nope.mp4'),
+        '--inputs', str(workspace / 'inputs.json'),
+        '--content-freeze-threshold', '0',
+    )
+    assert proc.returncode == 2
+    assert parse_result(proc)['success'] is False
+
