@@ -36,6 +36,8 @@ ALL_TRANSITIONS = [
     'chapter-card',
     'demo-review-dock',
     'recap-gallery',
+    'moving-bands',
+    'seam-open',
 ]
 
 
@@ -295,6 +297,22 @@ def _sample_payload(name: str, region: dict | None) -> tuple[dict, dict, float, 
             'summary': '四项评测整体表现稳定',
         }
         return ({**base_params, 'at': 0.6, 'duration': 1.2}, data, 0.1, 1.1, 2.2)
+    if name == 'moving-bands':
+        data = {
+            'oldTitle': '模型基准榜',
+            'oldBody': '四行对比指标按序切出',
+            'newTitle': '分项延迟拆解',
+            'newBody': '首字与吞吐详细数据',
+        }
+        return ({**base_params, 'at': 0.5, 'duration': 0.55, 'bands': 4, 'order': [0.4, 0, 0.3, 1]}, data, 0.1, 0.78, 1.3)
+    if name == 'seam-open':
+        data = {
+            'oldTitle': '系统总览',
+            'oldBody': '从焦点中缝推开',
+            'newTitle': '核心路由细节',
+            'newBody': '局部机制特写落位',
+        }
+        return ({**base_params, 'at': 0.5, 'duration': 0.50, 'pivot': 0.5, 'axis': 'x'}, data, 0.1, 0.75, 1.3)
     raise AssertionError(f'unhandled transition: {name}')
 
 
@@ -422,7 +440,7 @@ def test_transition_full_and_region_seek_determinism_in_chrome(tmp_path: Path, n
             }, f'{name} region rect mismatch: {result["regRect"]}'
 
 
-@pytest.mark.parametrize('name', ['crossfade', 'content-dissolve'])
+@pytest.mark.parametrize('name', ['crossfade', 'content-dissolve', 'moving-bands', 'seam-open'])
 def test_destroy_restores_borrowed_siblings_in_original_order(tmp_path: Path, name: str):
     """Borrowing several siblings from one parent must restore the original order.
 

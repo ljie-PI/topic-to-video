@@ -15,10 +15,12 @@
 | 章节卡与媒体框交接 | [chapter-card/chapter-card.md](chapter-card/chapter-card.md) | 同一媒体外框缩回中央小卡 → 切章节标记与新媒体 → 等比扩展到下一章主区 | 系列演示/评测分章连续交接 |
 | 演示转评分停靠 | [demo-review-dock/demo-review-dock.md](demo-review-dock/demo-review-dock.md) | `0.65 s` 演示框等比缩停左侧作证据，右侧评分卡与滚动榜单淡入 | 实机演示结束后切入点评打分 |
 | 多图回放拼贴 | [recap-gallery/recap-gallery.md](recap-gallery/recap-gallery.md) | 旧层收束退场 → 本集代表帧按网格错峰展开并浮出收束结论 | 全片尾声多案例汇总回看 |
+| 分带错峰滑换 | [moving-bands/moving-bands.md](moving-bands/moving-bands.md) | `0.55 s` 按行/列边界切分旧层并按 `order` 错峰滑出揭露新层 | 排行榜、对比矩阵、多栏表格换页 |
+| 中缝推开揭露 | [seam-open/seam-open.md](seam-open/seam-open.md) | `0.50 s` 沿 `pivot` 先微张预备缝再向两侧推开露出居中特写 | 全局总览切入关键机制、源码或局部放大 |
 
 ## 统一契约与局部区域（`params.region`）
 
-除 `tile-wipe` 外的 8 个转场共享 [shared/transition-region.mjs](shared/transition-region.mjs) 工具（`tile-wipe` 自带等价实现，不 import 它），并遵守同一契约：
+除 `tile-wipe` 外的 10 个转场共享 [shared/transition-region.mjs](shared/transition-region.mjs) 工具（`tile-wipe` 自带等价实现，不 import 它），并遵守同一契约：
 
 - **统一导出**：`export function init(root, { params, data, duration, gsap })`，返回 `{ timeline, ready?, seek(t), destroy() }`；`tile-wipe` 只返回 `{ timeline, destroy }`（没有 `ready` / `seek`），所以调用方必须写成 `await ready` 与 `seek?.(t)` 的可选调用，不能无条件调 `seek(t)`。
 - **全屏默认，局部可选**：省略 `params.region` 时覆满 `width × height`（默认取挂载节点尺寸或 `1920 × 1080`）；传入 `params.region = { x, y, width, height }` 或 `[x, y, width, height]` 时，转场只在该矩形内裁切与运动，不遮挡区域外的导航栏、主讲人、字幕或常驻进度条。

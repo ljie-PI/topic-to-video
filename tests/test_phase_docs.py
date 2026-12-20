@@ -106,7 +106,7 @@ def test_scene_expression_library_has_doc_first_entries_and_motions_layer():
     assert (modules / 'motions/motions.md').is_file()
     assert (modules / 'transitions/transitions.md').is_file()
     motion_docs = sorted(p.stem for p in (modules / 'motions').glob('*.md') if p.name != 'motions.md')
-    assert len(motion_docs) == 21
+    assert len(motion_docs) == 24
     motions_index = (modules / 'motions/motions.md').read_text(encoding='utf-8')
     for stem in motion_docs:
         assert f'{stem}.md' in motions_index

@@ -1,0 +1,83 @@
+<template>
+  <!--
+    seam-open — 从指定中缝先微张预备、再向两侧推开旧画面，露出居中对位的新画面核心细节。
+    支持全屏与 params.region 局部区域；行为在同目录 seam-open.mjs（契约见 modules/modules.md）。
+  -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans);
+      color: var(--c-ink);
+      pointer-events: none;
+    }
+    .so-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--c-canvas);
+    }
+    .so-incoming,
+    .so-halves,
+    .so-half {
+      position: absolute;
+      inset: 0;
+    }
+    .so-incoming {
+      z-index: 1;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    .so-halves {
+      z-index: 2;
+    }
+    .so-half {
+      overflow: hidden;
+      will-change: transform;
+    }
+    .so-seam {
+      position: absolute;
+      z-index: 3;
+      background: var(--c-focus);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .so-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 48px 56px;
+      box-sizing: border-box;
+      background: var(--c-card);
+      border: 1px solid var(--c-border);
+      color: var(--c-ink);
+    }
+    .so-card.is-new {
+      background: var(--c-surface);
+    }
+    .so-title {
+      font: 700 44px/1.2 var(--font-sans);
+      color: var(--c-ink);
+    }
+    .so-body {
+      font: 400 26px/1.45 var(--font-sans);
+      color: var(--c-ink2);
+    }
+    .so-stage .tr-layer-placeholder {
+      font: 700 32px/1.3 var(--font-sans);
+      color: var(--c-muted);
+    }
+  </style>
+  <div id="root" data-composition-id="seam-open" data-width="1920" data-height="1080">
+    <div id="so-stage" class="so-stage" data-layout-ignore>
+      <div id="so-incoming" class="so-incoming" data-layout-ignore></div>
+      <div id="so-halves" class="so-halves" data-layout-ignore></div>
+      <div id="so-seam" class="so-seam" data-layout-ignore></div>
+    </div>
+  </div>
+</template>

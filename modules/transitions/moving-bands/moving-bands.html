@@ -1,0 +1,71 @@
+<template>
+  <!--
+    moving-bands — 按自定义行/列边界将旧画面切分为多条带状层，错峰滑出揭露底层新画面。
+    支持全屏与 params.region 局部区域；行为在同目录 moving-bands.mjs（契约见 modules/modules.md）。
+  -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans);
+      color: var(--c-ink);
+      pointer-events: none;
+    }
+    .mb-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--c-canvas);
+    }
+    .mb-incoming,
+    .mb-bands,
+    .mb-band {
+      position: absolute;
+      inset: 0;
+    }
+    .mb-incoming {
+      z-index: 1;
+    }
+    .mb-bands {
+      z-index: 2;
+    }
+    .mb-band {
+      overflow: hidden;
+      will-change: transform;
+    }
+    .mb-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 48px 56px;
+      box-sizing: border-box;
+      background: var(--c-card);
+      border: 1px solid var(--c-border);
+      color: var(--c-ink);
+    }
+    .mb-card.is-new {
+      background: var(--c-surface);
+    }
+    .mb-title {
+      font: 700 44px/1.2 var(--font-sans);
+      color: var(--c-ink);
+    }
+    .mb-body {
+      font: 400 26px/1.45 var(--font-sans);
+      color: var(--c-ink2);
+    }
+    .mb-stage .tr-layer-placeholder {
+      font: 700 32px/1.3 var(--font-sans);
+      color: var(--c-muted);
+    }
+  </style>
+  <div id="root" data-composition-id="moving-bands" data-width="1920" data-height="1080">
+    <div id="mb-stage" class="mb-stage" data-layout-ignore>
+      <div id="mb-incoming" class="mb-incoming" data-layout-ignore></div>
+      <div id="mb-bands" class="mb-bands" data-layout-ignore></div>
+    </div>
+  </div>
+</template>
