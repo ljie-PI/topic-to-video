@@ -301,7 +301,7 @@ def composition_plan(ws: Path, inputs: dict[str, Any], *, refresh: bool) -> Plan
     references.append((f'{motions_doc}（动效原语目录：可独立作用于任意自创元素，也可顺着 component 文档链接选用）', [motions_doc]))
     sources.append(SKILL_ROOT / 'modules' / 'transitions' / 'transitions.md')
     transitions_doc = modules / 'transitions' / 'transitions.md'
-    references.append((f'{transitions_doc}（转场模块目录：9 个固化代码转场，均支持全屏与 params.region 局部展示区）', [transitions_doc]))
+    references.append((f'{transitions_doc}（转场模块目录：11 个固化代码转场，均支持全屏与 params.region 局部展示区）', [transitions_doc]))
     plan = Plan(
         values={
             'required_references': numbered([text for text, _ in references]),

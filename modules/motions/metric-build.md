@@ -16,6 +16,7 @@
 | `duration` | `0.6–1.4 s`（默认 `0.9 s`） | 折线/多阶面积可略长 |
 | `ease` | `power2.out`（连续曲线用 `none`） | 数值与几何共用同一 eased 进度 `p` |
 | `displayValue` | 可选 | 最终格式化字符串 |
+| `tabularNums` | 必填（CSS `font-variant-numeric: tabular-nums`） | 锁定等宽数字与小数/千分位格式，防止构建过程中字符横向抖动 |
 
 ## 时间规格与用法
 

@@ -23,15 +23,16 @@ modules/
     media/                        ← 真实素材 / 图文 / 像素 / 文档类表达（多方案并列）
     scene-blueprints/             ← 17 篇纯文本整页场景编排蓝图（非强制 template）
     shared/                       ← 可选共享辅助脚本（scene-utils.mjs, craft-shapes.mjs）
-  motions/                        ← 独立可复用动效原语（21 篇纯文本，可独立用也可由 components 链接引用）
+  motions/                        ← 独立可复用动效原语（24 篇纯文本，可独立用也可由 components 链接引用）
     motions.md                    ← 总表、实测节奏基线、技术选型与确定性铁律
     <原语>.md                     ← 单个动效原语的语义、参数与反例
-  transitions/                    ← 固化场景转场（9 个独立 HTML + MJS + MD，均支持全屏与 params.region 局部区）
+  transitions/                    ← 固化场景转场（11 个独立 HTML + MJS + MD，均支持全屏与 params.region 局部区）
     transitions.md                ← 总表与统一区域契约
     shared/transition-region.mjs  ← 共享区域裁切、内容渲染与借用节点归还工具
     <转场>/                       ← tile-wipe、page-slide-over、crossfade、title-morph、
                                      grid-layer-reveal、content-dissolve、
-                                     chapter-card、demo-review-dock、recap-gallery
+                                     chapter-card、demo-review-dock、recap-gallery、
+                                     moving-bands、seam-open
   templates/                      ← 某一类视频专用的完整方案（按场景独立借用，可完全不选）
     templates.md
     github-trending/              ← GitHub 热榜 / 开源项目盘点
@@ -64,7 +65,7 @@ modules/
     <widget>.html / .mjs      ← 从 modules/widgets/ 复制并接线
   transitions/
     <transition>/<transition>.html / .mjs  ← 从 modules/transitions/ 复制，保持 <transition>/ 与 shared/ 的相对结构
-    shared/transition-region.mjs           ← 8 个转场的 .mjs 写死 import "../shared/transition-region.mjs"，勿扁平化进 compositions/
+    shared/transition-region.mjs           ← 10 个转场的 .mjs 写死 import "../shared/transition-region.mjs"，勿扁平化进 compositions/
   assets/
     fonts/                    ← 从 resources/fonts/ 离线安装
     textures/                 ← 按需从 modules/designs/<主题>/textures/ 复制
@@ -139,7 +140,7 @@ const { timeline, ready, seek, destroy } = init(root, {
 
 ### 转场的整场与局部展示区契约
 
-全部 9 个 `modules/transitions/*` 支持两种作用域：
+全部 11 个 `modules/transitions/*` 支持两种作用域：
 - **整场切换**（默认）：省略 `params.region`，转场覆盖 `width × height` 画布。
 - **局部展示区切换**（例如 `presenter` 模式下的 `main` 区域）：传入 `params.region = { x, y, width, height }`（或 `[x, y, width, height]`），转场自动把裁切与位移严格约束在该矩形内，不侵入 `person`、`caption-bar`、`nav-bar` 等保留区域。
 

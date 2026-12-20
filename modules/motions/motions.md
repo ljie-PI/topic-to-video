@@ -27,7 +27,7 @@
 
 ---
 
-## 21 个独立动效原语一览
+## 24 个独立动效原语一览
 
 ### 1. 入场与显现
 
@@ -74,6 +74,14 @@
 | `camera-journey` | `motions/camera-journey.md` | 确定性 3D 相机位置/目标/FOV 关键帧旅程 | 大轨道 3–8 s；推近 1.2–3 s | QW S06 黑洞 / S09 体素城市、GLM S18–S21 3D 演示 |
 | `sprite-move` | `motions/sprite-move.md` | 像素角色按整数栅格离散步进与换姿 | 每 2–4 帧步进 12/24 px | v4 夜班机器人、v2 指示牌、v3 像素对比 |
 | `bg-drift` | `motions/bg-drift.md` | 渐变主题底层的羽化色块极慢漂移 | 8–15 s 往返（≤40 px/s） | `pastel-chapter` 渐变背景 |
+
+### 6. 动态排版与对比聚焦
+
+| Motion | 文档 | 一句话 | 默认节奏起点 | 适用场景 |
+| --- | --- | --- | --- | --- |
+| `shared-text-morph` | `motions/shared-text-morph.md` | 共享核心词锚定不动，仅替换前后修饰语 | 0.35–0.55 s | 机制对比、概念演进与方案切换标题 |
+| `prefix-swap` | `motions/prefix-swap.md` | 前缀与基线锁死，槽位内干脆切换后缀/指标 | 0.20–0.35 s | 多档参数对照、状态切换与结论对比 |
+| `inline-slot-expand` | `motions/inline-slot-expand.md` | 短句左右让位开缝，槽内浮现关键图示/数值并可接管主区 | 开缝 0.25–0.40 s | 破题短句引出核心图表、徽标或证据卡 |
 
 ---
 

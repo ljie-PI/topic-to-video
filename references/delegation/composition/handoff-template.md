@@ -14,7 +14,7 @@
 | `{{coding_agent}}` / `{{coding_model_instruction}}` | 按 `inputs.json.delegation.composition` 与全局 `coding_agent` 解析的有效 agent / model；未指定 model 时模型说明为空 |
 | `{{orientation}}` | 全片固定的画布朝向约束；全片 design 与逐场景 template / layout 不是准备前提，均由本阶段根据内容决定 |
 | `{{material_catalog}}` | catalog 适用时（联网抓素材，或论文模式）：catalog 的路径；否则“无（无可用素材）” |
-| `{{required_references}}` | 按叠加顺序编号：基础指令 → scene-config 数据契约 → `modules.md` → `designs.md` 目录与共享契约 → layout 目录（`layouts.md`，可借用的 preset）→ 模板目录（`templates.md`，按场景借用）→ widget 索引（`widgets/widgets.md`，按需读要挂载的 widget 文档）→ 场景表达入口（`components/components.md`，多方案可选、非必需，单场可组合多个或全场景即时生成）→ 动效原语目录（`motions/motions.md`，可独立用也可顺 component 链接选用）→ 转场目录（`transitions/transitions.md`，9 个固化转场，均支持全屏与 `params.region` 局部区）。具体 `<主题>.md` 与模块文档在选定后按需阅读。它们是发现入口，不是采用清单；全部指向工作区副本 |
+| `{{required_references}}` | 按叠加顺序编号：基础指令 → scene-config 数据契约 → `modules.md` → `designs.md` 目录与共享契约 → layout 目录（`layouts.md`，可借用的 preset）→ 模板目录（`templates.md`，按场景借用）→ widget 索引（`widgets/widgets.md`，按需读要挂载的 widget 文档）→ 场景表达入口（`components/components.md`，多方案可选、非必需，单场可组合多个或全场景即时生成）→ 动效原语目录（`motions/motions.md`，可独立用也可顺 component 链接选用）→ 转场目录（`transitions/transitions.md`，11 个固化转场，均支持全屏与 `params.region` 局部区）。具体 `<主题>.md` 与模块文档在选定后按需阅读。它们是发现入口，不是采用清单；全部指向工作区副本 |
 | `{{additional_instructions}}` | `inputs.json` 的 `composition_requests` 逐条列出；没有写 `None`。各条要求的作用范围以用户表述为准（某个叙事场景 / 某个视觉场景 / 整片），未说明时按整片应用 |
 | `{{transcript_q}}` / `{{narration_q}}` / `{{offsets_q}}` / `{{script_txt_q}}` | 确定性字幕生成的四个上游 |
 | `{{subtitle_units_q}}` | 字幕单元的最终位置：`{{ws}}/composition/assets/subtitle-units.json` |
@@ -110,7 +110,9 @@
 
 {{required_references}}
 
-**按需深读提示**：上方各目录文档仅为发现入口，并非采用清单。`components/components.md`（非必需，可全场景即时生成、单场组合多个方案或混合）与 `motions/motions.md`（可独立作用于自创元素，也可顺着 component 文档链接选用）均按逐场景详细表现计划按需读入；需要转场时按 `transitions/transitions.md` 读具体 `<tr>/<tr>.md`，并按需决定覆盖全画布或用 `params.region` 限定在主展示区（如 `presenter` 模式的 `main` 区）。
+**按需深读提示**：上方各目录文档仅为发现入口，并非采用清单。`components/components.md`（非必需，可全场景即时生成、单场组合多个方案或混合）与 `motions/motions.md`（可独立作用于自创元素，也可顺着 component 文档链接选用）均按逐场景详细表现计划按需读入；需要转场时按 `transitions/transitions.md` 读具体 `<tr>/<tr>.md`，并按需决定覆盖全画布或用 `params.region` 限定在主展示区（如 `presenter` 模式的 `main` 区）。也可按层与关键字快速检索模块清单（减少整篇翻目录开销）：
+
+- source {{venv_activate_q}} && python3 {{skill_root_q}}/scripts/module-catalog.py search --modules-dir {{ws_q}}/modules --layer motions --query <kw>
 
 ## Additional Instructions
 
