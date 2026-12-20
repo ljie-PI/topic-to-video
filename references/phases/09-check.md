@@ -108,8 +108,8 @@ python3 scripts/make-contact-sheet.py \
 
 每条 finding 统一为 `{"scene_id": str, "check": str, "issue": str, "time_s": float|null, "frame": str|null}`：`time_s` 填检测或快照时刻，没有对应时刻填 `null`；确定性 finding 原样拷入且 `frame: null`，vision finding 的 `frame` 填对应 sheet 路径。`verdict == "fail"` 时进入修复轮：
 
-1. 将 findings 交回 Phase 8 composition agent，**只改受影响的 scene**；
-2. 若修改了 composition 源码或契约文件，**必须重跑 `check-composition --output` 并重新渲染 `final.mp4`**；随后全片重跑 `check-render.py`，vision 仅抽帧复核受影响 scene（无需重拼整套 sheet）；
+1. 将 findings 按 `scene_id | time_s | defect | fix | re-checked frame` 形式交回 Phase 8 composition agent，**只改受影响的 scene**；
+2. 若修改了 composition 源码或契约文件，**必须重跑 `check-composition --output` 并重新渲染 `final.mp4`**；随后全片重跑 `check-render.py`，vision 仅抽帧复核受影响 scene（无需重拼整套 sheet）；**阻塞类视觉缺陷（文字裁切、元素重叠、单帧闪烁、空卡片、转场残留）只能凭重渲染后 `final.mp4` 解码出的新抽帧复验关闭**，禁仅看源码 / HTML 快照或口头以“可接受 / 轻微”放行；
 3. **最多 2 轮**；finding 数不再下降则置 `verdict: "handed_off"` 连同 sheet 交用户定夺。
 
 #### 9.5 — 无 BGM 且无封面（`bgm = false` 且 `cover = false`）直接交付时的素材限制说明
