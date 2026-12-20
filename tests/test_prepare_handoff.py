@@ -466,6 +466,7 @@ COMPOSITION_PRODUCTS = {
 COMPOSITION_GENERATED = {
     'composition',
     'composition/assets/fonts',
+    'composition/assets/logos',
     'composition/scene-config.json',
     'composition/assets/subtitle-units.json',
     'composition/assets/template-cues.json',
