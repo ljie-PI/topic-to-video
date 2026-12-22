@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """从渲染好的视频生成按 scene 分组的 contact sheet。
 
-在每个 scene 的中点抽一帧。qa_level=strict 额外为每个 scene 抽一张入场帧
+可选 --motion-pair SCENE_ID BEFORE_S AFTER_S 将同一场的动作前后帧并排放在最前（全片秒，可重复）。
+默认采样保留：在每个 scene 的中点抽一帧。qa_level=strict 额外为每个 scene 抽一张入场帧
 （scene 起点 + 0.25s），并在相邻 scene 之间的每个切点抽三帧（切点前 0.4s / 切点
 / 切点后 0.4s，均夹到视频时长之内）。
 
@@ -38,7 +39,7 @@ from pathlib import Path
 
 import cli
 import media
-from timeline_scenes import normalize_scenes
+from timeline_scenes import normalize_scenes, scene_ranges
 
 TOOL_NAME = 'make-contact-sheet'
 
@@ -80,7 +81,22 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument('--output-dir', default='qa', help='Output directory for sheets (default: qa).')
     parser.add_argument('--inputs', required=True, help='inputs.json; qa_level controls extraction and vision QA.')
+    parser.add_argument(
+        '--motion-pair', nargs=3, action='append', default=[],
+        metavar=('SCENE_ID', 'BEFORE_S', 'AFTER_S'),
+        help='Prepend a before/after row for a scene (absolute video seconds; repeatable).',
+    )
     args = parser.parse_args()
+    pairs = []
+    for scene_id, start, end in args.motion_pair:
+        try:
+            before, after = round(float(start), 3), round(float(end), 3)
+        except ValueError:
+            parser.error(f'--motion-pair {scene_id}: expected two times in seconds')
+        if not (0 <= before < after and math.isfinite(after)):
+            parser.error(f'--motion-pair {scene_id}: need finite 0 <= BEFORE_S < AFTER_S at ms precision')
+        pairs.append((scene_id, before, after))
+    args.motion_pair = pairs
     return args
 
 
@@ -120,8 +136,21 @@ def build_frame_specs(
     scenes: list[dict[str, object]], qa_level: str, duration_s: float,
     *,
     transition_scenes: list[dict[str, object]] | None = None,
+    motion_pairs: list[tuple[str, float, float]] | None = None,
 ) -> list[FrameSpec]:
     specs = []
+    # Put pairs first so each fits on a single row, even with an odd number of midpoints.
+    if motion_pairs:
+        ranges = {sid: (begin, end) for sid, begin, end in scene_ranges(scenes)}
+        for scene_id, before, after in motion_pairs:
+            if scene_id not in ranges:
+                raise ValueError(f'--motion-pair: unknown scene_id {scene_id!r}')
+            begin, end = ranges[scene_id]
+            end = min(end, duration_s)
+            if not begin <= before < after < end:
+                raise ValueError(f'--motion-pair {scene_id}: both times must be inside [{begin}, {end})')
+            specs.append(FrameSpec(scene_id, 'motion_before', before))
+            specs.append(FrameSpec(scene_id, 'motion_after', after))
     for scene in scenes:
         scene_id = scene['scene_id']
         begin = scene['begin_s']
@@ -258,16 +287,17 @@ def main() -> int:
         raise FileNotFoundError(f'inputs file not found: {args.inputs}')
     qa_level = load_qa_level(inputs_path.resolve())
     media.ensure_media_binaries()
+    duration_s = media.probe_duration(video_path.resolve(), timeout=FFPROBE_TIMEOUT_SECONDS)
+    scenes = load_scenes(scene_path.resolve())
+    extraction_level = 'strict' if qa_level == 'strict' else 'standard'
+    specs = build_frame_specs(scenes, extraction_level, duration_s, motion_pairs=args.motion_pair)
+
     output_dir = Path(args.output_dir).expanduser()
     frames_dir = output_dir / 'frames'
     frames_dir.mkdir(parents=True, exist_ok=True)
     for stale in frames_dir.glob(FRAME_GLOB):
         stale.unlink()
 
-    duration_s = media.probe_duration(video_path.resolve(), timeout=FFPROBE_TIMEOUT_SECONDS)
-    scenes = load_scenes(scene_path.resolve())
-    extraction_level = 'strict' if qa_level == 'strict' else 'standard'
-    specs = build_frame_specs(scenes, extraction_level, duration_s)
     log(f'Extracting {len(specs)} frame(s) from {video_path} (qa_level={qa_level})...')
     for index, spec in enumerate(specs):
         frame_path = frames_dir / f'frame_{index + 1:03d}.jpg'

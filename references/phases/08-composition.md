@@ -48,7 +48,7 @@
 ## 执行后自检
 
 - 渲染前：`check-composition`（默认每场景 8 点密集采样）的阻塞 `findings`（含越界、保留区侵入、HTML 文字裁剪/溢出、大面板文字逃逸 `panel_escape`、最小字号、字幕一致性等）已全部清零，非阻塞质量 `warnings`（缩略媒体、缩放致糊、关键块有效字号不足 `material_text_too_small`、源细节不足 `material_source_soft`、元素重叠/遮挡、跨区文案复读、素材复用等）已逐条修复或在 `storyboard.md` 说明设计意图。
-- 渲染后：抽看 1–2 个关键 scene，确认素材宽高比正确、字幕未溢出、音画同步、未违规跨场复用素材、无素材场景已用动态图示演绎 `content_plan`（全面成片检查归 Phase 9）。
+- 渲染后：抽看 1–2 个关键 scene，确认素材宽高比正确、字幕未溢出、音画同步、未违规跨场复用素材。有原创演绎时至少选一场，按 `storyboard.md` 的「动作对照」从 `final.mp4` 单点抽取前后帧：忽略文字后能否看出主体发生了预期变化？不符则交回该场修复，重检重渲染（全面成片检查归 Phase 9）。
 - 场景与旁白错位或素材本身不符属上游问题，按 `references/pipeline-control.md` 回退对应阶段，禁只改 HTML 掩盖。
 
 ## 下一步
@@ -77,22 +77,22 @@ Phase 9（成片检查）：运行 `check-render.py` + `make-contact-sheet.py` +
 source .venv/bin/activate && python3 scripts/prepare-handoff.py {work_dir}/{topic_name} composition
 ```
 
-脚本将委派包（`conventions.md` + `composition/`）与整个 `modules/` 物化到工作区（已有副本不覆盖，更新规则传 `--refresh`），并生成绝对路径的 `composition-handoff.md`（含 Inputs、Outputs 命令、按叠加顺序排列的 Required References——含 `components/components.md`、`motions/motions.md`、`transitions/transitions.md` 及带作用范围的 Additional Instructions；各模块与 reference 代码按需阅读；返回 JSON 的 `fonts` 为 `null`）。
+脚本将委派包（`conventions.md` + `composition/`）与整个 `modules/` 物化到工作区，生成绝对路径的 `composition-handoff.md`（含 Inputs、Outputs 命令、Required References 与带作用范围的 Additional Instructions；返回 JSON 的 `fonts` 为 `null`）。`motion-ideation.md` 是子 agent 的原创动画构思必读指南，排在各模块目录之前；具体模块与 reference 代码按需读。旧工作区已有副本默认不覆盖，升级时先确认无本地改动再加 `--refresh`。
 
 #### 8.2 — 分阶段委派、Storyboard 硬关卡与逐场景生成
 
 按 `prepare-handoff.py` 输出 JSON 的 `coding_agent` / `coding_model` 与 `dispatch_prompt` 分三步派发（守 `references/delegation/conventions.md`）：
 
-1. **阶段 A（全局定调与总览硬关卡，写完即停）**：限定仅执行基础指令第 `0–3` 步（选定 design 并装字体写 `design.json`、写 `scene-config.json`、跑 `align-narration.py` 生成字幕与按需模板时间、编写 `storyboard.md` 全局总览——含「widgets、component 参考实现与转场使用表（标注全屏或局部 `region`）」「必用素材覆盖表与单场景分配表」「视觉场景切分总览」；**禁创建 `composition/compositions/` 下任何文件**）。主 agent 验收 `design.json`、`scene-config.json` 与 `storyboard.md` 全局总览完备后再放行，未达标交回补齐。
-2. **阶段 B（逐场景生成循环：先想象写详案，再写该场代码）**：按 `scene-config.json` 顺序，**每次聚焦 1 个视觉场景**（极短相连过场最多 2 个）派发：要求子 agent 完整读入该场对应的 `scene-plan.json` 的 **`content_plan`** 与 **`intent`** 及旁白/时间戳/素材，**先做合理画面想象并将本场景详细表现计划追加落盘至 `storyboard.md`**（明确视觉隐喻、区域分工、时间演进、是全场景即时生成 / 单场组合多个 `components/` / 混合路径、搭配的 `motions/` 与技术载体），再据此写出 `composition/compositions/<scene>.{html,mjs}`（不改其他场景与 `index.html`、不跑检查）。主 agent 核验上场详案与代码均落盘后再推进下一场，**禁事后补写详案**。
+1. **阶段 A（全局定调与总览硬关卡，写完即停）**：限定仅执行基础指令第 `0–3` 步（选定 design 并装字体写 `design.json`、写 `scene-config.json`、跑 `align-narration.py` 生成字幕与按需模板时间、编写 `storyboard.md` 全局总览——含「widgets、component 参考实现与转场使用表（标注全屏或局部 `region`）」「必用素材覆盖表与单场景分配表」「视觉场景切分总览」；**禁创建 `composition/compositions/` 下任何文件**）。主 agent 验收 `design.json`、`scene-config.json` 与 `storyboard.md` 全局总览。凡真实素材或既有方案不能直接讲清的概念（含混合场景的原创段），总览应在 `carry` 旁写明**主体动作**。若只列标题或技术栈、没说谁怎样变化，交回重新构思，再放行。
+2. **阶段 B（逐场景生成循环：先想象写详案，再写该场代码）**：按 `scene-config.json` 顺序，**每次聚焦 1 个视觉场景**（极短相连过场最多 2 个）派发：要求子 agent 完整读入该场对应的 `scene-plan.json` 的 **`content_plan`** 与 **`intent`** 及旁白/时间戳/素材，**先做合理画面想象并将本场景详细表现计划追加落盘至 `storyboard.md`**（明确画面构思、区域分工、时间演进、是全场景即时生成 / 单场组合多个 `components/` / 混合路径、搭配的 `motions/` 与技术载体），再据此写出 `composition/compositions/<scene>.{html,mjs}`（不改其他场景与 `index.html`、不跑检查）。主 agent 逐场核验详案与代码双落盘，**禁事后补写详案**。原创段须标出**动作对照**（同场两个能看清变化的全片秒及可见状态，`begin_s ≤ 前 < 后 < end_s`），仅供抽帧，不规定镜头、节拍或隐喻。核对代码确有驱动对应主体的动作；若只换了字或移动背景却没演出关系，退回本场重做再推进。
 3. **阶段 C（总装挂载）**：全部视觉场景落盘后，派轻量总装小批拷入所需 `modules/` 资产（含 `widgets/`、`transitions/`、`transitions/shared/transition-region.mjs`、`components/shared/`、`textures/` 等）并编写 `composition/index.html`；转场保持 `composition/transitions/<tr>/` 与 `composition/transitions/shared/` 的相对结构，勿扁平化进 `compositions/`（10 个转场的 `.mjs` 依赖 `../shared/transition-region.mjs`）。
 
 #### 8.3 — 主 agent 校验与渲染
 
 1. **Storyboard 与素材演绎核对**（catalog 适用时含素材核对）：
-   - `storyboard.md` 包含全局总览与逐场景详细表现计划，明确每场的 `intent`/`content_plan` 对应画面构思、视觉隐喻、与上一场的跨场衔接（`carry`）、主体关系、时间演进、表达路径（全场景即时生成 / 多 component 组合 / 混合）、实际读入的 `components/`/`motions/`/`transitions/` `.md` 路径与匹配理由，以及 template / layout / 区域分配与已安装的第三方品牌徽标清单（如有，须经 `scripts/install-logos.py` 安装并标 `data-media-role="logo"`）；
+   - `storyboard.md` 包含全局总览与逐场景详细表现计划，明确每场的 `intent`/`content_plan` 对应画面构思、与上一场的跨场衔接（`carry`）、主体关系、时间演进、表达路径（全场景即时生成 / 多 component 组合 / 混合）、实际读入的 `components/`/`motions/`/`transitions/` `.md` 路径与匹配理由，以及 template / layout / 区域分配与已安装的第三方品牌徽标清单（如有，须经 `scripts/install-logos.py` 安装并标 `data-media-role="logo"`）；
    - 论文模式 `required_material_refs` 关键图 / 表在 storyboard 覆盖表与实际画面中全部出现（禁以“选为候选”冒充已上屏）；
    - 符合场景内容的通用素材已优先考虑采用；真实素材遵守单场景分配（非技术深讲未跨场重复；同一张技术图深入讲解已合并延长场景，或在相邻连续场景间保持无过场视口衔接）；
-   - 无真实素材的视觉场景均使用 `SVG`、`Canvas 2D`、`Three.js` 演绎 `content_plan`（真实素材控制使用 `GSAP` 动画特效），静态外观遵循落盘 design，画面中的主体关系与状态变化清晰可追踪。
+   - 原创讲解用 `SVG`、`Canvas 2D` 或 `Three.js` 演绎 `content_plan`，可用 `GSAP` 编排动作；真实素材控制用 `GSAP`，静态外观遵循落盘 design。对照详案检查：遮住字幕和解释文案，能否跟踪主体、看出关键关系或结果？仅文字动效、装饰或转场不能代替演绎，选了模块也不例外。删去只复述旁白的解释性文案，让主体可见。真实证据、必要标签与单位、标题接缝、文字本身是讲解对象或用户明确指定的画面按实际任务验收，不强加动作或删减原文。
 2. **中心化检查与渲染**：主 agent 运行 `cd {work_dir}/{topic_name}/composition && npx hyperframes check` 与 `composition-handoff.md` 中的 `scripts/check-composition.py ... --output {work_dir}/{topic_name}/composition/check-composition.json`，阻塞 `findings` 或意外 `warnings` 按 `scene_id` 派小批修复后重检至 `verdict == "pass"`，随后在 `composition/` 渲染出 `composition/renders/final.mp4`。
 3. **状态脚本验收**：运行 `python3 scripts/pipeline-status.py {work_dir}/{topic_name}`。若 `next_phase` 仍为 Phase 8（`missing` / `corrupt` 看 `problems`，`redo` 看 `redo_reason`），派小批限定范围修复并重检/重渲染，修完 `--finish` 后进入 Phase 9。

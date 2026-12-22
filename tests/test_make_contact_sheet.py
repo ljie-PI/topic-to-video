@@ -59,12 +59,13 @@ def write_json(path: Path, payload) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False), encoding='utf-8')
 
 
-def run_sheet(workspace: Path, output_dir: str = 'qa') -> subprocess.CompletedProcess:
+def run_sheet(workspace: Path, output_dir: str = 'qa', *args: str) -> subprocess.CompletedProcess:
     return run_cli(
         '--video', str(workspace / 'final.mp4'),
         '--timeline', str(workspace / 'timeline.json'),
         '--inputs', str(workspace / 'inputs.json'),
         '--output-dir', str(workspace / output_dir),
+        *args,
     )
 
 
@@ -151,6 +152,40 @@ def test_strict_adds_entrance_and_cut_point_frames(workspace: Path):
     assert result['sheet_count'] == math.ceil(12 / 4)
     cut_frames = [f for f in result['frames'] if f['kind'].startswith('cut_')]
     assert all('->' in f['scene_id'] for f in cut_frames)
+
+
+@pytest.mark.parametrize('level, base_count', [('standard', 3), ('strict', 12)])
+def test_motion_pairs_share_rows_and_keep_regular_samples(workspace: Path, level: str, base_count: int):
+    write_json(workspace / 'inputs.json', {'qa_level': level})
+    proc = run_sheet(
+        workspace, 'qa', '--motion-pair', 'middle', '2.125', '4.6',
+        '--motion-pair', 'outro', '6', '8.5',
+    )
+    assert proc.returncode == 0, proc.stdout
+    result = parse_result(proc)
+    frames = result['frames']
+    assert len(frames) == base_count + 4
+    assert [(f['scene_id'], f['kind'], f['time_s'], f['cell']) for f in frames[:4]] == [
+        ('middle', 'motion_before', 2.125, 0), ('middle', 'motion_after', 4.6, 1),
+        ('outro', 'motion_before', 6, 2), ('outro', 'motion_after', 8.5, 3),
+    ]
+    assert all(f['sheet'] == result['sheets'][0] for f in frames[:4])
+    assert [f['time_s'] for f in frames[4:] if f['kind'] == 'midpoint'] == [1, 3.5, 7.5]
+
+
+@pytest.mark.parametrize('scene, before, after, code', [
+    ('absent', '2', '3', 1), ('middle', '1.8', '3', 1), ('middle', '3', '5', 1),
+    ('middle', '4', '3', 2), ('middle', '3', '3.0001', 2), ('middle', 'nan', '4', 2),
+    ('middle', '2', 'inf', 2), ('middle', '2s', '4', 2),
+])
+def test_bad_motion_pair_preserves_existing_frames(workspace: Path, scene: str, before: str, after: str, code: int):
+    existing = workspace / 'qa/frames/frame_existing.jpg'
+    existing.parent.mkdir(parents=True)
+    existing.write_bytes(b'previous sample')
+    proc = run_sheet(workspace, 'qa', '--motion-pair', scene, before, after)
+    assert proc.returncode == code
+    assert '--motion-pair' in parse_result(proc)['error']
+    assert existing.read_bytes() == b'previous sample'
 
 
 def test_legacy_strict_keeps_narrative_gap_cut_midpoint(workspace: Path):
