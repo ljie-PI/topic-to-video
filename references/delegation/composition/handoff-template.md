@@ -56,9 +56,9 @@
 写到工作区（{{ws}}/）：
 
 - {{design_json_q}}：全片 design 机器契约（`version` / `source` / `preset` / `tokens` / `min_font_px`，规则见 `modules/designs/designs.md`）
-- {{scene_config_q}}：最终视觉场景机器配置（schema 见 scene-config 契约文档；按「用户要求 → 特别匹配模块 → 即时生成」逐视觉场景定方案后落盘完整 `regions` / `caption`）
+- {{scene_config_q}}：最终视觉场景机器配置（schema 见 scene-config 契约文档；按「用户要求 → 内容驱动方案 → 按需选择可复用实现」逐视觉场景定方案，落盘完整 `regions` / `caption`）
 - {{subtitle_units_q}}：最终字幕单元（在 `scene-config` 写出后由下方命令按各 scene 落盘 `caption` 生成；保留已有用户编辑，仅改画面 / 重渲染不覆盖）
-- {{ws}}/composition/storyboard.md：storyboard（含开头的「widgets、component 参考实现与转场使用表」与必用素材覆盖表，以及按逐场景闭环先于代码落盘的每个视觉 scene 详细表现计划：视觉隐喻、构图分工、时间演进、即时生成 / 多 component 组合 / 混合路径及搭配的 `motions/`；细则见基础指令）
+- {{ws}}/composition/storyboard.md：阶段 A 写全局总览（含 widgets、component 参考实现与转场使用表、素材覆盖与分配、切分与 `carry`）；阶段 B 先追加单场详案（构图、时间演进、表达路径、选用模块与载体），再写代码。原创段按基础指令在总览写「主体动作」，在详案列短标注（参考 ≤ 50 汉字，不含字幕）并标「动作对照」（全片秒，仅供抽帧），让主体动作讲清概念。
 - {{ws}}/composition/index.html + {{ws}}/composition/compositions/：HyperFrames 工程与逐场景拆分的子合成（`compositions/<scene>.{html,mjs}` 逐个落盘，防巨型单文件超限）
 - {{ws}}/composition/check-composition.json：渲染前检查报告（最终 `verdict` 必须为 `pass`，并逐条复核处理 `warnings`）
 - {{ws}}/composition/renders/final.mp4：渲染产物
@@ -110,7 +110,7 @@
 
 {{required_references}}
 
-**按需深读提示**：上方各目录文档仅为发现入口，并非采用清单。`components/components.md`（非必需，可全场景即时生成、单场组合多个方案或混合）与 `motions/motions.md`（可独立作用于自创元素，也可顺着 component 文档链接选用）均按逐场景详细表现计划按需读入；需要转场时按 `transitions/transitions.md` 读具体 `<tr>/<tr>.md`，并按需决定覆盖全画布或用 `params.region` 限定在主展示区（如 `presenter` 模式的 `main` 区）。也可按层与关键字快速检索模块清单（减少整篇翻目录开销）：
+**按需深读提示**：先按基础指令第四部分构思主体与动态机制，`components/`、`motions/`、`transitions/` 可以全不用。上方各模块目录文档仅为发现入口，并非采用清单。`components/components.md`（非必需，可全场景即时生成、单场组合多个方案或混合）与 `motions/motions.md`（可独立作用于自创元素，也可顺着 component 文档链接选用）均按逐场景详细表现计划按需读入；需要转场时按 `transitions/transitions.md` 读具体 `<tr>/<tr>.md`，并按需决定覆盖全画布或用 `params.region` 限定在主展示区（如 `presenter` 模式的 `main` 区）。也可按层与关键字快速检索模块清单（减少整篇翻目录开销）：
 
 - source {{venv_activate_q}} && python3 {{skill_root_q}}/scripts/module-catalog.py search --modules-dir {{ws_q}}/modules --layer motions --query <kw>
 

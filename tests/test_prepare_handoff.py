@@ -548,7 +548,8 @@ class TestCompositionHandoff:
         assert '--timeline ' not in text
         assert 'python3 scripts/' not in text
 
-        assert '用户要求 → 特别匹配模块 → 即时生成' in sections['Outputs']
+        assert '用户要求 → 内容驱动方案 → 按需选择可复用实现' in sections['Outputs']
+        assert '主体动作' in sections['Outputs'] and '动作对照' in sections['Outputs']
         refs = sections['Required References']
         assert '发现入口，不是采用清单' in refs
         assert '必须采用' not in refs
