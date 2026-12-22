@@ -77,7 +77,7 @@ Phase 9（成片检查）：运行 `check-render.py` + `make-contact-sheet.py` +
 source .venv/bin/activate && python3 scripts/prepare-handoff.py {work_dir}/{topic_name} composition
 ```
 
-脚本将委派包（`conventions.md` + `composition/`）与整个 `modules/` 物化到工作区，生成绝对路径的 `composition-handoff.md`（含 Inputs、Outputs 命令、Required References 与带作用范围的 Additional Instructions；返回 JSON 的 `fonts` 为 `null`）。`visual-storytelling.md` 是子 agent 的视觉叙事与原创动画必读指南，排在各模块目录之前；具体模块与 reference 代码按需读。旧工作区已有副本默认不覆盖，升级时先确认无本地改动再加 `--refresh`。
+脚本将委派包（`conventions.md` + `composition/`）与整个 `modules/` 物化到工作区（已有副本不覆盖，更新规则传 `--refresh`），并生成绝对路径的 `composition-handoff.md`（含 Inputs、Outputs 命令、按叠加顺序排列的 Required References——含 `components/components.md`、`motions/motions.md`、`transitions/transitions.md` 及带作用范围的 Additional Instructions；各模块与 reference 代码按需阅读；返回 JSON 的 `fonts` 为 `null`）。
 
 #### 8.2 — 分阶段委派、Storyboard 硬关卡与逐场景生成
 

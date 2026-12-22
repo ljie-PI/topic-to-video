@@ -624,7 +624,6 @@ class TestCompositionHandoff:
 
         expected = [
             ['references/delegation/composition/base-instructions.md'],
-            ['references/delegation/composition/visual-storytelling.md'],
             ['references/delegation/composition/scene-config.md'],
             ['modules/modules.md'],
             ['modules/designs/designs.md'],
@@ -637,11 +636,10 @@ class TestCompositionHandoff:
         ]
 
         assert [rel(absolute_paths(item)) for item in items] == expected
-        assert '视觉叙事与原创动画指南' in items[1]
-        assert 'widget 索引：按需读要挂载的 widget 文档' in items[-4]
-        assert '场景表达目录' in items[-3]
-        assert '动效原语目录' in items[-2]
-        assert '转场模块目录' in items[-1]
+        assert 'widget 索引：按需读要挂载的 widget 文档' in items[6]
+        assert '场景表达目录' in items[7]
+        assert '动效原语目录' in items[8]
+        assert '转场模块目录' in items[9]
         assert '**按需深读提示**' in body
         assert all('/reference/' not in item for item in items)
         # 模板按场景借用：不预选任何具体模板文档。
@@ -649,29 +647,6 @@ class TestCompositionHandoff:
 
 
 class TestCompositionMaterialization:
-    def test_visual_storytelling_without_materials_uses_workspace_copy_until_refresh(self, tmp_path: Path):
-        ws = make_workspace(tmp_path, 'composition', fetch_materials=False)
-        guide = Path('references/delegation/composition/visual-storytelling.md')
-        prepare(ws, 'composition')
-        refs = handoff_sections((ws / 'composition-handoff.md').read_text(encoding='utf-8'))['Required References']
-        assert str(ws / guide) in refs
-        assert (ws / guide).read_bytes() == (REPO_ROOT / guide).read_bytes()
-        write(ws / guide, 'local storyboard guidance')
-        prepare(ws, 'composition')
-        assert (ws / guide).read_text(encoding='utf-8') == 'local storyboard guidance'
-        prepare(ws, 'composition', '--refresh')
-        assert (ws / guide).read_bytes() == (REPO_ROOT / guide).read_bytes()
-
-    def test_missing_visual_storytelling_fails_before_materialization(self, tmp_path: Path, skill_copy: Path):
-        ws = make_workspace(tmp_path, 'composition')
-        (skill_copy / 'references/delegation/composition/visual-storytelling.md').unlink()
-        proc, result = run_cli(str(ws), 'composition', script=skill_copy / 'scripts/prepare-handoff.py')
-        assert proc.returncode == 1
-        assert 'visual-storytelling.md' in result['error']
-        assert not (ws / 'references').exists()
-        assert not (ws / 'modules').exists()
-        assert not (ws / 'composition-handoff.md').exists()
-
     def test_modules_are_copied_for_composition_and_edited_template_contract_repairs_on_refresh(self, tmp_path: Path):
         ws = make_workspace(tmp_path, 'composition', template='github-trending')
 
