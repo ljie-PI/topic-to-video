@@ -265,7 +265,7 @@ def composition_plan(ws: Path, inputs: dict[str, Any], *, refresh: bool) -> Plan
     delegation = ws / DELEGATION
     modules = ws / 'modules'
     base = delegation / 'composition' / 'base-instructions.md'
-    ideation = delegation / 'composition' / 'motion-ideation.md'
+    storytelling = delegation / 'composition' / 'visual-storytelling.md'
     scene_config_doc = delegation / 'composition' / 'scene-config.md'
     modules_doc = modules / 'modules.md'
     design_contract = modules / 'designs' / 'designs.md'
@@ -275,12 +275,12 @@ def composition_plan(ws: Path, inputs: dict[str, Any], *, refresh: bool) -> Plan
     sources: list[Path] = [
         SKILL_ROOT / DELEGATION / 'conventions.md',
         SKILL_ROOT / DELEGATION / 'composition',
-        SKILL_ROOT / ideation.relative_to(ws),
+        SKILL_ROOT / storytelling.relative_to(ws),
         SKILL_ROOT / 'modules',
     ]
     references: list[Reference] = [
         (f'{base}（基础指令：输入契约、design、逐场景选择顺序与工作顺序）', [base]),
-        (f'{ideation}（原创动画构思：阶段 A 和每批阶段 B 在选模块前读，先用主体动作讲清概念，少用文字）', [ideation]),
+        (f'{storytelling}（视觉叙事与原创动画指南：阶段 A 和每批阶段 B 在选模块前读，把概念拆成活动主体与动态机制，原创段屏上汉字参考 ≤ 50）', [storytelling]),
         (f'{scene_config_doc}（scene-config 数据契约：机器配置的唯一 schema 与可验证示例）', [scene_config_doc]),
         (f'{modules_doc}（模块库入口与组装约定）', [modules_doc]),
         (

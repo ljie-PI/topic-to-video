@@ -77,7 +77,7 @@ Phase 9（成片检查）：运行 `check-render.py` + `make-contact-sheet.py` +
 source .venv/bin/activate && python3 scripts/prepare-handoff.py {work_dir}/{topic_name} composition
 ```
 
-脚本将委派包（`conventions.md` + `composition/`）与整个 `modules/` 物化到工作区，生成绝对路径的 `composition-handoff.md`（含 Inputs、Outputs 命令、Required References 与带作用范围的 Additional Instructions；返回 JSON 的 `fonts` 为 `null`）。`motion-ideation.md` 是子 agent 的原创动画构思必读指南，排在各模块目录之前；具体模块与 reference 代码按需读。旧工作区已有副本默认不覆盖，升级时先确认无本地改动再加 `--refresh`。
+脚本将委派包（`conventions.md` + `composition/`）与整个 `modules/` 物化到工作区，生成绝对路径的 `composition-handoff.md`（含 Inputs、Outputs 命令、Required References 与带作用范围的 Additional Instructions；返回 JSON 的 `fonts` 为 `null`）。`visual-storytelling.md` 是子 agent 的视觉叙事与原创动画必读指南，排在各模块目录之前；具体模块与 reference 代码按需读。旧工作区已有副本默认不覆盖，升级时先确认无本地改动再加 `--refresh`。
 
 #### 8.2 — 分阶段委派、Storyboard 硬关卡与逐场景生成
 
@@ -93,6 +93,6 @@ source .venv/bin/activate && python3 scripts/prepare-handoff.py {work_dir}/{topi
    - `storyboard.md` 包含全局总览与逐场景详细表现计划，明确每场的 `intent`/`content_plan` 对应画面构思、与上一场的跨场衔接（`carry`）、主体关系、时间演进、表达路径（全场景即时生成 / 多 component 组合 / 混合）、实际读入的 `components/`/`motions/`/`transitions/` `.md` 路径与匹配理由，以及 template / layout / 区域分配与已安装的第三方品牌徽标清单（如有，须经 `scripts/install-logos.py` 安装并标 `data-media-role="logo"`）；
    - 论文模式 `required_material_refs` 关键图 / 表在 storyboard 覆盖表与实际画面中全部出现（禁以“选为候选”冒充已上屏）；
    - 符合场景内容的通用素材已优先考虑采用；真实素材遵守单场景分配（非技术深讲未跨场重复；同一张技术图深入讲解已合并延长场景，或在相邻连续场景间保持无过场视口衔接）；
-   - 原创讲解用 `SVG`、`Canvas 2D` 或 `Three.js` 演绎 `content_plan`，可用 `GSAP` 编排动作；真实素材控制用 `GSAP`，静态外观遵循落盘 design。对照详案检查：遮住字幕和解释文案，能否跟踪主体、看出关键关系或结果？仅文字动效、装饰或转场不能代替演绎，选了模块也不例外。删去只复述旁白的解释性文案，让主体可见。真实证据、必要标签与单位、标题接缝、文字本身是讲解对象或用户明确指定的画面按实际任务验收，不强加动作或删减原文。
+   - 原创讲解用 `SVG`、`Canvas 2D` 或 `Three.js` 演绎 `content_plan`，可用 `GSAP` 编排动作；真实素材控制用 `GSAP`，静态外观遵循落盘 design。对照详案检查：遮住字幕和解释文案，能否跟踪主体、看出关键关系或结果？仅文字动效、装饰或转场不能代替演绎，选了模块也不例外。删去只复述旁白的解释性文案，原创段屏上可见汉字控制在参考上限 ≤ 50 字（不含字幕），让主体可见。真实证据、必要标签与单位、标题接缝、文字本身是讲解对象或用户明确指定的画面按实际任务验收，不强加动作或删减原文。
 2. **中心化检查与渲染**：主 agent 运行 `cd {work_dir}/{topic_name}/composition && npx hyperframes check` 与 `composition-handoff.md` 中的 `scripts/check-composition.py ... --output {work_dir}/{topic_name}/composition/check-composition.json`，阻塞 `findings` 或意外 `warnings` 按 `scene_id` 派小批修复后重检至 `verdict == "pass"`，随后在 `composition/` 渲染出 `composition/renders/final.mp4`。
 3. **状态脚本验收**：运行 `python3 scripts/pipeline-status.py {work_dir}/{topic_name}`。若 `next_phase` 仍为 Phase 8（`missing` / `corrupt` 看 `problems`，`redo` 看 `redo_reason`），派小批限定范围修复并重检/重渲染，修完 `--finish` 后进入 Phase 9。

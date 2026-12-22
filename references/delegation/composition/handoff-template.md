@@ -14,7 +14,7 @@
 | `{{coding_agent}}` / `{{coding_model_instruction}}` | 按 `inputs.json.delegation.composition` 与全局 `coding_agent` 解析的有效 agent / model；未指定 model 时模型说明为空 |
 | `{{orientation}}` | 全片固定的画布朝向约束；全片 design 与逐场景 template / layout 不是准备前提，均由本阶段根据内容决定 |
 | `{{material_catalog}}` | catalog 适用时（联网抓素材，或论文模式）：catalog 的路径；否则“无（无可用素材）” |
-| `{{required_references}}` | 按叠加顺序编号：基础指令 → 原创动画构思（`motion-ideation.md`）→ scene-config 数据契约 → `modules.md` → `designs.md` 目录与共享契约 → layout 目录（`layouts.md`，可借用的 preset）→ 模板目录（`templates.md`，按场景借用）→ widget 索引（`widgets/widgets.md`，按需读要挂载的 widget 文档）→ 场景表达入口（`components/components.md`，多方案可选、非必需，单场可组合多个或全场景即时生成）→ 动效原语目录（`motions/motions.md`，可独立用也可顺 component 链接选用）→ 转场目录（`transitions/transitions.md`，11 个固化转场，均支持全屏与 `params.region` 局部区）。具体 `<主题>.md` 与模块文档在选定后按需阅读。它们是发现入口，不是采用清单；全部指向工作区副本 |
+| `{{required_references}}` | 按叠加顺序编号：基础指令 → 视觉叙事与原创动画指南（`visual-storytelling.md`）→ scene-config 数据契约 → `modules.md` → `designs.md` 目录与共享契约 → layout 目录（`layouts.md`，可借用的 preset）→ 模板目录（`templates.md`，按场景借用）→ widget 索引（`widgets/widgets.md`，按需读要挂载的 widget 文档）→ 场景表达入口（`components/components.md`，多方案可选、非必需，单场可组合多个或全场景即时生成）→ 动效原语目录（`motions/motions.md`，可独立用也可顺 component 链接选用）→ 转场目录（`transitions/transitions.md`，11 个固化转场，均支持全屏与 `params.region` 局部区）。具体 `<主题>.md` 与模块文档在选定后按需阅读。它们是发现入口，不是采用清单；全部指向工作区副本 |
 | `{{additional_instructions}}` | `inputs.json` 的 `composition_requests` 逐条列出；没有写 `None`。各条要求的作用范围以用户表述为准（某个叙事场景 / 某个视觉场景 / 整片），未说明时按整片应用 |
 | `{{transcript_q}}` / `{{narration_q}}` / `{{offsets_q}}` / `{{script_txt_q}}` | 确定性字幕生成的四个上游 |
 | `{{subtitle_units_q}}` | 字幕单元的最终位置：`{{ws}}/composition/assets/subtitle-units.json` |
@@ -58,7 +58,7 @@
 - {{design_json_q}}：全片 design 机器契约（`version` / `source` / `preset` / `tokens` / `min_font_px`，规则见 `modules/designs/designs.md`）
 - {{scene_config_q}}：最终视觉场景机器配置（schema 见 scene-config 契约文档；按「用户要求 → 内容驱动方案 → 按需选择可复用实现」逐视觉场景定方案，落盘完整 `regions` / `caption`）
 - {{subtitle_units_q}}：最终字幕单元（在 `scene-config` 写出后由下方命令按各 scene 落盘 `caption` 生成；保留已有用户编辑，仅改画面 / 重渲染不覆盖）
-- {{ws}}/composition/storyboard.md：阶段 A 写全局总览（含 widgets、component 参考实现与转场使用表、素材覆盖与分配、切分与 `carry`）；阶段 B 先追加单场详案（构图、时间演进、表达路径、选用模块与载体），再写代码。原创段按基础指令在总览写「主体动作」，在详案标「动作对照」（全片秒，仅供抽帧）。让动作讲清概念，默认不加解释性文案。
+- {{ws}}/composition/storyboard.md：阶段 A 写全局总览（含 widgets、component 参考实现与转场使用表、素材覆盖与分配、切分与 `carry`）；阶段 B 先追加单场详案（构图、时间演进、表达路径、选用模块与载体），再写代码。原创段按基础指令在总览写「主体动作」，在详案列短标注（参考 ≤ 50 汉字，不含字幕）并标「动作对照」（全片秒，仅供抽帧），让主体动作讲清概念。
 - {{ws}}/composition/index.html + {{ws}}/composition/compositions/：HyperFrames 工程与逐场景拆分的子合成（`compositions/<scene>.{html,mjs}` 逐个落盘，防巨型单文件超限）
 - {{ws}}/composition/check-composition.json：渲染前检查报告（最终 `verdict` 必须为 `pass`，并逐条复核处理 `warnings`）
 - {{ws}}/composition/renders/final.mp4：渲染产物
@@ -110,7 +110,7 @@
 
 {{required_references}}
 
-**按需深读提示**：阶段 A 和每批阶段 B 先读「原创动画构思」，自由设计主体与动作，不必把启发问题写成答卷。模块目录仅为发现入口，`components/`、`motions/`、`transitions/` 可以全不用。`components/components.md`（非必需，可全场景即时生成、单场组合多个方案或混合）与 `motions/motions.md`（可独立作用于自创元素，也可顺着 component 文档链接选用）均按逐场景详细表现计划按需读入；需要转场时按 `transitions/transitions.md` 读具体 `<tr>/<tr>.md`，并按需决定覆盖全画布或用 `params.region` 限定在主展示区（如 `presenter` 模式的 `main` 区）。也可按层与关键字快速检索模块清单（减少整篇翻目录开销）：
+**按需深读提示**：阶段 A 和每批阶段 B 先读 `visual-storytelling.md`，把概念拆成活动主体与动态机制，不必把思考步骤写成答卷。模块目录仅为发现入口，`components/`、`motions/`、`transitions/` 可以全不用。`components/components.md`（非必需，可全场景即时生成、单场组合多个方案或混合）与 `motions/motions.md`（可独立作用于自创元素，也可顺着 component 文档链接选用）均按逐场景详细表现计划按需读入；需要转场时按 `transitions/transitions.md` 读具体 `<tr>/<tr>.md`，并按需决定覆盖全画布或用 `params.region` 限定在主展示区（如 `presenter` 模式的 `main` 区）。也可按层与关键字快速检索模块清单（减少整篇翻目录开销）：
 
 - source {{venv_activate_q}} && python3 {{skill_root_q}}/scripts/module-catalog.py search --modules-dir {{ws_q}}/modules --layer motions --query <kw>
 
