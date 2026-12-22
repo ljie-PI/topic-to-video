@@ -60,7 +60,7 @@ Pi 已核实的 flag（`pi --help`）：
 
 子 agent 按以下顺序读取指令，**后者补充并覆盖前者**：
 
-1. **委派包基础指令**（`references/delegation/<step>/base-instructions.md`；composition 的阶段 A 和每批阶段 B 同读 `references/delegation/composition/visual-storytelling.md`，用于指导视觉叙事与原创动画构思）；
+1. **委派包基础指令**（`references/delegation/<step>/base-instructions.md`）；
 2. **模板组装说明**（仅 composition 按场景采用某模板时读取 `modules/templates/<template>/<template>.md`，不采用则跳过，不写回 `inputs.json`）；
 3. **用户阶段级要求**：旁白要求记 `inputs.json.narration_requests`（script 读），画面要求记 `inputs.json.composition_requests`（composition 读），封面要求记 `inputs.json.cover_requests`（cover 读），素材要求记可选的 `<work_dir>/<topic_name>/catalog-instructions.md`（catalog 读）；
 4. 主 agent 先写妥上述要求再运行 `prepare-handoff.py`；生成 handoff 后若有新增要求，重跑一次 `prepare-handoff.py`（幂等，不覆盖已物化副本）再派发。无额外要求时 Additional Instructions 写 `None`（小节保留）。
