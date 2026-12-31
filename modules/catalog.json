@@ -212,6 +212,49 @@
       "cases": []
     },
     {
+      "id": "brand-launch",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "pack",
+      "status": "ready",
+      "runtime": "recipe",
+      "energy": [
+        "high"
+      ],
+      "helpers": [],
+      "tags": [
+        "brand",
+        "product",
+        "launch",
+        "montage"
+      ],
+      "aliases": [
+        "#16",
+        "产品发布",
+        "品牌发布"
+      ],
+      "summary": "15–30s 品牌产品快节奏发布片：官网核验真实素材、强节奏推进与产品证据揭晓。",
+      "doc": "effects/brand-launch/brand-launch.md",
+      "files": [],
+      "has_code": false,
+      "cases": [
+        {
+          "when": "15–30s 高能量品牌产品发布，需要真实产品证据与节奏推进",
+          "task": "产品亮相、能力证据与品牌收束",
+          "avoid": "长篇原理解释或无法核验产品素材",
+          "requires": [
+            "real_screenshot"
+          ],
+          "aliases": [
+            "产品发布"
+          ],
+          "sources": [
+            "#16"
+          ]
+        }
+      ]
+    },
+    {
       "id": "camera-journey",
       "kind": "effects",
       "layer": "effects",
@@ -1267,6 +1310,7 @@
     "effects/benchmark-review/recap-gallery.html": "e2064ef82a4f98821d4460b81ce07690a8846a2e120b08355f508baee3f48902",
     "effects/benchmark-review/recap-gallery.md": "00126f61ba67ad8bc3aa3ac4d59b2e805e548e4a9662337ed8a39bbf2d51c8a4",
     "effects/benchmark-review/recap-gallery.mjs": "bee6fc744d975bae4ba990420014572cb744f2136e3c0458a170fc1fe3faeb69",
+    "effects/brand-launch/brand-launch.md": "4ada7e4578746bde69b4a7c9fd29d719687681c3847c33a21153e0cdc6122a70",
     "effects/camera-journey/camera-journey.md": "02fedd54849827dfccb319f683c1b04bf2e78b635d6deaa34a1f1be08b327ca3",
     "effects/chart-build/chart-build.html": "d1d0ba53767b92fc41365d721a24ea86f6b9e162d773a390c05661dfd05d26f8",
     "effects/chart-build/chart-build.md": "9a8c60f898d72d716216c8c976fc7068282c25588e7a07dcd0330663ea32a96c",
@@ -1297,8 +1341,10 @@
     "effects/shared/camera.mjs": "e384e1eed53daff6b6890c5365b7a16f033362d52ea265de94b09cfb8a74510b",
     "effects/shared/craft-shapes.mjs": "20e590315e1197e8592476a624da2cf4a99363c45b49cd7b04733d5644c4fc41",
     "effects/shared/deterministic.mjs": "db62a126043446cb5f6d3b216b8dc33d037d08b6aa57f0b37c049185f2891da0",
+    "effects/shared/fallback-card.md": "d94752b35b1814dff186cbfd254b5f22e7fba8bf5125c4ccc8cea73875430f57",
     "effects/shared/kinetic-text.mjs": "e352523c75d85ba94103f3f2ec82879201784f63786359d036587665d17787f4",
     "effects/shared/markers.mjs": "093532775028aafa12cf4f9e9d2fe3dace5dbbc7b82cadc875a5b8393be9cadf",
+    "effects/shared/principles.md": "6f41bfaafd97b82a7cd31a115dd0fbeb59fda806ca66dad403be76712f8df486",
     "effects/shared/scene-utils.mjs": "380c6763415b71964b7bc74ec85835c248773cb6bfe8b33053e819c87d5c5f10",
     "effects/shared-text-morph/shared-text-morph.md": "28e43c4467e908965697982b0076ec290238072840170e4d688ba9c16d431296",
     "effects/topology-graph/topology-graph.html": "409616545f45f9eec97e383bb59815d93b680086dc96d26488370e5f91f6fda7",
