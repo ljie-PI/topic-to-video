@@ -46,8 +46,8 @@ export function init(root, { params = {}, data = [], duration = 0, gsap }) {
   }
   const RW = Math.max(1, RIGHT - LEFT);
   const RH = Math.max(1, BOTTOM - TOP);
-  const OX = num(params.originX, rawRegion ? LEFT + Math.round(RW * 0.78) : 1504);
-  const OY = num(params.originY, rawRegion ? TOP + Math.round(RH * 0.88) : 968);
+  const OX = num(params.originX, params.origin === 'center' ? LEFT + RW / 2 : rawRegion ? LEFT + Math.round(RW * 0.78) : 1504);
+  const OY = num(params.originY, params.origin === 'center' ? TOP + RH / 2 : rawRegion ? TOP + Math.round(RH * 0.88) : 968);
   const CX = num(params.cardX, rawRegion ? LEFT + Math.round(RW * 0.12) : 240);
   const CY = num(params.cardY, rawRegion ? TOP + Math.round(RH * 0.38) : 410);
   const SPEED = 6500;

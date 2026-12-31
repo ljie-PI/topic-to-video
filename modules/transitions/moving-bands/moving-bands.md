@@ -5,6 +5,19 @@ runtime: module
 status: verified
 energy: medium
 tags: [moving-bands]
+cases:
+  - when: "motion-list #64"
+    task: "mode: 'blinds' 令条带先盖后揭，axis: 'x' 为水平百叶窗，axis: 'y' 为垂直百叶窗；完全盖住时交接。"
+    requires: [outgoing, incoming]
+    avoid: "Continuous reading"
+    aliases: ["motion-64"]
+    sources: ["motion-list.md#64"]
+  - when: "motion-list #65"
+    task: "mode: 'blinds' 令条带先盖后揭，axis: 'x' 为水平百叶窗，axis: 'y' 为垂直百叶窗；完全盖住时交接。"
+    requires: [outgoing, incoming]
+    avoid: "Continuous reading"
+    aliases: ["motion-65"]
+    sources: ["motion-list.md#65"]
 summary: "moving-bands 场景与使用说明"
 ---
 
@@ -46,3 +59,7 @@ summary: "moving-bands 场景与使用说明"
 - 避免把条带切得过碎（超过 8 条会显得杂乱）。
 - 避免 `cuts` 落在某行正文中间把字从腰斩开；按行/列真实分界切分。
 - 避免在短促过场中连续两次反复使用同一分带方向。
+
+## T16 变体
+
+mode: 'blinds' 令条带先盖后揭，axis: 'x' 为水平百叶窗，axis: 'y' 为垂直百叶窗；完全盖住时交接。

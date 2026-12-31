@@ -5,6 +5,13 @@ runtime: module
 status: verified
 energy: medium
 tags: [seam-open]
+cases:
+  - when: "motion-list #89"
+    task: "axis: 'diagonal' 让顶层旧页沿对角三角收缩；底层新页始终静止，不使用中缝两半推移。"
+    requires: [outgoing, incoming]
+    avoid: "Continuous reading"
+    aliases: ["motion-89"]
+    sources: ["motion-list.md#89"]
 summary: "seam-open 场景与使用说明"
 ---
 
@@ -42,3 +49,7 @@ summary: "seam-open 场景与使用说明"
 
 - 避免新画面核心主体远离切缝位置导致视线跳转突兀；尽量让新画面的焦点对准 `pivot`。
 - 避免连续多个相邻切点反复开缝，保留给关键的“深入细节”转折点。
+
+## T16 变体
+
+axis: 'diagonal' 让顶层旧页沿对角三角收缩；底层新页始终静止，不使用中缝两半推移。
