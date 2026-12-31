@@ -25,6 +25,22 @@ def section_text(text: str, heading: str) -> str:
     return match.group(1)
 
 
+def test_composition_short_context_contracts():
+    base = doc_text('references/delegation/composition/base-instructions.md')
+    assert len(base) <= 4500
+    assert '4–5 行' in base and '取消极短两场合派' in base
+    assert 'calm' in base and 'moderate' in base and 'high' in base
+    for obsolete in ('四步泛化构思', '名词压成动词关系', '四类伪动态', '去字测试', '去动测试'):
+        assert obsolete not in base
+    for rel in ('references/phases/08-composition.md', 'references/delegation/conventions.md'):
+        text = doc_text(rel)
+        assert '4–5 行' in text and '本场' in text
+    fallback = doc_text('modules/effects/shared/fallback-card.md')
+    assert all(mark in fallback for mark in ('①', '②', '③', '④', '⑤', '⑥'))
+    pack = doc_text('modules/effects/brand-launch/brand-launch.md')
+    assert 'scope: pack' in pack and 'status: ready' in pack and 'energy: [high]' in pack
+
+
 def test_every_phase_doc_names_checked_products_self_check_and_guardrails():
     merged_phase_doc = '07-voice-subtitles.md'
     missing_products: list[str] = []
