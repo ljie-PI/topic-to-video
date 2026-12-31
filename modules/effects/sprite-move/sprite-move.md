@@ -4,7 +4,7 @@ scope: technique
 status: verified
 runtime: module
 energy: [calm, moderate]
-helpers: [sprite-move.html, sprite-move.mjs]
+helpers: [deterministic.mjs, camera.mjs]
 tags: [motion, deterministic, native, evidence]
 cases:
   - when: "Small steps. Exact state."

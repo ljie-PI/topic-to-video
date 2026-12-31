@@ -622,8 +622,13 @@ CATALOG_VERSION = 2
 
 def _scalar(value):
     value = value.strip()
-    if value.startswith('[') and value.endswith(']'):
-        return [_scalar(x) for x in value[1:-1].split(',') if x.strip()]
+    if (value.startswith('[') and value.endswith(']')) or (value.startswith('{') and value.endswith('}')):
+        try:
+            return json.loads(value)
+        except json.JSONDecodeError:
+            if value.startswith('[') and value.endswith(']'):
+                return [_scalar(x) for x in value[1:-1].split(',') if x.strip()]
+            raise
     if value in ('true', 'false'):
         return value == 'true'
     if value[:1] in ('"', "'"):

@@ -4,7 +4,7 @@ scope: technique
 status: verified
 runtime: module
 energy: [calm, moderate]
-helpers: [draw-connector.html, draw-connector.mjs]
+helpers: [deterministic.mjs, camera.mjs]
 tags: [motion, deterministic, native, evidence]
 cases:
   - when: "Make the dependency visible"

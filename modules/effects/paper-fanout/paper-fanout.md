@@ -4,7 +4,7 @@ scope: technique
 status: verified
 runtime: module
 energy: [calm, moderate]
-helpers: [paper-fanout.html, paper-fanout.mjs]
+helpers: [deterministic.mjs, camera.mjs]
 tags: [motion, deterministic, native, evidence]
 cases:
   - when: "From a stack to connected evidence"

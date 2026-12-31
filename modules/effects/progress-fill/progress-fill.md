@@ -4,7 +4,7 @@ scope: technique
 status: verified
 runtime: module
 energy: [calm, moderate]
-helpers: [progress-fill.html, progress-fill.mjs]
+helpers: [deterministic.mjs, camera.mjs]
 tags: [motion, deterministic, native, evidence]
 cases:
   - when: "Every point accounted for"

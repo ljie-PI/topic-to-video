@@ -4,7 +4,7 @@ scope: technique
 status: verified
 runtime: module
 energy: [calm, moderate]
-helpers: [panel-reflow.html, panel-reflow.mjs]
+helpers: [deterministic.mjs, camera.mjs]
 tags: [motion, deterministic, native, evidence]
 cases:
   - when: "Same evidence. A wider perspective."
