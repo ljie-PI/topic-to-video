@@ -76,7 +76,10 @@ def composition_design_problem(
     tokens = data['tokens']
     if not isinstance(tokens, dict):
         return 'tokens must be an object'
-    missing = sorted(video_contract.DESIGN_TOKEN_NAMES - set(tokens))
+    missing = sorted(video_contract.REQUIRED_DESIGN_TOKEN_NAMES - set(tokens))
+    extra = sorted(set(tokens) - video_contract.REQUIRED_DESIGN_TOKEN_NAMES - video_contract.OPTIONAL_DESIGN_TOKEN_NAMES)
+    if extra:
+        return f'unknown tokens: {", ".join(extra)}'
     if missing:
         return f'tokens is missing shared tokens: {", ".join(missing)}'
     invalid_tokens = [name for name, value in tokens.items() if not isinstance(value, str) or not value.strip()]
@@ -96,7 +99,12 @@ def composition_design_problem(
             preset = video_contract.load_design_preset(skill_root, preset_name)
         except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
             return f'preset {preset_name!r} contract cannot be read: {exc}'
-        if tokens != preset.get('tokens'):
+        preset_tokens = preset['tokens']
+        # Pre-extension version-1 artifacts contain exactly the original 30 tokens.
+        legacy = set(tokens) == video_contract.DESIGN_TOKEN_NAMES
+        expected = ({name: preset_tokens[name] for name in tokens if name in preset_tokens}
+                    if legacy else preset_tokens)
+        if tokens != expected:
             return f'tokens must exactly match preset {preset_name!r}'
         if floors != preset.get('min_font_px'):
             return f'min_font_px must exactly match preset {preset_name!r}'

@@ -88,7 +88,14 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {  co
         };
         if ("caption_bar_rect" in segment) {
           const hasBar = Boolean(segment.caption_bar_rect) && !barOff;
-          const centered = isPortrait && spec.max_lines > 1;
+          const canvasWidth = root.clientWidth || 1920;
+          const barRect = segment.caption_bar_rect;
+          const horizontallyCentered = r => r && num(r.x, 0) > 0 &&
+            num(r.width, canvasWidth) < canvasWidth &&
+            Math.abs(2 * num(r.x, 0) + num(r.width, canvasWidth) - canvasWidth) <= 4;
+          const centered = (isPortrait && spec.max_lines > 1) ||
+            (!isPortrait && (horizontallyCentered(barRect) ||
+              (num(rect.x, 0) > 96 && horizontallyCentered(rect))));
           lineUpdate["--cb-justify"] = centered ? "center" : "flex-start";
           lineUpdate["--cb-ink"] = hasBar ? "var(--c-chrome-ink)" : "var(--c-ink)";
           lineUpdate["--cb-align"] = centered ? "center" : "left";

@@ -19,7 +19,10 @@
       top: 1008px;
       width: 100%;
       height: 72px;
-      background: var(--c-chrome);
+      background: var(--cb-bg, var(--c-chrome));
+      border: var(--cb-border, none);
+      border-radius: var(--cb-radius, 0px);
+      box-shadow: var(--cb-shadow, none);
     }
     :where(#root) .cb-line {
       position: absolute;

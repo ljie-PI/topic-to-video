@@ -9,7 +9,7 @@
 ### 1.1 颜色角色
 
 - **默认浅蓝底 `#d4ecfc → #cfe8f9`**：可按章节在 scene 级局部变量切为浅粉 `#fce4ec`、浅黄 `#fcf4cc` 或浅紫 `#ece4fc`。
-- **纯白内容卡**：卡片保持 `#ffffff` + 清晰描边，避免低对比漂浮。
+- **纯白内容卡**：重点块保持 `#ffffff` 实心无框胶囊，靠大小与遮挡分层。
 - **深墨高对比**：正文保持 `#242424` / `#555c66`，绝不在粉彩底放浅灰字。
 
 ### 1.2 变量代码（复制到视频 `index.html` 的 `:root`）
@@ -22,7 +22,10 @@
   --c-info: #2a65b8;    --c-warning: #9a650c;  --c-danger: #c03a48;
   --c-positive: #287551;  --c-positive-solid: #348a62;  --c-positive-tint: #e2f2ea;  --c-positive-text: #1c573c;
   --c-highlight: #b57b1c; --c-done: #3b58e8;
-  --c-chrome: #1f242c;  --c-chrome-ink: #ffffff;  --c-chrome-muted: #b0b9c6;  --c-chrome-active: #8cb8ff;
+  --c-chrome: #ffffff;  --c-chrome-ink: #242424;  --c-chrome-muted: #525c68;  --c-chrome-active: #3b58e8;
+  --cb-bg: rgba(255,255,255,0.88); --cb-border: none; --cb-radius: 999px; --cb-shadow: none;
+  --nb-bg: rgba(255,255,255,0.88); --nb-border-bottom: none; --nb-shadow: none;
+  --el-radius: 24px; --el-border: none; --el-shadow: none;
   --c-tile0: #e8f4fd;   --c-tile1: #d4ecfc;  --c-tile2: #fce4ec;  --c-tile3: #fcf4cc;  --c-tile4: #ece4fc;
   --ground: linear-gradient(135deg, #d4ecfc 0%, #cfe8f9 100%);
   --font-sans: "NotoSansSC", sans-serif;
@@ -59,6 +62,12 @@
 | 浅粉 | `#fce4ec` | 对比页、体验亮点 |
 | 浅黄 | `#fcf4cc` | 卡片网格、案例列举 |
 | 浅紫 | `#ece4fc` | 概念升华、工具组合 |
+
+## 造型与排字语义规则
+
+- 正文极净裸排；重点用全圆角实心白胶囊与饱满糖果实心块，24px 起的圆角，主次靠大小与叠层遮挡，无描边无阴影。
+- 真实证据保留原貌，白底干净承托；受力胶囊按压轻微压扁，不能让所有块都像按钮。
+- 浮空半透明白圆角胶囊字幕，深灰字在粉彩合成背景上大于 4.5:1；标题/正文 1.6×–2.2×，数字/标签 2.0×–3.0×。
 
 ## 4. 避免
 
