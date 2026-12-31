@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""模块库结构化检索与固化转场离线预览条生成工具。
+"""模块库预编译检索、隔离读取与真实浏览器预览工具。
 
-提供两个子命令：
-  1. search：实时扫描 modules/ 五块平行文档与代码文件，按层、关键字与是否有固化代码
-     输出精简 JSON 清单，减少 composition agent 整篇通读目录文档的上下文开销。
-  2. preview-transition：复用系统无头 Chrome（scripts/chrome_cdp.py）加载任意固化
-     转场模块，等距 seek 截帧并用 Pillow 拼成离线预览条 PNG，便于直观验收转场效果。
+维护期 build / verify 编译并严格校验五块模块与文件指纹。
+选型期 shortlist / search 仅读取 catalog.json；只有显式旧临时目录兼容扫描。
+实现期 resolve 仅读取已选正文与 helper 签名，并返回 read_files 审计。
+render-preview 逐帧 seek、校验确定性及画面变化，输出真实 H.264 MP4；
+preview-transition 保留固化转场 PNG 预览条接口。
 
 用法：
   python3 scripts/module-catalog.py search [--layer effects] [--query 对比] [--has-code]
@@ -27,6 +27,11 @@ import math
 from pathlib import Path
 import re
 import shutil
+import ast
+import hashlib
+import subprocess
+import unicodedata
+from PIL import ImageChops, ImageStat
 import tempfile
 import threading
 from typing import Any
@@ -169,7 +174,7 @@ def parse_args() -> argparse.Namespace:
     search_p = sub.add_parser('search', help='Search modules/ across layers by keyword or code availability.')
     search_p.add_argument('--modules-dir', default=str(DEFAULT_MODULES_DIR), help='Path to modules/ directory.')
     search_p.add_argument('--layer', '--kind', choices=LAYERS, default=None, help='Filter to a single module layer.')
-    search_p.add_argument('--query', default=None, help='Space-separated keywords (all must match).')
+    search_p.add_argument('--query', default=None, help='Natural-language query (weighted OR matching).')
     search_p.add_argument('--has-code', action='store_true', help='Only return modules with executable .mjs code.')
 
     prev_p = sub.add_parser('preview-transition', help='Render a multi-frame PNG preview strip for a transition.')
@@ -181,6 +186,38 @@ def parse_args() -> argparse.Namespace:
     prev_p.add_argument('--cell-width', type=int, default=480, help='Cell width in pixels (default 480).')
     prev_p.add_argument('--chrome-path', default=None, help='Optional explicit Chrome binary path.')
 
+    for name in ('build', 'verify', 'shortlist', 'resolve', 'render-preview'):
+        p = sub.add_parser(name)
+        p.add_argument('--modules-dir', default=str(DEFAULT_MODULES_DIR))
+        p.add_argument('--index')
+        if name in ('shortlist', 'resolve', 'render-preview'):
+            p.add_argument('--kind', choices=KINDS)
+        if name == 'resolve':
+            p.add_argument('--ids', required=True)
+            p.add_argument('--section')
+        if name == 'render-preview':
+            p.add_argument('name')
+            p.add_argument('--output', required=True)
+            p.add_argument('--duration', type=float, default=3.0)
+            p.add_argument('--fps', type=int, default=30)
+            p.add_argument('--size', default='1920x1080')
+            p.add_argument('--region')
+            p.add_argument('--chrome-path')
+        if name == 'shortlist':
+            p.add_argument('--context')
+            p.add_argument('--energy')
+            p.add_argument('--scope')
+            p.add_argument('--limit', type=int, default=25)
+            p.add_argument('--compact', action='store_true')
+            p.add_argument('--include-planned', action='store_true')
+    search_p.add_argument('--index')
+    search_p.add_argument('--context')
+    search_p.add_argument('--scope')
+    search_p.add_argument('--energy')
+    search_p.add_argument('--runtime')
+    search_p.add_argument('--limit', type=int, default=1000)
+    search_p.add_argument('--compact', action='store_true')
+    search_p.add_argument('--include-planned', action='store_true')
     args = parser.parse_args()
     if args.command == 'preview-transition':
         if not 2 <= args.steps <= 12:
@@ -274,7 +311,6 @@ def collect_catalog(modules_dir: Path) -> list[dict[str, Any]]:
                 'doc': doc_rel,
                 'has_code': any(f.endswith('.mjs') for f in all_files),
                 'files': all_files,
-                '_search_blob': f'{layer} {item_id} {title} {summary} {raw}'.lower(),
             }
         )
 
@@ -331,29 +367,6 @@ def collect_catalog(modules_dir: Path) -> list[dict[str, Any]]:
                     add_item(layer=layer, item_id=entry.name, doc_path=doc, code_files=code)
 
     return items
-
-
-def run_search(args: argparse.Namespace) -> dict[str, Any]:
-    modules_dir = Path(args.modules_dir).expanduser().resolve()
-    items = collect_catalog(modules_dir)
-    if args.layer:
-        items = [it for it in items if it['layer'] == args.layer]
-    if args.has_code:
-        items = [it for it in items if it['has_code']]
-    if args.query:
-        tokens = [tok.lower() for tok in args.query.split() if tok.strip()]
-        items = [it for it in items if all(tok in it['_search_blob'] for tok in tokens)]
-
-    public_items = [
-        {k: v for k, v in it.items() if k != '_search_blob'}
-        for it in items
-    ]
-    return {
-        'success': True,
-        'modules_dir': str(modules_dir),
-        'count': len(public_items),
-        'items': public_items,
-    }
 
 
 def _preview_payload(name: str, region: dict[str, int] | None) -> tuple[dict[str, Any], Any, float, float]:
@@ -428,8 +441,12 @@ def run_preview_transition(args: argparse.Namespace) -> dict[str, Any]:
         raise FileNotFoundError(
             f'transition {args.name!r} not found under {tr_root}; available: {", ".join(available)}'
         )
+    doc_path = tr_dir / f'{args.name}.md'
+    metadata = frontmatter(doc_path.read_text()) if doc_path.exists() else {}
+    if metadata.get('runtime', 'module') != 'module':
+        raise ValueError(f'{doc_path}: runtime is recipe, not module; implementation has not been solidified')
     if not (tr_dir / f'{args.name}.html').is_file() or not (tr_dir / f'{args.name}.mjs').is_file():
-        raise FileNotFoundError(f'transition {args.name!r} is missing .html or .mjs')
+        raise ValueError(f'{tr_dir / (args.name + ".md")}: runtime is recipe, not module; no solidified .html/.mjs implementation')
 
     params, data, t_start, t_end = _preview_payload(args.name, args.parsed_region)
     times = [
@@ -519,15 +536,406 @@ def run_preview_transition(args: argparse.Namespace) -> dict[str, Any]:
     }
 
 
+CATALOG_VERSION = 2
+
+
+def _scalar(value):
+    value = value.strip()
+    if value.startswith('[') and value.endswith(']'):
+        return [_scalar(x) for x in value[1:-1].split(',') if x.strip()]
+    if value in ('true', 'false'):
+        return value == 'true'
+    if value[:1] in ('"', "'"):
+        return ast.literal_eval(value)
+    return value.split(' #', 1)[0].strip()
+
+
+def frontmatter(raw):
+    """Parse the deliberately small YAML metadata subset, including nested case lists.
+
+    Unsupported YAML is rejected instead of silently compiling incorrect metadata.
+    """
+    if not raw.startswith('---\n'):
+        return {}
+    lines = raw.split('---', 2)[1].splitlines()
+    tokens = [(len(s) - len(s.lstrip()), s.strip()) for s in lines if s.strip() and not s.lstrip().startswith('#')]
+
+    def block(pos, indent):
+        seq = tokens[pos][1].startswith('- ')
+        out = [] if seq else {}
+        while pos < len(tokens) and tokens[pos][0] == indent:
+            text = tokens[pos][1]
+            pos += 1
+            if seq:
+                text = text[2:]
+                if ': ' not in text and not text.endswith(':'):
+                    out.append(_scalar(text))
+                    continue
+                entry = {}
+                key, value = text.split(':', 1)
+                entry[key] = _scalar(value) if value.strip() else []
+                if pos < len(tokens) and tokens[pos][0] > indent:
+                    rest, pos = block(pos, tokens[pos][0])
+                    entry.update(rest)
+                out.append(entry)
+            else:
+                key, value = text.split(':', 1)
+                if not value.strip() and pos < len(tokens) and tokens[pos][0] > indent:
+                    out[key], pos = block(pos, tokens[pos][0])
+                elif value.strip() in ('>', '|', '>-', '|-'):
+                    parts = []
+                    while pos < len(tokens) and tokens[pos][0] > indent:
+                        parts.append(tokens[pos][1]); pos += 1
+                    out[key] = ' '.join(parts)
+                else:
+                    out[key] = _scalar(value) if value.strip() else []
+        return out, pos
+    return block(0, tokens[0][0])[0] if tokens else {}
+
+
+def _list(value):
+    return value if isinstance(value, list) else [value] if value else []
+
+
+# Transitional routing metadata for existing V1 docs, never harvested from negative
+# examples or source transcripts. V2 frontmatter cases override these defaults.
+ROUTES = {
+    'focus-callout': ('看表格右下角的单位 局部目标框 原图标注', ['real_screenshot', 'target_box'], '没有原图'),
+    'chart-build': ('从第一季度看到第四季度 同口径实测值 趋势 折线 柱状图 K线 candlestick', ['comparable_values'], '只有表格截图 核对原文 无数据'),
+    'tracked-scroll': ('从第一季度看到第四季度 核对原文 翻到下一条 长榜单 同一视口', ['readable_long_asset', 'known_stops'], '只看一个角落'),
+    'flow-path': ('任务失败后重试 步骤流程 回路', [], '必须人工审批'),
+    'tile-wipe': ('章节切换 章间擦除', [], '同一张架构图 相邻深讲'),
+    'page-slide-over': ('整页切换 新页面', [], '长榜单 同一视口 翻到下一条'),
+    'seam-open': ('中缝展开 深入机制', [], ''),
+}
+
+
+def compile_catalog(root):
+    root = Path(root)
+    seed_path = root / 'legacy-cases-seed.json'
+    seed = json.loads(seed_path.read_text()) if seed_path.exists() else {}
+    docs = []
+    for kind in KINDS:
+        for path in sorted((root / kind).rglob('*.md')):
+            if 'shared' in path.relative_to(root).parts or 'reference' in path.relative_to(root).parts:
+                continue
+            raw = path.read_text(encoding='utf-8')
+            meta = frontmatter(raw)
+            if meta.get('id'):
+                docs.append((kind, path, raw, meta))
+    # Legacy temporary directories remain supported, but never mix their body into an index.
+    if not docs:
+        return [{k: v for k, v in i.items() if not k.startswith('_')} for i in collect_catalog(root)]
+    items = []
+    for kind, path, raw, meta in docs:
+        ident = meta['id']
+        files = sorted(p.relative_to(root).as_posix() for p in path.parent.glob('*')
+                       if p.is_file() and p.suffix in ('.html', '.mjs', '.json') and
+                       (p.stem == ident or kind in ('designs', 'layouts')))
+        if kind == 'layouts' and (root / kind / f'{ident}.json').exists():
+            files = [f'{kind}/{ident}.json']
+        runtime = meta.get('runtime', 'recipe')
+        runtime = 'recipe' if runtime == 'document' else runtime
+        aliases = _list(meta.get('aliases')) + seed.get('naming', {}).get(ident, [])
+        aliases += [a for a, target in seed.get('layout_aliases', {}).items() if target == ident]
+        cases = meta.get('cases') or []
+        if not cases and ident in ROUTES:
+            when, requires, avoid = ROUTES[ident]
+            cases = [dict(when=when, task=when, requires=requires, avoid=avoid)]
+        cases = [{**{k: '' for k in ('when', 'task', 'avoid')}, 'requires': [], 'aliases': [], 'sources': [], **c} for c in cases]
+        energy = [{'medium': 'moderate', 'low': 'calm'}.get(e, e) for e in _list(meta.get('energy', 'moderate'))]
+        items.append(dict(id=ident, kind=kind, layer=kind, scope=meta.get('scope', meta.get('family') if kind == 'transitions' else 'block'),
+                          status=meta.get('status', 'ready'), runtime=runtime, energy=energy,
+                          helpers=_list(meta.get('helpers')), tags=_list(meta.get('tags')), aliases=sorted(set(aliases)),
+                          summary=str(meta.get('summary', ident))[:200], doc=path.relative_to(root).as_posix(),
+                          files=files, has_code=any(f.endswith('.mjs') for f in files), cases=cases,
+                          **({'orientation': meta['orientation']} if 'orientation' in meta else {})))
+    for old in collect_catalog(root):
+        kind = old['layer']
+        if any(i['kind'] == kind and i['id'] == old['id'] for i in items):
+            continue
+        aliases = [a for a, target in seed.get('layout_aliases', {}).items() if target == old['id']]
+        items.append(dict(id=old['id'], kind=kind, layer=kind, scope='block', status='ready',
+                          runtime='preset' if kind in ('designs', 'layouts') else 'module' if old['has_code'] else 'recipe',
+                          energy=['calm', 'moderate', 'high'], helpers=[], tags=[], aliases=aliases,
+                          summary=old['summary'], doc=old['doc'], files=old['files'], has_code=old['has_code'], cases=[]))
+    # Portrait presets intentionally share one document; preserve each preset identity.
+    for p in sorted((root / 'layouts').glob('*.json')):
+        if any(i['kind'] == 'layouts' and i['id'] == p.stem for i in items):
+            continue
+        candidate = next((root / 'layouts' / n for n in _layout_doc_candidates(p.stem) if (root / 'layouts' / n).exists()), None)
+        if candidate:
+            source = next((i for i in items if i['doc'] == candidate.relative_to(root).as_posix()), None)
+            if source:
+                items.append({**source, 'id': p.stem, 'files': [p.relative_to(root).as_posix()]})
+    return sorted(items, key=lambda i: (i.get('kind', i.get('layer')), i['id']))
+
+
+def _inventory(root):
+    return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for kind in KINDS for p in sorted((root / kind).rglob('*')) if p.is_file()} | {
+                p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in [root / 'legacy-cases-seed.json'] if p.exists()}
+
+
+def load_index(args):
+    path = Path(args.index) if args.index else Path(args.modules_dir) / 'catalog.json'
+    if not path.exists():
+        raise ValueError(f'catalog index missing: {path}; run build')
+    data = json.loads(path.read_text(encoding='utf-8'))
+    if data.get('version') != CATALOG_VERSION:
+        raise ValueError('catalog version mismatch; run build')
+    return data
+
+
+def maintain(args):
+    root = Path(args.modules_dir).resolve()
+    path = Path(args.index) if args.index else root / 'catalog.json'
+    if args.command == 'build':
+        seed_file = root / 'legacy-cases-seed.json'
+        seed = json.loads(seed_file.read_text()) if seed_file.exists() else {}
+        data = dict(version=CATALOG_VERSION, items=compile_catalog(root), inventory=_inventory(root),
+                    routing_notes=seed.get('routing_notes', []), naming=seed.get('naming', {}))
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    else:
+        data = load_index(args)
+        if data.get('inventory') != _inventory(root) or data['items'] != compile_catalog(root):
+            raise ValueError('catalog differs from modules file tree or metadata; run build')
+    seen = set()
+    for item in data['items']:
+        key = (item['kind'], item['id'])
+        if key in seen:
+            raise ValueError(f'duplicate module: {key}')
+        seen.add(key)
+        if item['status'] not in ('planned', 'ready', 'verified') or item['runtime'] not in ('preset', 'recipe', 'module', 'shader') or not set(item['energy']) <= {'calm', 'moderate', 'high'}:
+            raise ValueError(f'{key}: invalid metadata enum')
+        for name in [item['doc'], *item['files']]:
+            safe_path(root, name)
+        for helper in item['helpers']:
+            safe_path(root, 'effects/shared/' + helper)
+        if item['runtime'] == 'module' and not all(any(f.endswith(ext) for f in item['files']) for ext in ('.html', '.mjs')):
+            raise ValueError(f'{key}: module requires .html + .mjs')
+        for case in item['cases']:
+            if not all(isinstance(case[k], str) for k in ('when', 'task', 'avoid')) or not all(isinstance(case[k], list) and all(isinstance(s, str) for s in case[k]) for k in ('requires', 'aliases', 'sources')):
+                raise ValueError(f'{key}: malformed cases')
+    return dict(success=True, count=len(data['items']), index=str(path))
+
+
+def safe_path(root, name):
+    path = (root / name).resolve()
+    if not path.is_relative_to(root.resolve()) or not path.is_file():
+        raise ValueError(f'invalid module file: {name}')
+    return path
+
+
+def normalize(text):
+    text = unicodedata.normalize('NFKC', str(text)).lower()
+    text = re.sub(r'(?<=[\u3400-\u9fffk])\s+(?=[\u3400-\u9fff])', '', text)
+    return text.replace('candlestick', 'k线')
+
+
+def terms(text):
+    text = normalize(text)
+    result = set(re.findall(r'[a-z0-9][a-z0-9_-]+', text))
+    if 'k线' in text:
+        result.add('k线')
+    for run in re.findall(r'[\u3400-\u9fff]+', text):
+        result.update(run[i:i+2] for i in range(len(run)-1))
+    return result - {'科技', '开场', '数字', '只有', '没有', '一个'}
+
+
+def query_catalog(args):
+    root = Path(args.modules_dir)
+    if args.command == 'search' and not args.index and not (root / 'catalog.json').exists() and root.resolve() != DEFAULT_MODULES_DIR:
+        items = collect_catalog(root)
+        items = [{**i, 'kind': i['layer'], 'status': 'ready', 'energy': ['moderate'], 'scope': 'block', 'cases': [], 'aliases': [], 'tags': [], 'runtime': 'recipe'} for i in items]
+    else:
+        items = load_index(args)['items']
+    context = json.loads(Path(args.context).read_text()) if args.context else None
+    available = set((context or {}).get('available_requires', []))
+    if (context or {}).get('has_real_media'):
+        available.update(['real_media', 'real_screenshot'])
+    kind = getattr(args, 'kind', None) or getattr(args, 'layer', None)
+    query = normalize(getattr(args, 'query', '') or '')
+    tokens = terms(query)
+    ranked = []
+    for item in items:
+        if kind and item['kind'] != kind or item['status'] == 'planned' and not args.include_planned:
+            continue
+        if item['id'] in (context or {}).get('exclude_ids', []):
+            continue
+        if getattr(args, 'has_code', False) and not item['has_code']:
+            continue
+        if getattr(args, 'runtime', None) and item['runtime'] != args.runtime:
+            continue
+        scope = args.scope or (context or {}).get('scope')
+        energy = args.energy or (context or {}).get('energy')
+        if scope and item['scope'] not in _list(scope) or energy and not set(_list(energy)).intersection(item['energy']):
+            continue
+        orientation = (context or {}).get('orientation')
+        if orientation and item.get('orientation') and orientation not in _list(item['orientation']):
+            continue
+        cases = [c for c in item['cases'] if (not c['requires'] or set(c['requires']) <= available)]
+        if item['cases'] and not cases and (context is not None or args.command == 'shortlist'):
+            continue
+        active_cases = cases if context is not None or args.command == 'shortlist' else item['cases']
+        score = 0
+        if query:
+            if not tokens:
+                continue
+            # Avoid fields never contribute positive terms. Match a meaningful phrase,
+            # not isolated common words shared by many unrelated viewing tasks.
+            if any(any(normalize(p) in query for p in re.split(r'[，,。；;\s]+', c['avoid']) if len(p) >= 2) for c in active_cases):
+                continue
+            fields = [(item['id'], 12), (' '.join(item.get('aliases', [])), 12), (' '.join(item.get('tags', [])), 8), (item['summary'], 1)]
+            fields += [(' '.join(str(c.get(k, '')) for k in ('when', 'task', 'aliases')), 6) for c in active_cases]
+            for text, weight in fields:
+                score += weight * len(tokens & terms(text)) / (1 + len(terms(text)) / 40)
+                if normalize(text) and normalize(text) in query:
+                    score += weight * 3
+            if query in [normalize(item['id']), *[normalize(a) for a in item.get('aliases', [])]]:
+                score += 100
+            if score < 2:
+                continue
+        ranked.append((score, {**item, 'cases': active_cases}))
+    ranked.sort(key=lambda pair: (-pair[0], pair[1]['id']))
+    public = []
+    for _, item in ranked[:args.limit]:
+        if args.command == 'shortlist' or args.compact or args.context:
+            entry = {k: item[k] for k in ('id', 'scope', 'status', 'energy', 'summary')}
+            entry['cases'] = [{k: c[k] for k in ('when', 'requires')} for c in item['cases']]
+            if args.compact:
+                entry['line'] = f"{item['id']} | {item['scope']} | " + ('；'.join(c['when'] for c in item['cases']) or item['summary'])[:60]
+        else:
+            entry = {k: v for k, v in item.items() if not k.startswith('_')}
+        public.append(entry)
+    return dict(success=True, count=len(public), items=public, recommended=public[0]['id'] if public else 'none')
+
+
+def resolve(args):
+    root = Path(args.modules_dir).resolve()
+    items = load_index(args)['items']
+    result, reads = [], []
+    for ident in args.ids.split(','):
+        matches = [i for i in items if (i['id'] == ident or ident in i['aliases']) and (not args.kind or i['kind'] == args.kind)]
+        if len(matches) != 1:
+            raise ValueError(f'unknown or ambiguous module: {ident}')
+        item = matches[0]
+        path = safe_path(root, item['doc'])
+        reads.append(item['doc'])
+        body = path.read_text(encoding='utf-8')
+        if body.startswith('---'):
+            body = body.split('---', 2)[2]
+        sections = re.split(r'(?m)(?=^#{1,6} )', body)
+        if args.section:
+            anchor = normalize(args.section.lstrip('#')).replace('-', ' ')
+            sections = [s for s in sections if anchor in normalize(s.split('\n')[0]).replace('-', ' ')]
+            if not sections:
+                raise ValueError(f'section not found: {args.section}')
+        else:
+            selected = [s for s in sections if re.search(r'参数|接口|结构|实现|代码|避免|边界|时间|初始化|使用|契约', s.split('\n')[0])]
+            sections = selected or sections[:2]
+        helpers = {}
+        for helper in item['helpers']:
+            name = 'effects/shared/' + helper
+            raw = safe_path(root, name).read_text()
+            reads.append(name)
+            helpers[helper] = re.findall(r'export\s+(?:async\s+)?function\s+[\w$]+\s*\([^)]*\)|export\s+(?:const|class)\s+[\w$]+', raw)
+        result.append(dict(id=item['id'], content=''.join(sections), helpers=helpers))
+    return dict(success=True, items=result, read_files=reads)
+
+
+def render_preview(args):
+    root = Path(args.modules_dir).resolve()
+    if args.duration <= 0 or args.fps <= 0:
+        raise ValueError('duration and fps must be positive')
+    width, height = map(int, args.size.split('x'))
+    if width <= 0 or height <= 0 or width % 2 or height % 2:
+        raise ValueError('size must be positive even dimensions')
+    matches = [p for k in ([args.kind] if args.kind else ['effects', 'transitions'])
+               for p in (root / k).rglob(args.name + '.mjs') if p.with_suffix('.html').exists()]
+    if len(matches) != 1:
+        raise ValueError('preview requires exactly one solidified .html/.mjs module')
+    module = matches[0].relative_to(root).with_suffix('').as_posix()
+    params, data, start, end = _preview_payload(args.name, parse_region_arg(args.region) if args.region else None)
+    if args.name == 'flow-path':
+        data = {'nodes': [{'id': 'a', 'label': 'Start', 'at': 0.1}, {'id': 'b', 'label': 'Retry', 'at': 0.5}, {'id': 'c', 'label': 'Done', 'at': 0.9}]}
+        end = 1.8
+    if args.name == 'chart-build':
+        data = [{'label': 'Q1', 'value': 20, 'at': 0.1}, {'label': 'Q2', 'value': 55, 'at': 0.3}, {'label': 'Q3', 'value': 90, 'at': 0.5}]
+        end = 1.3
+    output = Path(args.output).resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='module_mp4_') as tmp:
+        stage = Path(tmp)
+        shutil.copytree(root, stage / 'modules')
+        (stage / 'index.html').write_text('<html><head><style>html,body{margin:0;background:#faf8f4;--c-ink:#192030;--c-ink2:#435060;--c-border:#bcc4ce;--c-focus:#2563eb;--c-card:#ffffff;--c-surface:#e2e8f0;--font-sans:sans-serif;--font-mono:monospace;}#host{width:1920px;height:1080px;transform-origin:top left;transform:scale(' + str(width/1920) + ',' + str(height/1080) + ');}</style><script>' + GSAP_PREVIEW_SHIM + '</script></head><body><div id="host"></div></body></html>')
+        server = ThreadingHTTPServer(('127.0.0.1', 0), partial(_QuietHandler, directory=str(stage)))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        frames = []
+        try:
+            with chrome_cdp.launch_isolated(chrome_path=args.chrome_path) as session:
+                page = session.browser.new_page(viewport={'width': width, 'height': height})
+                page.goto(f'http://127.0.0.1:{server.server_port}/index.html')
+                page.evaluate('''async ({module, params, data, duration}) => {
+                    const text = await (await fetch('./modules/' + module + '.html')).text();
+                    const doc = new DOMParser().parseFromString(text, 'text/html');
+                    const host = document.querySelector('#host');
+                    host.appendChild(doc.querySelector('template').content.cloneNode(true));
+                    const mod = await import('./modules/' + module + '.mjs');
+                    window.inst = mod.init(host.querySelector('#root') || host.firstElementChild, {params, data, duration, gsap:window.gsap});
+                    if (inst.ready) await inst.ready;
+                    await document.fonts.ready;
+                }''', dict(module=module, params=params, data=data, duration=end + 0.5))
+                def capture(t):
+                    page.evaluate('''t => {if(inst.timeline) inst.timeline.seek(t, false); if(inst.seek) inst.seek(t);}''', t)
+                    return page.screenshot(type='png')
+                count = max(3, round(args.duration * args.fps))
+                for i in range(count):
+                    png = capture(start + (end-start)*i/(count-1))
+                    (stage / f'{i:05d}.png').write_bytes(png)
+                    frames.append(Image.open(BytesIO(png)).convert('RGB'))
+                forward = capture((start+end)/2)
+                capture(end); capture(start)
+                backward = capture((start+end)/2)
+                deterministic = ImageChops.difference(Image.open(BytesIO(forward)), Image.open(BytesIO(backward))).getbbox() is None
+        finally:
+            server.shutdown(); server.server_close()
+        deltas = [sum(ImageStat.Stat(ImageChops.difference(a,b)).mean) for a,b in zip(frames, frames[1:])]
+        non_static = max(deltas) > 0.1
+        non_blank = any(sum(ImageStat.Stat(f).stddev) > 1 for f in frames)
+        if not (deterministic and non_static and non_blank):
+            raise ValueError(f'preview validation failed: deterministic={deterministic}, non_static={non_static}, non_blank={non_blank}')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(args.fps), '-i', str(stage / '%05d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', str(output)], check=True, capture_output=True)
+    probe = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_streams', '-of', 'json', str(output)], check=True, capture_output=True, text=True).stdout)
+    stream = probe['streams'][0]
+    rate = stream['r_frame_rate'].split('/')
+    valid = (output.stat().st_size > 0 and stream['codec_name'] == 'h264' and stream['pix_fmt'] == 'yuv420p' and stream['width'] == width and stream['height'] == height and abs(float(rate[0])/float(rate[1])-args.fps) < .01 and abs(float(stream['duration'])-count/args.fps) < .1)
+    if not valid:
+        raise ValueError('ffprobe validation failed')
+    return dict(success=True, output=str(output), deterministic=deterministic, non_static=non_static, non_blank=non_blank, ffprobe_valid=valid, video=stream, frame_differences=deltas)
+
+
 def main() -> int:
     args = parse_args()
     if args.command == 'search':
-        cli.print_json(run_search(args))
+        cli.print_json(query_catalog(args))
         return 0
     if args.command == 'preview-transition':
         cli.print_json(run_preview_transition(args))
         return 0
-    raise ValueError(f'unsupported command: {args.command}')
+    if args.command in ('build', 'verify'):
+        result = maintain(args)
+    elif args.command == 'shortlist':
+        result = query_catalog(args)
+    elif args.command == 'resolve':
+        result = resolve(args)
+    elif args.command == 'render-preview':
+        result = render_preview(args)
+    else:
+        raise ValueError(f'unsupported command: {args.command}')
+    cli.print_json(result)
+    return 0
 
 
 if __name__ == '__main__':
