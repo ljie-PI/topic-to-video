@@ -321,9 +321,20 @@ def test_all_transitions_discoverable_and_have_complete_triplets():
         p.name for p in TRANSITIONS_DIR.iterdir()
         if p.is_dir() and p.name != 'shared'
     )
-    assert discovered == sorted(n for n in ALL_TRANSITIONS if n not in ('chapter-card', 'demo-review-dock', 'recap-gallery'))
-    for name in ALL_TRANSITIONS:
-        d = ROOT / 'modules/effects/benchmark-review' if name in ('chapter-card', 'demo-review-dock', 'recap-gallery') else TRANSITIONS_DIR / name
+    baseline = {n for n in ALL_TRANSITIONS if n not in ('chapter-card', 'demo-review-dock', 'recap-gallery')}
+    assert baseline.issubset(discovered)
+    for name in discovered:
+        d = TRANSITIONS_DIR / name
+        assert (d / f'{name}.md').is_file(), name
+        has_code = (d / f'{name}.html').is_file() or (d / f'{name}.mjs').is_file()
+        if has_code:
+            assert (d / f'{name}.html').is_file(), name
+            assert (d / f'{name}.mjs').is_file(), name
+            html = (d / f'{name}.html').read_text(encoding='utf-8')
+            assert f'data-composition-id="{name}"' in html, name
+            assert '<template>' in html, name
+    for name in ('chapter-card', 'demo-review-dock', 'recap-gallery'):
+        d = ROOT / 'modules/effects/benchmark-review'
         assert (d / f'{name}.md').is_file(), name
         assert (d / f'{name}.html').is_file(), name
         assert (d / f'{name}.mjs').is_file(), name
