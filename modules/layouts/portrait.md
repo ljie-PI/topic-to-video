@@ -81,9 +81,9 @@
 
 ## 通栏素材场景（大尺寸图片 / 视频）
 
-采用 `components/media/video-first.md`、`components/media/media-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才允许越出主展示区左右边界，宽度铺满画布（`x = 0–1080`，左右不留 padding / margin）；9:16 与 3:4 都适用，其余素材不通栏。
+采用 `effects/effects.md`、`effects/effects.md`、`effects/effects.md` 的大尺寸素材配方时，只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才允许越出主展示区左右边界，宽度铺满画布（`x = 0–1080`，左右不留 padding / margin）；9:16 与 3:4 都适用，其余素材不通栏。
 
-- 超限（要超过 `1.2×` 才能铺满）改用 `components/media/viewport-reveal.md`。
+- 超限（要超过 `1.2×` 才能铺满）改用 `effects/effects.md`。
 - 通栏只放宽左右：素材底边不得越过主展示区下沿（9:16 为 `y = 1540`，3:4 为 `y = 1130`）；页眉、外置信息带 / 标签带仍守 70px 边距。
 - 该 scene 在 `layout.regions` 落盘覆盖素材的内容区，否则 `check-composition` 判 `outside_content_regions`：
 

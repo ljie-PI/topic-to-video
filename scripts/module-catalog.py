@@ -2,13 +2,13 @@
 """模块库结构化检索与固化转场离线预览条生成工具。
 
 提供两个子命令：
-  1. search：实时扫描 modules/ 七层文档与代码文件，按层、关键字与是否有固化代码
+  1. search：实时扫描 modules/ 五块平行文档与代码文件，按层、关键字与是否有固化代码
      输出精简 JSON 清单，减少 composition agent 整篇通读目录文档的上下文开销。
   2. preview-transition：复用系统无头 Chrome（scripts/chrome_cdp.py）加载任意固化
      转场模块，等距 seek 截帧并用 Pillow 拼成离线预览条 PNG，便于直观验收转场效果。
 
 用法：
-  python3 scripts/module-catalog.py search [--layer motions] [--query 对比] [--has-code]
+  python3 scripts/module-catalog.py search [--layer effects] [--query 对比] [--has-code]
   python3 scripts/module-catalog.py preview-transition moving-bands --output /tmp/mb.png [--steps 6] [--region 120,140,1120,680]
 
 输出约定：
@@ -35,11 +35,12 @@ from PIL import Image, ImageDraw
 
 import chrome_cdp
 import cli
+from video_contract import _layout_doc_candidates
 
 TOOL_NAME = 'module-catalog'
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_MODULES_DIR = REPO_ROOT / 'modules'
-LAYERS = ('designs', 'layouts', 'widgets', 'components', 'motions', 'transitions', 'templates')
+LAYERS = KINDS = ('designs', 'layouts', 'widgets', 'transitions', 'effects')
 
 log = cli.make_logger(TOOL_NAME)
 
@@ -167,7 +168,7 @@ def parse_args() -> argparse.Namespace:
 
     search_p = sub.add_parser('search', help='Search modules/ across layers by keyword or code availability.')
     search_p.add_argument('--modules-dir', default=str(DEFAULT_MODULES_DIR), help='Path to modules/ directory.')
-    search_p.add_argument('--layer', choices=LAYERS, default=None, help='Filter to a single module layer.')
+    search_p.add_argument('--layer', '--kind', choices=LAYERS, default=None, help='Filter to a single module layer.')
     search_p.add_argument('--query', default=None, help='Space-separated keywords (all must match).')
     search_p.add_argument('--has-code', action='store_true', help='Only return modules with executable .mjs code.')
 
@@ -290,7 +291,7 @@ def collect_catalog(modules_dir: Path) -> list[dict[str, Any]]:
     layouts_dir = modules_dir / 'layouts'
     if layouts_dir.is_dir():
         for jpath in sorted(layouts_dir.glob('*.json')):
-            md_path = layouts_dir / f'{jpath.stem}.md'
+            md_path = next((layouts_dir / n for n in _layout_doc_candidates(jpath.stem) if (layouts_dir / n).is_file()), layouts_dir / f'{jpath.stem}.md')
             canvas_note = ''
             try:
                 cfg = json.loads(jpath.read_text(encoding='utf-8'))
@@ -318,52 +319,16 @@ def collect_catalog(modules_dir: Path) -> list[dict[str, Any]]:
                 if doc.is_file() or code:
                     add_item(layer='widgets', item_id=entry.name, doc_path=doc, code_files=code)
 
-    # 4. components (info / media / scene-blueprints)
-    comp_dir = modules_dir / 'components'
-    if comp_dir.is_dir():
-        for sub_name in ('info', 'media', 'scene-blueprints'):
-            sub_dir = comp_dir / sub_name
-            if not sub_dir.is_dir():
-                continue
-            for md_path in sorted(sub_dir.rglob('*.md')):
-                if 'reference' in md_path.relative_to(sub_dir).parts:
+    for layer in ('transitions', 'effects'):
+        directory = modules_dir / layer
+        if directory.is_dir():
+            for entry in sorted(directory.iterdir()):
+                if not entry.is_dir() or entry.name == 'shared':
                     continue
-                ref_dir = md_path.parent / 'reference'
-                code = sorted([*ref_dir.glob('*.mjs'), *ref_dir.glob('*.html')]) if ref_dir.is_dir() else []
-                rel_id = md_path.relative_to(comp_dir).with_suffix('').as_posix()
-                # info/chart/chart -> info/chart
-                parts = rel_id.split('/')
-                if len(parts) >= 2 and parts[-1] == parts[-2]:
-                    rel_id = '/'.join(parts[:-1])
-                add_item(layer='components', item_id=rel_id, doc_path=md_path, code_files=code)
-
-    # 5. motions
-    motions_dir = modules_dir / 'motions'
-    if motions_dir.is_dir():
-        for md_path in sorted(motions_dir.glob('*.md')):
-            if md_path.name == 'motions.md':
-                continue
-            add_item(layer='motions', item_id=md_path.stem, doc_path=md_path, code_files=[])
-
-    # 6. transitions
-    tr_dir = modules_dir / 'transitions'
-    if tr_dir.is_dir():
-        for entry in sorted(tr_dir.iterdir()):
-            if entry.is_dir() and entry.name != 'shared':
-                doc = entry / f'{entry.name}.md'
-                code = sorted([*entry.glob('*.mjs'), *entry.glob('*.html')])
-                if doc.is_file() or code:
-                    add_item(layer='transitions', item_id=entry.name, doc_path=doc, code_files=code)
-
-    # 7. templates
-    tpl_dir = modules_dir / 'templates'
-    if tpl_dir.is_dir():
-        for entry in sorted(tpl_dir.iterdir()):
-            if entry.is_dir():
                 doc = entry / f'{entry.name}.md'
                 code = sorted([*entry.glob('*.mjs'), *entry.glob('*.html'), *entry.glob('*.json')])
-                if doc.is_file() or code:
-                    add_item(layer='templates', item_id=entry.name, doc_path=doc, code_files=code)
+                if doc.is_file():
+                    add_item(layer=layer, item_id=entry.name, doc_path=doc, code_files=code)
 
     return items
 
@@ -401,7 +366,7 @@ def _preview_payload(name: str, region: dict[str, int] | None) -> tuple[dict[str
     if name == 'page-slide-over':
         return ({**base, 'at': 0.2, 'duration': 0.4}, {'incoming': {'html': '<div style="width:100%;height:100%;display:grid;place-items:center;background:#e2e8f0;color:#0f172a;font:700 56px sans-serif;">新页面</div>'}}, 0.0, 0.7)
     if name == 'crossfade':
-        return ({**base, 'at': 0.2, 'duration': 0.5}, {'oldTitle': '旧画面', 'newTitle': '新画面'}, 0.0, 0.85)
+        return ({**base, 'at': 0.2, 'duration': 0.5}, {'from': {'html': '<div style="width:100%;height:100%;background:#172554;color:white;font:96px sans-serif">旧画面</div>'}, 'to': {'html': '<div style="width:100%;height:100%;background:#f97316;color:black;font:96px sans-serif">新画面</div>'}}, 0.0, 0.85)
     if name == 'title-morph':
         return ({**base, 'at': 0.2, 'duration': 0.6}, {'kicker': '02 / 章节', 'title': '标题入栏预览', 'subtitle': '副标题', 'bodyHtml': '<p>正文区内容</p>'}, 0.0, 0.95)
     if name == 'grid-layer-reveal':

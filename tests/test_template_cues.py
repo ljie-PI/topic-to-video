@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-TEMPLATES = ROOT / 'modules/templates/github-trending'
+TEMPLATES = ROOT / 'modules/effects/github-trending'
 DRIVER = r'''
 const fs = require('fs'), vm = require('vm');
 const source = fs.readFileSync(process.argv[1], 'utf8');

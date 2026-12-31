@@ -44,7 +44,7 @@
 
 ### 展示能力判断标准
 
-这些是素材能力提示，不是最终 layout。标准来自 skill 根目录下 `modules/components/media/` 的对应 component；catalog 阶段不复制 modules，下面列出执行时需要的要点：
+这些是素材能力提示，不是最终 layout。标准来自 skill 根目录下 `modules/effects/effects.md` 的对应 component；catalog 阶段不复制 modules，下面列出执行时需要的要点：
 
 | affordance | 可标注的条件 | 对应 component |
 |---|---|---|

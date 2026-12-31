@@ -308,7 +308,7 @@ class TestHandoffContent:
         assert [absolute_paths(item) for item in items] == [
             {ws / 'references' / 'delegation' / 'script' / 'base-instructions.md'},
         ]
-        assert 'modules/templates' not in refs
+        assert 'modules/effects' not in refs
 
     def test_coding_agent_comes_from_inputs(self, tmp_path: Path):
         ws = make_workspace(tmp_path, coding_agent='codex')
@@ -628,10 +628,10 @@ class TestCompositionHandoff:
             ['modules/modules.md'],
             ['modules/designs/designs.md'],
             ['modules/layouts/layouts.md'],
-            ['modules/templates/templates.md'],
+            ['modules/effects/effects.md'],
             ['modules/widgets/widgets.md'],
-            ['modules/components/components.md'],
-            ['modules/motions/motions.md'],
+            ['modules/effects/effects.md'],
+            ['modules/effects/effects.md'],
             ['modules/transitions/transitions.md'],
         ]
 
@@ -643,7 +643,7 @@ class TestCompositionHandoff:
         assert '**按需深读提示**' in body
         assert all('/reference/' not in item for item in items)
         # 模板按场景借用：不预选任何具体模板文档。
-        assert 'modules/templates/github-trending' not in body
+        assert 'modules/effects/github-trending' not in body
 
 
 class TestCompositionMaterialization:
@@ -669,7 +669,7 @@ class TestCompositionMaterialization:
         ]
 
         # Edited template contract copy is advisory (not a gate), and --refresh restores it.
-        tpl_contract = modules / 'templates' / 'github-trending' / 'github-trending.json'
+        tpl_contract = modules / 'effects' / 'github-trending' / 'github-trending.json'
         contract = json.loads(tpl_contract.read_text(encoding='utf-8'))
         contract['preferred_layouts'] = ['landscape']
         tpl_contract.write_text(json.dumps(contract), encoding='utf-8')

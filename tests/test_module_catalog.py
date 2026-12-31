@@ -30,17 +30,17 @@ def test_search_covers_all_seven_module_layers_and_filters():
     assert data['count'] == len(data['items'])
 
     layers = {item['layer'] for item in data['items']}
-    assert layers == {'designs', 'layouts', 'widgets', 'components', 'motions', 'transitions', 'templates'}
+    assert layers == {'designs', 'layouts', 'widgets', 'transitions', 'effects'}
 
     # Verify new motions and transitions are indexed
-    motions = parse_result(run_cli('search', '--layer', 'motions'))
+    motions = parse_result(run_cli('search', '--kind', 'effects'))
     motion_ids = {item['id'] for item in motions['items']}
-    assert len(motion_ids) == 24
+    assert len(motion_ids) == 17
     assert {'shared-text-morph', 'prefix-swap', 'inline-slot-expand'}.issubset(motion_ids)
 
     transitions = parse_result(run_cli('search', '--layer', 'transitions', '--has-code'))
     transition_ids = {item['id'] for item in transitions['items']}
-    assert len(transition_ids) == 11
+    assert len(transition_ids) == 7
     assert {'moving-bands', 'seam-open'}.issubset(transition_ids)
     assert all(item['has_code'] is True for item in transitions['items'])
 
@@ -98,3 +98,28 @@ def test_invalid_transition_and_bad_preview_flags_report_json_errors(tmp_path: P
     bad_region = run_cli('preview-transition', 'seam-open', '--output', str(tmp_path / 'x.png'), '--region', '1,2,3')
     assert bad_region.returncode == 2
     assert parse_result(bad_region)['success'] is False
+
+
+@pytest.mark.usefixtures('require_chrome')
+def test_crossfade_preview_frames_visibly_change(tmp_path: Path):
+    output = tmp_path / 'crossfade.png'
+    proc = run_cli('preview-transition', 'crossfade', '--output', str(output), '--steps', '6', '--cell-width', '320')
+    assert proc.returncode == 0, proc.stderr
+    result = parse_result(proc)
+    assert result['steps'] == 6
+    with Image.open(output) as sheet:
+        # Six cells in two rows of three; exclude timestamp strips and gutters.
+        first = sheet.crop((6, 6, 326, 186)).convert('RGB')
+        last = sheet.crop((658, 220, 978, 400)).convert('RGB')
+        from PIL import ImageChops, ImageStat
+        delta = ImageStat.Stat(ImageChops.difference(first, last))
+        assert sum(delta.mean) > 80, 'crossfade must visibly switch content, not emit six identical blank frames'
+
+
+def test_shared_portrait_docs_and_no_sibling_reference_ownership():
+    result = parse_result(run_cli('search'))
+    items = {item['id']: item for item in result['items']}
+    assert items['portrait-3x4']['doc'] == 'layouts/portrait.md'
+    assert items['portrait-3x4-presenter']['doc'] == 'layouts/portrait-presenter.md'
+    assert all('/reference/' not in path for item in result['items'] for path in item['files'])
+    assert not items['document-stack']['has_code']

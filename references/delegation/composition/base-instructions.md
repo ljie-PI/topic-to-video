@@ -48,7 +48,7 @@
 
 - **路径 1 — 全场景即时生成（同等一等路径）**：直接原创主体、环境、动作和镜头，`components/`、`motions/`、`transitions/` 均可不选。需要节奏参考时仍可独立查阅 `modules/motions/*.md`。
 - **路径 2 — 单场景组合多个 `components/`（及同类型多方案任选）**：同一个视觉场景可以在不同区域或不同阶段自由组合多个 `components/`；同类型组件包含多种来自不同原视频的配方（文档内按配方名列出，如「卡片网格与编号墙」「桌面窗口外框 + 外置引线解读」），按内容气质优先挑选最贴合的具体配方，都不贴合时才用文档末尾的通用摆法（兜底），不必迁就单一配方。
-- **路径 3 — 混合模式**：以某个 `components/` 配方或 `components/scene-blueprints/` 整页蓝图作骨架，同时在关键机制/数据/素材段做即时原创绘制。
+- **路径 3 — 混合模式**：以某个 `components/` 配方或 `effects/effects.md` 整页蓝图作骨架，同时在关键机制/数据/素材段做即时原创绘制。
 
 三条路径地位等同，按内容形态与可复用程度取舍：内容或视觉隐喻没有现成组件能匹配、需要全原创时走路径 1；内容能清晰拆解并对应多个现成组件时走路径 2；整页蓝图骨架贴合、但关键机制 / 数据 / 素材段需原创补绘时走路径 3。
 
@@ -57,16 +57,16 @@
 1. **先应用用户要求及其作用范围。** `composition_requests` 指定某 scene 或全片使用某模块时在该范围内采用；与朝向、事实或另一条要求冲突时报告冲突，禁静默替换。
 2. **先形成内容驱动的详细表现计划，再评估已有模块是否能增强表达。** 预定义模块（`templates/`、`layouts/` preset、`widgets/`、`components/`、`motions/`、`transitions/`）或 component 参考实现满足以下四项才选用：① 表达关系与叙事目标一致；② 素材形态、数据、画布、可读性与交互匹配；③ 无需改旁白、视觉 scene、orientation 或用户要求来迁就；④ 能切实提升清晰度或表现力（而非只为省代码）。
    - **采用前必读对应具体 `.md` 文档**（禁只看 `.json` / `.html` / `.mjs` 猜参数、`window.VIDEO` 键或资源路径，统一按 `modules/modules.md` 的 `init(...)` 接线）：
-     - 借用注册模板场景：读 `templates/templates.md` → 读齐 `modules/templates/<t>/<t>.md`、`<t>.json` 与 `<scene>.md`（`preferred_layouts` 为建议非硬门槛）；
+     - 借用注册模板场景：读 `effects/effects.md` → 读齐 `modules/effects/<t>/<t>.md`、`<t>.json` 与 `<scene>.md`（`preferred_layouts` 为建议非硬门槛）；
      - 挂载 `widgets/`：读 `widgets/widgets.md` → `<w>/<w>.md`；
-     - 选用或组合 `components/`：读 `components/components.md` → 对应 `<category>/<name>.md`（含 `info/`、`media/`、`scene-blueprints/`），准备复用示例代码时再读其 `reference/<名>.md`；**多数 component 主文档末尾列出了原视频中实际搭配的 `modules/motions/<名>.md` 链接，可顺链读入以复现一致的节奏手感**（部分既有主文档、`reference/` 文档与少数整页蓝图没有这类链接，此时直接到 `motions/motions.md` 按语义挑选）；
-     - 选用 `motions/`：既可顺着 component 链接读入，也可**独立**打开 `modules/motions/motions.md` 挑选任意动效原语作用于完全自创的元素；
+     - 选用或组合 `components/`：读 `effects/effects.md` → 对应 `<category>/<name>.md`（含 `info/`、`media/`、`scene-blueprints/`），准备复用示例代码时再读其 `reference/<名>.md`；**多数 component 主文档末尾列出了原视频中实际搭配的 `modules/motions/<名>.md` 链接，可顺链读入以复现一致的节奏手感**（部分既有主文档、`reference/` 文档与少数整页蓝图没有这类链接，此时直接到 `effects/effects.md` 按语义挑选）；
+     - 选用 `motions/`：既可顺着 component 链接读入，也可**独立**打开 `modules/effects/effects.md` 挑选任意动效原语作用于完全自创的元素；
      - 选用 `transitions/`：读 `transitions/transitions.md` → `<tr>/<tr>.md`。全部 11 个固化转场同时支持**全画布整场切换**与 **`params.region` 局部展示区切换**（例如在 `presenter` 布局下把转场精确限制在 `main` 区域内，做到人物与字幕稳固常驻、主舞台平滑翻页/停靠/蓝图切换）；简单接缝或连续技术深讲不强制用转场。
    - **严禁复刻原视频事实**：从 `modules/` 中只复用视觉结构、版式机制、动效节奏与代码接口，绝不照抄来源视频中的品牌名、模型名、数字或文案。
 3. **技术载体与动态表达基线（无论即时生成还是结合 `components/` 均须遵守）**：
    - **原创演绎**（无真实素材的概念讲解及混合场景中的原创段）：用 `SVG`、`Canvas 2D` 或 `Three.js` 画出可跟踪的主体并遵循下方「原创视觉演绎」基线；`GSAP` 可编排几何与状态动作，但文字依次入场、换词或装饰背景不算演绎。用场景局部秒驱动确定性时间线或 `seek(t)`，正反跳转状态一致，不靠实时计时器或逐帧累加。
    - **采用真实素材的视觉场景**：**图片 / 视频素材的控制使用 `GSAP` 动画特效**（围绕素材组织视口平移、慢滚、单次局部放大或外置标注联动，遵循 `designs` 的配色等静态外观规范；素材本身已清晰直观时简洁稳定呈现即可；连续深讲同一张技术图按第一部分保持无过场视口衔接）。
-4. **按实际采用落盘并保持依赖完整。** 不用注册模板写 `template: null`（借用 `components/scene-blueprints/` 纯文本蓝图同样写 `template: null`）；不借 layout preset 写 `preset: null` 并落盘完整 `regions` / `caption`；已采用的 template / layout 所声明的 reserved 必要 widget 不可拆毁（不适合则判定整套方案不匹配）。
+4. **按实际采用落盘并保持依赖完整。** 不用注册模板写 `template: null`（借用 `effects/effects.md` 纯文本蓝图同样写 `template: null`）；不借 layout preset 写 `preset: null` 并落盘完整 `regions` / `caption`；已采用的 template / layout 所声明的 reserved 必要 widget 不可拆毁（不适合则判定整套方案不匹配）。
 
 ### 原创视觉演绎（构思、演出与少字基线）
 
@@ -111,7 +111,7 @@
    - **4.2 先想象画面，写出该场景的详细表现计划（追加落盘至 `storyboard.md` 对应场景节，先于代码）**：在动笔写代码之前，基于 `intent` 与 `content_plan` 展开画面构思（原创演绎按第四部分「原创视觉演绎」四步法拆成动词关系、活动零件与动态机制，并做静音防误导审视），写明：① 画面构思（可直接演示，也可借用隐喻）、与上一场的视觉承接（`carry`）、主次构图与各区域（`main`/`side`/`header`）分工；② 登场主体对象、空间结构与视觉关系；③ 绑定真实旁白秒数的时间演进与停留点，原创段列出实际准备上屏的短标注（可无，守 ≤ 50 汉字参考上限、不含字幕与证据原文）；④ 表达路径与模块决策——本场是**全场景即时生成**、**单场组合多个 `components/`** 还是**混合模式**，写明技术载体、实际选读的 `components/`、`motions/` 等 `.md` 路径、配方名与匹配理由（未用则直写原创），以及偏离 `intent`/`content_plan` 的说明。
      - **动作对照（仅原创演绎）**：从已有时间安排中挑两个能看清主体变化的时刻，标全片秒及各自可见状态（`begin_s ≤ 前 < 后 < end_s`）。避开遮场与切点；动作会复位时，取效果最清楚的瞬间。两点仅供抽帧验收，不规定动画节拍或镜头数量。
    - **4.3 结合 `modules/` 生成该场景代码**：严格对照刚落盘的本场景详细表现计划、`design.json`、`regions` 及选读的具体 `.md` 文档，写出 `composition/compositions/<scene_id>.{html,mjs}`（独立落盘防 `413` 超限，本轮不修改其他场景与 `index.html`）。原创段先实现主体及其动作再补标注，交回前按第四部分「原创视觉演绎」完成去字与去动自查，删掉只复述旁白的文案（不改字幕、不跑全局检查）。
-   - 完成全部视觉场景后，执行轻量**总装批**：将选用的 `textures/`、`widgets/`、`transitions/`（含 `transitions/shared/transition-region.mjs`）、`components/shared/` 及按需 `reference/`/`templates/` 从工作区 `modules/` 拷入 `composition/` 并编写 `composition/index.html`（未明确要求时不跑全局检查或渲染）。**转场按 `composition/transitions/<tr>/` 与 `composition/transitions/shared/transition-region.mjs` 的原结构落盘**：除 `tile-wipe` 外的 10 个转场 `.mjs` 写死 `import "../shared/transition-region.mjs"`，扁平化进 `compositions/` 会让该导入断链。
+   - 完成全部视觉场景后，执行轻量**总装批**：将选用的 `textures/`、`widgets/`、`transitions/`（含 `transitions/shared/transition-region.mjs`）、`effects/effects.md` 及按需 `reference/`/`templates/` 从工作区 `modules/` 拷入 `composition/` 并编写 `composition/index.html`（未明确要求时不跑全局检查或渲染）。**转场按 `composition/transitions/<tr>/` 与 `composition/transitions/shared/transition-region.mjs` 的原结构落盘**：除 `tile-wipe` 外的 10 个转场 `.mjs` 写死 `import "../shared/transition-region.mjs"`，扁平化进 `compositions/` 会让该导入断链。
 5. **渲染前自查（默认主会话执行，全过再渲染）**：
    - 运行 `npx hyperframes check` 并清零错误；
    - 运行 handoff 的 `check-composition.py --scene-config ... --output composition/check-composition.json`：清零全部阻塞 `findings`（越界、侵入 reserved 区、文字溢出、资源/字体失败、字号低于下限、字幕不一致），并**逐条核对非阻塞 `warnings`**（`svg_text_overflow`、`media_too_small`、`media_blurry_scale`、`material_text_too_small`、`material_source_soft`、`element_overlap`、`material_occlusion`、`region_text_duplication`、`media_reuse`——属意外问题的当场修掉，确属设计意图的在 `storyboard.md` 写明理由）；改过配置或画面必须重跑，确保最终保存报告 `verdict == "pass"`；

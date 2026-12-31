@@ -146,20 +146,7 @@ def test_library_discovery_and_effective_resource_policy(tmp_path: Path):
         'pastel-chapter',
         'producthunt',
     ]
-    assert video_contract.available_layouts(REPO_ROOT) == [
-        'landscape',
-        'landscape-chapter',
-        'landscape-deck',
-        'landscape-demo-review',
-        'landscape-editorial',
-        'landscape-presenter',
-        'landscape-split-diagram',
-        'landscape-tall-stage',
-        'portrait',
-        'portrait-3x4',
-        'portrait-3x4-presenter',
-        'portrait-presenter',
-    ]
+    assert video_contract.available_layouts(REPO_ROOT) == ['landscape', 'landscape-full', 'landscape-header', 'landscape-presenter', 'landscape-split', 'portrait', 'portrait-3x4', 'portrait-3x4-presenter', 'portrait-presenter']
     assert video_contract.available_templates(REPO_ROOT) == ['github-trending']
 
     problem = video_contract.layout_contract_problem(REPO_ROOT, 'portrait-3:4')
@@ -187,7 +174,7 @@ def test_library_discovery_and_effective_resource_policy(tmp_path: Path):
     (layouts / 'portrait-presenter.md').write_text('# portrait-presenter', encoding='utf-8')
     assert video_contract.available_layouts(tmp_path / 'empty_lib') == ['portrait-3x4', 'portrait-3x4-presenter']
 
-    template = tmp_path / 'bare_lib' / 'modules' / 'templates' / 'bare'
+    template = tmp_path / 'bare_lib' / 'modules' / 'effects' / 'bare'
     template.mkdir(parents=True)
     (template / 'bare.md').write_text('# bare', encoding='utf-8')
     (template / 'bare.json').write_text('{"template": "bare"}', encoding='utf-8')
