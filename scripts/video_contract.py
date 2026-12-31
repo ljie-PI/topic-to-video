@@ -226,8 +226,18 @@ DESIGN_TOKEN_NAMES = frozenset({
     '--ground', '--font-sans', '--font-mono',
 })
 
+# Keep the original 30-name set as a compatibility alias for older callers.
+REQUIRED_DESIGN_TOKEN_NAMES = DESIGN_TOKEN_NAMES - {f'--c-tile{i}' for i in range(5)}
+OPTIONAL_DESIGN_TOKEN_NAMES = frozenset({
+    *(f'--c-tile{i}' for i in range(5)),
+    '--cb-bg', '--cb-border', '--cb-radius', '--cb-shadow',
+    '--nb-bg', '--nb-border-bottom', '--nb-shadow',
+    '--el-radius', '--el-shadow', '--el-border', '--el-rule',
+    '--action-depth', '--action-radius', '--action-shadow-color',
+})
+
 LAYOUTS_PATH = 'modules/layouts'
-TEMPLATES_PATH = 'modules/templates'
+TEMPLATES_PATH = 'modules/effects'
 DESIGNS_PATH = 'modules/designs'
 
 DESIGN_CSS_BLOCK = re.compile(r'```css\s*:root\s*\{(.*?)\}\s*```', flags=re.DOTALL)
@@ -277,8 +287,8 @@ def parse_design_markdown(path: Path) -> dict[str, Any]:
         if not value:
             raise ValueError(f'design {path}: empty CSS token {token}')
         tokens[token] = value
-    missing = sorted(DESIGN_TOKEN_NAMES - set(tokens))
-    extra = sorted(set(tokens) - DESIGN_TOKEN_NAMES)
+    missing = sorted(REQUIRED_DESIGN_TOKEN_NAMES - set(tokens))
+    extra = sorted(set(tokens) - REQUIRED_DESIGN_TOKEN_NAMES - OPTIONAL_DESIGN_TOKEN_NAMES)
     if missing:
         raise ValueError(f'design {path}: missing shared tokens: {", ".join(missing)}')
     if extra:

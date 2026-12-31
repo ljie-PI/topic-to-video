@@ -116,6 +116,14 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap } = {}) 
 
   if (duration > 0) tl.to({}, { duration: Math.max(duration, at + dur) }, 0);
 
+  if ((payload.mode || params.mode) === 'blinds') {
+    const oldHost=document.createElement('div'); Object.assign(oldHost.style,{position:'absolute',inset:'0'});oldHost.appendChild(oldMaster);bandsHost.appendChild(oldHost);
+    const covers=spans.map(([a,b])=>{const el=document.createElement('div');Object.assign(el.style,{position:'absolute',background:'var(--c-focus)',left:axis==='x'?'0':`${a}px`,top:axis==='x'?`${a}px`:'0',width:axis==='x'?'100%':`${b-a}px`,height:axis==='x'?`${b-a}px`:'100%'});bandsHost.appendChild(el);return el;});
+    const state={p:0}; const draw=()=>{const p=clamp(state.p);oldHost.style.opacity=p<.5?'1':'0';covers.forEach((el,i)=>{const lag=i/covers.length*.12;const q=p<.5?clamp((p-lag)/(.5-.12)):1+clamp((p-.5-lag)/(.5-.12));el.style.transform=`translate${axis==='x'?'X':'Y'}(${(q-1)*travel}px)`;});};
+    tl.fromTo(state,{p:0},{p:1,duration:dur,ease:'none',onUpdate:draw},at);draw();
+    return {timeline:tl,ready:Promise.all(mediaReady),seek(t){tl.seek(Math.max(0,num(t,0)),false);state.p=clamp((num(t,0)-at)/dur);draw();},destroy(){tl.kill();cleanups.forEach(fn=>fn());bandsHost.replaceChildren();incomingHost.replaceChildren();}};
+  }
+
   spans.forEach(([startPx, endPx], index) => {
     const band = document.createElement("div");
     band.className = "mb-band";

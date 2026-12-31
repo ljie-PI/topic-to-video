@@ -58,6 +58,7 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap } = {}) 
   const at = Math.max(0, num(payload.at, num(params.at, 0)));
   const dur = Math.max(0.08, num(payload.duration, num(params.duration, 0.50)));
   const axis = String(payload.axis || params.axis || "x") === "y" ? "y" : "x";
+  const diagonal = (payload.axis || params.axis) === 'diagonal';
   const pivot = clamp(num(payload.pivot, num(params.pivot, 0.5)), 0.15, 0.85);
   const preGap = Math.max(4, num(payload.preGap, num(params.preGap, 18)));
   const easeOpen = String(payload.ease || params.ease || "power3.inOut");
@@ -73,6 +74,20 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap } = {}) 
   const oldMaster = oldDesc
     ? buildLayerContent(oldDesc, { mediaReady, cleanups })
     : buildFallbackCard(payload.oldTitle, payload.oldBody, { isNew: false });
+
+  if (diagonal) {
+    const layer=document.createElement('div'); layer.className='so-half';
+    layer.appendChild(oldMaster); halvesHost.appendChild(layer);
+    if(seamLine) seamLine.style.opacity='0';
+    let dead=false;
+    const state={p:0};
+    const draw=()=>{ const p=clamp(state.p), q=p*p*(3-2*p); incomingHost.style.transform='none';
+      const edge=(2-2*q)*100;
+      layer.style.clipPath=q<.5?`polygon(0 0,100% 0,100% ${edge-100}%,${edge-100}% 100%,0 100%)`:`polygon(0 0,${edge}% 0,0 ${edge}%)`;
+      layer.style.opacity=p===1?'0':'1'; };
+    tl.fromTo(state,{p:0},{p:1,duration:dur,ease:'none',onUpdate:draw},at); draw();
+    return {timeline:tl,ready:Promise.all(mediaReady),seek(t){tl.seek(Math.max(0,num(t,0)),false);state.p=clamp((num(t,0)-at)/dur);draw();},destroy(){if(dead)return;dead=true;tl.kill();cleanups.forEach(fn=>fn());halvesHost.replaceChildren();incomingHost.replaceChildren();}};
+  }
 
   const pivotPct = pivot * 100;
   const restPct = (1 - pivot) * 100;

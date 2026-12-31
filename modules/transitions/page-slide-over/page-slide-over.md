@@ -1,3 +1,13 @@
+---
+id: page-slide-over
+family: transitions
+runtime: module
+status: verified
+energy: medium
+tags: [page-slide-over]
+summary: "page-slide-over 场景与使用说明"
+---
+
 # 转场：page-slide-over（新页滑入覆盖）
 
 常规换页转场：新页从一侧（默认右侧）平滑滑入覆盖旧页，旧页保持静止不动；新页左边缘为一条利落的垂直直线，无阴影、无羽化、无缩放。支持**整页全屏**或 **`params.region` 局部区域**（如只滑入 `main` 区、不触碰常驻导航/主持人/字幕）。

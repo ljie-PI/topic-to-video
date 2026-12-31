@@ -88,6 +88,12 @@ def parse_args() -> argparse.Namespace:
         help='实际派发的原生模型标识：主 agent 按统一约定经目标 CLI 查询得到。'
         '仅当本阶段在 inputs.json 里有 model 请求时才能传；未请求时省略。',
     )
+    parser.add_argument('--batch', choices=['global', 'scene', 'assemble'], default='global')
+    parser.add_argument('--scene-id')
+    parser.add_argument('--original', action='store_true')
+    parser.add_argument('--expand-design')
+    parser.add_argument('--expand-layout')
+    parser.add_argument('--copy-assets', action='store_true')
     return parser.parse_args()
 
 
@@ -267,9 +273,6 @@ def composition_plan(ws: Path, inputs: dict[str, Any], *, refresh: bool) -> Plan
     base = delegation / 'composition' / 'base-instructions.md'
     scene_config_doc = delegation / 'composition' / 'scene-config.md'
     modules_doc = modules / 'modules.md'
-    design_contract = modules / 'designs' / 'designs.md'
-    layouts_doc = modules / 'layouts' / 'layouts.md'
-    templates_doc = modules / 'templates' / 'templates.md'
 
     sources: list[Path] = [
         SKILL_ROOT / DELEGATION / 'conventions.md',
@@ -280,28 +283,7 @@ def composition_plan(ws: Path, inputs: dict[str, Any], *, refresh: bool) -> Plan
         (f'{base}（基础指令：输入契约、design、逐场景选择顺序与工作顺序）', [base]),
         (f'{scene_config_doc}（scene-config 数据契约：机器配置的唯一 schema 与可验证示例）', [scene_config_doc]),
         (f'{modules_doc}（模块库入口与组装约定）', [modules_doc]),
-        (
-            f'{design_contract}（design 目录与共享契约；选定后按需阅读具体 <主题>.md）',
-            [design_contract],
-        ),
-        (f'{layouts_doc}（layout 目录：可借用的 preset 及对应 JSON / 文档；也可自主设计自由布局）', [layouts_doc]),
-        # 模板按场景借用：目录始终要给出，具体模板由 agent 在逐场景选择时读。
-        (f'{templates_doc}（模板目录：按场景决定是否借用某个模板场景）', [templates_doc]),
     ]
-    sources.append(SKILL_ROOT / 'modules' / 'layouts' / 'layouts.md')
-    sources.append(SKILL_ROOT / 'modules' / 'templates' / 'templates.md')
-    sources.append(SKILL_ROOT / 'modules' / 'widgets' / 'widgets.md')
-    widgets_doc = modules / 'widgets' / 'widgets.md'
-    references.append((f'{widgets_doc}（widget 索引：按需读要挂载的 widget 文档）', [widgets_doc]))
-    sources.append(SKILL_ROOT / 'modules' / 'components' / 'components.md')
-    components_doc = modules / 'components' / 'components.md'
-    references.append((f'{components_doc}（场景表达目录：多方案可选、非必需，单场可自由组合或完全即时生成）', [components_doc]))
-    sources.append(SKILL_ROOT / 'modules' / 'motions' / 'motions.md')
-    motions_doc = modules / 'motions' / 'motions.md'
-    references.append((f'{motions_doc}（动效原语目录：可独立作用于任意自创元素，也可顺着 component 文档链接选用）', [motions_doc]))
-    sources.append(SKILL_ROOT / 'modules' / 'transitions' / 'transitions.md')
-    transitions_doc = modules / 'transitions' / 'transitions.md'
-    references.append((f'{transitions_doc}（转场模块目录：11 个固化代码转场，均支持全屏与 params.region 局部展示区）', [transitions_doc]))
     plan = Plan(
         values={
             'required_references': numbered([text for text, _ in references]),
@@ -331,6 +313,164 @@ def composition_plan(ws: Path, inputs: dict[str, Any], *, refresh: bool) -> Plan
     else:
         plan.values['material_catalog'] = '无（无可用素材）'
     return plan
+
+
+def read_json(path: Path, default=None):
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else default
+
+
+def write_json(path: Path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def rows(data, key):
+    return data if isinstance(data, list) else (data or {}).get(key, [])
+
+
+def theme_summary(design):
+    t = design.get('tokens', {})
+    return [f"主题：{design.get('preset', 'custom')}",
+            f"底/墨：{t.get('--c-canvas', '')}/{t.get('--c-ink', '')}",
+            f"焦点：{t.get('--c-focus', '')}",
+            f"造型：实心无边框；圆角 {t.get('--el-radius', '')}",
+            f"字号下限：{design.get('min_font_px', {})}"]
+
+
+def expand_design(ws, preset):
+    if preset not in video_contract.available_designs(SKILL_ROOT):
+        raise ValueError(f'unknown design: {preset}')
+    data = video_contract.load_design_preset(SKILL_ROOT, preset)
+    design = dict(version=1, source='preset', preset=preset,
+                  tokens=data['tokens'], min_font_px=data['min_font_px'])
+    write_json(ws / 'composition/design.json', design)
+    summary = theme_summary(design)
+    write_json(ws / 'composition/.bundles/theme-summary.json', summary)
+    return summary
+
+
+def expand_layout(preset):
+    if preset not in video_contract.available_layouts(SKILL_ROOT):
+        raise ValueError(f'unknown layout: {preset}')
+    data = read_json(SKILL_ROOT / 'modules/layouts' / f'{preset}.json')
+    return dict(preset=preset, regions=data['regions'], caption=data['caption'])
+
+
+def copy_assets(ws):
+    root = (SKILL_ROOT / 'modules').resolve()
+    copied = []
+    for relative in read_json(ws / 'composition/asset-manifest.json', {}).get('files', []):
+        source = (root / relative).resolve()
+        if (not source.is_relative_to(root) or not relative.startswith(
+                ('widgets/', 'transitions/', 'effects/shared/', 'designs/', 'textures/'))
+                or source.suffix == '.md' or not source.is_file()):
+            raise ValueError(f'not an allowed runtime asset: {relative}')
+        target = ws / 'composition/modules' / relative
+        copy_missing(source, target, True)
+        copied.append(str(target))
+    return copied
+
+
+def composition_batch(ws, inputs, batch, scene_id, original):
+    """Derive bounded context; no module Markdown is read here."""
+    comp = ws / 'composition'
+    config = read_json(comp / 'scene-config.json', read_json(ws / 'scene-config.json', {}))
+    scenes = config.get('scenes', [])
+    cmd = f'python3 {shlex.quote(str(SKILL_ROOT / "scripts/module-catalog.py"))}'
+    catalog = f' --modules-dir {shlex.quote(str(ws / "modules"))}'
+    if batch == 'assemble':
+        return (json.dumps([{'scene_id': s['scene_id'], 'mount': f"compositions/{s['scene_id']}.mjs"}
+                            for s in scenes], ensure_ascii=False),
+                '阶段 C：只按清单挂载，不读模块或场景创意正文。按 asset-manifest.json 复制资源：\n'
+                f'python3 {shlex.quote(str(SKILL_ROOT / "scripts/prepare-handoff.py"))} '
+                f'{shlex.quote(str(ws))} composition --batch assemble --copy-assets')
+    plans = rows(read_json(ws / 'scene-plan.json', []), 'scenes')
+    timeline = read_json(ws / 'transcribe/timeline.json', {})
+    if batch == 'global':
+        summary = [{'scene_id': p['scene_id'], 'content_plan': p.get('content_plan', '')} for p in plans]
+        entries = read_json(ws / 'material-catalog.json', {}).get('entries', [])
+        return (json.dumps(dict(content_plan=summary, orientation=inputs['orientation'],
+                    total_s=config.get('total_s', max((p.get('end_s', 0) for p in timeline.get('paragraphs', [])), default=0)),
+                    required_material_refs=read_json(ws / 'material-catalog.json', {}).get('required_material_refs', []),
+                    materials=[dict(slug=e.get('slug'), summary=e.get('summary', ''),
+                                    refs=[dict(ref=f"{e.get('slug', '')}/{m.get('id', '')}",
+                                               summary=m.get('semantic_description', m.get('summary', m.get('description', ''))))
+                                          for kind in ('images', 'videos') for m in e.get(kind, [])])
+                               for e in entries]), ensure_ascii=False),
+                '阶段 A：只定主题、布局、常驻组件、注册 pack 和交接，不选单场 effects、不读模块正文。\n'
+                f'{cmd} shortlist{catalog} --kind designs\n{cmd} search{catalog} --layer layouts --query <kw>\n'
+                '写 design.json、scene-config.json、字幕与 storyboard.md 全局总览。按注册 ID '
+                '用 --expand-design / --expand-layout 确定性展开主题与区域，无需阅读主题正文。')
+    if not scene_id or not re.fullmatch(r'[A-Za-z0-9_-]+', scene_id):
+        raise ValueError('scene batch requires one safe --scene-id')
+    index = next((i for i, s in enumerate(scenes) if s['scene_id'] == scene_id), None)
+    if index is None:
+        raise ValueError(f'unknown scene: {scene_id}')
+    scene = scenes[index]
+    begin, end = scene['begin_s'], scene['end_s']
+    selected = [p for p in plans if p['scene_id'] in scene['source_scene_ids']]
+    def within(items):
+        return [r for r in items if begin <= r.get('begin_s', r.get('time_s', -1)) < end]
+    paragraphs = within(timeline.get('paragraphs', []))
+    indices = {p.get('index') for p in paragraphs}
+    script = (ws / 'script.txt').read_text(encoding='utf-8').strip().split('\n\n')
+    board = (comp / 'storyboard.md').read_text(encoding='utf-8') if (comp / 'storyboard.md').exists() else ''
+    sections = {m[1].strip(): m[2] for m in re.finditer(r'^#{2,3} ([^\n]+)\n(.*?)(?=^#{2,3} |\Z)', board, re.M | re.S)}
+    def state(s, key):
+        match = re.search(rf'^{key}[:：]\s*(.+)$', sections.get(s['scene_id'], ''), re.M)
+        return match[1][:300] if match else ''
+    assignment = state(scene, 'material_refs')
+    refs = ([r.strip() for r in assignment.split(',') if r.strip()] if assignment else
+            [r for p in selected for r in p.get('material_candidates', [])])
+    refs = [r if isinstance(r, str) else r.get('material_ref', r.get('ref', '')) for r in refs]
+    metadata = []
+    for entry in read_json(ws / 'material-catalog.json', {}).get('entries', []):
+        for kind in ('images', 'videos', 'selected_clips'):
+            for item in entry.get(kind, []):
+                ref = item.get('ref', f"{entry.get('slug', '')}/{item.get('id', '')}")
+                if ref in refs:
+                    metadata.append(dict(ref=ref, metadata={k: v for k, v in item.items() if k != 'selected_clips'}))
+                for requested in refs:
+                    if not requested.startswith(ref + ':'):
+                        continue
+                    for clip in item.get('selected_clips', []):
+                        bounds = requested[len(ref) + 1:].split('-')
+                        if len(bounds) == 2 and [float(v) for v in bounds] == [clip.get('start'), clip.get('end')]:
+                            metadata.append(dict(ref=requested, metadata={
+                                **{k: v for k, v in item.items() if k not in ('selected_clips', 'local_path')},
+                                **clip}))
+    bundle = dict(scene_id=scene_id, source_scene_ids=scene['source_scene_ids'], begin_s=begin, end_s=end,
+                  content_plan=[p.get('content_plan', '') for p in selected],
+                  script='\n\n'.join(p for i, p in enumerate(script, 1) if i in indices),
+                  cues=within(timeline.get('cues', [])),
+                  subtitles=within(rows(read_json(comp / 'assets/subtitle-units.json', {}), 'units')),
+                  materials=metadata, material_refs=refs, layout=scene['layout'],
+                  theme=theme_summary(read_json(comp / 'design.json', {})),
+                  previous_end_state=state(scenes[index-1], '终态') if index else '',
+                  next_handoff=state(scenes[index+1], '首态') if index+1 < len(scenes) else '',
+                  previous_effect_ids=[state(s, 'effect_id') for s in scenes[max(0,index-2):index] if state(s, 'effect_id')],
+                  requirements=request_list(inputs, 'composition'))
+    path = comp / '.bundles' / f'{scene_id}.json'
+    constraints = path.with_name(f'{scene_id}-constraints.json')
+    write_json(path, bundle)
+    requirements = []
+    if bundle['cues']:
+        requirements.append('word_timings')
+    # Only verified image metadata establishes screenshot capability.
+    screenshots = any(m['metadata'].get('type') in ('screenshot', 'dom-block-screenshot') for m in metadata)
+    if screenshots:
+        requirements.append('real_screenshot')
+    write_json(constraints, dict(duration_s=end-begin, canvas=config.get('canvas'),
+                                orientation=inputs['orientation'],
+                                regions=scene['layout']['regions'], energy=inputs.get('energy', 'moderate'),
+                                available_requires=requirements, has_real_media=bool(metadata),
+                                exclude_ids=bundle['previous_effect_ids']))
+    extra = (f'\n原创按需加载：{ws}/modules/effects/shared/fallback-card.md\n'
+             f'{ws}/modules/effects/shared/principles.md') if original else ''
+    return (f'仅阅读本场任务包：{path}；禁止打开上游整份文件。{extra}',
+            f'阶段 B：单场独立会话。{cmd} shortlist{catalog} --context {shlex.quote(str(constraints))}\n'
+            f'确认 ID 后仅本场可用 {cmd} resolve{catalog} --ids <id>。'
+            '先追加 4–5 行极短结构化详案（首态、关键变化、终态、2 个动作对照全片秒），再写本场代码。')
 
 
 def cover_plan(ws: Path, inputs: dict[str, Any], *, refresh: bool = False) -> Plan:
@@ -454,6 +594,8 @@ def render_handoff(
         'input_mode': str(inputs['input_mode']),
         **plan.values,
     }
+    values.setdefault('batch_inputs', '')
+    values.setdefault('batch_outputs', '')
     return fill(read_template(step), values)
 
 
@@ -471,6 +613,16 @@ def main() -> int:
     inputs = load_inputs(ws, args.step)
     plan = STEP_PLANS[args.step](ws, inputs, refresh=args.refresh)
     text = render_handoff(ws, args.step, inputs, plan, resolved_model=args.resolved_model)
+    derived = None
+    if args.step == 'composition':
+        if args.batch != 'scene' and (args.scene_id or args.original):
+            raise ValueError('--scene-id and --original require --batch scene')
+        require_files(plan.inputs, 'composition inputs')
+        derived = composition_batch(ws, inputs, args.batch, args.scene_id, args.original)
+        plan.values['batch_inputs'], plan.values['batch_outputs'] = derived
+        if args.batch == 'assemble':
+            plan.values['required_references'] = 'None（总装只按挂载清单操作）'
+        text = render_handoff(ws, args.step, inputs, plan, resolved_model=args.resolved_model)
     require_files(plan.inputs, f'inputs of the {args.step} step')
     if args.step == 'catalog':
         harvest_manifest.load(ws / 'harvest_page')
@@ -488,6 +640,16 @@ def main() -> int:
     # 兼容 CLI JSON 形状；composition agent 选定 design 后才安装字体。
     fonts = None
     require_files(plan.references, f'files the {args.step} handoff points at')
+    expansion = {}
+    if args.step == 'composition':
+        if args.expand_design:
+            expansion['theme_summary'] = expand_design(ws, args.expand_design)
+        if args.expand_layout:
+            expanded = expand_layout(args.expand_layout)
+            write_json(ws / 'composition' / '.bundles' / 'layout.json', expanded)
+            expansion['layout'] = expanded
+        if args.copy_assets:
+            expansion['copied_assets'] = copy_assets(ws)
     handoff = ws / f'{args.step}-handoff.md'
     handoff.write_text(text, encoding='utf-8')
     log(f'wrote {handoff}')
@@ -501,6 +663,7 @@ def main() -> int:
         'handoff_path': str(handoff),
         'materialized': materialized,
         'fonts': fonts,
+        **expansion,
         'dispatch_prompt': f'读取 {handoff} 并按它执行；完成后报告产物路径。',
     })
     return 0

@@ -13,6 +13,47 @@ pytestmark = pytest.mark.usefixtures('require_ffmpeg')
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def test_widget_theme_fallbacks():
+    caption = (ROOT / 'modules/widgets/caption-bar/caption-bar.html').read_text()
+    nav = (ROOT / 'modules/widgets/nav-bar/nav-bar.html').read_text()
+    for value in ('var(--cb-bg, var(--c-chrome))', 'var(--cb-border, none)',
+                  'var(--cb-radius, 0px)', 'var(--cb-shadow, none)'):
+        assert value in caption
+    for value in ('var(--nb-bg, var(--c-chrome))', 'var(--nb-border-bottom, none)',
+                  'var(--nb-shadow, none)'):
+        assert value in nav
+
+
+@pytest.mark.parametrize('name, centered', [('landscape-full', True), ('landscape-header', True),
+                                           ('landscape', False), ('landscape-presenter', False)])
+def test_landscape_caption_alignment(name, centered):
+    import shutil
+    import subprocess
+    node = shutil.which('node')
+    assert node, 'node is required for caption-bar alignment test'
+    layout = layout_spec(name)
+    regions = layout['regions']
+    rect = next(r['rect'] for r in regions if r['id'] == 'caption-text')
+    bar = next((r['rect'] for r in regions if r['id'] == 'caption-bar'), None)
+    segment = dict(begin_s=0, end_s=2, caption_rect=rect, caption_bar_rect=bar, caption=layout['caption'])
+    script = '''
+      import { init } from './modules/widgets/caption-bar/caption-bar.mjs';
+      const updates = [];
+      const el = () => ({style:{}, appendChild(){}, remove(){}});
+      globalThis.document = {createElement: tag => tag === 'canvas' ? {getContext:()=>({})} : el()};
+      globalThis.getComputedStyle = () => ({fontFamily:'sans-serif'});
+      const root = {...el(), clientWidth:1920, clientHeight:1080, querySelector:()=>el()};
+      const tl = {set(target, data){updates.push(data);}, fromTo(){}, to(){}, kill(){}};
+      init(root, {gsap:{timeline:()=>tl}, data:{captions:[{start:0,end:2,text:'Caption'}],
+        captionSegments:[SEGMENT]}});
+      console.log(JSON.stringify(updates.find(x => '--cb-align' in x)));
+    '''.replace('SEGMENT', json.dumps(segment))
+    result = subprocess.run([node, '--input-type=module', '-e', script], cwd=ROOT, capture_output=True, text=True, check=True)
+    update = json.loads(result.stdout)
+    assert update['--cb-align'] == ('center' if centered else 'left')
+    assert update['--cb-justify'] == ('center' if centered else 'flex-start')
+
+
 def layout_spec(name: str) -> dict:
     """把注册 layout 的 regions / caption 借进逐场景配置（preset 记录出处）。"""
     data = json.loads((ROOT / 'modules' / 'layouts' / f'{name}.json').read_text(encoding='utf-8'))

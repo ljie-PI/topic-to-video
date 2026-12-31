@@ -1,3 +1,20 @@
+---
+id: tile-wipe
+family: transitions
+runtime: module
+status: verified
+energy: medium
+tags: [tile-wipe]
+cases:
+  - when: "motion-list #75"
+    task: "origin: 'center' 从中心按距离波纹覆盖再溶解；省略预告卡，不需要章节预告文字。"
+    requires: [outgoing, incoming]
+    avoid: "Continuous reading"
+    aliases: ["motion-75"]
+    sources: ["motion-list.md#75"]
+summary: "tile-wipe 场景与使用说明"
+---
+
 # 转场：tile-wipe（方格转场）
 
 **用在两个场景交接处**：切点前约 0.45 秒，方格从起点（默认人物笔记本）向外一圈圈点亮；在切点时刻完全盖住画面遮蔽新旧场景切换，期间可在中央亮出下一段预告卡片（如“#1 某某项目”）；切点后约 0.55 秒，方格收回起点露出新场景。方格从顶部导航栏和底部字幕条下方穿过，两条界面栏始终可见。
@@ -28,9 +45,9 @@
 
 ## 安装
 
-1. 把 `transitions/tile-wipe/tile-wipe.html` 和 `transitions/tile-wipe/tile-wipe.mjs` 一起复制到视频工程的 `compositions/`，工程内仍使用 `compositions/tile-wipe.html` 和 `compositions/tile-wipe.mjs`。
+1. 把 `transitions/tile-wipe/` 整目录复制到视频工程的 `transitions/tile-wipe/`，并保留相邻 `transitions/shared/` 工具目录。
 2. 在根节点加挂载点：
-   - `data-composition-id="tile-wipe"`，`data-composition-src="compositions/tile-wipe.html"`；
+   - `data-composition-id="tile-wipe"`，`data-composition-src="transitions/tile-wipe/tile-wipe.html"`；
    - `data-start="0"`，时长为整片；
    - `style="z-index: 10"`：在场景之上，在界面条和人物之下。
 3. 在工程里调 `init`：传入参数和切点数据，拿到暂停的 timeline 后按局部秒 seek。接线示例见 `modules.md` 的「模块初始化接口」。
@@ -75,3 +92,7 @@ cuts: [
 - 新场景开头约 0.55 秒被方格盖着，所以场景里第一个元素最好在 0.55 秒之后出现。
 - 导航栏的下划线在 `at - 0.1` 秒开始移动，正好在盖住期间完成，`tabs[].at` 用同一个时间就行。
 - 人物在切点前约 0.85 秒开始打字（`presenter.typing`），看起来就像方格是从他的笔记本里冒出来的。
+
+## T16 变体
+
+origin: 'center' 从中心按距离波纹覆盖再溶解；省略预告卡，不需要章节预告文字。

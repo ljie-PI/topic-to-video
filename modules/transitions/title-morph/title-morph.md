@@ -1,3 +1,13 @@
+---
+id: title-morph
+family: transitions
+runtime: module
+status: verified
+energy: medium
+tags: [title-morph]
+summary: "title-morph 场景与使用说明"
+---
+
 # 转场：title-morph（标题缩入页眉）
 
 封面页或章节分隔页的大标题不消失，而是以**左上角为缩放轴**平滑缩小并移动到页眉位置，编号/眉标按各自目标字号独立缩放，副标题与旧插画原地淡出，新正文在标题落位后再入场。页面底色与字体取自当前主题变量；支持**全屏**或 **`params.region` 局部区域**。

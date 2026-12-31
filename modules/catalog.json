@@ -1,0 +1,5815 @@
+{
+  "version": 2,
+  "items": [
+    {
+      "id": "blueprint-grid",
+      "kind": "designs",
+      "layer": "designs",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "深海军蓝工程底、极淡 56px 网格、实心功能块与负形通道、亮青主数据流与明黄当前标记，深色工程与开发者界面，网格和路径感清晰；适合架构、算法、性能分析与系统内部机制类选题，让「当前讲到哪一步」始终可见。",
+      "doc": "designs/blueprint-grid/blueprint-grid.md",
+      "files": [],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "chalkboard-green",
+      "kind": "designs",
+      "layer": "designs",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "深墨绿黑板底 + 粉笔白字 + 淡黄/珊瑚粉笔标记，板书与手推的教学感；适合论文、原理讲解、公式推导与经验复盘类选题；暗场里底最亮，长段连续讲解不刺眼。",
+      "doc": "designs/chalkboard-green/chalkboard-green.md",
+      "files": [],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "default",
+      "kind": "designs",
+      "layer": "designs",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "暖燕麦棉纸配低饱和墨灰文字与灰薰衣草焦点色；中性的编辑纸感，画面不预设领域，内容和论断最显眼。作为无专类匹配时的全片基线，也适合讲解式、评论式的泛选题。共享变量语义、字号阶梯、纸面与通用元素基线见 ../designs.md。",
+      "doc": "designs/default/default.md",
+      "files": [],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "editorial-paper",
+      "kind": "designs",
+      "layer": "designs",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "温暖米色纸张、暗红章节号、细灰分隔线与近直角白纸浏览器/评分卡，杂志跨页般的权威感；适合横评、榜单、打分与专题报道类选题，而不是后台仪表盘。",
+      "doc": "designs/editorial-paper/editorial-paper.md",
+      "files": [],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "github",
+      "kind": "designs",
+      "layer": "designs",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "冷灰棉纸配低饱和 GitHub 灰与蓝，状态色只作微小点缀，干净的技术页面与开发者工具感；适合开源仓库、代码、终端与协作流程类选题。GitHub 专属品牌元素（Octocat 标志、语言色点、仓库卡片、Star 按钮、贡献图配色等）归模板，不放进本主题。共享变量语义、字号阶...",
+      "doc": "designs/github/github.md",
+      "files": [],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "neon-plum",
+      "kind": "designs",
+      "layer": "designs",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "近黑梅紫底色、粉紫主轨迹、高对比白色大数字与重心后方柔和暗红环境微光，带舞台光的高级感，情绪先于细节；适合新品发布、科技快讯与年度回顾类选题。",
+      "doc": "designs/neon-plum/neon-plum.md",
+      "files": [],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "pastel-chapter",
+      "kind": "designs",
+      "layer": "designs",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "以淡彩柔和底色（浅蓝 / 浅粉 / 浅黄 / 浅紫）配白卡，轻快、低压力；适合科普入门、分类盘点、系列与合集类选题，也为章节之间提供换气信号。",
+      "doc": "designs/pastel-chapter/pastel-chapter.md",
+      "files": [],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "producthunt",
+      "kind": "designs",
+      "layer": "designs",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "粉调亚麻纸配低饱和墨蓝文字与陶土橙焦点色，温暖、有对话感的发布气质；适合新产品、消费级应用、榜单与增长类选题。Product Hunt 专属品牌元素（P 字标、猫、Logotype）归模板，不放进本主题。共享变量语义、字号阶梯、纸面与通用元素基线见 ../designs.md。",
+      "doc": "designs/producthunt/producthunt.md",
+      "files": [],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "ai-tracking-box",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "markers.mjs"
+      ],
+      "tags": [
+        "overlay",
+        "native",
+        "annotation"
+      ],
+      "aliases": [],
+      "summary": "Coordinates are illustrative · confidence is omitted",
+      "doc": "effects/ai-tracking-box/ai-tracking-box.md",
+      "files": [
+        "effects/ai-tracking-box/ai-tracking-box.html",
+        "effects/ai-tracking-box/ai-tracking-box.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "Follow the subject, not a guess.",
+          "task": "Coordinates are illustrative · confidence is omitted",
+          "avoid": "未经核实的事实、统计与来源",
+          "requires": [
+            "local-scene"
+          ],
+          "aliases": [
+            "ai-tracking-box"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "ambient-formation",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "planned",
+      "runtime": "recipe",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "ambient-formation"
+      ],
+      "aliases": [],
+      "summary": "ambient-formation 场景与使用说明",
+      "doc": "effects/ambient-formation/ambient-formation.md",
+      "files": [],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "animated-charts",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "native",
+        "solid",
+        "deterministic"
+      ],
+      "aliases": [
+        "chart-build",
+        "stat-bars-and-fills"
+      ],
+      "summary": "实心数据图表与小数评分；原生离线确定性模块",
+      "doc": "effects/animated-charts/animated-charts.md",
+      "files": [
+        "effects/animated-charts/animated-charts.html",
+        "effects/animated-charts/animated-charts.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "旁白解释份额或评分",
+          "task": "柱、12 点进度与小数星级；见 #stat-bars-and-fills",
+          "avoid": "无来源证据、长段精读和不适当的因果暗示",
+          "requires": [
+            "明确的旁白锚点",
+            "获授权的输入数据"
+          ],
+          "aliases": [
+            "stat-bars-and-fills"
+          ],
+          "sources": [
+            "motion-list.md #42"
+          ]
+        },
+        {
+          "when": "对比多个有来源的指标",
+          "task": "柱形和排序赛跑图；见 #dynamic-data-chart",
+          "avoid": "无来源证据、长段精读和不适当的因果暗示",
+          "requires": [
+            "明确的旁白锚点",
+            "获授权的输入数据"
+          ],
+          "aliases": [
+            "chart-build"
+          ],
+          "sources": [
+            "motion-list.md #94"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asset-fusion-callout",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "markers.mjs"
+      ],
+      "tags": [
+        "overlay",
+        "native",
+        "annotation"
+      ],
+      "aliases": [],
+      "summary": "Object silhouette → ruler · grounded coordinates required",
+      "doc": "effects/asset-fusion-callout/asset-fusion-callout.md",
+      "files": [
+        "effects/asset-fusion-callout/asset-fusion-callout.html",
+        "effects/asset-fusion-callout/asset-fusion-callout.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "The edge becomes the measure.",
+          "task": "Object silhouette → ruler · grounded coordinates required",
+          "avoid": "未经核实的事实、统计与来源",
+          "requires": [
+            "local-scene"
+          ],
+          "aliases": [
+            "asset-fusion-callout"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "avatar-network-arch",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "native",
+        "solid",
+        "deterministic"
+      ],
+      "aliases": [
+        "avatar-cloud-network",
+        "orbit-3d-entry",
+        "svg-path-draw"
+      ],
+      "summary": "椭圆头像云与有限三维入轨；原生离线确定性模块",
+      "doc": "effects/avatar-network-arch/avatar-network-arch.md",
+      "files": [
+        "effects/avatar-network-arch/avatar-network-arch.html",
+        "effects/avatar-network-arch/avatar-network-arch.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "社区成员围绕主视觉",
+          "task": "多头像沿椭圆错峰出现；见 #avatar-cloud",
+          "avoid": "无来源证据、长段精读和不适当的因果暗示",
+          "requires": [
+            "明确的旁白锚点",
+            "获授权的输入数据"
+          ],
+          "aliases": [
+            "avatar-cloud-network"
+          ],
+          "sources": [
+            "motion-list.md #21"
+          ]
+        },
+        {
+          "when": "图标加入生态轨道",
+          "task": "翻转入轨后有限椭圆公转；见 #orbit-3d",
+          "avoid": "无来源证据、长段精读和不适当的因果暗示",
+          "requires": [
+            "明确的旁白锚点",
+            "获授权的输入数据"
+          ],
+          "aliases": [
+            "orbit-3d-entry"
+          ],
+          "sources": [
+            "motion-list.md #35"
+          ]
+        },
+        {
+          "when": "需要矢量轮廓或连线手绘",
+          "task": "按真实 SVG 长度生长曲线；见 #svg-path-draw",
+          "avoid": "无来源证据、长段精读和不适当的因果暗示",
+          "requires": [
+            "明确的旁白锚点",
+            "获授权的输入数据"
+          ],
+          "aliases": [
+            "svg-path-draw"
+          ],
+          "sources": [
+            "motion-list.md #44",
+            "avatar-network-arch.md#svg-path-draw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "band",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "media",
+        "offline",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "A timeline worth exploring.",
+      "doc": "effects/band/band.md",
+      "files": [
+        "effects/band/band.html",
+        "effects/band/band.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "A timeline worth exploring.",
+          "task": "一个超宽 / 长条形素材以一条足够高的信息横带成为 scene 主体。",
+          "avoid": "不可压小关键证据；不使用装饰性描边或无限运动",
+          "requires": [
+            "本地归档素材或明确标注的示意数据"
+          ],
+          "aliases": [
+            "band"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "benchmark-review",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "pack",
+      "status": "ready",
+      "runtime": "recipe",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "benchmark-review"
+      ],
+      "aliases": [],
+      "summary": "benchmark-review 场景与使用说明",
+      "doc": "effects/benchmark-review/benchmark-review.md",
+      "files": [],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "bg-drift",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "bg-drift",
+        "native-motion",
+        "solid-fill"
+      ],
+      "aliases": [],
+      "summary": "Room to think. 离线确定性原生动效；保留原始实测节奏。",
+      "doc": "effects/bg-drift/bg-drift.md",
+      "files": [
+        "effects/bg-drift/bg-drift.html",
+        "effects/bg-drift/bg-drift.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "需要清晰、克制且可复现的Room to think.动效时",
+          "task": "在原生模块中以局部秒数重建每一帧",
+          "avoid": "持续循环、随机入场、边框堆叠或破坏阅读顺序",
+          "requires": [],
+          "aliases": [
+            "bg-drift"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brand-launch",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "pack",
+      "status": "ready",
+      "runtime": "recipe",
+      "energy": [
+        "high"
+      ],
+      "helpers": [],
+      "tags": [
+        "brand",
+        "product",
+        "launch",
+        "montage"
+      ],
+      "aliases": [
+        "#16",
+        "产品发布",
+        "品牌发布"
+      ],
+      "summary": "15–30s 品牌产品快节奏发布片：官网核验真实素材、强节奏推进与产品证据揭晓。",
+      "doc": "effects/brand-launch/brand-launch.md",
+      "files": [],
+      "has_code": false,
+      "cases": [
+        {
+          "when": "15–30s 高能量品牌产品发布，需要真实产品证据与节奏推进",
+          "task": "产品亮相、能力证据与品牌收束",
+          "avoid": "长篇原理解释或无法核验产品素材",
+          "requires": [
+            "real_screenshot"
+          ],
+          "aliases": [
+            "产品发布"
+          ],
+          "sources": [
+            "#16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brand-reveal-zoom",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "camera.mjs",
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "native",
+        "solid",
+        "deterministic"
+      ],
+      "aliases": [
+        "brand-reveal-assemble-zoom",
+        "logo-reveal"
+      ],
+      "summary": "品牌汇编推镜与片尾定版；原生离线确定性模块",
+      "doc": "effects/brand-reveal-zoom/brand-reveal-zoom.md",
+      "files": [
+        "effects/brand-reveal-zoom/brand-reveal-zoom.html",
+        "effects/brand-reveal-zoom/brand-reveal-zoom.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "品牌发布开头",
+          "task": "副文案汇编后镜头推进；见 #brand-opener",
+          "avoid": "无来源证据、长段精读和不适当的因果暗示",
+          "requires": [
+            "明确的旁白锚点",
+            "获授权的输入数据"
+          ],
+          "aliases": [
+            "brand-reveal-assemble-zoom"
+          ],
+          "sources": [
+            "motion-list.md #47"
+          ]
+        },
+        {
+          "when": "片尾品牌签名",
+          "task": "分片汇合、标语与网址定版；见 #brand-outro",
+          "avoid": "无来源证据、长段精读和不适当的因果暗示",
+          "requires": [
+            "明确的旁白锚点",
+            "获授权的输入数据"
+          ],
+          "aliases": [
+            "logo-reveal"
+          ],
+          "sources": [
+            "motion-list.md #96"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "callout-quote",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "info",
+        "typography",
+        "solid",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "主题驱动的 callout-quote 信息模块，实心无边框，离线确定性逐项揭示。",
+      "doc": "effects/callout-quote/callout-quote.md",
+      "files": [
+        "effects/callout-quote/callout-quote.html",
+        "effects/callout-quote/callout-quote.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "旁白需要清晰呈现callout-quote结构化信息",
+          "task": "先立稳完整实心结构，再按旁白聚焦当前内容",
+          "avoid": "空白占位、细碎描边、同时点亮所有项目或缩小字号",
+          "requires": [],
+          "aliases": [
+            "callout-quote"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "camera-journey",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "planned",
+      "runtime": "recipe",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "camera-journey"
+      ],
+      "aliases": [],
+      "summary": "camera-journey 场景与使用说明",
+      "doc": "effects/camera-journey/camera-journey.md",
+      "files": [],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "chapter-card",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "chapter-card"
+      ],
+      "aliases": [],
+      "summary": "chapter-card 场景与使用说明",
+      "doc": "effects/benchmark-review/chapter-card.md",
+      "files": [
+        "effects/benchmark-review/chapter-card.html",
+        "effects/benchmark-review/chapter-card.mjs"
+      ],
+      "has_code": true,
+      "cases": []
+    },
+    {
+      "id": "chart-build",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "chart-build"
+      ],
+      "aliases": [],
+      "summary": "chart-build 场景与使用说明",
+      "doc": "effects/chart-build/chart-build.md",
+      "files": [
+        "effects/chart-build/chart-build.html",
+        "effects/chart-build/chart-build.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "从第一季度看到第四季度 同口径实测值 趋势 折线 柱状图 K线 candlestick",
+          "task": "从第一季度看到第四季度 同口径实测值 趋势 折线 柱状图 K线 candlestick",
+          "avoid": "只有表格截图 核对原文 无数据",
+          "requires": [
+            "comparable_values"
+          ],
+          "aliases": [],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "chat-thread",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "native",
+        "local-time",
+        "solid",
+        "t13"
+      ],
+      "aliases": [],
+      "summary": "聊天逐拍入场；离线确定性原生模块。",
+      "doc": "effects/chat-thread/chat-thread.md",
+      "files": [
+        "effects/chat-thread/chat-thread.html",
+        "effects/chat-thread/chat-thread.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "聊天逐拍入场",
+          "task": "#11 聊天逐拍入场",
+          "avoid": "无依据的证据展示与长文本精读",
+          "requires": [
+            "local-timeline",
+            "reviewed-copy"
+          ],
+          "aliases": [
+            "motion-11",
+            "chat-thread"
+          ],
+          "sources": [
+            "motion-list.md#11",
+            "chat-thread.md#motion-11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "code-terminal",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "info",
+        "typography",
+        "solid",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "主题驱动的 code-terminal 信息模块，实心无边框，离线确定性逐项揭示。",
+      "doc": "effects/code-terminal/code-terminal.md",
+      "files": [
+        "effects/code-terminal/code-terminal.html",
+        "effects/code-terminal/code-terminal.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "旁白需要清晰呈现code-terminal结构化信息",
+          "task": "先立稳完整实心结构，再按旁白聚焦当前内容",
+          "avoid": "空白占位、细碎描边、同时点亮所有项目或缩小字号",
+          "requires": [],
+          "aliases": [
+            "code-terminal"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "media",
+        "offline",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Same scale. Clear difference.",
+      "doc": "effects/comparison/comparison.md",
+      "files": [
+        "effects/comparison/comparison.html",
+        "effects/comparison/comparison.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "Same scale. Clear difference.",
+          "task": "两个及以上素材按时间或同屏排列比较：同屏放得下且可读就并排，放不下就逐个 / 分组过。",
+          "avoid": "不可压小关键证据；不使用装饰性描边或无限运动",
+          "requires": [
+            "本地归档素材或明确标注的示意数据"
+          ],
+          "aliases": [
+            "comparison"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "comparison-matrix",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "info",
+        "typography",
+        "solid",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "主题驱动的 comparison-matrix 信息模块，实心无边框，离线确定性逐项揭示。",
+      "doc": "effects/comparison-matrix/comparison-matrix.md",
+      "files": [
+        "effects/comparison-matrix/comparison-matrix.html",
+        "effects/comparison-matrix/comparison-matrix.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "旁白需要清晰呈现comparison-matrix结构化信息",
+          "task": "先立稳完整实心结构，再按旁白聚焦当前内容",
+          "avoid": "空白占位、细碎描边、同时点亮所有项目或缩小字号",
+          "requires": [],
+          "aliases": [
+            "comparison-matrix"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "continuation",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "camera.mjs"
+      ],
+      "tags": [
+        "media",
+        "offline",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "One map. Deeper understanding.",
+      "doc": "effects/continuation/continuation.md",
+      "files": [
+        "effects/continuation/continuation.html",
+        "effects/continuation/continuation.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "One map. Deeper understanding.",
+          "task": "围绕**同一张技术图**做深入拆解，且按解释层次拆成相邻连续的多个视觉 scene 时：相邻切点之间**不加打断性过场**，并**优先 zoom in 到图片当前讲解的不同局部区域**，用连贯的镜头推进保持空间锚点。这是真实素材跨多个视觉 scene 使用的唯一适用形态；能合并延长为一个更长的视觉 scene 在内部逐步推进时，优先合并为一个 scene。",
+          "avoid": "不可压小关键证据；不使用装饰性描边或无限运动",
+          "requires": [
+            "本地归档素材或明确标注的示意数据"
+          ],
+          "aliases": [
+            "continuation"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "count-up",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "count-up",
+        "native-motion",
+        "solid-fill"
+      ],
+      "aliases": [],
+      "summary": "Progress you can measure. 离线确定性原生动效；保留原始实测节奏。",
+      "doc": "effects/count-up/count-up.md",
+      "files": [
+        "effects/count-up/count-up.html",
+        "effects/count-up/count-up.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "需要清晰、克制且可复现的Progress you can measure.动效时",
+          "task": "在原生模块中以局部秒数重建每一帧",
+          "avoid": "持续循环、随机入场、边框堆叠或破坏阅读顺序",
+          "requires": [],
+          "aliases": [
+            "count-up"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cta-morph-orbit",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "high"
+      ],
+      "helpers": [
+        "markers.mjs",
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "scene",
+        "deterministic",
+        "t11b",
+        "solid"
+      ],
+      "aliases": [],
+      "summary": "同中心形变与环绕坍缩 CTA；离线确定性场景模块。",
+      "doc": "effects/cta-morph-orbit/cta-morph-orbit.md",
+      "files": [
+        "effects/cta-morph-orbit/cta-morph-orbit.html",
+        "effects/cta-morph-orbit/cta-morph-orbit.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "同中心缩放交换",
+          "task": "#39 同中心缩放交换",
+          "avoid": "dense-reading，unsupported-claims",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-39",
+            "center-scale-swap"
+          ],
+          "sources": [
+            "motion-list.md#39",
+            "cta-morph-orbit.md#center-scale-swap"
+          ]
+        },
+        {
+          "when": "有限呼吸悬浮",
+          "task": "#40 有限呼吸悬浮",
+          "avoid": "dense-reading，unsupported-claims",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-40",
+            "finite-breath"
+          ],
+          "sources": [
+            "motion-list.md#40",
+            "cta-morph-orbit.md#finite-breath"
+          ]
+        },
+        {
+          "when": "Logo 变形 CTA 按钮点击",
+          "task": "#50 Logo 变形 CTA 按钮点击",
+          "avoid": "dense-reading，unsupported-claims",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-50",
+            "morph-press"
+          ],
+          "sources": [
+            "motion-list.md#50",
+            "cta-morph-orbit.md#morph-press"
+          ]
+        },
+        {
+          "when": "图标3D环绕坍缩演示",
+          "task": "#51 图标3D环绕坍缩演示",
+          "avoid": "dense-reading，unsupported-claims",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-51",
+            "orbit-collapse"
+          ],
+          "sources": [
+            "motion-list.md#51",
+            "cta-morph-orbit.md#orbit-collapse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cursor-follow-camera",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "camera.mjs"
+      ],
+      "tags": [
+        "camera",
+        "viewport",
+        "focus",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "光标追踪虚拟镜头；实测坐标，离线渲染，可逆局部秒。",
+      "doc": "effects/cursor-follow-camera/cursor-follow-camera.md",
+      "files": [
+        "effects/cursor-follow-camera/cursor-follow-camera.html",
+        "effects/cursor-follow-camera/cursor-follow-camera.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "长命令或搜索语句需要在输入时持续可见",
+          "task": "光标追踪虚拟镜头",
+          "avoid": "dense-reading，competing-camera",
+          "requires": [
+            "bounded-stage",
+            "loaded-fonts",
+            "paused-timeline"
+          ],
+          "aliases": [
+            "camera-cursor-tracking"
+          ],
+          "sources": [
+            "hyperframes-motion/rules/camera-cursor-tracking.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cursor-press-spring",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "intra-scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "markers.mjs"
+      ],
+      "tags": [
+        "ripple",
+        "press",
+        "spring-burst"
+      ],
+      "aliases": [],
+      "summary": "单次光标靠近、同步压缩与弹簧释放，支持固定种子光爆。",
+      "doc": "effects/cursor-press-spring/cursor-press-spring.md",
+      "files": [
+        "effects/cursor-press-spring/cursor-press-spring.html",
+        "effects/cursor-press-spring/cursor-press-spring.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "旁白需要ripple局部强调",
+          "task": "用ripple引导观察已存在的目标",
+          "avoid": "虚构证据，密集重复强调",
+          "requires": [
+            "可读内容",
+            "已加载主题字体"
+          ],
+          "aliases": [
+            "ripple"
+          ],
+          "sources": [
+            "motion-list"
+          ]
+        },
+        {
+          "when": "旁白需要press局部强调",
+          "task": "用press引导观察已存在的目标",
+          "avoid": "虚构证据，密集重复强调",
+          "requires": [
+            "可读内容",
+            "已加载主题字体"
+          ],
+          "aliases": [
+            "press"
+          ],
+          "sources": [
+            "motion-list"
+          ]
+        },
+        {
+          "when": "旁白需要spring-burst局部强调",
+          "task": "用spring-burst引导观察已存在的目标",
+          "avoid": "虚构证据，密集重复强调",
+          "requires": [
+            "可读内容",
+            "已加载主题字体"
+          ],
+          "aliases": [
+            "spring-burst"
+          ],
+          "sources": [
+            "motion-list"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-table",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "info",
+        "typography",
+        "solid",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "主题驱动的 data-table 信息模块，实心无边框，离线确定性逐项揭示。",
+      "doc": "effects/data-table/data-table.md",
+      "files": [
+        "effects/data-table/data-table.html",
+        "effects/data-table/data-table.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "旁白需要清晰呈现data-table结构化信息",
+          "task": "先立稳完整实心结构，再按旁白聚焦当前内容",
+          "avoid": "空白占位、细碎描边、同时点亮所有项目或缩小字号",
+          "requires": [],
+          "aliases": [
+            "data-table"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "demo-review-dock",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "demo-review-dock"
+      ],
+      "aliases": [],
+      "summary": "demo-review-dock 场景与使用说明",
+      "doc": "effects/benchmark-review/demo-review-dock.md",
+      "files": [
+        "effects/benchmark-review/demo-review-dock.html",
+        "effects/benchmark-review/demo-review-dock.mjs"
+      ],
+      "has_code": true,
+      "cases": []
+    },
+    {
+      "id": "dim-highlight",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "dim-highlight",
+        "native-motion",
+        "solid-fill"
+      ],
+      "aliases": [],
+      "summary": "Keep the whole picture. 离线确定性原生动效；保留原始实测节奏。",
+      "doc": "effects/dim-highlight/dim-highlight.md",
+      "files": [
+        "effects/dim-highlight/dim-highlight.html",
+        "effects/dim-highlight/dim-highlight.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "需要清晰、克制且可复现的Keep the whole picture.动效时",
+          "task": "在原生模块中以局部秒数重建每一帧",
+          "avoid": "持续循环、随机入场、边框堆叠或破坏阅读顺序",
+          "requires": [],
+          "aliases": [
+            "dim-highlight"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "document-stack",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "document-stack",
+        "native",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "文档堆叠与跨页关联：离线原生模块，主题驱动，局部时间确定性。",
+      "doc": "effects/document-stack/document-stack.md",
+      "files": [
+        "effects/document-stack/document-stack.html",
+        "effects/document-stack/document-stack.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "旁白解释多份报表共同校验一个指标",
+          "task": "文档堆叠与跨页关联",
+          "avoid": "未经核验的真实通过结论、不可读的微型表格",
+          "requires": [
+            "可确认的内容语义",
+            "足够的阅读时长"
+          ],
+          "aliases": [
+            "document-stack",
+            "paper-fanout"
+          ],
+          "sources": [
+            "本地原生实现"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draw-connector",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs",
+        "camera.mjs"
+      ],
+      "tags": [
+        "motion",
+        "deterministic",
+        "native",
+        "evidence"
+      ],
+      "aliases": [],
+      "summary": "Make the dependency visible；离线原生可改写模块，双向确定性 seek。",
+      "doc": "effects/draw-connector/draw-connector.md",
+      "files": [
+        "effects/draw-connector/draw-connector.html",
+        "effects/draw-connector/draw-connector.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "Make the dependency visible",
+          "task": "在实心无边框画面中建立清晰的时序证据",
+          "avoid": "循环假进度、随机运动与依赖历史状态的动画",
+          "requires": [],
+          "aliases": [
+            "draw-connector"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fisheye-screen-cam",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "camera.mjs"
+      ],
+      "tags": [
+        "overlay",
+        "native",
+        "annotation"
+      ],
+      "aliases": [],
+      "summary": "Native screen treatment · return to a flat crop for fine print",
+      "doc": "effects/fisheye-screen-cam/fisheye-screen-cam.md",
+      "files": [
+        "effects/fisheye-screen-cam/fisheye-screen-cam.html",
+        "effects/fisheye-screen-cam/fisheye-screen-cam.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "A gentle lens. A deliberate focus.",
+          "task": "Native screen treatment · return to a flat crop for fine print",
+          "avoid": "未经核实的事实、统计与来源",
+          "requires": [
+            "local-scene"
+          ],
+          "aliases": [
+            "fisheye-screen-cam"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "flow-path",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "flow-path"
+      ],
+      "aliases": [],
+      "summary": "flow-path 场景与使用说明",
+      "doc": "effects/flow-path/flow-path.md",
+      "files": [
+        "effects/flow-path/flow-path.html",
+        "effects/flow-path/flow-path.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "任务失败后重试 步骤流程 回路",
+          "task": "任务失败后重试 步骤流程 回路",
+          "avoid": "必须人工审批",
+          "requires": [],
+          "aliases": [],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "focus-callout",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "focus-callout"
+      ],
+      "aliases": [],
+      "summary": "focus-callout 场景与使用说明",
+      "doc": "effects/focus-callout/focus-callout.md",
+      "files": [
+        "effects/focus-callout/focus-callout.html",
+        "effects/focus-callout/focus-callout.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "看表格右下角的单位 局部目标框 原图标注",
+          "task": "看表格右下角的单位 局部目标框 原图标注",
+          "avoid": "没有原图",
+          "requires": [
+            "real_screenshot",
+            "target_box"
+          ],
+          "aliases": [],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "focus-pulse",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "focus-pulse",
+        "native-motion",
+        "solid-fill"
+      ],
+      "aliases": [],
+      "summary": "Arrival, acknowledged. 离线确定性原生动效；保留原始实测节奏。",
+      "doc": "effects/focus-pulse/focus-pulse.md",
+      "files": [
+        "effects/focus-pulse/focus-pulse.html",
+        "effects/focus-pulse/focus-pulse.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "需要清晰、克制且可复现的Arrival, acknowledged.动效时",
+          "task": "在原生模块中以局部秒数重建每一帧",
+          "avoid": "持续循环、随机入场、边框堆叠或破坏阅读顺序",
+          "requires": [],
+          "aliases": [
+            "focus-pulse"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github-trending",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "pack",
+      "status": "ready",
+      "runtime": "recipe",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "github-trending"
+      ],
+      "aliases": [],
+      "summary": "github-trending 场景与使用说明",
+      "doc": "effects/github-trending/github-trending.md",
+      "files": [
+        "effects/github-trending/github-trending.json"
+      ],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "grow-bar",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "grow-bar",
+        "native-motion",
+        "solid-fill"
+      ],
+      "aliases": [],
+      "summary": "Compare at a glance. 离线确定性原生动效；保留原始实测节奏。",
+      "doc": "effects/grow-bar/grow-bar.md",
+      "files": [
+        "effects/grow-bar/grow-bar.html",
+        "effects/grow-bar/grow-bar.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "需要清晰、克制且可复现的Compare at a glance.动效时",
+          "task": "在原生模块中以局部秒数重建每一帧",
+          "avoid": "持续循环、随机入场、边框堆叠或破坏阅读顺序",
+          "requires": [],
+          "aliases": [
+            "grow-bar"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hacker-flip-3d",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "opening-hook",
+      "status": "ready",
+      "runtime": "module",
+      "energy": [
+        "high"
+      ],
+      "helpers": [
+        "kinetic-text.mjs"
+      ],
+      "tags": [
+        "typography",
+        "deterministic",
+        "opening",
+        "t10"
+      ],
+      "aliases": [],
+      "summary": "逐字底边翻牌锁定标题；覆盖 #33。",
+      "doc": "effects/hacker-flip-3d/hacker-flip-3d.md",
+      "files": [
+        "effects/hacker-flip-3d/hacker-flip-3d.html",
+        "effects/hacker-flip-3d/hacker-flip-3d.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "逐字底边翻牌锁定标题",
+          "task": "#33 逐字底边翻牌锁定标题",
+          "avoid": "dense-reading，unsupported-claims",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-33"
+          ],
+          "sources": [
+            "motion-list.md#33",
+            "hacker-flip-3d.md#default"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hand-drawn-markers",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "intra-scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "markers.mjs"
+      ],
+      "tags": [
+        "highlighter",
+        "circle",
+        "burst",
+        "underline",
+        "frame"
+      ],
+      "aliases": [],
+      "summary": "实测关键词几何后依次展示五种实心手绘强调。",
+      "doc": "effects/hand-drawn-markers/hand-drawn-markers.md",
+      "files": [
+        "effects/hand-drawn-markers/hand-drawn-markers.html",
+        "effects/hand-drawn-markers/hand-drawn-markers.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "旁白需要highlighter局部强调",
+          "task": "用highlighter引导观察已存在的目标",
+          "avoid": "虚构证据，密集重复强调",
+          "requires": [
+            "可读内容",
+            "已加载主题字体"
+          ],
+          "aliases": [
+            "highlighter"
+          ],
+          "sources": [
+            "motion-list"
+          ]
+        },
+        {
+          "when": "旁白需要circle局部强调",
+          "task": "用circle引导观察已存在的目标",
+          "avoid": "虚构证据，密集重复强调",
+          "requires": [
+            "可读内容",
+            "已加载主题字体"
+          ],
+          "aliases": [
+            "circle"
+          ],
+          "sources": [
+            "motion-list"
+          ]
+        },
+        {
+          "when": "旁白需要burst局部强调",
+          "task": "用burst引导观察已存在的目标",
+          "avoid": "虚构证据，密集重复强调",
+          "requires": [
+            "可读内容",
+            "已加载主题字体"
+          ],
+          "aliases": [
+            "burst"
+          ],
+          "sources": [
+            "motion-list"
+          ]
+        },
+        {
+          "when": "旁白需要underline局部强调",
+          "task": "用underline引导观察已存在的目标",
+          "avoid": "虚构证据，密集重复强调",
+          "requires": [
+            "可读内容",
+            "已加载主题字体"
+          ],
+          "aliases": [
+            "underline"
+          ],
+          "sources": [
+            "motion-list"
+          ]
+        },
+        {
+          "when": "旁白需要frame局部强调",
+          "task": "用frame引导观察已存在的目标",
+          "avoid": "虚构证据，密集重复强调",
+          "requires": [
+            "可读内容",
+            "已加载主题字体"
+          ],
+          "aliases": [
+            "frame"
+          ],
+          "sources": [
+            "motion-list"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hero-counter-burst",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "opening-hook",
+      "status": "ready",
+      "runtime": "module",
+      "energy": [
+        "high"
+      ],
+      "helpers": [
+        "camera.mjs"
+      ],
+      "tags": [
+        "typography",
+        "deterministic",
+        "opening",
+        "t10"
+      ],
+      "aliases": [
+        "#53",
+        "hook-counter-burst"
+      ],
+      "summary": "单一指标暴涨与中心图标扩散；覆盖 #27, #24, #43, #53, #100。",
+      "doc": "effects/hero-counter-burst/hero-counter-burst.md",
+      "files": [
+        "effects/hero-counter-burst/hero-counter-burst.html",
+        "effects/hero-counter-burst/hero-counter-burst.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "中心发散",
+          "task": "#24 单一指标暴涨与中心图标扩散",
+          "avoid": "dense-reading，unsupported-claims",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-24"
+          ],
+          "sources": [
+            "motion-list.md#24",
+            "hero-counter-burst.md#center-expansion"
+          ]
+        },
+        {
+          "when": "SVG 图标内部微动",
+          "task": "#43 单一指标暴涨与中心图标扩散",
+          "avoid": "dense-reading，unsupported-claims",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-43"
+          ],
+          "sources": [
+            "motion-list.md#43",
+            "hero-counter-burst.md#svg-micro-motion"
+          ]
+        },
+        {
+          "when": "数值随计数放大",
+          "task": "#27 数值随计数放大",
+          "avoid": "dense-reading",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-27"
+          ],
+          "sources": [
+            "motion-list.md#27",
+            "hero-counter-burst.md#mechanism-27"
+          ]
+        },
+        {
+          "when": "中心爆发数字开场",
+          "task": "#53 中心爆发数字开场",
+          "avoid": "dense-reading",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-53"
+          ],
+          "sources": [
+            "motion-list.md#53",
+            "hero-counter-burst.md#mechanism-53"
+          ]
+        },
+        {
+          "when": "单一巨型数据",
+          "task": "#100 单一巨型数据",
+          "avoid": "dense-reading",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-100"
+          ],
+          "sources": [
+            "motion-list.md#100",
+            "hero-counter-burst.md#mechanism-100"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "illustration-scene",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "illustration-scene",
+        "native",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "等距结构图与外置标注：离线原生模块，主题驱动，局部时间确定性。",
+      "doc": "effects/illustration-scene/illustration-scene.md",
+      "files": [
+        "effects/illustration-scene/illustration-scene.html",
+        "effects/illustration-scene/illustration-scene.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "主体有空间结构，但缺少清晰可用实拍",
+          "task": "等距结构图与外置标注",
+          "avoid": "需要真实照片作证、纯软件列表、无结构的装饰",
+          "requires": [
+            "可确认的内容语义",
+            "足够的阅读时长"
+          ],
+          "aliases": [
+            "illustration-scene"
+          ],
+          "sources": [
+            "本地原生实现"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inline-slot-expand",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "inline-slot-expand",
+        "native",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "行内零槽开缝：离线原生模块，主题驱动，局部时间确定性。",
+      "doc": "effects/inline-slot-expand/inline-slot-expand.md",
+      "files": [
+        "effects/inline-slot-expand/inline-slot-expand.html",
+        "effects/inline-slot-expand/inline-slot-expand.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "短句中的证据需要自然长出来",
+          "task": "行内零槽开缝",
+          "avoid": "长标题、无关图示、密集条款",
+          "requires": [
+            "可确认的内容语义",
+            "足够的阅读时长"
+          ],
+          "aliases": [
+            "inline-slot-expand"
+          ],
+          "sources": [
+            "本地原生实现"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leaderboard",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "info",
+        "typography",
+        "solid",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "主题驱动的 leaderboard 信息模块，实心无边框，离线确定性逐项揭示。",
+      "doc": "effects/leaderboard/leaderboard.md",
+      "files": [
+        "effects/leaderboard/leaderboard.html",
+        "effects/leaderboard/leaderboard.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "旁白需要清晰呈现leaderboard结构化信息",
+          "task": "先立稳完整实心结构，再按旁白聚焦当前内容",
+          "avoid": "空白占位、细碎描边、同时点亮所有项目或缩小字号",
+          "requires": [],
+          "aliases": [
+            "leaderboard"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "list-grid",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "info",
+        "typography",
+        "solid",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "主题驱动的 list-grid 信息模块，实心无边框，离线确定性逐项揭示。",
+      "doc": "effects/list-grid/list-grid.md",
+      "files": [
+        "effects/list-grid/list-grid.html",
+        "effects/list-grid/list-grid.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "旁白需要清晰呈现list-grid结构化信息",
+          "task": "先立稳完整实心结构，再按旁白聚焦当前内容",
+          "avoid": "空白占位、细碎描边、同时点亮所有项目或缩小字号",
+          "requires": [],
+          "aliases": [
+            "list-grid"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "logo-lockup",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "media",
+        "offline",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "ORBIT / Research workspace",
+      "doc": "effects/logo-lockup/logo-lockup.md",
+      "files": [
+        "effects/logo-lockup/logo-lockup.html",
+        "effects/logo-lockup/logo-lockup.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "ORBIT / Research workspace",
+          "task": "开篇封面、章节引导或片尾收束中，用「标识 + 名称 + 一行定位 + 属性标签」明确介绍主体是谁。",
+          "avoid": "不可压小关键证据；不使用装饰性描边或无限运动",
+          "requires": [
+            "本地归档素材或明确标注的示意数据"
+          ],
+          "aliases": [
+            "logo-lockup"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "lower-thirds-social",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "overlay",
+        "native",
+        "annotation"
+      ],
+      "aliases": [],
+      "summary": "Four native surfaces · one subtitle-safe contract",
+      "doc": "effects/lower-thirds-social/lower-thirds-social.md",
+      "files": [
+        "effects/lower-thirds-social/lower-thirds-social.html",
+        "effects/lower-thirds-social/lower-thirds-social.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "A name. A role. Room to read.",
+          "task": "Four native surfaces · one subtitle-safe contract",
+          "avoid": "未经核实的事实、统计与来源",
+          "requires": [
+            "local-scene"
+          ],
+          "aliases": [
+            "lower-thirds-social"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "media-first",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "media",
+        "offline",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Keep the evidence in view.",
+      "doc": "effects/media-first/media-first.md",
+      "files": [
+        "effects/media-first/media-first.html",
+        "effects/media-first/media-first.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "Keep the evidence in view.",
+          "task": "一张主图（screenshot、figure、照片）是这个 scene 的核心证据，文字只作少量辅助。",
+          "avoid": "不可压小关键证据；不使用装饰性描边或无限运动",
+          "requires": [
+            "本地归档素材或明确标注的示意数据"
+          ],
+          "aliases": [
+            "media-first"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "metric-build",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs",
+        "camera.mjs"
+      ],
+      "tags": [
+        "motion",
+        "deterministic",
+        "native",
+        "evidence"
+      ],
+      "aliases": [],
+      "summary": "One progress. Every measure.；离线原生可改写模块，双向确定性 seek。",
+      "doc": "effects/metric-build/metric-build.md",
+      "files": [
+        "effects/metric-build/metric-build.html",
+        "effects/metric-build/metric-build.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "One progress. Every measure.",
+          "task": "在实心无边框画面中建立清晰的时序证据",
+          "avoid": "循环假进度、随机运动与依赖历史状态的动画",
+          "requires": [],
+          "aliases": [
+            "metric-build"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metric-video-pivot",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "camera.mjs",
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "scene",
+        "offline",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Show the work. Then the impact.",
+      "doc": "effects/metric-video-pivot/metric-video-pivot.md",
+      "files": [
+        "effects/metric-video-pivot/metric-video-pivot.html",
+        "effects/metric-video-pivot/metric-video-pivot.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "先展示工作再说明验证后的结果",
+          "task": "居中演示让位给立体指标，最后中心打字",
+          "avoid": "没有结果时 data.value: null 全程保持演示",
+          "requires": [
+            "经过验证的指标和结论；默认数字明确为示意"
+          ],
+          "aliases": [
+            "metric pivot",
+            "video stat"
+          ],
+          "sources": [
+            "motion-list.md#55"
+          ],
+          "id": "demo-metric-statement"
+        }
+      ]
+    },
+    {
+      "id": "mockup-overwhelm",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "high"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "scene",
+        "deterministic",
+        "t11b",
+        "solid"
+      ],
+      "aliases": [],
+      "summary": "多平台界面过载痛点；离线确定性场景模块。",
+      "doc": "effects/mockup-overwhelm/mockup-overwhelm.md",
+      "files": [
+        "effects/mockup-overwhelm/mockup-overwhelm.html",
+        "effects/mockup-overwhelm/mockup-overwhelm.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "多平台工具变为个人任务压力",
+          "task": "#56 多平台工具变为个人任务压力",
+          "avoid": "dense-reading，unsupported-claims",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-56",
+            "overwhelm"
+          ],
+          "sources": [
+            "motion-list.md#56",
+            "mockup-overwhelm.md#overwhelm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-phase-camera",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "camera.mjs"
+      ],
+      "tags": [
+        "camera",
+        "viewport",
+        "focus",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "三阶段电影运镜；实测坐标，离线渲染，可逆局部秒。",
+      "doc": "effects/multi-phase-camera/multi-phase-camera.md",
+      "files": [
+        "effects/multi-phase-camera/multi-phase-camera.html",
+        "effects/multi-phase-camera/multi-phase-camera.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "旁白从环境建立转向主区，再推进局部细节",
+          "task": "三阶段电影运镜",
+          "avoid": "dense-reading，competing-camera",
+          "requires": [
+            "bounded-stage",
+            "loaded-fonts",
+            "paused-timeline"
+          ],
+          "aliases": [
+            "multi-phase-camera"
+          ],
+          "sources": [
+            "hyperframes-motion/rules/multi-phase-camera.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "news-tweet-cards",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "markers.mjs"
+      ],
+      "tags": [
+        "overlay",
+        "native",
+        "annotation"
+      ],
+      "aliases": [],
+      "summary": "Archived text only · unverified engagement stays hidden",
+      "doc": "effects/news-tweet-cards/news-tweet-cards.md",
+      "files": [
+        "effects/news-tweet-cards/news-tweet-cards.html",
+        "effects/news-tweet-cards/news-tweet-cards.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "Let the source do the talking.",
+          "task": "Archived text only · unverified engagement stays hidden",
+          "avoid": "未经核实的事实、统计与来源",
+          "requires": [
+            "local-scene"
+          ],
+          "aliases": [
+            "news-tweet-cards"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "panel-reflow",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs",
+        "camera.mjs"
+      ],
+      "tags": [
+        "motion",
+        "deterministic",
+        "native",
+        "evidence"
+      ],
+      "aliases": [],
+      "summary": "Same evidence. A wider perspective.；离线原生可改写模块，双向确定性 seek。",
+      "doc": "effects/panel-reflow/panel-reflow.md",
+      "files": [
+        "effects/panel-reflow/panel-reflow.html",
+        "effects/panel-reflow/panel-reflow.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "Same evidence. A wider perspective.",
+          "task": "在实心无边框画面中建立清晰的时序证据",
+          "avoid": "循环假进度、随机运动与依赖历史状态的动画",
+          "requires": [],
+          "aliases": [
+            "panel-reflow"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paper-fanout",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs",
+        "camera.mjs"
+      ],
+      "tags": [
+        "motion",
+        "deterministic",
+        "native",
+        "evidence"
+      ],
+      "aliases": [],
+      "summary": "From a stack to connected evidence；离线原生可改写模块，双向确定性 seek。",
+      "doc": "effects/paper-fanout/paper-fanout.md",
+      "files": [
+        "effects/paper-fanout/paper-fanout.html",
+        "effects/paper-fanout/paper-fanout.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "From a stack to connected evidence",
+          "task": "在实心无边框画面中建立清晰的时序证据",
+          "avoid": "循环假进度、随机运动与依赖历史状态的动画",
+          "requires": [],
+          "aliases": [
+            "paper-fanout"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "path-flow",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "native",
+        "solid",
+        "deterministic"
+      ],
+      "aliases": [
+        "path-flow"
+      ],
+      "summary": "真实 SVG 曲线上的闭环信号；原生离线确定性模块",
+      "doc": "effects/path-flow/path-flow.md",
+      "files": [
+        "effects/path-flow/path-flow.html",
+        "effects/path-flow/path-flow.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "两轮计算复用相同参数",
+          "task": "共享权重回路曲线生长与信号沿线；见 #shared-loop",
+          "avoid": "无来源证据、长段精读和不适当的因果暗示",
+          "requires": [
+            "明确的旁白锚点",
+            "获授权的输入数据"
+          ],
+          "aliases": [
+            "path-flow"
+          ],
+          "sources": [
+            "motion-list.md #path-flow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "path-scrub",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "native",
+        "solid",
+        "deterministic"
+      ],
+      "aliases": [
+        "path-scrub"
+      ],
+      "summary": "旁白阶段轨迹与分段停靠；原生离线确定性模块",
+      "doc": "effects/path-scrub/path-scrub.md",
+      "files": [
+        "effects/path-scrub/path-scrub.html",
+        "effects/path-scrub/path-scrub.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "旁白逐阶段解释职责",
+          "task": "游标沿连续轨迹分段停靠；见 #narration-stops",
+          "avoid": "无来源证据、长段精读和不适当的因果暗示",
+          "requires": [
+            "明确的旁白锚点",
+            "获授权的输入数据"
+          ],
+          "aliases": [
+            "path-scrub"
+          ],
+          "sources": [
+            "motion-list.md #path-scrub"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photo-wall-3d",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "native",
+        "local-time",
+        "solid",
+        "t13"
+      ],
+      "aliases": [],
+      "summary": "倾斜照片与界面瀑布流；离线确定性原生模块。",
+      "doc": "effects/photo-wall-3d/photo-wall-3d.md",
+      "files": [
+        "effects/photo-wall-3d/photo-wall-3d.html",
+        "effects/photo-wall-3d/photo-wall-3d.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "倾斜照片与界面瀑布流",
+          "task": "#13 倾斜照片与界面瀑布流",
+          "avoid": "无依据的证据展示与长文本精读",
+          "requires": [
+            "local-timeline",
+            "reviewed-copy"
+          ],
+          "aliases": [
+            "motion-13",
+            "photo-wall-3d"
+          ],
+          "sources": [
+            "motion-list.md#13",
+            "photo-wall-3d.md#motion-13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-scene",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "pixel-scene",
+        "native",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "十二像素离散叙事：离线原生模块，主题驱动，局部时间确定性。",
+      "doc": "effects/pixel-scene/pixel-scene.md",
+      "files": [
+        "effects/pixel-scene/pixel-scene.html",
+        "effects/pixel-scene/pixel-scene.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "用角色待机与处理解释事件驱动机制",
+          "task": "十二像素离散叙事",
+          "avoid": "需要实录、精确性能比较、复杂人物情绪",
+          "requires": [
+            "可确认的内容语义",
+            "足够的阅读时长"
+          ],
+          "aliases": [
+            "pixel-scene",
+            "sprite-move"
+          ],
+          "sources": [
+            "本地原生实现"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pop-badge",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "pop-badge",
+        "native-motion",
+        "solid-fill"
+      ],
+      "aliases": [],
+      "summary": "Small signal. Clear result. 离线确定性原生动效；保留原始实测节奏。",
+      "doc": "effects/pop-badge/pop-badge.md",
+      "files": [
+        "effects/pop-badge/pop-badge.html",
+        "effects/pop-badge/pop-badge.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "需要清晰、克制且可复现的Small signal. Clear result.动效时",
+          "task": "在原生模块中以局部秒数重建每一帧",
+          "avoid": "持续循环、随机入场、边框堆叠或破坏阅读顺序",
+          "requires": [],
+          "aliases": [
+            "pop-badge"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prefix-swap",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "planned",
+      "runtime": "recipe",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "prefix-swap"
+      ],
+      "aliases": [],
+      "summary": "prefix-swap 场景与使用说明",
+      "doc": "effects/prefix-swap/prefix-swap.md",
+      "files": [],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "procedural-fish",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "native",
+        "local-time",
+        "solid",
+        "t13"
+      ],
+      "aliases": [],
+      "summary": "闭式程序鱼游动；离线确定性原生模块。",
+      "doc": "effects/procedural-fish/procedural-fish.md",
+      "files": [
+        "effects/procedural-fish/procedural-fish.html",
+        "effects/procedural-fish/procedural-fish.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "闭式程序鱼游动",
+          "task": "#10 闭式程序鱼游动",
+          "avoid": "无依据的证据展示与长文本精读",
+          "requires": [
+            "local-timeline",
+            "reviewed-copy"
+          ],
+          "aliases": [
+            "motion-10",
+            "procedural-fish"
+          ],
+          "sources": [
+            "motion-list.md#10",
+            "procedural-fish.md#motion-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product-card",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "info",
+        "typography",
+        "solid",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "主题驱动的 product-card 信息模块，实心无边框，离线确定性逐项揭示。",
+      "doc": "effects/product-card/product-card.md",
+      "files": [
+        "effects/product-card/product-card.html",
+        "effects/product-card/product-card.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "旁白需要清晰呈现product-card结构化信息",
+          "task": "先立稳完整实心结构，再按旁白聚焦当前内容",
+          "avoid": "空白占位、细碎描边、同时点亮所有项目或缩小字号",
+          "requires": [],
+          "aliases": [
+            "product-card"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "progress-fill",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs",
+        "camera.mjs"
+      ],
+      "tags": [
+        "motion",
+        "deterministic",
+        "native",
+        "evidence"
+      ],
+      "aliases": [],
+      "summary": "Every point accounted for；离线原生可改写模块，双向确定性 seek。",
+      "doc": "effects/progress-fill/progress-fill.md",
+      "files": [
+        "effects/progress-fill/progress-fill.html",
+        "effects/progress-fill/progress-fill.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "Every point accounted for",
+          "task": "在实心无边框画面中建立清晰的时序证据",
+          "avoid": "循环假进度、随机运动与依赖历史状态的动画",
+          "requires": [],
+          "aliases": [
+            "progress-fill"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-cover",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "project-cover"
+      ],
+      "aliases": [],
+      "summary": "project-cover 场景与使用说明",
+      "doc": "effects/github-trending/project-cover.md",
+      "files": [
+        "effects/github-trending/project-cover.html",
+        "effects/github-trending/project-cover.mjs"
+      ],
+      "has_code": true,
+      "cases": []
+    },
+    {
+      "id": "proof-takeover-chain",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "kinetic-text.mjs",
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "native",
+        "solid",
+        "deterministic"
+      ],
+      "aliases": [
+        "physical-takeover",
+        "proof-logo-chain",
+        "proof-takeover"
+      ],
+      "summary": "滚词撞飞与品牌背书链；原生离线确定性模块",
+      "doc": "effects/proof-takeover-chain/proof-takeover-chain.md",
+      "files": [
+        "effects/proof-takeover-chain/proof-takeover-chain.html",
+        "effects/proof-takeover-chain/proof-takeover-chain.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "旧方案被明确替代",
+          "task": "新对象撞飞旧对象；见 #physical-takeover",
+          "avoid": "无来源证据、长段精读和不适当的因果暗示",
+          "requires": [
+            "明确的旁白锚点",
+            "获授权的输入数据"
+          ],
+          "aliases": [
+            "physical-takeover",
+            "physical-displacement",
+            "motion-38"
+          ],
+          "sources": [
+            "motion-list.md#38",
+            "proof-takeover-chain.md#physical-displacement"
+          ]
+        },
+        {
+          "when": "滚词铺垫后只保留一个答案",
+          "task": "滚词结束后 Logo 撞入；见 #ticker-logo-takeover",
+          "avoid": "无来源证据、长段精读和不适当的因果暗示",
+          "requires": [
+            "明确的旁白锚点",
+            "获授权的输入数据"
+          ],
+          "aliases": [
+            "proof-takeover",
+            "ticker-takeover",
+            "motion-58"
+          ],
+          "sources": [
+            "motion-list.md#58",
+            "proof-takeover-chain.md#ticker-takeover"
+          ]
+        },
+        {
+          "when": "有来源的合作品牌背书",
+          "task": "解密标题、滚词、Logo、头像云和伙伴条；见 #logo-chain",
+          "avoid": "无来源证据、长段精读和不适当的因果暗示",
+          "requires": [
+            "明确的旁白锚点",
+            "获授权的输入数据"
+          ],
+          "aliases": [
+            "proof-logo-chain",
+            "motion-57"
+          ],
+          "sources": [
+            "motion-list.md#57",
+            "proof-takeover-chain.md#logo-chain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recap-gallery",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "recap-gallery"
+      ],
+      "aliases": [],
+      "summary": "recap-gallery 场景与使用说明",
+      "doc": "effects/benchmark-review/recap-gallery.md",
+      "files": [
+        "effects/benchmark-review/recap-gallery.html",
+        "effects/benchmark-review/recap-gallery.mjs"
+      ],
+      "has_code": true,
+      "cases": []
+    },
+    {
+      "id": "rise-fade",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "rise-fade",
+        "native-motion",
+        "solid-fill"
+      ],
+      "aliases": [],
+      "summary": "Make the next move. 离线确定性原生动效；保留原始实测节奏。",
+      "doc": "effects/rise-fade/rise-fade.md",
+      "files": [
+        "effects/rise-fade/rise-fade.html",
+        "effects/rise-fade/rise-fade.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "需要清晰、克制且可复现的Make the next move.动效时",
+          "task": "在原生模块中以局部秒数重建每一帧",
+          "avoid": "持续循环、随机入场、边框堆叠或破坏阅读顺序",
+          "requires": [],
+          "aliases": [
+            "rise-fade"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruler-progress",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "native",
+        "local-time",
+        "solid",
+        "t13"
+      ],
+      "aliases": [],
+      "summary": "尺子刻度进度；离线确定性原生模块。",
+      "doc": "effects/ruler-progress/ruler-progress.md",
+      "files": [
+        "effects/ruler-progress/ruler-progress.html",
+        "effects/ruler-progress/ruler-progress.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "尺子刻度进度",
+          "task": "#9 尺子刻度进度",
+          "avoid": "无依据的证据展示与长文本精读",
+          "requires": [
+            "local-timeline",
+            "reviewed-copy"
+          ],
+          "aliases": [
+            "motion-9",
+            "ruler-progress"
+          ],
+          "sources": [
+            "motion-list.md#9",
+            "ruler-progress.md#motion-9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shared-text-morph",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "planned",
+      "runtime": "recipe",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "shared-text-morph"
+      ],
+      "aliases": [],
+      "summary": "shared-text-morph 场景与使用说明",
+      "doc": "effects/shared-text-morph/shared-text-morph.md",
+      "files": [],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "split-tilt-compare",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "scene",
+        "offline",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Two strengths. One system.",
+      "doc": "effects/split-tilt-compare/split-tilt-compare.md",
+      "files": [
+        "effects/split-tilt-compare/split-tilt-compare.html",
+        "effects/split-tilt-compare/split-tilt-compare.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "两项同权功能并列介绍",
+          "task": "对称倾斜双卡比较",
+          "avoid": "超过两项或先后流程",
+          "requires": [
+            "两条标题、正文与短标签"
+          ],
+          "aliases": [
+            "split cards",
+            "dual feature"
+          ],
+          "sources": [
+            "motion-list.md#41",
+            "motion-list.md#48"
+          ],
+          "id": "paired-features"
+        },
+        {
+          "when": "需要精读卡片细节",
+          "task": "mode: flat 平视，竖屏 layout: portrait 上下排",
+          "avoid": "长条款应使用 tracked-scroll",
+          "requires": [
+            "同尺寸双卡"
+          ],
+          "aliases": [
+            "flat comparison"
+          ],
+          "sources": [
+            "motion-list.md#41",
+            "motion-list.md#48"
+          ],
+          "id": "flat-reading"
+        }
+      ]
+    },
+    {
+      "id": "spotlight-sweep",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "opening-hook",
+      "status": "ready",
+      "runtime": "module",
+      "energy": [
+        "high"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "typography",
+        "deterministic",
+        "opening",
+        "t10"
+      ],
+      "aliases": [],
+      "summary": "悬挂聚光灯有限摆动扫字；覆盖 #4。",
+      "doc": "effects/spotlight-sweep/spotlight-sweep.md",
+      "files": [
+        "effects/spotlight-sweep/spotlight-sweep.html",
+        "effects/spotlight-sweep/spotlight-sweep.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "悬挂聚光灯有限摆动扫字",
+          "task": "#4 悬挂聚光灯有限摆动扫字",
+          "avoid": "dense-reading，unsupported-claims",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-4"
+          ],
+          "sources": [
+            "motion-list.md#4",
+            "spotlight-sweep.md#default"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sprite-move",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs",
+        "camera.mjs"
+      ],
+      "tags": [
+        "motion",
+        "deterministic",
+        "native",
+        "evidence"
+      ],
+      "aliases": [],
+      "summary": "Small steps. Exact state.；离线原生可改写模块，双向确定性 seek。",
+      "doc": "effects/sprite-move/sprite-move.md",
+      "files": [
+        "effects/sprite-move/sprite-move.html",
+        "effects/sprite-move/sprite-move.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "Small steps. Exact state.",
+          "task": "在实心无边框画面中建立清晰的时序证据",
+          "avoid": "循环假进度、随机运动与依赖历史状态的动画",
+          "requires": [],
+          "aliases": [
+            "sprite-move"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stagger-reveal",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "stagger-reveal",
+        "native-motion",
+        "solid-fill"
+      ],
+      "aliases": [],
+      "summary": "One idea. In order. 离线确定性原生动效；保留原始实测节奏。",
+      "doc": "effects/stagger-reveal/stagger-reveal.md",
+      "files": [
+        "effects/stagger-reveal/stagger-reveal.html",
+        "effects/stagger-reveal/stagger-reveal.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "需要清晰、克制且可复现的One idea. In order.动效时",
+          "task": "在原生模块中以局部秒数重建每一帧",
+          "avoid": "持续循环、随机入场、边框堆叠或破坏阅读顺序",
+          "requires": [],
+          "aliases": [
+            "stagger-reveal"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "state-morph",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs",
+        "camera.mjs"
+      ],
+      "tags": [
+        "motion",
+        "deterministic",
+        "native",
+        "evidence"
+      ],
+      "aliases": [],
+      "summary": "Focus moves. Context stays.；离线原生可改写模块，双向确定性 seek。",
+      "doc": "effects/state-morph/state-morph.md",
+      "files": [
+        "effects/state-morph/state-morph.html",
+        "effects/state-morph/state-morph.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "Focus moves. Context stays.",
+          "task": "在实心无边框画面中建立清晰的时序证据",
+          "avoid": "循环假进度、随机运动与依赖历史状态的动画",
+          "requires": [],
+          "aliases": [
+            "state-morph"
+          ],
+          "sources": [
+            "a868553"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "target-zoom",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "camera.mjs"
+      ],
+      "tags": [
+        "camera",
+        "viewport",
+        "focus",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "偏心目标与全局视口；实测坐标，离线渲染，可逆局部秒。",
+      "doc": "effects/target-zoom/target-zoom.md",
+      "files": [
+        "effects/target-zoom/target-zoom.html",
+        "effects/target-zoom/target-zoom.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "单点证据需要从不对称总览中被精准找到",
+          "task": "偏心目标与全局视口",
+          "avoid": "dense-reading，competing-camera",
+          "requires": [
+            "bounded-stage",
+            "loaded-fonts",
+            "paused-timeline"
+          ],
+          "aliases": [
+            "coordinate-target-zoom",
+            "viewport-change"
+          ],
+          "sources": [
+            "hyperframes-motion/rules/coordinate-target-zoom.md",
+            "hyperframes-motion/rules/viewport-change.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terminal-demo",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate",
+        "high"
+      ],
+      "helpers": [
+        "kinetic-text.mjs",
+        "camera.mjs"
+      ],
+      "tags": [
+        "scene",
+        "deterministic",
+        "t11b",
+        "solid"
+      ],
+      "aliases": [],
+      "summary": "解密标题横摇与本地CLI倾斜打字；离线确定性模块。",
+      "doc": "effects/terminal-demo/terminal-demo.md",
+      "files": [
+        "effects/terminal-demo/terminal-demo.html",
+        "effects/terminal-demo/terminal-demo.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "解密标题转横摇打字演示",
+          "task": "#49 解密标题转横摇打字演示",
+          "avoid": "密集精读与未经核实的运行结果",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-49",
+            "decode-pan"
+          ],
+          "sources": [
+            "motion-list.md#49",
+            "terminal-demo.md#decode-pan"
+          ]
+        },
+        {
+          "when": "本地CLI提示词逐字演示",
+          "task": "#8 Claude CLI风格倾斜终端打字",
+          "avoid": "真实命令执行与远端文案提交",
+          "requires": [
+            "local-copy",
+            "reviewed-output"
+          ],
+          "aliases": [
+            "motion-8",
+            "cli-tilt"
+          ],
+          "sources": [
+            "motion-list.md#8",
+            "terminal-demo.md#cli-tilt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text-depth-3d",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "opening-hook",
+      "status": "ready",
+      "runtime": "module",
+      "energy": [
+        "high"
+      ],
+      "helpers": [],
+      "tags": [
+        "typography",
+        "deterministic",
+        "opening",
+        "t10"
+      ],
+      "aliases": [],
+      "summary": "递减透明立体堆叠与遮罩主标题；覆盖 #19, #95。",
+      "doc": "effects/text-depth-3d/text-depth-3d.md",
+      "files": [
+        "effects/text-depth-3d/text-depth-3d.html",
+        "effects/text-depth-3d/text-depth-3d.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "递减透明立体堆叠与遮罩主标题",
+          "task": "#19 递减透明立体堆叠与遮罩主标题",
+          "avoid": "dense-reading，unsupported-claims",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-19"
+          ],
+          "sources": [
+            "motion-list.md#19",
+            "text-depth-3d.md#default"
+          ]
+        },
+        {
+          "when": "主视觉大字动态排版",
+          "task": "#95 主视觉大字动态排版",
+          "avoid": "dense-reading",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-95"
+          ],
+          "sources": [
+            "motion-list.md#95",
+            "text-depth-3d.md#mechanism-95"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topology-graph",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "topology-graph"
+      ],
+      "aliases": [],
+      "summary": "topology-graph 场景与使用说明",
+      "doc": "effects/topology-graph/topology-graph.md",
+      "files": [
+        "effects/topology-graph/topology-graph.html",
+        "effects/topology-graph/topology-graph.mjs"
+      ],
+      "has_code": true,
+      "cases": []
+    },
+    {
+      "id": "tracked-scroll",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "technique",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "tracked-scroll",
+        "长图",
+        "逐段阅读",
+        "寻行",
+        "榜单",
+        "核对原文",
+        "表格截图"
+      ],
+      "aliases": [],
+      "summary": "平视停靠精读：固定视口内按阅读停点匀速滚动并停稳，保留上下文。",
+      "doc": "effects/tracked-scroll/tracked-scroll.md",
+      "files": [
+        "effects/tracked-scroll/tracked-scroll.html",
+        "effects/tracked-scroll/tracked-scroll.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "从第一季度看到第四季度只有表格截图需要核对原文，或长公告要先读适用范围再读例外条款",
+          "task": "按原文顺序平视定位多处证据",
+          "avoid": "只看一个角落的数字、3D 倾斜、快速扫页",
+          "requires": [
+            "readable_long_asset",
+            "known_stops"
+          ],
+          "aliases": [
+            "往下翻",
+            "滚到",
+            "核对原文",
+            "表格截图",
+            "停在这一行"
+          ],
+          "sources": [
+            "motion-list/18",
+            "motion-list/52",
+            "legacy/viewport-reveal"
+          ]
+        },
+        {
+          "when": "翻到下一条长榜单仍在同一视口内，保持上下名次上下文精读",
+          "task": "同一视口寻行并保留名次上下文",
+          "avoid": "只公布一个总分、跨页切换",
+          "requires": [
+            "readable_long_asset",
+            "known_stops"
+          ],
+          "aliases": [
+            "翻到下一条",
+            "长榜单",
+            "同一视口",
+            "排行榜"
+          ],
+          "sources": [
+            "legacy/leaderboard",
+            "legacy/tracked-scroll"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trending-overview",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "trending-overview"
+      ],
+      "aliases": [],
+      "summary": "trending-overview 场景与使用说明",
+      "doc": "effects/github-trending/trending-overview.md",
+      "files": [
+        "effects/github-trending/trending-overview.html",
+        "effects/github-trending/trending-overview.mjs"
+      ],
+      "has_code": true,
+      "cases": []
+    },
+    {
+      "id": "typewriter-suite",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "opening-hook",
+      "status": "ready",
+      "runtime": "module",
+      "energy": [
+        "high"
+      ],
+      "helpers": [
+        "kinetic-text.mjs"
+      ],
+      "tags": [
+        "typography",
+        "deterministic",
+        "opening",
+        "t10"
+      ],
+      "aliases": [],
+      "summary": "双色光标与离散纠错宣言；覆盖 #25, #30, #32, #54。",
+      "doc": "effects/typewriter-suite/typewriter-suite.md",
+      "files": [
+        "effects/typewriter-suite/typewriter-suite.html",
+        "effects/typewriter-suite/typewriter-suite.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "双色光标与离散纠错宣言",
+          "task": "#25 双色光标与离散纠错宣言",
+          "avoid": "dense-reading，unsupported-claims",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-25"
+          ],
+          "sources": [
+            "motion-list.md#25",
+            "typewriter-suite.md#default"
+          ]
+        },
+        {
+          "when": "离散打错退格重打",
+          "task": "#30 离散打错退格重打",
+          "avoid": "dense-reading",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-30"
+          ],
+          "sources": [
+            "motion-list.md#30",
+            "typewriter-suite.md#mechanism-30"
+          ]
+        },
+        {
+          "when": "多行打字机组合",
+          "task": "#32 多行打字机组合",
+          "avoid": "dense-reading",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-32"
+          ],
+          "sources": [
+            "motion-list.md#32",
+            "typewriter-suite.md#mechanism-32"
+          ]
+        },
+        {
+          "when": "多句双色硬切宣言",
+          "task": "#54 多句双色硬切宣言",
+          "avoid": "dense-reading",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-54"
+          ],
+          "sources": [
+            "motion-list.md#54",
+            "typewriter-suite.md#mechanism-54"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vertical-ticker",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "opening-hook",
+      "status": "ready",
+      "runtime": "module",
+      "energy": [
+        "high"
+      ],
+      "helpers": [
+        "kinetic-text.mjs"
+      ],
+      "tags": [
+        "typography",
+        "deterministic",
+        "opening",
+        "t10"
+      ],
+      "aliases": [
+        "prefix-swap",
+        "shared-text-morph"
+      ],
+      "summary": "固定前缀弹性滚词与共享词重排；覆盖 #45。",
+      "doc": "effects/vertical-ticker/vertical-ticker.md",
+      "files": [
+        "effects/vertical-ticker/vertical-ticker.html",
+        "effects/vertical-ticker/vertical-ticker.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "固定前缀弹性滚词与共享词重排",
+          "task": "#45 固定前缀弹性滚词与共享词重排",
+          "avoid": "dense-reading，unsupported-claims",
+          "requires": [
+            "short-copy",
+            "local-timeline"
+          ],
+          "aliases": [
+            "motion-45"
+          ],
+          "sources": [
+            "motion-list.md#45",
+            "vertical-ticker.md#default"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video-first",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "media",
+        "offline",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "See the workflow in motion.",
+      "doc": "effects/video-first/video-first.md",
+      "files": [
+        "effects/video-first/video-first.html",
+        "effects/video-first/video-first.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "See the workflow in motion.",
+          "task": "一个视频 clip 是这个 scene 的主证据：行为、演示、时间变化靠视频本身表达，文字只留短解释。",
+          "avoid": "不可压小关键证据；不使用装饰性描边或无限运动",
+          "requires": [
+            "本地归档素材或明确标注的示意数据"
+          ],
+          "aliases": [
+            "video-first"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "viewport-reveal",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "media",
+        "offline",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Read at a human scale.",
+      "doc": "effects/viewport-reveal/viewport-reveal.md",
+      "files": [
+        "effects/viewport-reveal/viewport-reveal.html",
+        "effects/viewport-reveal/viewport-reveal.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "Read at a human scale.",
+          "task": "素材比例极端（超长、超宽、超高），完整放不下也缩不得，用一个沿长轴移动的视口逐步展示， traversal 本身就是这个 scene 的主要呈现。",
+          "avoid": "不可压小关键证据；不使用装饰性描边或无限运动",
+          "requires": [
+            "本地归档素材或明确标注的示意数据"
+          ],
+          "aliases": [
+            "viewport-reveal"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "vinyl-player",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "native",
+        "local-time",
+        "solid",
+        "t13"
+      ],
+      "aliases": [],
+      "summary": "黑胶播放器道具；离线确定性原生模块。",
+      "doc": "effects/vinyl-player/vinyl-player.md",
+      "files": [
+        "effects/vinyl-player/vinyl-player.html",
+        "effects/vinyl-player/vinyl-player.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "黑胶播放器道具",
+          "task": "#14 黑胶播放器道具",
+          "avoid": "无依据的证据展示与长文本精读",
+          "requires": [
+            "local-timeline",
+            "reviewed-copy"
+          ],
+          "aliases": [
+            "motion-14",
+            "vinyl-player"
+          ],
+          "sources": [
+            "motion-list.md#14",
+            "vinyl-player.md#motion-14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webpage-3d-spotlight",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "markers.mjs",
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "scene",
+        "offline",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Follow the evidence.",
+      "doc": "effects/webpage-3d-spotlight/webpage-3d-spotlight.md",
+      "files": [
+        "effects/webpage-3d-spotlight/webpage-3d-spotlight.html",
+        "effects/webpage-3d-spotlight/webpage-3d-spotlight.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "可用于配合图片素材来使用",
+          "task": "将抓拍或归档的产品截图、报告配图、新闻整图放进 3D 倾斜视口框内平滑滚动，配合 markers.mjs 荧光高亮与局部聚光弹出特写",
+          "avoid": "精读细字条款仍走平视 tracked-scroll",
+          "requires": [
+            "本地图片 data.imageSrc 与来源归档"
+          ],
+          "aliases": [
+            "image spotlight",
+            "archived screenshot"
+          ],
+          "sources": [],
+          "id": "image-material"
+        },
+        {
+          "when": "逛官网或产品动态演示",
+          "task": "3D 倾斜网页滚动与前弹聚焦",
+          "avoid": "精读条款走平视 tracked-scroll",
+          "requires": [
+            "归档页面内容或明确标注的示意演示"
+          ],
+          "aliases": [
+            "webpage demo",
+            "site tour"
+          ],
+          "sources": [
+            "motion-list.md#18",
+            "motion-list.md#52",
+            "motion-list.md#99",
+            "motion-list.md#102"
+          ],
+          "id": "website-tour"
+        },
+        {
+          "when": "报道页面需要与旁白同步荧光高亮",
+          "task": "用 markers 实心底色标出报道原文",
+          "avoid": "不可把默认示意页当真实新闻；精读条款走平视 tracked-scroll",
+          "requires": [
+            "真实归档报道与本地语音锚点"
+          ],
+          "aliases": [
+            "news highlight",
+            "voice spotlight"
+          ],
+          "sources": [
+            "motion-list.md#18",
+            "motion-list.md#52",
+            "motion-list.md#99",
+            "motion-list.md#102"
+          ],
+          "id": "news-highlight"
+        }
+      ]
+    },
+    {
+      "id": "workflow-approval",
+      "kind": "effects",
+      "layer": "effects",
+      "scope": "scene",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "markers.mjs",
+        "deterministic.mjs"
+      ],
+      "tags": [
+        "scene",
+        "offline",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Automation. With your approval.",
+      "doc": "effects/workflow-approval/workflow-approval.md",
+      "files": [
+        "effects/workflow-approval/workflow-approval.html",
+        "effects/workflow-approval/workflow-approval.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "存在真正的人工确认环节",
+          "task": "编辑器演示、步骤状态、审批按压完成",
+          "avoid": "无人工审批的普通重试走 flow-path",
+          "requires": [
+            "最多三个可读步骤和明确审批人"
+          ],
+          "aliases": [
+            "human in loop",
+            "approve press"
+          ],
+          "sources": [
+            "motion-list.md#59"
+          ],
+          "id": "human-approval"
+        }
+      ]
+    },
+    {
+      "id": "landscape",
+      "kind": "layouts",
+      "layer": "layouts",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "通用无主持人横屏布局：整幅画面为内容舞台，顶部导航栏与底部字幕条贯穿全宽。所有区域的位置和尺寸都是固定的。模板和 widget 只往区域里填内容，不移动、不缩放区域本身。内容放不下时，在区域内部 zoom-in 或滚动。区域数值与同目录 landscape.json 严格一...",
+      "doc": "layouts/landscape.md",
+      "files": [
+        "layouts/landscape.json"
+      ],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "landscape-full",
+      "kind": "layouts",
+      "layer": "layouts",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [
+        "landscape-chapter",
+        "landscape-tall-stage"
+      ],
+      "summary": "画布 1920×1080",
+      "doc": "layouts/landscape-full.md",
+      "files": [
+        "layouts/landscape-full.json"
+      ],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "landscape-header",
+      "kind": "layouts",
+      "layer": "layouts",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [
+        "landscape-deck",
+        "landscape-editorial"
+      ],
+      "summary": "画布 1920×1080",
+      "doc": "layouts/landscape-header.md",
+      "files": [
+        "layouts/landscape-header.json"
+      ],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "landscape-presenter",
+      "kind": "layouts",
+      "layer": "layouts",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "通用带主持人横屏布局：右下角坐主持人，左侧大主展示区，人物上方为副展示区，顶底导航栏与字幕条上下对称。",
+      "doc": "layouts/landscape-presenter.md",
+      "files": [
+        "layouts/landscape-presenter.json"
+      ],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "landscape-split",
+      "kind": "layouts",
+      "layer": "layouts",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [
+        "landscape-split-diagram",
+        "landscape-demo-review"
+      ],
+      "summary": "画布 1920×1080",
+      "doc": "layouts/landscape-split.md",
+      "files": [
+        "layouts/landscape-split.json"
+      ],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "portrait",
+      "kind": "layouts",
+      "layer": "layouts",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "通用无主持人竖屏布局（无顶部导航栏），纵向分为页眉、主展示区、双行居中字幕区。所有区域的位置和尺寸都是固定的。模板和 widget 只往区域里填内容，不移动、不缩放区域本身。内容放不下时，在区域内部 zoom-in、滚动或分页。含两种画布变体，分别对应独立机器契约：1080...",
+      "doc": "layouts/portrait.md",
+      "files": [
+        "layouts/portrait.json"
+      ],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "portrait-3x4",
+      "kind": "layouts",
+      "layer": "layouts",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "通用无主持人竖屏布局（无顶部导航栏），纵向分为页眉、主展示区、双行居中字幕区。所有区域的位置和尺寸都是固定的。模板和 widget 只往区域里填内容，不移动、不缩放区域本身。内容放不下时，在区域内部 zoom-in、滚动或分页。含两种画布变体，分别对应独立机器契约：1080...",
+      "doc": "layouts/portrait.md",
+      "files": [
+        "layouts/portrait-3x4.json"
+      ],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "portrait-3x4-presenter",
+      "kind": "layouts",
+      "layer": "layouts",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "通用带主持人竖屏布局：顶部 88px 深色导航栏，往下是全宽页眉与主展示区，主展示区下方左侧是副展示区、右侧坐主持人，底部为全宽深色双行字幕条。",
+      "doc": "layouts/portrait-presenter.md",
+      "files": [
+        "layouts/portrait-3x4-presenter.json"
+      ],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "portrait-presenter",
+      "kind": "layouts",
+      "layer": "layouts",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "preset",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "通用带主持人竖屏布局：顶部 88px 深色导航栏，往下是全宽页眉与主展示区，主展示区下方左侧是副展示区、右侧坐主持人，底部为全宽深色双行字幕条。",
+      "doc": "layouts/portrait-presenter.md",
+      "files": [
+        "layouts/portrait-presenter.json"
+      ],
+      "has_code": false,
+      "cases": []
+    },
+    {
+      "id": "blur-dissolve",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "dissolve",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "transition-region"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic",
+        "blur-dissolve"
+      ],
+      "aliases": [],
+      "summary": "Region-safe blur-dissolve with reversible paused timeline and borrowed-node cleanup.",
+      "doc": "transitions/blur-dissolve/blur-dissolve.md",
+      "files": [
+        "transitions/blur-dissolve/blur-dissolve.html",
+        "transitions/blur-dissolve/blur-dissolve.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #68: blur-dissolve visual handoff",
+          "task": "Replace the previous scene with a coherent next scene",
+          "avoid": "continuous-reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-68"
+          ],
+          "sources": [
+            "motion-list.md#68"
+          ]
+        },
+        {
+          "when": "motion-list #69: blur-dissolve visual handoff",
+          "task": "Replace the previous scene with a coherent next scene",
+          "avoid": "continuous-reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-69"
+          ],
+          "sources": [
+            "motion-list.md#69"
+          ]
+        },
+        {
+          "when": "motion-list #70: blur-dissolve visual handoff",
+          "task": "Replace the previous scene with a coherent next scene",
+          "avoid": "continuous-reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-70"
+          ],
+          "sources": [
+            "motion-list.md#70"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blur-whip",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "camera-3d",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "transition-region"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic",
+        "blur-whip"
+      ],
+      "aliases": [],
+      "summary": "Region-safe blur-whip with reversible paused timeline and borrowed-node cleanup.",
+      "doc": "transitions/blur-whip/blur-whip.md",
+      "files": [
+        "transitions/blur-whip/blur-whip.html",
+        "transitions/blur-whip/blur-whip.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #61: blur-whip visual handoff",
+          "task": "Replace the previous scene with a coherent next scene",
+          "avoid": "continuous-reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-61"
+          ],
+          "sources": [
+            "motion-list.md#61"
+          ]
+        },
+        {
+          "when": "motion-list #62: blur-whip visual handoff",
+          "task": "Replace the previous scene with a coherent next scene",
+          "avoid": "continuous-reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-62"
+          ],
+          "sources": [
+            "motion-list.md#62"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card-flip-3d",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "camera-3d",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "transition-region"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic",
+        "card-flip-3d"
+      ],
+      "aliases": [],
+      "summary": "Region-safe card-flip-3d with reversible paused timeline and borrowed-node cleanup.",
+      "doc": "transitions/card-flip-3d/card-flip-3d.md",
+      "files": [
+        "transitions/card-flip-3d/card-flip-3d.html",
+        "transitions/card-flip-3d/card-flip-3d.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #60: card-flip-3d visual handoff",
+          "task": "Replace the previous scene with a coherent next scene",
+          "avoid": "continuous-reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-60"
+          ],
+          "sources": [
+            "motion-list.md#60"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card-morph-anchor",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "camera-3d",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "transition-region.mjs"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Deterministic region-safe card-morph-anchor.",
+      "doc": "transitions/card-morph-anchor/card-morph-anchor.md",
+      "files": [
+        "transitions/card-morph-anchor/card-morph-anchor.html",
+        "transitions/card-morph-anchor/card-morph-anchor.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #23: card-morph-anchor",
+          "task": "Region-safe visual handoff",
+          "avoid": "Continuous reading and reduced-motion contexts",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-23"
+          ],
+          "sources": [
+            "motion-list.md#23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clock-wipe",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "mask-wipe",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "transition-region.mjs"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Deterministic region-safe clock-wipe.",
+      "doc": "transitions/clock-wipe/clock-wipe.md",
+      "files": [
+        "transitions/clock-wipe/clock-wipe.html",
+        "transitions/clock-wipe/clock-wipe.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #80: clock-wipe",
+          "task": "Region-safe visual handoff",
+          "avoid": "Continuous reading and reduced-motion contexts",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-80"
+          ],
+          "sources": [
+            "motion-list.md#80"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-blocks",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "slide-push",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "transition-region"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic",
+        "color-blocks"
+      ],
+      "aliases": [],
+      "summary": "Region-safe color-blocks with reversible paused timeline and borrowed-node cleanup.",
+      "doc": "transitions/color-blocks/color-blocks.md",
+      "files": [
+        "transitions/color-blocks/color-blocks.html",
+        "transitions/color-blocks/color-blocks.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #63: color-blocks visual handoff",
+          "task": "Replace the previous scene with a coherent next scene",
+          "avoid": "continuous-reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-63"
+          ],
+          "sources": [
+            "motion-list.md#63"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crossfade",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "transitions",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "crossfade"
+      ],
+      "aliases": [],
+      "summary": "crossfade 场景与使用说明",
+      "doc": "transitions/crossfade/crossfade.md",
+      "files": [
+        "transitions/crossfade/crossfade.html",
+        "transitions/crossfade/crossfade.mjs"
+      ],
+      "has_code": true,
+      "cases": []
+    },
+    {
+      "id": "glitch-distortion",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "fx-stylized",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "high"
+      ],
+      "helpers": [
+        "transition-region.mjs"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Deterministic region-safe glitch-distortion.",
+      "doc": "transitions/glitch-distortion/glitch-distortion.md",
+      "files": [
+        "transitions/glitch-distortion/glitch-distortion.html",
+        "transitions/glitch-distortion/glitch-distortion.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #71: glitch-distortion",
+          "task": "Region-safe visual handoff",
+          "avoid": "Continuous reading and reduced-motion contexts",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-71"
+          ],
+          "sources": [
+            "motion-list.md#71"
+          ]
+        },
+        {
+          "when": "motion-list #72: glitch-distortion",
+          "task": "Region-safe visual handoff",
+          "avoid": "Continuous reading and reduced-motion contexts",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-72"
+          ],
+          "sources": [
+            "motion-list.md#72"
+          ]
+        },
+        {
+          "when": "motion-list #73: glitch-distortion",
+          "task": "Region-safe visual handoff",
+          "avoid": "Continuous reading and reduced-motion contexts",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-73"
+          ],
+          "sources": [
+            "motion-list.md#73"
+          ]
+        },
+        {
+          "when": "motion-list #74: glitch-distortion",
+          "task": "Region-safe visual handoff",
+          "avoid": "Continuous reading and reduced-motion contexts",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-74"
+          ],
+          "sources": [
+            "motion-list.md#74"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gravity-drop",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "camera-3d",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "transition-region.mjs"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Deterministic region-safe gravity-drop.",
+      "doc": "transitions/gravity-drop/gravity-drop.md",
+      "files": [
+        "transitions/gravity-drop/gravity-drop.html",
+        "transitions/gravity-drop/gravity-drop.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #81: gravity-drop",
+          "task": "Region-safe visual handoff",
+          "avoid": "Continuous reading and reduced-motion contexts",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-81"
+          ],
+          "sources": [
+            "motion-list.md#81"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grid-layer-reveal",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "transitions",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "grid-layer-reveal"
+      ],
+      "aliases": [],
+      "summary": "grid-layer-reveal 场景与使用说明",
+      "doc": "transitions/grid-layer-reveal/grid-layer-reveal.md",
+      "files": [
+        "transitions/grid-layer-reveal/grid-layer-reveal.html",
+        "transitions/grid-layer-reveal/grid-layer-reveal.mjs"
+      ],
+      "has_code": true,
+      "cases": []
+    },
+    {
+      "id": "iris",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "mask-wipe",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "transition-region"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic",
+        "iris"
+      ],
+      "aliases": [],
+      "summary": "Region-safe iris with reversible paused timeline and borrowed-node cleanup.",
+      "doc": "transitions/iris/iris.md",
+      "files": [
+        "transitions/iris/iris.html",
+        "transitions/iris/iris.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #87: iris visual handoff",
+          "task": "Replace the previous scene with a coherent next scene",
+          "avoid": "continuous-reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-87"
+          ],
+          "sources": [
+            "motion-list.md#87"
+          ]
+        },
+        {
+          "when": "motion-list #88: iris visual handoff",
+          "task": "Replace the previous scene with a coherent next scene",
+          "avoid": "continuous-reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-88"
+          ],
+          "sources": [
+            "motion-list.md#88"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light-burn",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "fx-stylized",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "high"
+      ],
+      "helpers": [
+        "transition-region.mjs"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Deterministic region-safe light-burn.",
+      "doc": "transitions/light-burn/light-burn.md",
+      "files": [
+        "transitions/light-burn/light-burn.html",
+        "transitions/light-burn/light-burn.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #66: light-burn",
+          "task": "Region-safe visual handoff",
+          "avoid": "Continuous reading and reduced-motion contexts",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-66"
+          ],
+          "sources": [
+            "motion-list.md#66"
+          ]
+        },
+        {
+          "when": "motion-list #76: light-burn",
+          "task": "Region-safe visual handoff",
+          "avoid": "Continuous reading and reduced-motion contexts",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-76"
+          ],
+          "sources": [
+            "motion-list.md#76"
+          ]
+        },
+        {
+          "when": "motion-list #77: light-burn",
+          "task": "Region-safe visual handoff",
+          "avoid": "Continuous reading and reduced-motion contexts",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-77"
+          ],
+          "sources": [
+            "motion-list.md#77"
+          ]
+        },
+        {
+          "when": "motion-list #78: light-burn",
+          "task": "Region-safe visual handoff",
+          "avoid": "Continuous reading and reduced-motion contexts",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-78"
+          ],
+          "sources": [
+            "motion-list.md#78"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morph-circle",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "mask-wipe",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "transition-region.mjs"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Deterministic region-safe morph-circle.",
+      "doc": "transitions/morph-circle/morph-circle.md",
+      "files": [
+        "transitions/morph-circle/morph-circle.html",
+        "transitions/morph-circle/morph-circle.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #82: morph-circle",
+          "task": "Region-safe visual handoff",
+          "avoid": "Continuous reading and reduced-motion contexts",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-82"
+          ],
+          "sources": [
+            "motion-list.md#82"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moving-bands",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "transitions",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "moving-bands"
+      ],
+      "aliases": [],
+      "summary": "moving-bands 场景与使用说明",
+      "doc": "transitions/moving-bands/moving-bands.md",
+      "files": [
+        "transitions/moving-bands/moving-bands.html",
+        "transitions/moving-bands/moving-bands.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #64",
+          "task": "mode: 'blinds' 令条带先盖后揭，axis: 'x' 为水平百叶窗，axis: 'y' 为垂直百叶窗；完全盖住时交接。",
+          "avoid": "Continuous reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-64"
+          ],
+          "sources": [
+            "motion-list.md#64"
+          ]
+        },
+        {
+          "when": "motion-list #65",
+          "task": "mode: 'blinds' 令条带先盖后揭，axis: 'x' 为水平百叶窗，axis: 'y' 为垂直百叶窗；完全盖住时交接。",
+          "avoid": "Continuous reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-65"
+          ],
+          "sources": [
+            "motion-list.md#65"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-slide-over",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "transitions",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "page-slide-over"
+      ],
+      "aliases": [],
+      "summary": "page-slide-over 场景与使用说明",
+      "doc": "transitions/page-slide-over/page-slide-over.md",
+      "files": [
+        "transitions/page-slide-over/page-slide-over.html",
+        "transitions/page-slide-over/page-slide-over.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "整页切换 新页面",
+          "task": "整页切换 新页面",
+          "avoid": "长榜单 同一视口 翻到下一条",
+          "requires": [],
+          "aliases": [],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "push",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "slide-push",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "transition-region"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic",
+        "push"
+      ],
+      "aliases": [],
+      "summary": "Region-safe push with reversible paused timeline and borrowed-node cleanup.",
+      "doc": "transitions/push/push.md",
+      "files": [
+        "transitions/push/push.html",
+        "transitions/push/push.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #83: push visual handoff",
+          "task": "Replace the previous scene with a coherent next scene",
+          "avoid": "continuous-reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-83"
+          ],
+          "sources": [
+            "motion-list.md#83"
+          ]
+        },
+        {
+          "when": "motion-list #84: push visual handoff",
+          "task": "Replace the previous scene with a coherent next scene",
+          "avoid": "continuous-reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-84"
+          ],
+          "sources": [
+            "motion-list.md#84"
+          ]
+        },
+        {
+          "when": "motion-list #85: push visual handoff",
+          "task": "Replace the previous scene with a coherent next scene",
+          "avoid": "continuous-reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-85"
+          ],
+          "sources": [
+            "motion-list.md#85"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seam-open",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "transitions",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "seam-open"
+      ],
+      "aliases": [],
+      "summary": "seam-open 场景与使用说明",
+      "doc": "transitions/seam-open/seam-open.md",
+      "files": [
+        "transitions/seam-open/seam-open.html",
+        "transitions/seam-open/seam-open.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #89",
+          "task": "axis: 'diagonal' 让顶层旧页沿对角三角收缩；底层新页始终静止，不使用中缝两半推移。",
+          "avoid": "Continuous reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-89"
+          ],
+          "sources": [
+            "motion-list.md#89"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shutter",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "mask-wipe",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "transition-region.mjs"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Deterministic region-safe shutter.",
+      "doc": "transitions/shutter/shutter.md",
+      "files": [
+        "transitions/shutter/shutter.html",
+        "transitions/shutter/shutter.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #79: shutter",
+          "task": "Region-safe visual handoff",
+          "avoid": "Continuous reading and reduced-motion contexts",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-79"
+          ],
+          "sources": [
+            "motion-list.md#79"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "squeeze",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "slide-push",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "transition-region.mjs"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic"
+      ],
+      "aliases": [],
+      "summary": "Deterministic region-safe squeeze.",
+      "doc": "transitions/squeeze/squeeze.md",
+      "files": [
+        "transitions/squeeze/squeeze.html",
+        "transitions/squeeze/squeeze.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #86: squeeze",
+          "task": "Region-safe visual handoff",
+          "avoid": "Continuous reading and reduced-motion contexts",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-86"
+          ],
+          "sources": [
+            "motion-list.md#86"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tile-wipe",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "transitions",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "tile-wipe"
+      ],
+      "aliases": [],
+      "summary": "tile-wipe 场景与使用说明",
+      "doc": "transitions/tile-wipe/tile-wipe.md",
+      "files": [
+        "transitions/tile-wipe/tile-wipe.html",
+        "transitions/tile-wipe/tile-wipe.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #75",
+          "task": "origin: 'center' 从中心按距离波纹覆盖再溶解；省略预告卡，不需要章节预告文字。",
+          "avoid": "Continuous reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-75"
+          ],
+          "sources": [
+            "motion-list.md#75"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "title-morph",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "transitions",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [],
+      "tags": [
+        "title-morph"
+      ],
+      "aliases": [],
+      "summary": "title-morph 场景与使用说明",
+      "doc": "transitions/title-morph/title-morph.md",
+      "files": [
+        "transitions/title-morph/title-morph.html",
+        "transitions/title-morph/title-morph.mjs"
+      ],
+      "has_code": true,
+      "cases": []
+    },
+    {
+      "id": "zoom-transition",
+      "kind": "transitions",
+      "layer": "transitions",
+      "scope": "camera-3d",
+      "status": "verified",
+      "runtime": "module",
+      "energy": [
+        "moderate"
+      ],
+      "helpers": [
+        "transition-region"
+      ],
+      "tags": [
+        "transition",
+        "region",
+        "deterministic",
+        "zoom-transition"
+      ],
+      "aliases": [],
+      "summary": "Region-safe zoom-transition with reversible paused timeline and borrowed-node cleanup.",
+      "doc": "transitions/zoom-transition/zoom-transition.md",
+      "files": [
+        "transitions/zoom-transition/zoom-transition.html",
+        "transitions/zoom-transition/zoom-transition.mjs"
+      ],
+      "has_code": true,
+      "cases": [
+        {
+          "when": "motion-list #90: zoom-transition visual handoff",
+          "task": "Replace the previous scene with a coherent next scene",
+          "avoid": "continuous-reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-90"
+          ],
+          "sources": [
+            "motion-list.md#90"
+          ]
+        },
+        {
+          "when": "motion-list #91: zoom-transition visual handoff",
+          "task": "Replace the previous scene with a coherent next scene",
+          "avoid": "continuous-reading",
+          "requires": [
+            "outgoing",
+            "incoming"
+          ],
+          "aliases": [
+            "motion-91"
+          ],
+          "sources": [
+            "motion-list.md#91"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caption-bar",
+      "kind": "widgets",
+      "layer": "widgets",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "常驻底部字幕与深色条 widget。单布局默认模式（未传 captionSegments）对应横屏讲解底部的 72px 深色条与单行左对齐 36px 字幕；传入视觉 scene 数据 captionSegments 时，文字框位置/尺寸/字号/最大行数及底部深色条显隐高度（...",
+      "doc": "widgets/caption-bar/caption-bar.md",
+      "files": [
+        "widgets/caption-bar/caption-bar.html",
+        "widgets/caption-bar/caption-bar.mjs"
+      ],
+      "has_code": true,
+      "cases": []
+    },
+    {
+      "id": "nav-bar",
+      "kind": "widgets",
+      "layer": "widgets",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "讲解模式布局顶部的主题条（不强制深色），占满宽度。横屏默认 72px 高，从左到右依次是站点标志、页面路径、章节标签页；竖屏讲解布局传 mode: \"compact\"（88px 高，右侧当前章节指示 + 底部进度线）。",
+      "doc": "widgets/nav-bar/nav-bar.md",
+      "files": [
+        "widgets/nav-bar/nav-bar.html",
+        "widgets/nav-bar/nav-bar.mjs"
+      ],
+      "has_code": true,
+      "cases": []
+    },
+    {
+      "id": "presenter",
+      "kind": "widgets",
+      "layer": "widgets",
+      "scope": "block",
+      "status": "ready",
+      "runtime": "module",
+      "energy": [
+        "calm",
+        "moderate",
+        "high"
+      ],
+      "helpers": [],
+      "tags": [],
+      "aliases": [],
+      "summary": "一个坐在笔记本前的卡通主持人。他会呼吸、眨眼，跟着配音动嘴，看向讲到的区域，按剧本做 15 个动作（挥手、点头、摇头、歪头、惊讶、惊喜、灵感、微笑、大笑、思考、叹气……）和打字。表情走写实一些的路线：笑靠嘴角上扬，不用眯眼和脸红。",
+      "doc": "widgets/presenter/presenter.md",
+      "files": [
+        "widgets/presenter/make-envelope.mjs",
+        "widgets/presenter/presenter.html",
+        "widgets/presenter/presenter.mjs"
+      ],
+      "has_code": true,
+      "cases": []
+    }
+  ],
+  "inventory": {
+    "designs/blueprint-grid/blueprint-grid.md": "175a08a2e31a40e7aed6dbcf130f4c816e94fc52cb8ff914b87004323d204e3d",
+    "designs/chalkboard-green/chalkboard-green.md": "b30ff5d14780b4169cd947a5f8586aa6a05dda10fb20788a32112f9868925234",
+    "designs/default/default.md": "02d58d4464557c4b8a57165b8262d0aeb7d378daa95021bf0c0ed2d23afa1a51",
+    "designs/default/textures/paper.jpg": "59236bcac39d5963b84532f54681dda86dc080f09494b5ea92778885639511d5",
+    "designs/designs.md": "233b71d5ac386225923406874c5a6004acbbfc17844bd044146534c37be2190a",
+    "designs/editorial-paper/editorial-paper.md": "43405b5ba1162a09ebd67a46db11829547f81014d1aad68a7b637ab06f1f1211",
+    "designs/github/github.md": "10482bc749e0959dd097d459ad797402033e53b681955b6f1c67a8883552867e",
+    "designs/github/textures/paper.jpg": "670e5686d52a560ac185a7e74930f815811ad49b3781b559ec8734fb7943c17c",
+    "designs/github/textures/slate.jpg": "6ce215c381c494526a4f6710d444e20a299e59d55873d66b56e5c5986ffc0464",
+    "designs/neon-plum/neon-plum.md": "20cce7bd380cc2a2e93f61bdd1278522b697ddddea291343fd1523d67417bca9",
+    "designs/pastel-chapter/pastel-chapter.md": "52f2419c5fcabd39808f021d0e5d0d55d5bec846fc6bd235682bfbf44c61ab82",
+    "designs/producthunt/producthunt.md": "f60cc53710e30c56e7017ca1358d45055405edea56c9f57b2da286a56aae200f",
+    "designs/producthunt/textures/paper.jpg": "e7fb694f47456248d7f94009fbe3d369717ac42da93b87891d554468cc263392",
+    "layouts/landscape-full.json": "77e400b66dace99ddfe0563d8c0d76e3c55a8e580165c3bf3c45e36550483ac1",
+    "layouts/landscape-full.md": "b385283ceba23ad94b15b348b91b0f91499b345bb439735931db70f4db9d8fcc",
+    "layouts/landscape-header.json": "72f5465645d8c98326bd9e9811b22242fd7839c2a70f30a9399b2bf664a48ff5",
+    "layouts/landscape-header.md": "887a2bd704bad090bf396ebd068f4ca8a31496fda4a8861dd378cc6e0d5bbf45",
+    "layouts/landscape-presenter.json": "92890e834beb8f0512029dd122e1ca47fd7f7e5f095b5d84177c2f73a0917322",
+    "layouts/landscape-presenter.md": "b1450ee98442c2e1d016902e77ff98dc4e516ea117f374232d9d8376b12901d4",
+    "layouts/landscape-split.json": "971f0f260506374002f9100d4e532a277ed12649a3a9da8bf7aa319054a8158b",
+    "layouts/landscape-split.md": "80ef86d4361c5a5a3574e11e619293b6964e46111f37231feaa7e99f4aa93b52",
+    "layouts/landscape.json": "44e845de33971f7672055426a39f9be2920770d19a1fc7fe18cc7fa439221002",
+    "layouts/landscape.md": "54e64f991c1f1b9da238e7766f4e62bf659d0ede2854254735e698cd9572a3b8",
+    "layouts/layouts.md": "172b2cd149eaf092cabcc30ec657d762ba1f60ce72812aa9dcd5deaedbcf0284",
+    "layouts/portrait-3x4-presenter.json": "a367989abd962f80673bd2147b6ab6a8667d20f85409b1363ed7ae5406d89fa8",
+    "layouts/portrait-3x4.json": "9e6ffa09fe8b303c932b45bd8e1837deaab3972d173c10d1b106eb6b87fd469a",
+    "layouts/portrait-presenter.json": "09f8dd325fd69309dfd7fe45eadb4b1dc2fa2aeceee63b760644c290dbcd3d86",
+    "layouts/portrait-presenter.md": "3c432a3d2c3bf7e82bf18be24c50c7040bcf5129a50202e20449e5d5f133fe97",
+    "layouts/portrait.json": "b45f383c0e57ef90653a31430f04df836199d4df2eb63aea7cee5aa89524c838",
+    "layouts/portrait.md": "86398175bf271a048cde0234c39d52724d541531c5de4e105b1a7096854fa016",
+    "widgets/caption-bar/caption-bar.html": "7a25df759cf291fcce7887c8ad579e4e19afa1061d89c195643bc1f07a1a2ec2",
+    "widgets/caption-bar/caption-bar.md": "c781e621791173ebfb1389b1842d61f570cf69b67a6454a65ccfb0b98f8079b2",
+    "widgets/caption-bar/caption-bar.mjs": "c281edc32085d4aa07bdf308bea0449fd68fe7e37d2d24b12348c17d21bce805",
+    "widgets/nav-bar/nav-bar.html": "d97e12d7d482af963a09320dcd1d4daf2833b9abeba519e4bec86c316ad7b35f",
+    "widgets/nav-bar/nav-bar.md": "73568db9839cb695bdd6db002c86b46cab02ac9d0bd12352a91d7076d64e1430",
+    "widgets/nav-bar/nav-bar.mjs": "c914ff189dc66edf27b6070350b65948f4c761eeadb8cd425c78fea069083efc",
+    "widgets/presenter/images/presenter-base.png": "d993d15cc6b68dd7d9fa25bb053a8041ada0cd501677beba1c6953d412f82a7a",
+    "widgets/presenter/images/presenter-wave.png": "afd4096a26e40651d7ebed0f4a9cc96fc051bc7e3d73102694d47c29afc78d35",
+    "widgets/presenter/make-envelope.mjs": "6c43c4baa7d0f4b562f5a2c2ec677f4ca11dcda08c501439b961b180c68f0bf5",
+    "widgets/presenter/presenter.html": "302b2f49b7226b20f79a30b12340974c1eabaf2aba6f7c918f7f059974f2468b",
+    "widgets/presenter/presenter.md": "b66abf5f7e201589dc35c3e6ffb08e336f7d30e412be393aeb7a9576d2987f66",
+    "widgets/presenter/presenter.mjs": "1518cb97158753c7b7004097040478d9111fdf8f32fa234cac1495896c7dc071",
+    "widgets/widgets.md": "a2312e6ff34d5624ad7cbd8fc9e322239d2dfb1e2d19d7cba09e478acdd9f1cf",
+    "transitions/blur-dissolve/blur-dissolve.html": "bddaa50b5085e09689122a7f97faebf85cb94e2c96f282910836e01655b864ec",
+    "transitions/blur-dissolve/blur-dissolve.md": "4c4bd54275eab06876232a35bcfaa1b6f419d64b74c5f280a190921e3f677226",
+    "transitions/blur-dissolve/blur-dissolve.mjs": "0edb4ac0469371f5d35eabdfd813e80d7f8985e448626f91469ecafdae646f86",
+    "transitions/blur-whip/blur-whip.html": "f7cc7eabdbe68a6defa86e56410f270dbec2fe618e965d18962bdf52ff1bf7e0",
+    "transitions/blur-whip/blur-whip.md": "7c922f70fab1f7efba0c084b79f63164ff114b8165295443606e13ca37654f93",
+    "transitions/blur-whip/blur-whip.mjs": "89e5ec35fb3e173e74e3e1b0c80e2007da71374a4d4a7978062c8bcbed688afe",
+    "transitions/card-flip-3d/card-flip-3d.html": "065d68273afa479b1f7b2875221c3a866ee3ddb7e224860441e6ab225e78fb9f",
+    "transitions/card-flip-3d/card-flip-3d.md": "3eda2c5ea4b0c9b88c748c0ce0079466d1ff7c186323b1120bd90c5234e83f4d",
+    "transitions/card-flip-3d/card-flip-3d.mjs": "234af2008bf61da0a778ac8f40aa6a5fbc0e017c5ac986653832e8accae6630b",
+    "transitions/card-morph-anchor/card-morph-anchor.html": "cab8c7930155d34c9a66d55f8895da1a2564428f2bdb4081d21af26e20bf1bf9",
+    "transitions/card-morph-anchor/card-morph-anchor.md": "6dcbc6ad5357324507a7bafe8ca7c5224ba040e73019eccf3c36fe6be05ece79",
+    "transitions/card-morph-anchor/card-morph-anchor.mjs": "fa7a632d6113d857942bdaa36e89b3832a6ae68e097dcda9f1fda4553e15f70a",
+    "transitions/clock-wipe/clock-wipe.html": "9a64d2fdc6737e0f345402520e66530ca9f1e7171695df0484c92e52b3af70ef",
+    "transitions/clock-wipe/clock-wipe.md": "4d4edb12b72b8cffeb8f721bb223624784e868a1e0c48da9004def0ecd82a13c",
+    "transitions/clock-wipe/clock-wipe.mjs": "22dd9b77eab254ab8372a155984e056f237bb9713281509a8932e1d8e80889b7",
+    "transitions/color-blocks/color-blocks.html": "d723d15db76358f5969b82b04a80bdc6c3dec343a8a41405c8f955daa7fb0363",
+    "transitions/color-blocks/color-blocks.md": "39b581caa9c3d7483a429b5b20e03b82ea49b7afd9e63fb2de4cc0f7aba07ead",
+    "transitions/color-blocks/color-blocks.mjs": "1c2f9c4070cbde6caa8e8d9d334ed2c7855889bfafda28d8e0c24848ed1243be",
+    "transitions/crossfade/crossfade.html": "605de55afa71725e3675caf4a594a53917958df7a8cf2c0e6590c353d5b4bcba",
+    "transitions/crossfade/crossfade.md": "6400de6c315282e64a5c9534749c5ced3c49899d6139c09d3cfdcaf258af0ddc",
+    "transitions/crossfade/crossfade.mjs": "1d859ec0d55d5bd522d203377c376dc538d19b30c5720372f8a487c657043c75",
+    "transitions/glitch-distortion/glitch-distortion.html": "d7bba27f8edcf53b448117338d45bda3c9518e34a32e8bef8e4fb49079903c3b",
+    "transitions/glitch-distortion/glitch-distortion.md": "ed11a88f94193d35ac263e606a9fda5c2ee64ba321647c91c27bef4e3045f74b",
+    "transitions/glitch-distortion/glitch-distortion.mjs": "117e791265acfeac1528cf81f37d7ebd045960f39a859c2a6113e969ff03ffc1",
+    "transitions/gravity-drop/gravity-drop.html": "a2462a16af3cb1166ced866c1868456744ddac3b57c9cbae16d9c284d8595e0a",
+    "transitions/gravity-drop/gravity-drop.md": "473fd11596a71f8b67be552a1f9a0a2b978483ab2af29e9881f2cf0c20d867e9",
+    "transitions/gravity-drop/gravity-drop.mjs": "fbcbda65b0a20b5d6d51b198eb27ff3a5de829a41c24228f3bdbbd7d410663c4",
+    "transitions/grid-layer-reveal/grid-layer-reveal.html": "6d3355122cc603b82573175751746ce91bb63a1d0fedae60a717b9ed454a864d",
+    "transitions/grid-layer-reveal/grid-layer-reveal.md": "1735891caafd02da0b936cc034b153e4e944f1a3eba165ae3170c63aaf1e7e9f",
+    "transitions/grid-layer-reveal/grid-layer-reveal.mjs": "b61294e754f1c51e40fa0e160a0f8eb36ccedc334a8738311b9148f7b507b101",
+    "transitions/iris/iris.html": "27f76d3ede2d162ea25875495a7d27394c9430b33cedc3ab31d44c0e5180e69c",
+    "transitions/iris/iris.md": "52ad3888f72b1fd9212b801428af38ce47ad6fbceb7aef0724b9a672e65fa597",
+    "transitions/iris/iris.mjs": "09be998be8dc971dbd30a88844259d48c937b74a55908da9f500200df5c9f799",
+    "transitions/light-burn/light-burn.html": "782034a1da66d6fe1c0547e1591a2efdb5ba43f7421ff6971db7ab05e36962bc",
+    "transitions/light-burn/light-burn.md": "ae20a07c6bca7c107c7d6897cb63467710afb5ccc6ccc1cffa807f2dd76eb8a6",
+    "transitions/light-burn/light-burn.mjs": "cb16a12e2cad696cbeeeab374d0624e9b48d1d869240412e380a8f2abbcf0935",
+    "transitions/morph-circle/morph-circle.html": "5a10d5297d2a742b0ac2ef67b1252ba60532f709335783f632d47be6eb6c3d4b",
+    "transitions/morph-circle/morph-circle.md": "0aeb909f95a55cdf85d96f88ddbefa23adfeff8494f0dac50d5a8c9aceeedca2",
+    "transitions/morph-circle/morph-circle.mjs": "276496450f542514e14051b2d852bc56fe22c39fc097bd63f72bddabd9987fa3",
+    "transitions/moving-bands/moving-bands.html": "b5029f269a5cc4e663cded02a2f8725713c52a66cb1a1594919ef30af7f89009",
+    "transitions/moving-bands/moving-bands.md": "0b4324dd36fa13cb268fa7e1f7bf8cda03c23f7b66cee20e3717b9cd2fe42891",
+    "transitions/moving-bands/moving-bands.mjs": "6de30df5774d52bf094bc200cb34ea1ec48f04dfc01486fd4951ae7fa1a229ce",
+    "transitions/page-slide-over/page-slide-over.html": "0441342d9a38a8896ca8f16e099d2c39461d131520161e1c897d39a9819f2b94",
+    "transitions/page-slide-over/page-slide-over.md": "1e2fa7be1601ff18b598f65c69ed153649607850cc873db23c99a3aa3775f7cc",
+    "transitions/page-slide-over/page-slide-over.mjs": "0e4fecae25753a2720c3b856f8cf8d62b691d95602459700296a8ca83ab5ebf6",
+    "transitions/push/push.html": "4401221047c4b42e040cc449536d0a66e8652def53927f6d427a89c8cf45f501",
+    "transitions/push/push.md": "7dfd4f5d548a9270e3d51d49d445ac1ab94fb645d7517a88c82ec94284280eba",
+    "transitions/push/push.mjs": "7635df43b57c94815d77ef4f668554aa9c352734d49c5d31de9a07b969c18d0f",
+    "transitions/seam-open/seam-open.html": "78ae30289057fc05c5eadc998a6731aac43c022677171cc875ed94f4fbe6465d",
+    "transitions/seam-open/seam-open.md": "a02bb53024dd65b854a36dd45aff91607a402c8b7036e03402211fe1d9647142",
+    "transitions/seam-open/seam-open.mjs": "c0cd1a813f48bec4cfe2de0f4ca1b0af8bff89bc42795641ef5facb60b19e402",
+    "transitions/shared/transition-region.mjs": "100e193e490fb07f9042fc42d0770899c6e84d1089325cc2dc448d6d444afd94",
+    "transitions/shutter/shutter.html": "34b19186f4b8f242e71cea4e7055eb0bb6f0b01b99faf04b864a0e5a2a602dd2",
+    "transitions/shutter/shutter.md": "4f70231aa4d70b31a6826953dad9ad8a419f8983cd051e4d6e2a1299a6e75411",
+    "transitions/shutter/shutter.mjs": "c6c558bf4c24309303deea604ad26683508fae262f328d6ff44c1c62a74ed3f5",
+    "transitions/squeeze/squeeze.html": "551aa154f243a41a807efcd63e9932e0486feaadc5bb2087fe29232514f6317b",
+    "transitions/squeeze/squeeze.md": "fe56b70a9cb8bcc541d4b91d40cf286480c852d5d7205c8e19a9d93829b0f4b7",
+    "transitions/squeeze/squeeze.mjs": "82a3034496796766986cd0b99d330e6eee5ca83ee7efab5d5c87a546de77e456",
+    "transitions/tile-wipe/tile-wipe.html": "8147656475a5d7e5905e4c02f5af56416f5ec2faaf818707e4e6f7406f8878ec",
+    "transitions/tile-wipe/tile-wipe.md": "9a1c0a92a5f15e6dd5fc929ed6af593a904c1e116c1dff9de0fae773bf3d1fde",
+    "transitions/tile-wipe/tile-wipe.mjs": "c7edf54c360d3f3f57aeec41dac9bcf9889590f2b4e93e4882d55c27a6bcce72",
+    "transitions/title-morph/title-morph.html": "63f1bc30f6db9aa950792bd60a5ffb34cb949847e35735d996d890180e1886e5",
+    "transitions/title-morph/title-morph.md": "cd7292ae5c2fd5ef8bea845be16128e366f347bbb7a1f302e648fc974947be93",
+    "transitions/title-morph/title-morph.mjs": "2ab7715a6baa7869799aa1adaf2e741c4fbcb4a16a894762be6961cfff39d528",
+    "transitions/transitions.md": "fe60774ea80b3ab2289c12a30fff5171de0a02d43012cd27012974659dc25dbb",
+    "transitions/zoom-transition/zoom-transition.html": "296f6a895f85e63258c25c219896a4228cf69d2efccd8043c6895b0281f2e9ab",
+    "transitions/zoom-transition/zoom-transition.md": "39ba01e1f16c203ce087a9e26300baa72e4cd1179c22d626426dc7a4e7b82a0d",
+    "transitions/zoom-transition/zoom-transition.mjs": "95e4b807da05136fd33263d27a32fc21f83302e4249f9686e21aa07f03d89dda",
+    "effects/ai-tracking-box/ai-tracking-box.html": "3ec083ec60fbfe616d26791460ed0f25977d81f0b22cb44b71d3d915dfd9693e",
+    "effects/ai-tracking-box/ai-tracking-box.md": "91646906815c767514be0545a642ea0c1bf5727e8e63233137ec400b7c3b282f",
+    "effects/ai-tracking-box/ai-tracking-box.mjs": "708d2b1df3a5c2a8b9abaaa3edbeb09652b8cf03bdb07a1244335233f99980a2",
+    "effects/ambient-formation/ambient-formation.md": "1a67f9c249cb932d70098eb25f6b529a649cb327bef8d895dbe6f933d0524ba5",
+    "effects/animated-charts/animated-charts.html": "80ba099c789ad6c9f0350b7bfee65f96b78c733dc696a38cd61d7ef03ccd4240",
+    "effects/animated-charts/animated-charts.md": "5473444856afe7c8141209a90c93c23530f176e6e7495738168bc109606c4a5d",
+    "effects/animated-charts/animated-charts.mjs": "5ed080609209705db8ea54e8b7ff60116a7a4ba173d1c89598d7968d09503c5c",
+    "effects/asset-fusion-callout/asset-fusion-callout.html": "42b36e6eebdb110d7ddd3ea3f0e5851ea159d64594bed162629dfe062c525359",
+    "effects/asset-fusion-callout/asset-fusion-callout.md": "b812cadc65cf638cf15a02a8412c4682fc2af0f24822fba635eecd4a5864a402",
+    "effects/asset-fusion-callout/asset-fusion-callout.mjs": "b9a7f8d108f8fdf8429b7538e97e62f21a2029c214eaa8c444312a0b6523e427",
+    "effects/avatar-network-arch/avatar-network-arch.html": "ad22b394bf54e486dd810025118afa3923e1b19a804b86a5e5b873b40371014b",
+    "effects/avatar-network-arch/avatar-network-arch.md": "1a3837de2afec7019e21584bcdf4d3605f8e167bb33bffde2405ca2f3a1aff47",
+    "effects/avatar-network-arch/avatar-network-arch.mjs": "5a028886d70eae118345b190143023f2cbb333a1a6dfc090f07053f3b91f87f5",
+    "effects/band/band.html": "c9704d4ee567b928c828a186583caee700ea014be69e27a00f271ad251274665",
+    "effects/band/band.md": "d36cac2304cc88d7c91af0fd57b57dd97859a0bfdd6c2abb40bd65fdf35b375f",
+    "effects/band/band.mjs": "ed29dbb5a1e7ef0c884ed2216ddd5598ce805b5e65e81988ef6579c23a2bc191",
+    "effects/benchmark-review/benchmark-review.md": "0fde9960583eddfe61d92568c68c889db064188a77eafd96e3ad8064f179c3c0",
+    "effects/benchmark-review/chapter-card.html": "b29c7202ab6d53eff59fa8110ed6e03dbeb766edb70e31aed610eea6026dac68",
+    "effects/benchmark-review/chapter-card.md": "eeee66133adb7a6da5bc6afb77bc939b1418ac9cdcb4dcb832fe5bcebd352e6b",
+    "effects/benchmark-review/chapter-card.mjs": "77c8af908438996d0b99cd750ad207cf352f7695dae905ad0ad34e7f981c919b",
+    "effects/benchmark-review/demo-review-dock.html": "482e36095e6075181fe5f53be1fcdf72da5c46c576bad3d1c1fa994019aa9242",
+    "effects/benchmark-review/demo-review-dock.md": "aeb4e31a96e5962e29c83eb72f0d5af71b6733bd45fcfe371ac3605b0fd76479",
+    "effects/benchmark-review/demo-review-dock.mjs": "2e1a16e1442eac290059350c051917a3c225a85ac5c42f31bca4b5ee4a66c713",
+    "effects/benchmark-review/recap-gallery.html": "e2064ef82a4f98821d4460b81ce07690a8846a2e120b08355f508baee3f48902",
+    "effects/benchmark-review/recap-gallery.md": "00126f61ba67ad8bc3aa3ac4d59b2e805e548e4a9662337ed8a39bbf2d51c8a4",
+    "effects/benchmark-review/recap-gallery.mjs": "bee6fc744d975bae4ba990420014572cb744f2136e3c0458a170fc1fe3faeb69",
+    "effects/bg-drift/bg-drift.html": "0455a4fd276e54d4b31569bc5e562808f67b0e2e0195e6369d870fecbf17a98a",
+    "effects/bg-drift/bg-drift.md": "19862af1fa17d94dba12dd1424aff645fec89173054587426f30a39c21de6756",
+    "effects/bg-drift/bg-drift.mjs": "2201f2489b3d311a4836f2c635dcfc7705f5eeaf3592e922835293077ed2f948",
+    "effects/brand-launch/brand-launch.md": "4ada7e4578746bde69b4a7c9fd29d719687681c3847c33a21153e0cdc6122a70",
+    "effects/brand-reveal-zoom/brand-reveal-zoom.html": "cde07e7306dc93a0df72a6489ff7be07d88e6ba89cede4acd9806c8e86a953ae",
+    "effects/brand-reveal-zoom/brand-reveal-zoom.md": "922211e6e595a90ade7fe4a0592e2308fc81e03d183a69ab09d5c5f0aba5c2d6",
+    "effects/brand-reveal-zoom/brand-reveal-zoom.mjs": "70e9636cff18247576f5823b6b6593611d22a7085688e09d0a9797cbd7ea5ea5",
+    "effects/callout-quote/callout-quote.html": "a21f39f2cc6de4b820521164d23b5ec41ba00fe8fb9ae2359dab9212f1bd596a",
+    "effects/callout-quote/callout-quote.md": "a887c118504d1c0d9185ff06e95ef5826ba5131346c38aec3e20dda777e9523a",
+    "effects/callout-quote/callout-quote.mjs": "c58265175a5a6139f712f2e831ef25f9967c562b1117e567ede12a17eab40230",
+    "effects/camera-journey/camera-journey.md": "02fedd54849827dfccb319f683c1b04bf2e78b635d6deaa34a1f1be08b327ca3",
+    "effects/chart-build/chart-build.html": "d1d0ba53767b92fc41365d721a24ea86f6b9e162d773a390c05661dfd05d26f8",
+    "effects/chart-build/chart-build.md": "9a8c60f898d72d716216c8c976fc7068282c25588e7a07dcd0330663ea32a96c",
+    "effects/chart-build/chart-build.mjs": "bd9304ded7135045cf8d69d51ffd177ac2d8c46fc7b7887fcaeeedb11c558bbf",
+    "effects/chat-thread/chat-thread.html": "8f4bd1ac8847778827a31eea74987964edbe53e0e77597abec97c5b4fe331df0",
+    "effects/chat-thread/chat-thread.md": "b9984e9df8bc4a57ccfe41ad9629bde765a85bd9a89e2180782dcc3041522c64",
+    "effects/chat-thread/chat-thread.mjs": "5176453a4d71f356557a66b408a1fa49d515723111a66c47fdc08c44c79baad6",
+    "effects/code-terminal/code-terminal.html": "83d32a2f5696763d0147c619e90a256326ba0151a7e62f385434061477708343",
+    "effects/code-terminal/code-terminal.md": "8a4d9f5a63c94eaeb69c9cc2faa042ac9d1dd5d060e09aa6587c4007781a2a47",
+    "effects/code-terminal/code-terminal.mjs": "3d85434ea2ac546bca64e1996bb81b85ca790091e2ca5c6dd479bfd90ab87062",
+    "effects/comparison/comparison.html": "5e766d7a44f2df3e05b1c99a9fc32aa5f5fb5d97537e11c6a35de55fef660fbc",
+    "effects/comparison/comparison.md": "b6220eeb6ac8f928757a69d3d16f1348fab31ecdfdfb9ff7a28151092801dbff",
+    "effects/comparison/comparison.mjs": "bcd633a67d75c8fbb926945d0efb1ab87b932ba9a2226bb7e7ab653c1f4e1606",
+    "effects/comparison-matrix/comparison-matrix.html": "93216b5a44c800d726965d0ad36b9cdf08c163c3ae1ad957aeaee434e3b665f1",
+    "effects/comparison-matrix/comparison-matrix.md": "3b21e16c9831a548cf631597b2453b58dfd5194c6df3113ffec6c9ad59eee8b2",
+    "effects/comparison-matrix/comparison-matrix.mjs": "75de2eba4ac6eb60013b58a9dd2fd8bd78a6e3e521d1523131ac7fe0bead6de9",
+    "effects/continuation/continuation.html": "b10c664c3136eace072d7aa1b553329b8331e4b880388f2fc6d1578643dc0ab1",
+    "effects/continuation/continuation.md": "7b393d4d1ac2891be1287656d2c058be65251f8d40780965b60e2f3b1d827481",
+    "effects/continuation/continuation.mjs": "4e44f4a93b45c9abefd6a4e6d842971c8864fdc895857013972d4929c9d04e5e",
+    "effects/count-up/count-up.html": "a9d22090c6870009f6512c2ecda15b3bade87ce45de9a357e4e8dfdc7f51aa85",
+    "effects/count-up/count-up.md": "b246a3cf913760a9a5007e29ed0c5eab89619a9b94bb89b4974eb4a2a61a79a9",
+    "effects/count-up/count-up.mjs": "5aae04cc452a760a570cf522c6ae727670a15e1e52da0aa9d246ab24aada4511",
+    "effects/cta-morph-orbit/cta-morph-orbit.html": "2e4a0ddcd626afce8bc0ed59181c3d6e197e010737846eb13b91c702982ceb86",
+    "effects/cta-morph-orbit/cta-morph-orbit.md": "84330beb1999e836980f8135774fb28997fd666f301f403b66921b3da478dfa0",
+    "effects/cta-morph-orbit/cta-morph-orbit.mjs": "a23abd05e5e21785e4936717194e272dbd82049a0c6ff8e6674e68e4d9fa31b5",
+    "effects/cursor-follow-camera/cursor-follow-camera.html": "daeabdc791528102db47cae37e18c96e9826e8ee9baa1f3219b7c25d2050a8a8",
+    "effects/cursor-follow-camera/cursor-follow-camera.md": "0666f2731864663196327ddd7e756fa1a00322d5835b7d3108e437f9d04a5c19",
+    "effects/cursor-follow-camera/cursor-follow-camera.mjs": "36289a90442cafeeb222badabd0effe666e012e6d86d228162c959ef8f759cf0",
+    "effects/cursor-press-spring/cursor-press-spring.html": "b5d4bf524ca6434b79ff1922b1c032fb380afb9732fef5ccadd5b6f041d2000b",
+    "effects/cursor-press-spring/cursor-press-spring.md": "b68f1334d97a6f3b544f64c1a7798e51bf45217efe62c1fa0a02c6e6d4465e2d",
+    "effects/cursor-press-spring/cursor-press-spring.mjs": "58026189f624539e5093a5243705486475276b436ecfe461006e91218afe13c1",
+    "effects/data-table/data-table.html": "edfd06ebc8339ccb5beb9ebb7b04f5014aa5ad99ab877624928b41ce48474afb",
+    "effects/data-table/data-table.md": "78e74a554dc35d67696d3a936d156c25472f01a912e0761917795de849137e00",
+    "effects/data-table/data-table.mjs": "dbefc5ee1966e721a90ee4bc4a724dc7fcc33207d8cd3ba884a66832e70b24cf",
+    "effects/dim-highlight/dim-highlight.html": "d5b5b40d65300ea4b52c2d887e773c5a83de1b3f98e015d4dcf67154e04c503c",
+    "effects/dim-highlight/dim-highlight.md": "d0974778cd88ed7aea4fc96c6b3e405a05c15331e91d44b0cd226e1b4a22c2a4",
+    "effects/dim-highlight/dim-highlight.mjs": "01d7ff38ea4af9599c99c52a90fe85006953d6c5102c07d4386018800086a01f",
+    "effects/document-stack/document-stack.html": "f22c5b6aaa94e19f201bfe81280f07dff0461f9a8cfe76397b62cfdd9d42e189",
+    "effects/document-stack/document-stack.md": "9cbd9583df1600399b5d3289db3fd66b63de66a2e78a8f9f699bbf0cac462516",
+    "effects/document-stack/document-stack.mjs": "598253fd8dc3e19fd62caf37f4e42457e6018780aa703d52ccc402533c74cebe",
+    "effects/draw-connector/draw-connector.html": "8d2b4cabeb63d5ff91aad02af6fa0b8e47848961211d917be6c3691654c62357",
+    "effects/draw-connector/draw-connector.md": "5638ef70f9cf9e99fe59f54734dbcb59d1586367ee31d66a46f034ed925eec22",
+    "effects/draw-connector/draw-connector.mjs": "c799d2ee8a37708e9de2134e5c83ad0305d3fa189d7411c038d69bf358e748b7",
+    "effects/effects.md": "e0cfb8a4c5541f7ce41eb9c6c0583bb8178d0eddd302eb6deb2ab5d26b892d3b",
+    "effects/fisheye-screen-cam/fisheye-screen-cam.html": "c0366b1919750143490f1cd7b8507fa4cf38ffc4c20138508d64384ee2ffa561",
+    "effects/fisheye-screen-cam/fisheye-screen-cam.md": "ea5db443313bd51b60291c17caf8fe213ca3844b528729ec7a49c6dd0d82fa27",
+    "effects/fisheye-screen-cam/fisheye-screen-cam.mjs": "d914b95013f57f70c749d7d752e9e713eb65ce60f50819310e481d0316cbb6fd",
+    "effects/flow-path/flow-path.html": "e70efddb45d51079a34f8bdf49d2adb5b4e04369d3bf31c79291bf9271caf536",
+    "effects/flow-path/flow-path.md": "06acfb1a5896d787c960503000eacfa60f6f071846ad0ee932042d81a969a286",
+    "effects/flow-path/flow-path.mjs": "d09f085c46199cee7fd9a8e7e5e3d095973a77743c6dc91b4f29373142f48599",
+    "effects/focus-callout/focus-callout.html": "16691902111e0ceb1c88fc0f24d25732afbbca80f63a9850c78e843ac099a797",
+    "effects/focus-callout/focus-callout.md": "e0b95ac484f48f31bf8e452babf3ce7f4bfb76fd9207362a2004f7e306ad7516",
+    "effects/focus-callout/focus-callout.mjs": "0d83d12e5eb4e02c66b71e96cacd68bf5418bac3f5839724681c6e7766d4327f",
+    "effects/focus-pulse/focus-pulse.html": "0488555c656c36b0c5c5dd951354cafd05bec92aaeb10f4f1c8e2968b832e0fc",
+    "effects/focus-pulse/focus-pulse.md": "6b7b5d0205e23e4b74fc0eb97c59e9b1581fe57f78b5b5aa9509992e4b692343",
+    "effects/focus-pulse/focus-pulse.mjs": "f0ae39de29682afac079f662914f2bb32f3375afb51b20f8a76b1878672509d1",
+    "effects/github-trending/brand/github-mark-white.svg": "b19e5edf6948516df64f16119bc4b46cbea5b0bfaa2d1ce418c933ce9fdc3615",
+    "effects/github-trending/github-trending.json": "8b9d70045e10fbfdc57bfc24efcab9881ddee4d89582a5248e3d628205bfcc4d",
+    "effects/github-trending/github-trending.md": "9299080dc8f15133f61282ed804c3838bbd50dac1ba4d7ec8a983efb30268993",
+    "effects/github-trending/project-cover.html": "9c1ba61156c05d5077987f133c5f82b52731fd0cc224201cd0b93a868e3d9b2f",
+    "effects/github-trending/project-cover.md": "8eb0307e6a02865df4b9d57f6940aa6572044fbb7a34f76f8d2a9b93bc79fa38",
+    "effects/github-trending/project-cover.mjs": "b2a092e655a35cc9096d4d812c18448751903dbc300e1c266796b9385d434d8a",
+    "effects/github-trending/trending-overview.html": "5027de1eedc53960c6331a54365a6925cbbcdc4bb12c5ed48b9a539a94d6ca8d",
+    "effects/github-trending/trending-overview.md": "f7db7a7bed1cc4c1429a7f3d36f6ec5e5c50905911ee337153c58317e0f90ec3",
+    "effects/github-trending/trending-overview.mjs": "8350e7c6b2d3f1941483d96196600804c085f4878586ba289fc954b9d86bc02d",
+    "effects/grow-bar/grow-bar.html": "c9dccf676c729e640351852a9a60dcbfed2fabe50036e3927f8d459a9f4916be",
+    "effects/grow-bar/grow-bar.md": "1442a6622f1ffbbd951ee0681ff8d1b73c40e6a8dfc988ba1eb2d1d03fdf76c8",
+    "effects/grow-bar/grow-bar.mjs": "7c80a03f3d55dbbb27deca41bd0d4f678a051581e39ad25306e3ca38c75d9038",
+    "effects/hacker-flip-3d/hacker-flip-3d.html": "ad4275ce02f62a61db6f011bceaf466a3739989e9bb16fb30ef6b934a924a5f3",
+    "effects/hacker-flip-3d/hacker-flip-3d.md": "428e8ee9ea9c2d591f2cab8ca8f1eac2dfa0a62d0a1c9b0fe2755f8532ee2ef6",
+    "effects/hacker-flip-3d/hacker-flip-3d.mjs": "0a743d4e9289e68c733f5f91608cf2204e8ea241bcf8c76e402323fb910b6e76",
+    "effects/hand-drawn-markers/hand-drawn-markers.html": "65e1ed3e72e77f6dc44b99f986c3293404b3603c1c50a1b83ce78e00a4743526",
+    "effects/hand-drawn-markers/hand-drawn-markers.md": "c3dcdb7b935b2e56ebde3d7b0f94bd30c76da2050142695c29ddd8fa8e37bdb8",
+    "effects/hand-drawn-markers/hand-drawn-markers.mjs": "a970a6aa581e38c19d8aad6124a201d055f915133e2611bfef883869f636e085",
+    "effects/hero-counter-burst/hero-counter-burst.html": "eec9782e2fb0e2099b1394ecf40e1138e6657809ad1e096b20a8eca8259289bd",
+    "effects/hero-counter-burst/hero-counter-burst.md": "70763cf472b5fc20cadb0a6b986f51231f734122c0e0471b40d616ba4f99e378",
+    "effects/hero-counter-burst/hero-counter-burst.mjs": "f9c091c06c5fb15f87855ddaeec0537deb8774fba331ad346c69636ce4012bcd",
+    "effects/illustration-scene/illustration-scene.html": "135cecfb7c15524a0187a31c00aa92ecd245fa7e42292e9ad8d7ae861d33cb88",
+    "effects/illustration-scene/illustration-scene.md": "47ab4a6c1fdae557ac20d6cca26caf3b26a9fb42bf74f1a46c56c89289ff05b9",
+    "effects/illustration-scene/illustration-scene.mjs": "c41c7004abfdaf40241cf84a556b2116cf62ac90b5dbde81394991437c473d8e",
+    "effects/inline-slot-expand/inline-slot-expand.html": "e069505840d49fddf04141e9979c3cf17a335e22ac926e2d09cdbbd533e1f09d",
+    "effects/inline-slot-expand/inline-slot-expand.md": "d46f96e71101b71fbc27cb3ea2b8c52c403ef9feddc743066c85ccff3a21044c",
+    "effects/inline-slot-expand/inline-slot-expand.mjs": "537d634bae552d7f94492f1a8628706ab275f6965caa4b9043ca7eb8bd53fe37",
+    "effects/leaderboard/leaderboard.html": "9a01843c0bceeafc6830efd560353096784d4396d94a8c8d203569f3225b8f2a",
+    "effects/leaderboard/leaderboard.md": "d0c8bc6eb5d2906a7b99f9d02340d82aaae2e8930b7861a5cccb692d4addd3dc",
+    "effects/leaderboard/leaderboard.mjs": "6672732d0c847fba69164e7818986994241d86609dde1eb23fc271bd131d2000",
+    "effects/list-grid/list-grid.html": "44b39e5ecb18f4afdf3a268a943df48a6d2bbb297d4c84aada45ea030cdf1d8f",
+    "effects/list-grid/list-grid.md": "9403591c21d18184616a5df36f0a96579c578f85a4b2185979d5b13485b244c4",
+    "effects/list-grid/list-grid.mjs": "56679c84661e5fdfb39f00368558518318cdd410dc0963088e892c26f85eb7e0",
+    "effects/logo-lockup/logo-lockup.html": "01c759eca9eb5f23cffb39a87cca571f7abc48bfc67dd8f2f6f0afa5749f1f41",
+    "effects/logo-lockup/logo-lockup.md": "afbe257d8173118c8edfec7edc4997dbb7dbb343e6fa542e86944c09ddf415a9",
+    "effects/logo-lockup/logo-lockup.mjs": "db7a80ac70a85ec5e7423c19dce66f2ae70d6161e5e66c2344b4c407f3a14568",
+    "effects/lower-thirds-social/lower-thirds-social.html": "b45cbbac28d8a099b4851e66bea46b5b7037bd5494cb7b3a23c7469de681eed9",
+    "effects/lower-thirds-social/lower-thirds-social.md": "9f72a650e4ef1aad562feab7858ea881ac82da65ca95d1ab33a4dd4be67123dc",
+    "effects/lower-thirds-social/lower-thirds-social.mjs": "17e774d15195be276ef1c47b97c24f9315b91d56d01f595c428aee586ab2681b",
+    "effects/media-first/media-first.html": "b59d5601f69d5c52d39227ea67d57d07313bde3c87f5909e8c23e3952d4d12be",
+    "effects/media-first/media-first.md": "ed657a150a66396499f3c701bbc2779262a6801434378b5ba463619b74fcc8ec",
+    "effects/media-first/media-first.mjs": "09c1d0f02aee443c131912ded28d590fec10ced343ee92804e904fba00ea9c97",
+    "effects/metric-build/metric-build.html": "0c236160d1a1a0481326ca768bf04c2f9040166764061836d07b3d63367040b7",
+    "effects/metric-build/metric-build.md": "66e4ef50ae72d0e3a6bf01f98b9b95c36ffeed03ceb41cae7140e3c7078badf4",
+    "effects/metric-build/metric-build.mjs": "edf25fdd0ecd667e96e6c5edfe9df28a0e2c3231a39c812c41230ac09b0e6c7b",
+    "effects/metric-video-pivot/metric-video-pivot.html": "2493e23a93805c812b516e9c435035aa662a866738e10995e46723a757e63335",
+    "effects/metric-video-pivot/metric-video-pivot.md": "f301607778fb85f01e0f446c2b2b61de62411aec52d0f127b6c42d9211a4cc00",
+    "effects/metric-video-pivot/metric-video-pivot.mjs": "8fcf956b5f9f7b106448609b077de4371f2a34aadde54ccae3c15b6b5acc4c3e",
+    "effects/mockup-overwhelm/mockup-overwhelm.html": "6f76ac8053a738a4d9ded9e78988b91b0320a7b43c8e6c301f415c28fe9f3a1c",
+    "effects/mockup-overwhelm/mockup-overwhelm.md": "be28578549b753d72519ea9a6873baf8a024f9dda9225a1ba4eb096ed7f13db6",
+    "effects/mockup-overwhelm/mockup-overwhelm.mjs": "d04fd6a3cd942ca92eff16234bd859741471bb5e50cd7b786738201ede5adeb8",
+    "effects/multi-phase-camera/multi-phase-camera.html": "a435b6796139af44804392dcaf408723bd5c6d641d234fd5069cba60c68dd6c1",
+    "effects/multi-phase-camera/multi-phase-camera.md": "fb3313ac6bab26ba115c8fd9ce94f065c00b9cceb5f7acfeac0211603104b625",
+    "effects/multi-phase-camera/multi-phase-camera.mjs": "a0cbcdeab9afb905d6a914313b1ae6dd141ac1747b48d2a7e42ee08a4f6f857f",
+    "effects/news-tweet-cards/news-tweet-cards.html": "5b25da920830f896c251279b32d0ce833fb74de08f4974a9afd9dd597cbdabe1",
+    "effects/news-tweet-cards/news-tweet-cards.md": "bb9f54d1bf62368a4e6684a012e3bcdc95ed0859e1cfb20714b610dfe1840672",
+    "effects/news-tweet-cards/news-tweet-cards.mjs": "ff8a69d5a3ed1e35b6614c6018829b685bd451e19f7e0dd63dd4e08dd5426930",
+    "effects/panel-reflow/panel-reflow.html": "ed042c195fa853e5dc2c175a3d46ec7d12fe5138c52cf196345637e3223c31b0",
+    "effects/panel-reflow/panel-reflow.md": "dfa3739617f624f2dcc3025683f94a8f1344e2c216d762c806854e9ad13a5c27",
+    "effects/panel-reflow/panel-reflow.mjs": "20648c9578b313d64d64e6fe21fc6f5e572bac451166c6ceabcd0dfed0b3a130",
+    "effects/paper-fanout/paper-fanout.html": "be1cc9d41f417103f30fb5a375190f18a2413e841d89f8c36fd811b8da4c8325",
+    "effects/paper-fanout/paper-fanout.md": "cf9217e9fadeb2b8c4bbd614457f26f4d71fc8eea010da72056785bf8575cb10",
+    "effects/paper-fanout/paper-fanout.mjs": "4f21cdab880c3e5e50cecf88f2c41dbe40379e3073c082d103c3f09774d8366d",
+    "effects/path-flow/path-flow.html": "e484471db9a517176fafb40ff19fee79cf14429dd2e1dc5bc39de364f5429caa",
+    "effects/path-flow/path-flow.md": "0c57d05fa896567ca2b593c0e95bd39776a7277b888ff08fd735c4a19fc548c7",
+    "effects/path-flow/path-flow.mjs": "f2cdf03f9663173d5c30b347e3b69860571e9a48eeac2929b9f7e403bdeef0a1",
+    "effects/path-scrub/path-scrub.html": "6bf82f7bf1cc3112a9f2c22d185e20bf18119b193d144b4aec50e7a8215aa153",
+    "effects/path-scrub/path-scrub.md": "0b1054f83683601a7157509a4dde3f9d791460966c160e07394bad2b20b9fc1c",
+    "effects/path-scrub/path-scrub.mjs": "ba22bcb9a5c58126fd6d27519f666ae7173ead754b5ed5d265ef88e67625b9cd",
+    "effects/photo-wall-3d/photo-wall-3d.html": "abae9e7eb20febd69d7541eafc1f8c6361b7e8ce54af44385422e6e7ebd18b48",
+    "effects/photo-wall-3d/photo-wall-3d.md": "316867735a3eb6583a989668f1f51edc285a67c44cea48f907ea5091bad5c95b",
+    "effects/photo-wall-3d/photo-wall-3d.mjs": "f5713b0cc5c51b8cbf0218ccfa4d2d0d66f64a7e5b5affa88a176c21cd672d40",
+    "effects/pixel-scene/pixel-scene.html": "c25875ef63e15194b8ee314a9cfadc82b1012f8b1d3adb0196e8618811b8c867",
+    "effects/pixel-scene/pixel-scene.md": "112cf4bc380f60c0db5f100bf2e4d4e2a8ce4d69bbc0a70ff0d12d66a88f5657",
+    "effects/pixel-scene/pixel-scene.mjs": "7129a2e17b8ab95801834f07d894d2aa80e7d768ee3d8c1a11e6228018b4c9a9",
+    "effects/pop-badge/pop-badge.html": "0c0378d4439fca1aa79ab6ceb21576f284f2328627af4ddb840d83c31426d4eb",
+    "effects/pop-badge/pop-badge.md": "163817efedd0d08ca384797afb652cb2175ba51e557f9f7ae8823ae3fa124cb3",
+    "effects/pop-badge/pop-badge.mjs": "56fc9aadbeb5cd84dc4e0150d6265826a9f2d231bd89c6ffb3b846ed91d47d76",
+    "effects/prefix-swap/prefix-swap.md": "d478f745f129af3a64a3cf122ebbda48bc82061d62692e176c0fab366710c2d0",
+    "effects/procedural-fish/procedural-fish.html": "43be7547aa5c7433c3cab60bf99f64805f0a878183eff6b5c5e59529c4e38927",
+    "effects/procedural-fish/procedural-fish.md": "06a5ea30ea3ad6db33a7c42883be87eb9ce4ab35891dad39ef64fdc90eb51457",
+    "effects/procedural-fish/procedural-fish.mjs": "840bca0eade162c0c6f9ae31a188a4cad7911bb191639b4cf8e3a3af0f7cafcb",
+    "effects/product-card/product-card.html": "39a1eea07123c800eb68a62a23e4a8547f8bc2f57a6bf267b738ae7263411412",
+    "effects/product-card/product-card.md": "139591fc4f35b329c0e08410021364061be6229791cb2c9b2ec6a5e2d6855931",
+    "effects/product-card/product-card.mjs": "0edc55233f88b2c5329174008b699c1e446aaef869747bb8dfd447e0ad1a33d2",
+    "effects/progress-fill/progress-fill.html": "eeeccf86ffe28e40e5f60b69a79fb614710b1d1e74b59d64cd345cf5f804a446",
+    "effects/progress-fill/progress-fill.md": "6a37a505b72c9f5896a8d2055319d41d7cd2a8ae0e7237ffee41afae15e8df80",
+    "effects/progress-fill/progress-fill.mjs": "6b53a78ae646f27c60d1233b3d4bd2a10af728f0ad2b86dd8d89f3eaa3efa0ae",
+    "effects/proof-takeover-chain/proof-takeover-chain.html": "1791714a4d9ec259174ee2e8955b210a98e77baf7fd6c570f360a23167ba33c0",
+    "effects/proof-takeover-chain/proof-takeover-chain.md": "3155d3895aad143e55d6c78f7db8330055f749095a9fb4e138442682fbba796f",
+    "effects/proof-takeover-chain/proof-takeover-chain.mjs": "2780832c85868aaa41c045a77c8279f68f751ca4eae9da1cef80e6647ea49526",
+    "effects/rise-fade/rise-fade.html": "712839c63ef7fe31c8cbaecd0de18e80ccc1d776caae0db69c0ea10141af1fa5",
+    "effects/rise-fade/rise-fade.md": "76361791fa97277c260800890c27661d6a75265eb43e28f16e02472390cb6952",
+    "effects/rise-fade/rise-fade.mjs": "64dff9af8e897ca56ee786c81925c39d8e1b21f422da875f517c9e6b72d1eece",
+    "effects/ruler-progress/ruler-progress.html": "40a936bfa2fe188b61449000801b22d692c78a148c352c1d33b044266139626f",
+    "effects/ruler-progress/ruler-progress.md": "ad5d2cece0a328b0782bcf914d2a578401c8e24b773deb8c6526dc8a545e946b",
+    "effects/ruler-progress/ruler-progress.mjs": "b36fdcd76c39e02b7d310498f4b7df676260354c4d3d11375dc717dd3bf74a49",
+    "effects/shared/camera.mjs": "e384e1eed53daff6b6890c5365b7a16f033362d52ea265de94b09cfb8a74510b",
+    "effects/shared/craft-shapes.mjs": "20e590315e1197e8592476a624da2cf4a99363c45b49cd7b04733d5644c4fc41",
+    "effects/shared/deterministic.mjs": "db62a126043446cb5f6d3b216b8dc33d037d08b6aa57f0b37c049185f2891da0",
+    "effects/shared/fallback-card.md": "d94752b35b1814dff186cbfd254b5f22e7fba8bf5125c4ccc8cea73875430f57",
+    "effects/shared/kinetic-text.mjs": "e352523c75d85ba94103f3f2ec82879201784f63786359d036587665d17787f4",
+    "effects/shared/markers.mjs": "093532775028aafa12cf4f9e9d2fe3dace5dbbc7b82cadc875a5b8393be9cadf",
+    "effects/shared/principles.md": "6f41bfaafd97b82a7cd31a115dd0fbeb59fda806ca66dad403be76712f8df486",
+    "effects/shared/scene-utils.mjs": "380c6763415b71964b7bc74ec85835c248773cb6bfe8b33053e819c87d5c5f10",
+    "effects/shared-text-morph/shared-text-morph.md": "28e43c4467e908965697982b0076ec290238072840170e4d688ba9c16d431296",
+    "effects/split-tilt-compare/split-tilt-compare.html": "0c45f41793ecf14e141bbc156eff548c66c043243be462e5a9d4a0dac63e6491",
+    "effects/split-tilt-compare/split-tilt-compare.md": "560ea9702f124a215b0aa78bed0f6916561627cf2587c8be3eedff3da1a7dc89",
+    "effects/split-tilt-compare/split-tilt-compare.mjs": "899e4c55e55c5a0ff07123bd165164587f7b6e2cca8f5e3b7741570009052d8e",
+    "effects/spotlight-sweep/spotlight-sweep.html": "8a63be966a5ca51821540c256be0f762b7f48743e4dd4da9ec9f850ad36ed628",
+    "effects/spotlight-sweep/spotlight-sweep.md": "765e71577dec831b6b47f55e9df235d19c5f67b7515d1a6446282f3085e941ac",
+    "effects/spotlight-sweep/spotlight-sweep.mjs": "05c03034798a92b6496a1c6ca634afd2294a2775df4343b0e3d8c4fff0d1de1b",
+    "effects/sprite-move/sprite-move.html": "cde3976e0a9e3c0ef5552ecaf76740a535049ef634d76de7037a6edc2961ab63",
+    "effects/sprite-move/sprite-move.md": "edbbcd262e616247e02b64b4c5c4f4c666f37c3c8b7a933a4ff9936f991ddcc8",
+    "effects/sprite-move/sprite-move.mjs": "cb1329de755b44dde8a1e2c051f044d7a2b637f805f1e02a9901ea277f378c31",
+    "effects/stagger-reveal/stagger-reveal.html": "dd81bbab2ede12e020d0d3cfa57e5944e2e8f5d8c86876a00b85b02f4d3910da",
+    "effects/stagger-reveal/stagger-reveal.md": "aefe4cb97e45e507acbad388f2a00727d2a3a22b18a5123bcd10718aef391140",
+    "effects/stagger-reveal/stagger-reveal.mjs": "8e6f02ba2d68bbb47dd848079d851d3b1c134596b595ec396cba0fc11155adc2",
+    "effects/state-morph/state-morph.html": "2a9abcecee8e4437d6ea2b6c8faf71da7bf6d6f4a98b55faa84469c842cb2694",
+    "effects/state-morph/state-morph.md": "29f09e6851ea92d65309df9578585341e9b445bfeea57fc299447b644d7020ee",
+    "effects/state-morph/state-morph.mjs": "f31a37b7c155e675e12dc19ab6c5be6580def0065c479acb742fe35ca0ce72fb",
+    "effects/target-zoom/target-zoom.html": "d94f6d15c9801d09407abacd717903fe1a102de3c0c51f20d9eaca40d292e9aa",
+    "effects/target-zoom/target-zoom.md": "6be62f49f9d27cc61eb715336e4238c6dd31ca5163266e7f722746ad55cb0ff7",
+    "effects/target-zoom/target-zoom.mjs": "08fd15ed61481c76375af86dd082e5f8d511322932c27ffe5edf616fc782d979",
+    "effects/terminal-demo/terminal-demo.html": "669ccb7d37173227c2c8c06e88d3f29ec2ed20e0e0d77a898e409a900925b8c7",
+    "effects/terminal-demo/terminal-demo.md": "bebd1994c651e596ce1a697bd0e09ad22f13b3f7c154a2a4b679ba4095f7b1e0",
+    "effects/terminal-demo/terminal-demo.mjs": "326d17289c02d477311c150d31b2e118bf1d53782ae02efae9e58ac24a99298a",
+    "effects/text-depth-3d/text-depth-3d.html": "2cd0cbadb3af85eca6355600dad9287617be4f9efa43f2f2698ce298299d82e3",
+    "effects/text-depth-3d/text-depth-3d.md": "e65a50f578fdf849ab40fa841e480cfc528db8667a9bdf3bba7c92a5891aaa1b",
+    "effects/text-depth-3d/text-depth-3d.mjs": "a5730c8597e891b940b5d3ff549944f273550ad10d55d9af805b560c61c0d182",
+    "effects/topology-graph/topology-graph.html": "409616545f45f9eec97e383bb59815d93b680086dc96d26488370e5f91f6fda7",
+    "effects/topology-graph/topology-graph.md": "77a3ac79d6c40c1859694ab863d2fe1824b845f9fd9fbcfabaf69f0751f0a6fa",
+    "effects/topology-graph/topology-graph.mjs": "76ab4ff4003302c9447edf9c090377c2fff568deab560ec48fa9855fa8a1f64f",
+    "effects/tracked-scroll/tracked-scroll.html": "6653dc92db08f7cd218d7cd63cd0b7f75f4e9fac1d48317ac8ae9464aa0e6a6d",
+    "effects/tracked-scroll/tracked-scroll.md": "d63acd10b34cd33011fd05d1f1dd8bd914861b94a802e92ad9c49f59248ad919",
+    "effects/tracked-scroll/tracked-scroll.mjs": "652640448c486bc18344ccd466107702c8d909a6b181eb1e7df02da831ddfd28",
+    "effects/typewriter-suite/typewriter-suite.html": "9c683f3eae682f3f57a20b09a4869ef19ea4d0a9b2acd6de70ee3ff1479028e1",
+    "effects/typewriter-suite/typewriter-suite.md": "c802237f936a758dbbfd1e20bf7490007f790bd281ad3887ef656f9550278d9d",
+    "effects/typewriter-suite/typewriter-suite.mjs": "773a403c04efdfbcd468773227abd42dd1f1e994accae347d6f80f7e8974cb91",
+    "effects/vertical-ticker/vertical-ticker.html": "e8545050f22a4d0588f516a8c082dea79807196dabdfbe32df7dc704d0f54fdc",
+    "effects/vertical-ticker/vertical-ticker.md": "0e3d3b3bc27a3c0a63e4df2c357fe87a560daefe1c35d9c1a561b3ad88d49145",
+    "effects/vertical-ticker/vertical-ticker.mjs": "eeec90fcd1dcc541e2dcc46d9c8f4d469393ef51c1ce9e4b5aad6fa92a6a1f26",
+    "effects/video-first/video-first.html": "0f3359de64fea73004713d8d8c259e848a5173b8d7d42c8d677cf6c48a12319b",
+    "effects/video-first/video-first.md": "3afd6936d45d4b6e9a8c8542f263650be5065eb2f9a92b4ba47649d2caa19770",
+    "effects/video-first/video-first.mjs": "2252b2e9335abcab5e26f61e3fc461107e0c1505a1039e3c5ee765c409451a2a",
+    "effects/viewport-reveal/viewport-reveal.html": "14cc5878ac68f94e102967437a8f573a3f870ab63c61d77a5a28f7b682973aee",
+    "effects/viewport-reveal/viewport-reveal.md": "1be156de5ea75b46d7d75e2b371f119288dc91958b001f109cee93fb7a8e517e",
+    "effects/viewport-reveal/viewport-reveal.mjs": "8940ef86461834899d2af6f000d4bbbb5333f305cf739a0d7147d5768b3ab533",
+    "effects/vinyl-player/vinyl-player.html": "2d3c168cc98aeb78814d6ecc7f0e0cda0389b515045686404bf251f0ced65073",
+    "effects/vinyl-player/vinyl-player.md": "d90427d40ff3203c60605179f7a3e1d72b4909a9948cf50fddc01b8adc10d8a4",
+    "effects/vinyl-player/vinyl-player.mjs": "9ab6309b326b3976900ec29cbd24550ffe193d54f8df41012ffbcf3980041e61",
+    "effects/webpage-3d-spotlight/voice-anchors.mjs": "fa06e0ec400ee50f335f5b66c72e43a6b97cc5426f26ae8725766304036877b3",
+    "effects/webpage-3d-spotlight/voice.wav": "c3e252db86466a1629a14c3ec409c96794ae4d713d7801f08aa9ffe525df7fa0",
+    "effects/webpage-3d-spotlight/webpage-3d-spotlight.html": "a9793399615bc9099621416ac7232a364eb3c134d46bd6c1d2022f54e27233ce",
+    "effects/webpage-3d-spotlight/webpage-3d-spotlight.md": "41c598bcba58f965eeeef9ecc1d3d373efbf3eabe90dc1b30ed0f480dcc0d400",
+    "effects/webpage-3d-spotlight/webpage-3d-spotlight.mjs": "d6c19ae9946e9f1596f45bc434e2893564fe46e00deb458470d168e85dd77f64",
+    "effects/workflow-approval/workflow-approval.html": "6d866f37c3a389c23e3564faf334ee6f0e91ef069ec3faa8ec698c837f166691",
+    "effects/workflow-approval/workflow-approval.md": "82a418ae78e2fcb6b965e8441c63fdf734266c2e90748c7f22e7c6357c72d221",
+    "effects/workflow-approval/workflow-approval.mjs": "ee3286773b0efcbbe494ddc02d4b74c7acf126714b73b567b5bfc11e989470cf",
+    "legacy-cases-seed.json": "7ab4a20cebd0114907dacde084d123bcf55bdab5a47fd6a9d7ef01d2efd36ed4"
+  },
+  "routing_notes": [
+    "直接展示 media-first/video-first/band/viewport-reveal；同图连续深讲 continuation，保留 layout_affordance 旧值供编译。",
+    "comparison/comparison-matrix 同尺度比对；data-table 对齐查值不强制 3D 倾斜。",
+    "big-number 单点总分；chart 连续实测；leaderboard 名次上下文；list-grid 无序清单。",
+    "callout-quote 原文直排；code-terminal 真实命令才打字；product-card/logo-lockup 名称可独立无 Logo。",
+    "process-flow 排队、里程碑、长链回路；architecture 系统拓扑；detail-callout 波形局部深讲，不得全路由人工审批。",
+    "document-stack 文档叠层；illustration-scene 插画；pixel-scene 像素独立场景。",
+    "explainer 片尾逐条核对出处不硬转 CTA；release 定价与限制同框核对。",
+    "benchmark 实测连续评审整包；github-trending 仅多项目趋势榜单整包。"
+  ],
+  "naming": {
+    "hero-counter-burst": [
+      "hook-counter-burst",
+      "#53"
+    ],
+    "svg-path-draw": [
+      "#44"
+    ]
+  }
+}

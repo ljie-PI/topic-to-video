@@ -32,22 +32,34 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap } = {}) 
     if (inDesc) toHost.appendChild(buildLayerContent(inDesc, { mediaReady, cleanups }));
   }
 
+  const preserveHost = document.createElement('div');
+  Object.assign(preserveHost.style, { position: 'absolute', inset: '0', zIndex: '10', pointerEvents: 'none' });
+  if (stage) stage.appendChild(preserveHost);
+  for (const item of (Array.isArray(payload.preserve) ? payload.preserve : [])) {
+    preserveHost.appendChild(buildLayerContent(item, { mediaReady, cleanups }));
+  }
   const dur = Math.max(0.05, num(payload.duration, num(params.duration, 0.5)));
   const at = Math.max(0, num(payload.at, num(params.at, dur / 2)));
   const begin = Math.max(0, at - dur / 2);
+  const outDur = Math.max(0.05, num(payload.outDuration, num(params.outDuration, dur)));
+  const inDur = Math.max(0.05, num(payload.inDuration, num(params.inDuration, dur)));
+  const customTiming = ['outDuration', 'inDuration', 'overlap'].some(k => payload[k] != null || params[k] != null);
+  const overlap = Math.min(outDur, Math.max(0, num(payload.overlap, num(params.overlap, outDur))));
+  const outBegin = customTiming ? Math.max(0, at - overlap) : begin;
+  const inBegin = customTiming ? at : begin;
   const ease = String(payload.ease || params.ease || "none");
 
-  if (duration > 0) tl.to({}, { duration: Math.max(duration, begin + dur + 0.05) }, 0);
+  if (duration > 0) tl.to({}, { duration: Math.max(duration, Math.max(outBegin + outDur, inBegin + inDur) + 0.05) }, 0);
 
   if (fromHost) {
     tl.set(fromHost, { opacity: 1, display: "block" }, 0);
-    tl.fromTo(fromHost, { opacity: 1 }, { opacity: 0, duration: dur, ease }, begin);
+    tl.fromTo(fromHost, { opacity: 1 }, { opacity: 0, duration: outDur, ease }, outBegin);
     // 彻底关闭旧层，避免原片实测中的低透明度残影
-    tl.set(fromHost, { opacity: 0, display: "none" }, begin + dur + 0.01);
+    tl.set(fromHost, { opacity: 0, display: "none" }, outBegin + outDur + 0.01);
   }
   if (toHost) {
     tl.set(toHost, { opacity: 0 }, 0);
-    tl.fromTo(toHost, { opacity: 0 }, { opacity: 1, duration: dur, ease }, begin);
+    tl.fromTo(toHost, { opacity: 0 }, { opacity: 1, duration: inDur, ease }, inBegin);
   }
 
   return {
@@ -59,6 +71,7 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap } = {}) 
     destroy() {
       tl.kill();
       cleanups.forEach((fn) => fn());
+      preserveHost.remove();
       if (fromHost) fromHost.replaceChildren();
       if (toHost) toHost.replaceChildren();
     },

@@ -1,3 +1,26 @@
+---
+id: moving-bands
+family: transitions
+runtime: module
+status: verified
+energy: medium
+tags: [moving-bands]
+cases:
+  - when: "motion-list #64"
+    task: "mode: 'blinds' 令条带先盖后揭，axis: 'x' 为水平百叶窗，axis: 'y' 为垂直百叶窗；完全盖住时交接。"
+    requires: [outgoing, incoming]
+    avoid: "Continuous reading"
+    aliases: ["motion-64"]
+    sources: ["motion-list.md#64"]
+  - when: "motion-list #65"
+    task: "mode: 'blinds' 令条带先盖后揭，axis: 'x' 为水平百叶窗，axis: 'y' 为垂直百叶窗；完全盖住时交接。"
+    requires: [outgoing, incoming]
+    avoid: "Continuous reading"
+    aliases: ["motion-65"]
+    sources: ["motion-list.md#65"]
+summary: "moving-bands 场景与使用说明"
+---
+
 # 转场：moving-bands（分带错峰滑换）
 
 将旧画面沿自定义行/列边界（或等分条带）切分为多条带状层，按设定顺序错峰沿主轴滑出，干脆揭露底层已就位的新画面。适合排行榜、对比矩阵、多栏架构卡片与分行表格换页；支持**整画布全屏**与 **`params.region` 局部区域**。
@@ -36,3 +59,7 @@
 - 避免把条带切得过碎（超过 8 条会显得杂乱）。
 - 避免 `cuts` 落在某行正文中间把字从腰斩开；按行/列真实分界切分。
 - 避免在短促过场中连续两次反复使用同一分带方向。
+
+## T16 变体
+
+mode: 'blinds' 令条带先盖后揭，axis: 'x' 为水平百叶窗，axis: 'y' 为垂直百叶窗；完全盖住时交接。

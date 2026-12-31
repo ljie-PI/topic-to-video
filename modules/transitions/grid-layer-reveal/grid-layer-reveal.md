@@ -1,3 +1,13 @@
+---
+id: grid-layer-reveal
+family: transitions
+runtime: module
+status: verified
+energy: medium
+tags: [grid-layer-reveal]
+summary: "grid-layer-reveal 场景与使用说明"
+---
+
 # 转场：grid-layer-reveal（网格细节层揭开）
 
 从概览/结论层平滑切入工程细节/网格层（或从细节层退回验证层）：旧层先退为低对比，新层底面与细网格在约 `0.6 s` 内揭开，随后可选结构线索胶囊与新标题进入。**彻底解耦主题色**，所有颜色默认读当前主题 CSS 变量（浅色或深色主题均可直接复用）；支持**全屏**或 **`params.region` 局部区域**。

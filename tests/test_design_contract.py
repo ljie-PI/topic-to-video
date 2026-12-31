@@ -60,7 +60,8 @@ def test_theme_markdown_contract_tokens_floors_fonts_and_links(name: str):
     contract = load_contract(name)
 
     assert contract['design'] == name
-    assert set(contract['tokens']) == contract_tokens()
+    assert video_contract.REQUIRED_DESIGN_TOKEN_NAMES <= set(contract['tokens'])
+    assert set(contract['tokens']) <= (video_contract.REQUIRED_DESIGN_TOKEN_NAMES | video_contract.OPTIONAL_DESIGN_TOKEN_NAMES)
     assert contract['fonts']['css_filename'] == f'{name}-fonts.css'
     assert font_source(contract['fonts']) in REGISTERED_FONT_SOURCES, (
         f'{name}: font source is not registered; add it to REGISTERED_FONT_SOURCES and vendor it with '
@@ -93,6 +94,30 @@ def test_theme_markdown_contract_tokens_floors_fonts_and_links(name: str):
         assert target.is_file(), f'{name}: broken link {link}'
 
 
+@pytest.mark.parametrize('name', ['default', 'producthunt', 'editorial-paper', 'pastel-chapter'])
+def test_light_chrome_text_contrast(name):
+    tokens = load_contract(name)['tokens']
+    def luminance(color):
+        rgb = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        linear = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in rgb]
+        return sum(a * b for a, b in zip(linear, (0.2126, 0.7152, 0.0722)))
+    bg = luminance(tokens['--c-chrome'])
+    for key in ('--c-chrome-ink', '--c-chrome-muted'):
+        fg = luminance(tokens[key])
+        assert (max(bg, fg) + 0.05) / (min(bg, fg) + 0.05) >= 4.5
+
+
+def test_all_optional_design_tokens_parse(tmp_path):
+    source = (design_dir('default') / 'default.md').read_text()
+    source = re.sub(r'--(?:cb|nb|el|action)-[\w-]+:[^;]+;', '', source)
+    extensions = '\n'.join(f'{name}: none;' for name in sorted(
+        video_contract.OPTIONAL_DESIGN_TOKEN_NAMES - video_contract.DESIGN_TOKEN_NAMES))
+    doc = tmp_path / 'extended.md'
+    doc.write_text(source.replace(':root {', ':root {\n' + extensions))
+    tokens = video_contract.parse_design_markdown(doc)['tokens']
+    assert video_contract.OPTIONAL_DESIGN_TOKEN_NAMES <= tokens.keys()
+
+
 def test_shared_design_doc_excludes_motion_contract():
     text = (DESIGNS_ROOT / 'designs.md').read_text(encoding='utf-8')
     assert '--motion-' not in text
@@ -111,6 +136,20 @@ def test_parse_design_markdown_rejects_duplicated_tokens_or_broken_blocks(tmp_pa
     doc.write_text(source.replace('--c-canvas: #f3f1ec;', ''), encoding='utf-8')
     with pytest.raises(ValueError, match='--c-canvas'):
         video_contract.parse_design_markdown(doc)
+
+
+@pytest.mark.parametrize('name', DESIGN_NAMES)
+def test_optional_tokens_and_strict_unknown_names(tmp_path: Path, name: str):
+    source = (design_dir(name) / f'{name}.md').read_text(encoding='utf-8')
+    source = re.sub(r'--c-tile[0-4]:[^;]+;', '', source)
+    doc = tmp_path / 'theme.md'
+    doc.write_text(source, encoding='utf-8')
+    parsed = video_contract.parse_design_markdown(doc)
+    assert video_contract.REQUIRED_DESIGN_TOKEN_NAMES <= parsed['tokens'].keys()
+    for unknown in ('--c-accent', '--cb-bgg'):
+        doc.write_text(source.replace(':root {', f':root {{ {unknown}: red;'), encoding='utf-8')
+        with pytest.raises(ValueError, match='unknown tokens'):
+            video_contract.parse_design_markdown(doc)
 
 
 def test_every_design_doc_yields_reading_and_ui_floors(tmp_path: Path):

@@ -9,7 +9,7 @@
 ### 1.1 颜色角色
 
 - **黑板绿底 `#2c443c`**：带克制木色外框（可选 `24–32px` `#6c4424` 边框或内框线）与微弱擦痕质感。
-- **粉笔白 `#f2f2ec`**：替代刺眼纯白，框图与箭头用 `2–3px` 略圆端点线条。
+- **粉笔白 `#f2f2ec`**：替代刺眼纯白，板书直排；推导括号与指向箭头才用简洁实线与实心端点。
 - **粉笔黄/珊瑚**：`#e4dc94` 表允许/要点，`#e4a48c` 表拒绝/警示。
 
 ### 1.2 变量代码（复制到视频 `index.html` 的 `:root`）
@@ -23,6 +23,9 @@
   --c-positive: #9be0b5;  --c-positive-solid: #7cc99a;  --c-positive-tint: #23473a;  --c-positive-text: #c7f2d7;
   --c-highlight: #e4dc94; --c-done: #9be0b5;
   --c-chrome: #1a2420;  --c-chrome-ink: #f2f2ec;  --c-chrome-muted: #9eb0a6;  --c-chrome-active: #e4dc94;
+  --cb-bg: transparent; --cb-border: none; --cb-shadow: none;
+  --nb-bg: transparent; --nb-border-bottom: none; --nb-shadow: none;
+  --el-radius: 0px; --el-border: none; --el-shadow: none;
   --c-tile0: #3d5b50;   --c-tile1: #344e45;  --c-tile2: #2c443c;  --c-tile3: #22352f;  --c-tile4: #182621;
   --ground: radial-gradient(ellipse at 50% 45%, #324d44 0%, #2c443c 68%, #233630 100%);
   --font-sans: "NotoSansSC", sans-serif;
@@ -51,12 +54,14 @@
 
 ---
 
-## 3. 版式建议
+## 3. 造型与排字语义规则
 
-- 顶部保留章节编号与关键词导航，主体放 2–3 个简洁粉笔框 + 指向箭头，每框一行结论 + 一行短注。
-- 整章使用以维持语气统一，避免单页突然闪回白底。
+- 正文无盒子板书直排，重点用实心淡黄/粉白反白高亮带，带上配深墨绿字；不默认粉笔框，不为文字添加外框。
+- 顶部章节编号与关键词导航，墨绿无底浮字字幕；粉笔擦痕仅在 #ground。整章保持语气一致。
+- 真实证据原貌干净承托，可点击控件才有轻按压反馈，推导式不是按钮。
+- 标题/正文 1.6×–2.2×，数字/标签 2.0×–3.0×，板书注释同样遵循阅读下限。
 
 ## 4. 避免
 
-- 不在黑板面上直接粘贴高对比写实截图（与板书质感冲突，应改为线稿或概念卡片）。
+- 真实截图与原始图表保留原貌，不为迁就板书风格重绘证据。
 - 不用纯白 `#ffffff` 或 `1px` 尖硬工业细线。

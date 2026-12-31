@@ -525,8 +525,8 @@ def test_project_cover_template_logo_and_subtree_exemption_in_chrome(tmp_path: P
         }],
     })
 
-    cover_html = (REPO_ROOT / 'modules/templates/github-trending/project-cover.html').read_text(encoding='utf-8')
-    inline_mjs = (REPO_ROOT / 'modules/templates/github-trending/project-cover.mjs').read_text(encoding='utf-8').replace('export function init', 'function initProjectCover')
+    cover_html = (REPO_ROOT / 'modules/effects/github-trending/project-cover.html').read_text(encoding='utf-8')
+    inline_mjs = (REPO_ROOT / 'modules/effects/github-trending/project-cover.mjs').read_text(encoding='utf-8').replace('export function init', 'function initProjectCover')
 
     def build_index(extra_free_html: str) -> str:
         return f"""<!doctype html><html><head><meta charset="utf-8">

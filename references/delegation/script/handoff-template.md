@@ -39,7 +39,7 @@
 
 - {{ws}}/script.txt：显示稿，段间空行分隔（规则见基础指令）
 - {{ws}}/tts-lexicon.json：词表，JSON map（显示形式 → 朗读形式）
-- {{ws}}/scene-plan.json：叙事层场景规划（schema 与分步 `content_plan` 规则见基础指令；素材引用用 `<slug>/<id>` 或 `<slug>/<video_id>:<start>-<end>`；仅含叙事层允许字段，不写模板 / component / 动作）
+- {{ws}}/scene-plan.json：叙事层场景规划（schema 与单字段 `content_plan` 规则见基础指令：首句交代理解目标，余下 1–2 句保留事后无法从旁白猜回的具体对象、因果条件、暂停 / 作用范围、限制、旁白类比与原图区域 / 素材对应；简单引语或定义无需硬编剧情；素材引用用 `<slug>/<id>` 或 `<slug>/<video_id>:<start>-<end>`；只写内容、因果与证据落点，不写分步画面动作、镜头、排版或动效剧本；画面构思与动效全部归 Phase 8 composition，严禁 `template_scene / component_hints / pattern_hints / beats`）
 - {{ws}}/narration.txt + {{ws}}/narration-offsets.json：由脚本确定性生成，禁手写——
   source {{venv_activate_q}} && python3 {{skill_root_q}}/scripts/make-narration.py \
     --script {{script_txt_q}} --lexicon {{lexicon_q}} --output-dir {{output_dir_q}}

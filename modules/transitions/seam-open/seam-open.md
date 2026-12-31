@@ -1,6 +1,23 @@
+---
+id: seam-open
+family: transitions
+runtime: module
+status: verified
+energy: medium
+tags: [seam-open]
+cases:
+  - when: "motion-list #89"
+    task: "axis: 'diagonal' 让顶层旧页沿对角三角收缩；底层新页始终静止，不使用中缝两半推移。"
+    requires: [outgoing, incoming]
+    avoid: "Continuous reading"
+    aliases: ["motion-89"]
+    sources: ["motion-list.md#89"]
+summary: "seam-open 场景与使用说明"
+---
+
 # 转场：seam-open（中缝推开揭露）
 
-从旧画面的指定切缝位置先微张预备缝（伴随主题细强调线提示视线落点），再迅速向两侧推开旧画面，露出居中对位的新画面核心细节。适合“全局总览 → 关键机制 / 源码 / 局部特写”以及衔接 `motions/inline-slot-expand.md` 的槽位展开；支持**整画布全屏**与 **`params.region` 局部区域**。
+从旧画面的指定切缝位置先微张预备缝（伴随主题细强调线提示视线落点），再迅速向两侧推开旧画面，露出居中对位的新画面核心细节。适合“全局总览 → 关键机制 / 源码 / 局部特写”以及衔接 `effects/inline-slot-expand/inline-slot-expand.md` 的槽位展开；支持**整画布全屏**与 **`params.region` 局部区域**。
 
 ## 文件
 
@@ -32,3 +49,7 @@
 
 - 避免新画面核心主体远离切缝位置导致视线跳转突兀；尽量让新画面的焦点对准 `pivot`。
 - 避免连续多个相邻切点反复开缝，保留给关键的“深入细节”转折点。
+
+## T16 变体
+
+axis: 'diagonal' 让顶层旧页沿对角三角收缩；底层新页始终静止，不使用中缝两半推移。

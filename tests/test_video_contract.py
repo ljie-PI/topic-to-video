@@ -17,6 +17,22 @@ from cli_helpers import load_script_module
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
+def test_design_token_whitelist_is_explicit_and_backward_compatible():
+    required = video_contract.REQUIRED_DESIGN_TOKEN_NAMES
+    optional = video_contract.OPTIONAL_DESIGN_TOKEN_NAMES
+    assert len(required) == 25
+    assert required.isdisjoint(optional)
+    tiles = {f'--c-tile{i}' for i in range(5)}
+    assert video_contract.DESIGN_TOKEN_NAMES == required | tiles
+    assert optional == tiles | {
+        '--cb-bg', '--cb-border', '--cb-radius', '--cb-shadow',
+        '--nb-bg', '--nb-border-bottom', '--nb-shadow',
+        '--el-radius', '--el-shadow', '--el-border', '--el-rule',
+        '--action-depth', '--action-radius', '--action-shadow-color',
+    }
+    assert not {'--c-accent', '--cb-bgg'} & (required | optional)
+
+
 # --- Phase 1 & step field boundaries ---------------------------------------------
 
 
@@ -146,20 +162,7 @@ def test_library_discovery_and_effective_resource_policy(tmp_path: Path):
         'pastel-chapter',
         'producthunt',
     ]
-    assert video_contract.available_layouts(REPO_ROOT) == [
-        'landscape',
-        'landscape-chapter',
-        'landscape-deck',
-        'landscape-demo-review',
-        'landscape-editorial',
-        'landscape-presenter',
-        'landscape-split-diagram',
-        'landscape-tall-stage',
-        'portrait',
-        'portrait-3x4',
-        'portrait-3x4-presenter',
-        'portrait-presenter',
-    ]
+    assert video_contract.available_layouts(REPO_ROOT) == ['landscape', 'landscape-full', 'landscape-header', 'landscape-presenter', 'landscape-split', 'portrait', 'portrait-3x4', 'portrait-3x4-presenter', 'portrait-presenter']
     assert video_contract.available_templates(REPO_ROOT) == ['github-trending']
 
     problem = video_contract.layout_contract_problem(REPO_ROOT, 'portrait-3:4')
@@ -187,7 +190,7 @@ def test_library_discovery_and_effective_resource_policy(tmp_path: Path):
     (layouts / 'portrait-presenter.md').write_text('# portrait-presenter', encoding='utf-8')
     assert video_contract.available_layouts(tmp_path / 'empty_lib') == ['portrait-3x4', 'portrait-3x4-presenter']
 
-    template = tmp_path / 'bare_lib' / 'modules' / 'templates' / 'bare'
+    template = tmp_path / 'bare_lib' / 'modules' / 'effects' / 'bare'
     template.mkdir(parents=True)
     (template / 'bare.md').write_text('# bare', encoding='utf-8')
     (template / 'bare.json').write_text('{"template": "bare"}', encoding='utf-8')
