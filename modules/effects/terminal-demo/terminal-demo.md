@@ -2,18 +2,24 @@
 id: terminal-demo
 scope: scene
 status: verified
-energy: high
+energy: [moderate, high]
 runtime: module
-helpers: [../shared/kinetic-text.mjs, ../shared/camera.mjs]
+helpers: [kinetic-text.mjs, camera.mjs]
 tags: [scene, deterministic, t11b, solid]
 cases:
   - when: "解密标题转横摇打字演示"
     task: "#49 解密标题转横摇打字演示"
     requires: [short-copy, local-timeline]
-    avoid: [dense-reading, unsupported-claims]
+    avoid: "密集精读与未经核实的运行结果"
     aliases: ["motion-49", "decode-pan"]
     sources: ["motion-list.md#49", "terminal-demo.md#decode-pan"]
-summary: "解密标题横摇打字演示；离线确定性场景模块。"
+  - when: "本地CLI提示词逐字演示"
+    task: "#8 Claude CLI风格倾斜终端打字"
+    requires: [local-copy, reviewed-output]
+    avoid: "真实命令执行与远端文案提交"
+    aliases: [motion-8, cli-tilt]
+    sources: ["motion-list.md#8", "terminal-demo.md#cli-tilt"]
+summary: "解密标题横摇与本地CLI倾斜打字；离线确定性模块。"
 ---
 
 # 解密标题横摇打字演示
@@ -64,6 +70,16 @@ summary: "解密标题横摇打字演示；离线确定性场景模块。"
 调用时保持一个叙事焦点，不必叠加所有变体。
 从上一阶段的最终中心与尺度接续，不重新猜测布局。
 短内容可缩短停留，但不可移除因果动作与阅读间隙。
+
+<a id="cli-tilt"></a>
+### #8 · 本地 CLI 微倾终端
+params.mode='cli-tilt'选择独立倾斜终端，不改变默认#49模式。
+data.prompt或data.command提供输入，data.output提供确定性输出。
+终端实心深色外框，父层perspective，终端独占rotateX/Y。
+0–62%逐字输入，66–92%显露输出，末尾留阅读保持。
+文字只作本地展示，绝不执行命令或向远端发送文案。
+输出明确是示意，不冒充已运行的测试或真实工具日志。
+光标由局部秒方波驱动，没有CSS常驻动画。
 
 ### 初始化与测量
 init 同步创建 paused timeline；ready 等待 document.fonts.ready。

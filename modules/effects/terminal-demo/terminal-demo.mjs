@@ -1,6 +1,34 @@
 import { buildHackerFlip3d, buildDiscreteTyping } from '../shared/kinetic-text.mjs';
 import { buildMultiPhaseCamera } from '../shared/camera.mjs';
+
+function initCli(root, {params, data, duration, gsap}) {
+  const timeline=gsap.timeline({paused:true});
+  const strip=root.querySelector('.strip'), terminal=root.querySelector('.terminal');
+  root.querySelector('.concept').remove();
+  strip.style.perspective='1800px';
+  terminal.style.left='260px'; terminal.style.top='260px';
+  terminal.style.transformOrigin='center';
+  const typed=root.querySelector('.typed'), cursor=root.querySelector('.cursor'), output=root.querySelector('.output');
+  const command=String(data.prompt||data.command||'$ assistant plan a local three-scene explainer');
+  const result=String(data.output||'✓ Read local brief\n✓ Draft storyboard\n✓ Ready for human review');
+  output.style.whiteSpace='pre-line';
+  let dead=false;
+  function seek(t){
+    if(dead)return;
+    const p=Math.max(0,Math.min(1,t/Math.max(.01,duration)));
+    const count=Math.floor(Math.min(1,p/.62)*command.length);
+    typed.textContent=command.slice(0,count);
+    cursor.style.opacity=String(Math.floor(t*4)%2===0?1:0);
+    output.textContent=result.slice(0,Math.floor(Math.max(0,Math.min(1,(p-.66)/.26))*result.length));
+    output.style.opacity='1';
+    terminal.style.transform=`rotateX(${5-2*p}deg) rotateY(${-8+3*p}deg) translateY(${10*Math.sin(p*Math.PI)}px)`;
+  }
+  const ready=document.fonts.ready.then(()=>{if(!dead)seek(0);});
+  return {timeline,ready,seek,destroy(){if(dead)return;dead=true;timeline.kill();root.replaceChildren();}};
+}
+
 export function init(root, { params = {}, data = {}, duration = 3.5, gsap }) {
+  if (params.mode === 'cli-tilt') return initCli(root, {params, data, duration, gsap});
   const timeline = gsap.timeline({ paused: true });
   const q = s => root.querySelector(s), all = s => [...root.querySelectorAll(s)];
   let dead = false;
