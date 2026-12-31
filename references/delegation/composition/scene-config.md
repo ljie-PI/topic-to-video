@@ -10,6 +10,8 @@ composition agent 产出：它存脚本需要的数据（`scripts/scene_config.p
 
 每个视觉场景**独立**按「用户要求 → 内容驱动方案 → 按需选择可复用实现」的统一顺序（细则见 `base-instructions.md` 第四部分）定案落盘：优先应用该场景范围内的 `composition_requests`；未指定时仅采用特别匹配的 template（`preferred_layouts` 为建议非门槛）或 layout preset；无特别匹配时即时设计自由布局（`template: null`、`preset: null` 加完整 `regions` / `caption` 是默认正常路径）。
 
+任务包独立落盘 `composition/.bundles/<scene_id>.json` 与 `<scene_id>-constraints.json`，绝不向本契约添加字段。A 仅查 catalog 摘要定全局；B 每会话只处理一场（不合派两场），只消费本场任务包，确认 ID 后才可 resolve 必要正文；先追加 4–5 行极短结构化详案再写代码。C 仅按清单挂载。上游 `content_plan` 单字段有效，不要求旧 `intent`。
+
 ## 根对象
 
 | 字段 | 规则 |
