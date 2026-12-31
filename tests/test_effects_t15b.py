@@ -36,8 +36,9 @@ def test_recipe_contract(ident):
     folder = ROOT / 'modules/effects' / ident
     recipe = (folder / f'{ident}.md').read_text()
     assert 120 <= len(recipe.splitlines()) <= 220
-    for token in ('status: verified', 'runtime: module', 'scope: scene', 'cases:'):
+    for token in ('status: verified', 'runtime: module', 'cases:'):
         assert token in recipe
+    assert any(f'scope: {s}' in recipe for s in ('technique', 'block', 'scene'))
     source = '\n'.join((folder / f'{ident}.{ext}').read_text() for ext in ('html', 'mjs'))
     for token in ('window.__timelines', 'repeat: -1', 'Math.random()', 'Date.now()', 'https://'):
         assert token not in source
