@@ -978,6 +978,31 @@ def render_preview(args):
             data = {'nodes': [{'id': 'a', 'label': 'Start', 'at': 0.1}, {'id': 'b', 'label': 'Retry', 'at': 0.5}, {'id': 'c', 'label': 'Done', 'at': 0.9}]}
         elif args.name == 'chart-build':
             data = [{'label': 'Q1', 'value': 20, 'at': 0.1}, {'label': 'Q2', 'value': 55, 'at': 0.3}, {'label': 'Q3', 'value': 90, 'at': 0.5}]
+        elif args.name == 'topology-graph':
+            data = {
+                'layers': [{'id': 'edge', 'label': 'Gateway'}, {'id': 'core', 'label': 'Scheduler'}, {'id': 'store', 'label': 'Storage'}],
+                'nodes': [
+                    {'id': 'gw', 'label': 'API Gateway', 'detail': 'Auth & rate limit', 'layer': 'edge', 'at': 0.1},
+                    {'id': 'sched', 'label': 'Task Scheduler', 'detail': 'Deterministic DAG', 'layer': 'core', 'at': 0.5, 'emphasis': True},
+                    {'id': 'worker', 'label': 'Render Worker', 'detail': 'Isolated sandbox', 'layer': 'core', 'at': 0.8},
+                    {'id': 'cas', 'label': 'Content Store', 'detail': 'Hashed assets', 'layer': 'store', 'at': 1.2},
+                ],
+                'links': [
+                    {'from': 'gw', 'to': 'sched', 'label': 'gRPC', 'at': 0.4, 'emphasis': True},
+                    {'from': 'sched', 'to': 'worker', 'at': 0.9, 'emphasis': True},
+                    {'from': 'worker', 'to': 'cas', 'at': 1.3},
+                ],
+                'focusSequence': [{'nodeIds': ['gw', 'sched'], 'at': 0.7}, {'nodeIds': ['sched', 'worker', 'cas'], 'at': 1.6}],
+            }
+        elif args.name == 'focus-callout':
+            svg_img = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'><rect width='1200' height='800' fill='%231e293b'/><rect x='80' y='80' width='440' height='260' rx='18' fill='%23334155'/><rect x='600' y='80' width='520' height='260' rx='18' fill='%235e559e'/><rect x='80' y='410' width='1040' height='310' rx='18' fill='%230f172a'/><rect x='140' y='480' width='360' height='160' rx='14' fill='%233d7353'/><rect x='560' y='480' width='480' height='160' rx='14' fill='%23e2e8f0'/></svg>"
+            params.update({'src': svg_img, 'intrinsicWidth': 1200, 'intrinsicHeight': 800, 'title': 'Architecture Focus Callout'})
+            data = {
+                'stops': [
+                    {'crop': {'x': 0.0, 'y': 0.0, 'w': 1.0, 'h': 1.0}, 'anchor': {'x': 0.75, 'y': 0.28}, 'label': 'System Overview', 'detail': 'Full diagram before zooming into detail', 'at': 0.4},
+                    {'crop': {'x': 0.4, 'y': 0.48, 'w': 0.55, 'h': 0.46}, 'anchor': {'x': 0.85, 'y': 0.68}, 'label': 'Core Routing Block', 'detail': 'Smooth zoom-in with external callout line', 'at': 1.4},
+                ]
+            }
     else:
         params, data, start, payload_end = _preview_payload(args.name, parse_region_arg(args.region) if args.region else None)
         init_duration = max(start + float(args.duration), payload_end)
