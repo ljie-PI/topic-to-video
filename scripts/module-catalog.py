@@ -966,17 +966,25 @@ def render_preview(args):
         if args.region:
             params['region'] = parse_region_arg(args.region)
         data: Any = {}
-        start, end = 0.0, float(args.duration)
+        start = 0.0
+        payload_end = float(args.duration)
+        init_duration = float(args.duration)
         if args.name == 'flow-path':
             data = {'nodes': [{'id': 'a', 'label': 'Start', 'at': 0.1}, {'id': 'b', 'label': 'Retry', 'at': 0.5}, {'id': 'c', 'label': 'Done', 'at': 0.9}]}
-            end = max(1.8, float(args.duration))
         elif args.name == 'chart-build':
             data = [{'label': 'Q1', 'value': 20, 'at': 0.1}, {'label': 'Q2', 'value': 55, 'at': 0.3}, {'label': 'Q3', 'value': 90, 'at': 0.5}]
-            end = max(1.3, float(args.duration))
     else:
-        params, data, start, end = _preview_payload(args.name, parse_region_arg(args.region) if args.region else None)
-    output = Path(args.output).resolve()
-    output.parent.mkdir(parents=True, exist_ok=True)
+        params, data, start, payload_end = _preview_payload(args.name, parse_region_arg(args.region) if args.region else None)
+        init_duration = max(start + float(args.duration), payload_end)
+    end = start + float(args.duration)
+    raw_output = Path(args.output).expanduser().resolve()
+    if raw_output.suffix.lower() != '.mp4':
+        raw_output.mkdir(parents=True, exist_ok=True)
+        filename = f'{args.name}.mp4' if is_effect else f'transition-{args.name}.mp4'
+        output = raw_output / filename
+    else:
+        output = raw_output
+        output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='module_mp4_') as tmp:
         stage = Path(tmp)
         shutil.copytree(root, stage / 'modules')
@@ -1012,18 +1020,20 @@ def render_preview(args):
                     window.inst = mod.init(host.querySelector('#root') || host.firstElementChild, {params, data, duration, gsap:window.gsap});
                     if (inst.ready) await inst.ready;
                     await document.fonts.ready;
-                }''', dict(module=module, params=params, data=data, duration=end + 0.5))
+                }''', dict(module=module, params=params, data=data, duration=init_duration))
                 def capture(t):
                     page.evaluate('''t => {if(inst.timeline) inst.timeline.seek(t, false); if(inst.seek) inst.seek(t);}''', t)
                     return page.screenshot(type='png')
-                count = max(3, round(args.duration * args.fps))
-                for i in range(count):
-                    png = capture(start + (end-start)*i/(count-1))
+                count = max(3, round(float(args.duration) * args.fps))
+                sample_times = [round(start + i / float(args.fps), 6) for i in range(count)]
+                for i, t in enumerate(sample_times):
+                    png = capture(t)
                     (stage / f'{i:05d}.png').write_bytes(png)
                     frames.append(Image.open(BytesIO(png)).convert('RGB'))
-                forward = capture((start+end)/2)
-                capture(end); capture(start)
-                backward = capture((start+end)/2)
+                mid_t = start + min(float(args.duration), max(0.1, payload_end - start)) / 2.0
+                forward = capture(mid_t)
+                capture(sample_times[-1]); capture(sample_times[0])
+                backward = capture(mid_t)
                 diff_img = ImageChops.difference(Image.open(BytesIO(forward)), Image.open(BytesIO(backward)))
                 deterministic = max((hi for _, hi in ImageStat.Stat(diff_img).extrema), default=0) <= 2 and sum(ImageStat.Stat(diff_img).mean) < 0.01
         finally:
@@ -1040,7 +1050,7 @@ def render_preview(args):
     valid = (output.stat().st_size > 0 and stream['codec_name'] == 'h264' and stream['pix_fmt'] == 'yuv420p' and stream['width'] == width and stream['height'] == height and abs(float(rate[0])/float(rate[1])-args.fps) < .01 and abs(float(stream['duration'])-count/args.fps) < .1)
     if not valid:
         raise ValueError('ffprobe validation failed')
-    return dict(success=True, output=str(output), deterministic=deterministic, non_static=non_static, non_blank=non_blank, ffprobe_valid=valid, video=stream, frame_differences=deltas)
+    return dict(success=True, output=str(output), deterministic=deterministic, non_static=non_static, non_blank=non_blank, ffprobe_valid=valid, init_duration=init_duration, sample_times_s=sample_times, video=stream, frame_differences=deltas)
 
 
 def main() -> int:

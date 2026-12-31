@@ -271,12 +271,20 @@ def test_natural_language_routing(future_index, tmp_path, query, requires, expec
 @pytest.mark.usefixtures('require_chrome')
 @pytest.mark.parametrize('ident', ['crossfade', 'chart-build'])
 def test_real_mp4_preview(tmp_path, ident):
-    output = tmp_path / f'{ident}.mp4'
-    proc = run_cli('render-preview', ident, '--output', str(output), '--duration', '0.6', '--fps', '10', '--size', '640x360')
+    proc = run_cli('render-preview', ident, '--output', str(tmp_path), '--duration', '0.6', '--fps', '10', '--size', '640x360')
     assert proc.returncode == 0, proc.stdout + proc.stderr
     result = parse_result(proc)
+    expected_name = f'transition-{ident}.mp4' if ident == 'crossfade' else f'{ident}.mp4'
+    output = tmp_path / expected_name
+    assert Path(result['output']) == output
     assert output.stat().st_size > 0
     assert all(result[k] is True for k in ('ffprobe_valid', 'deterministic', 'non_static', 'non_blank'))
     assert result['video']['width'] == 640
     assert result['video']['height'] == 360
     assert result['video']['pix_fmt'] == 'yuv420p'
+    # Exact 1:1 real-time sampling (dt == 1/fps, no slow-motion time stretching)
+    times = result['sample_times_s']
+    assert len(times) == 6
+    assert all(abs((b - a) - 0.1) < 1e-5 for a, b in zip(times, times[1:]))
+    if ident == 'chart-build':
+        assert result['init_duration'] == pytest.approx(0.6)
