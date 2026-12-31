@@ -32,7 +32,6 @@ ALL_TRANSITIONS = [
     'crossfade',
     'title-morph',
     'grid-layer-reveal',
-    'content-dissolve',
     'chapter-card',
     'demo-review-dock',
     'recap-gallery',
@@ -182,6 +181,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 def serve_transitions_fixture(tmp_path: Path):
     stage = tmp_path / 'site'
     shutil.copytree(TRANSITIONS_DIR, stage / 'transitions')
+    shutil.copytree(ROOT / 'modules/effects/benchmark-review', stage / 'effects/benchmark-review')
     index_html = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -321,9 +321,9 @@ def test_all_transitions_discoverable_and_have_complete_triplets():
         p.name for p in TRANSITIONS_DIR.iterdir()
         if p.is_dir() and p.name != 'shared'
     )
-    assert discovered == sorted(ALL_TRANSITIONS)
+    assert discovered == sorted(n for n in ALL_TRANSITIONS if n not in ('chapter-card', 'demo-review-dock', 'recap-gallery'))
     for name in ALL_TRANSITIONS:
-        d = TRANSITIONS_DIR / name
+        d = ROOT / 'modules/effects/benchmark-review' if name in ('chapter-card', 'demo-review-dock', 'recap-gallery') else TRANSITIONS_DIR / name
         assert (d / f'{name}.md').is_file(), name
         assert (d / f'{name}.html').is_file(), name
         assert (d / f'{name}.mjs').is_file(), name
@@ -348,8 +348,8 @@ def test_transition_full_and_region_seek_determinism_in_chrome(tmp_path: Path, n
             result = page.evaluate(
                 """async ({ name, fullParams, regParams, data, t0, tMid, tEnd }) => {
                   const host = document.getElementById('host');
-                  const htmlText = await (await fetch(`./transitions/${name}/${name}.html`)).text();
-                  const mod = await import(`./transitions/${name}/${name}.mjs`);
+                  const htmlText = await (await fetch(`./${['chapter-card','demo-review-dock','recap-gallery'].includes(name) ? 'effects/benchmark-review' : 'transitions/' + name}/${name}.html`)).text();
+                  const mod = await import(`./${['chapter-card','demo-review-dock','recap-gallery'].includes(name) ? 'effects/benchmark-review' : 'transitions/' + name}/${name}.mjs`);
                   if (typeof mod.init !== 'function') throw new Error('missing init export');
 
                   const snapshot = (el) => {
@@ -440,7 +440,7 @@ def test_transition_full_and_region_seek_determinism_in_chrome(tmp_path: Path, n
             }, f'{name} region rect mismatch: {result["regRect"]}'
 
 
-@pytest.mark.parametrize('name', ['crossfade', 'content-dissolve', 'moving-bands', 'seam-open'])
+@pytest.mark.parametrize('name', ['crossfade', 'moving-bands', 'seam-open'])
 def test_destroy_restores_borrowed_siblings_in_original_order(tmp_path: Path, name: str):
     """Borrowing several siblings from one parent must restore the original order.
 
@@ -466,8 +466,8 @@ def test_destroy_restores_borrowed_siblings_in_original_order(tmp_path: Path, na
                   const b = document.getElementById('borrowed-new');
                   const c = document.getElementById('borrowed-keep');
 
-                  const htmlText = await (await fetch(`./transitions/${name}/${name}.html`)).text();
-                  const mod = await import(`./transitions/${name}/${name}.mjs`);
+                  const htmlText = await (await fetch(`./${['chapter-card','demo-review-dock','recap-gallery'].includes(name) ? 'effects/benchmark-review' : 'transitions/' + name}/${name}.html`)).text();
+                  const mod = await import(`./${['chapter-card','demo-review-dock','recap-gallery'].includes(name) ? 'effects/benchmark-review' : 'transitions/' + name}/${name}.mjs`);
                   const doc = new DOMParser().parseFromString(htmlText, 'text/html');
                   const wrap = document.createElement('div');
                   wrap.style.cssText = 'position:absolute;inset:0;';
@@ -475,17 +475,21 @@ def test_destroy_restores_borrowed_siblings_in_original_order(tmp_path: Path, na
                   host.appendChild(wrap);
                   const root = wrap.querySelector('#root') || wrap.firstElementChild;
 
-                  const data = name === 'content-dissolve'
+                  const data = name === 'crossfade'
                     ? { outgoing: a, incoming: b, preserve: [c] }
                     : { outgoing: a, incoming: b };
 
                   const inst = mod.init(root, {
-                    params: { width: 1920, height: 1080 },
+                    params: { width: 1920, height: 1080, outDuration: 0.3, inDuration: 0.4, overlap: 0.15 },
                     data,
                     duration: 2,
                     gsap: window.gsap,
                   });
                   const borrowed = { a: a.parentNode !== origin, b: b.parentNode !== origin };
+                  inst.seek(0.5);
+                  if (name === 'crossfade' && (c.parentNode === origin || getComputedStyle(c.parentNode).opacity !== '1')) {
+                    throw new Error('preserved content must remain visible and mounted independently');
+                  }
                   inst.destroy();
 
                   return { before, after: describe(origin), borrowed };

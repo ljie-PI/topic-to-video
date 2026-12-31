@@ -227,7 +227,7 @@ DESIGN_TOKEN_NAMES = frozenset({
 })
 
 LAYOUTS_PATH = 'modules/layouts'
-TEMPLATES_PATH = 'modules/templates'
+TEMPLATES_PATH = 'modules/effects'
 DESIGNS_PATH = 'modules/designs'
 
 DESIGN_CSS_BLOCK = re.compile(r'```css\s*:root\s*\{(.*?)\}\s*```', flags=re.DOTALL)

@@ -269,7 +269,7 @@ def composition_plan(ws: Path, inputs: dict[str, Any], *, refresh: bool) -> Plan
     modules_doc = modules / 'modules.md'
     design_contract = modules / 'designs' / 'designs.md'
     layouts_doc = modules / 'layouts' / 'layouts.md'
-    templates_doc = modules / 'templates' / 'templates.md'
+    templates_doc = modules / 'effects' / 'effects.md'
 
     sources: list[Path] = [
         SKILL_ROOT / DELEGATION / 'conventions.md',
@@ -289,15 +289,15 @@ def composition_plan(ws: Path, inputs: dict[str, Any], *, refresh: bool) -> Plan
         (f'{templates_doc}（模板目录：按场景决定是否借用某个模板场景）', [templates_doc]),
     ]
     sources.append(SKILL_ROOT / 'modules' / 'layouts' / 'layouts.md')
-    sources.append(SKILL_ROOT / 'modules' / 'templates' / 'templates.md')
+    sources.append(SKILL_ROOT / 'modules' / 'effects' / 'effects.md')
     sources.append(SKILL_ROOT / 'modules' / 'widgets' / 'widgets.md')
     widgets_doc = modules / 'widgets' / 'widgets.md'
     references.append((f'{widgets_doc}（widget 索引：按需读要挂载的 widget 文档）', [widgets_doc]))
-    sources.append(SKILL_ROOT / 'modules' / 'components' / 'components.md')
-    components_doc = modules / 'components' / 'components.md'
+    sources.append(SKILL_ROOT / 'modules' / 'effects' / 'effects.md')
+    components_doc = modules / 'effects' / 'effects.md'
     references.append((f'{components_doc}（场景表达目录：多方案可选、非必需，单场可自由组合或完全即时生成）', [components_doc]))
-    sources.append(SKILL_ROOT / 'modules' / 'motions' / 'motions.md')
-    motions_doc = modules / 'motions' / 'motions.md'
+    sources.append(SKILL_ROOT / 'modules' / 'effects' / 'effects.md')
+    motions_doc = modules / 'effects' / 'effects.md'
     references.append((f'{motions_doc}（动效原语目录：可独立作用于任意自创元素，也可顺着 component 文档链接选用）', [motions_doc]))
     sources.append(SKILL_ROOT / 'modules' / 'transitions' / 'transitions.md')
     transitions_doc = modules / 'transitions' / 'transitions.md'

@@ -79,11 +79,11 @@
 
 ## 全屏素材场景（去掉主持人）
 
-采用 `components/media/video-first.md`、`components/media/viewport-reveal.md` 的大尺寸素材配方时，只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才允许越出主展示区、左右铺满画布（`x = 0–1920`，不留 padding / margin），该 scene 去掉主持人。
+采用 `effects/effects.md`、`effects/effects.md` 的大尺寸素材配方时，只有能在不超过 `1.2×` 等比 `cover` 放大内铺满的素材才允许越出主展示区、左右铺满画布（`x = 0–1920`，不留 padding / margin），该 scene 去掉主持人。
 
 - 去掉主持人：该 scene 的 `layout.regions` 不声明人物区（`person`），`VIDEO.presenter.placements` 相应置 `visible: false`（见 [presenter 文档](../widgets/presenter/presenter.md)）；副展示区（`side`）一并去掉。
 - 上下让出两条保留区：`nav-bar` 没有按 scene 显隐的能力，素材上沿停在 `y = 72`；素材下沿停在 `y = 1008`。字幕文字区与 `caption` 规格保持 preset 原样。
-- 超限改用 `components/media/viewport-reveal.md`。
+- 超限改用 `effects/effects.md`。
 - 该 scene 在 `layout.regions` 落盘覆盖素材的内容区，否则 `check-composition` 判 `outside_content_regions`；侵入保留区判 `reserved_region_intrusion`：
 
 ```json

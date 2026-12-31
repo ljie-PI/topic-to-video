@@ -100,47 +100,25 @@ def test_phase_4_output_examples_are_parseable_and_match_slugs_and_backends():
     assert updated['id'] in updated['local_path']
 
 
-def test_scene_expression_library_has_doc_first_entries_and_motions_layer():
+def test_flat_effects_and_five_parallel_directories():
     modules = REPO_ROOT / 'modules'
-    assert (modules / 'components/components.md').is_file()
-    assert (modules / 'motions/motions.md').is_file()
-    assert (modules / 'transitions/transitions.md').is_file()
-    motion_docs = sorted(p.stem for p in (modules / 'motions').glob('*.md') if p.name != 'motions.md')
-    assert len(motion_docs) == 24
-    motions_index = (modules / 'motions/motions.md').read_text(encoding='utf-8')
-    for stem in motion_docs:
-        assert f'{stem}.md' in motions_index
-    references = {
-        'info/process-flow/process-flow.md': 'flow-path',
-        'info/architecture/architecture.md': 'topology-graph',
-        'info/chart/chart.md': 'chart-build',
-        'media/detail-callout/detail-callout.md': 'focus-callout',
-    }
-    for main_doc, name in references.items():
-        main_path = modules / 'components' / main_doc
-        reference_doc = main_path.parent / 'reference' / f'{name}.md'
-        assert reference_doc.is_file()
-        assert f'reference/{name}.md' in main_path.read_text(encoding='utf-8')
-        assert (main_path.parent / 'reference' / f'{name}.html').is_file()
-        assert (main_path.parent / 'reference' / f'{name}.mjs').is_file()
-
-
-def test_main_module_directory_names_are_widgets_and_components():
-    modules = REPO_ROOT / 'modules'
-    assert (modules / 'widgets/widgets.md').is_file()
-    assert (modules / 'components/components.md').is_file()
-    assert not (modules / 'patterns').exists()
-    assert not (modules / 'components/presenter').exists()
+    for family in ('designs', 'layouts', 'widgets', 'transitions', 'effects'):
+        assert (modules / family / f'{family}.md').is_file()
+    for old in ('components', 'motions', 'templates'):
+        assert not (modules / old).exists()
+    for name in ('flow-path', 'topology-graph', 'chart-build', 'focus-callout'):
+        for suffix in ('md', 'html', 'mjs'):
+            assert (modules / 'effects' / name / f'{name}.{suffix}').is_file()
 
 
 def test_composition_reference_links_resolve_from_the_markdown_file():
     docs = (
         'modules/modules.md',
-        'modules/templates/templates.md',
+        'modules/effects/effects.md',
         'modules/layouts/layouts.md',
         'modules/widgets/widgets.md',
-        'modules/components/components.md',
-        'modules/motions/motions.md',
+        'modules/effects/effects.md',
+        'modules/effects/effects.md',
         'modules/transitions/transitions.md',
     )
     expected_target = (REPO_ROOT / 'references/delegation/composition/base-instructions.md').resolve()

@@ -281,11 +281,12 @@ def composition_url_with_mounts(
             f'data-duration="{duration}" data-width="{canvas_w}" data-height="{canvas_h}"{variables}{other} '
             f'style="position:absolute;inset:0"></div>'
         )
-    if any(str(item[0]).startswith('components/') and '/reference/' in str(item[0]) for item in mounts_spec):
+    if any(str(item[0]).startswith('effects/') for item in mounts_spec):
+        (composition / 'shared').mkdir(exist_ok=True)
         for utility in ('scene-utils.mjs', 'craft-shapes.mjs'):
             shutil.copyfile(
-                ROOT / 'modules/components/shared' / utility,
-                composition / 'compositions' / utility,
+                ROOT / 'modules/effects/shared' / utility,
+                composition / 'shared' / utility,
             )
     if any(str(item[0]).startswith('widgets/presenter') for item in mounts_spec):
         images = composition / 'assets/presenter'
@@ -467,8 +468,8 @@ def test_migrated_modules_init_and_seek_without_vendor_globals(tmp_path: Path):
         ('widgets/caption-bar', None),
         ('widgets/nav-bar', {'logo': '', 'path': 'github / trending'}),
         ('transitions/tile-wipe', None),
-        ('templates/github-trending/trending-overview', None),
-        ('templates/github-trending/project-cover',
+        ('effects/github-trending/trending-overview', None),
+        ('effects/github-trending/project-cover',
          {'owner': 'demo', 'repo': 'tool', 'logo': 'assets/brand/github-mark-white.svg',
           'nameAt': 0.5, 'taglineAt': 1.0,
           'tagline': '一句话介绍', 'stars': 2000, 'starsAt': 2.0}),
@@ -1143,7 +1144,7 @@ def test_component_references_wrap_copy_seek_reversibly_and_pass_qa(
         'focusCallout': {'stops': [{'crop': {'x': 0.0, 'y': 0.0, 'w': 1.0, 'h': 1.0}, 'anchor': {'x': 0.78, 'y': 0.28}, 'label': '全局架构视口概览 CALLOUT_TAIL_1', 'detail': '外沿引线零像素侵入主画面内部', 'at': 0.15}, {'crop': {'x': 0.32, 'y': 0.38, 'w': 0.52, 'h': 0.5}, 'anchor': {'x': 0.88, 'y': 0.68}, 'label': '局部推进稀疏路由核 callout_router_tail_ok', 'detail': '视口平滑推拉并同步切换外置标注焦点', 'at': 1.05}]},
     }
     geom = {'x': region['x'], 'y': region['y'], 'width': region['width'], 'height': region['height']}
-    scenes = [('s_flow', 0.0, 2.0, 'components/info/process-flow/reference/flow-path', {**geom, 'title': '流水线 TITLE_FLOW', 'data': 'flowPath'}), ('s_topo', 2.0, 4.0, 'components/info/architecture/reference/topology-graph', {**geom, 'title': '系统拓扑 TITLE_TOPO', 'data': 'topologyGraph'}), ('s_bar', 4.0, 6.0, 'components/info/chart/reference/chart-build', {**geom, 'variant': 'bar', 'title': '吞吐对比', 'unit': ' fps', 'data': 'chartBar'}), ('s_line', 6.0, 8.0, 'components/info/chart/reference/chart-build', {**geom, 'variant': 'line', 'title': '版本趋势', 'unit': ' req/s', 'data': 'chartLine'}), ('s_metric', 8.0, 10.0, 'components/info/chart/reference/chart-build', {**geom, 'variant': 'metric', 'unit': '%', 'data': 'chartMetric'}), ('s_callout', 10.0, 12.0, 'components/media/detail-callout/reference/focus-callout', {**geom, 'title': '视口推拉标注', 'src': 'assets/diagram.png', 'intrinsicWidth': 1200, 'intrinsicHeight': 800, 'data': 'focusCallout'})]
+    scenes = [('s_flow', 0.0, 2.0, 'effects/flow-path/flow-path', {**geom, 'title': '流水线 TITLE_FLOW', 'data': 'flowPath'}), ('s_topo', 2.0, 4.0, 'effects/topology-graph/topology-graph', {**geom, 'title': '系统拓扑 TITLE_TOPO', 'data': 'topologyGraph'}), ('s_bar', 4.0, 6.0, 'effects/chart-build/chart-build', {**geom, 'variant': 'bar', 'title': '吞吐对比', 'unit': ' fps', 'data': 'chartBar'}), ('s_line', 6.0, 8.0, 'effects/chart-build/chart-build', {**geom, 'variant': 'line', 'title': '版本趋势', 'unit': ' req/s', 'data': 'chartLine'}), ('s_metric', 8.0, 10.0, 'effects/chart-build/chart-build', {**geom, 'variant': 'metric', 'unit': '%', 'data': 'chartMetric'}), ('s_callout', 10.0, 12.0, 'effects/focus-callout/focus-callout', {**geom, 'title': '视口推拉标注', 'src': 'assets/diagram.png', 'intrinsicWidth': 1200, 'intrinsicHeight': 800, 'data': 'focusCallout'})]
     mounts = [(c, p, {'data-start': str(s), 'data-duration': str(e - s), 'data-scene-id': sid, 'data-scene-start': str(s), 'data-scene-end': str(e)}) for sid, s, e, c, p in scenes]
     tails = ('FLOW_TAIL_1', 'flow_token_alpha_ok', 'unbrokenidentifierwithoutdelimiterstailFLOW3', 'EDGE_2', 'TOPO_TAIL_1', 'TOPO_TAIL_4', 'zero_copy_bar_tail_ok', 'v2.0_readout_tail_ok', 'METRIC_TAIL_OK', 'metric_unbroken_token_tail_ok', 'callout_router_tail_ok', '156 fps', '99.8 %')
 
@@ -1218,7 +1219,7 @@ def test_default_design_h264_mp4_preserves_thin_lines_and_translucent_paper_text
 
     video = {'chartBuild': {'items': [{'label': 'Base', 'value': 38, 'at': 0.1}, {'label': 'Cache', 'value': 84, 'at': 0.4}, {'label': 'ZeroCopy', 'value': 148, 'at': 0.7, 'emphasis': True}]}}
     params = {'x': 96, 'y': 96, 'width': 1240, 'height': 888, 'variant': 'bar', 'orientation': 'vertical', 'title': 'H.264 Thin-Line & Paper Grain'}
-    with composition_url_with_mounts(tmp_path, video, [('components/info/chart/reference/chart-build', params)]) as url:
+    with composition_url_with_mounts(tmp_path, video, [('effects/chart-build/chart-build', params)]) as url:
         comp, frames, mp4, png = tmp_path / 'composition', tmp_path / 'frames', tmp_path / 'out.mp4', tmp_path / 'decoded.png'
         (comp / 'assets/textures').mkdir(parents=True); frames.mkdir()
         shutil.copyfile(ROOT / 'modules/designs/default/textures/paper.jpg', comp / 'assets/textures/paper.jpg')
@@ -1280,12 +1281,12 @@ def test_component_references_relayout_on_delayed_wide_font_and_isolate_destroy(
         'callout': {'targetRect': {'x': 24, 'y': 24, 'width': 420, 'height': 340}, 'stops': [{'anchor': {'x': 0.8, 'y': 0.4}, 'label': 'alpha beta', 'at': 0.5}]},
     }
     mounts = [
-        ('components/info/process-flow/reference/flow-path', {'x': 20, 'y': 20, 'width': 540, 'height': 460, 'direction': 'vertical', 'data': 'flow'}),
-        ('components/info/architecture/reference/topology-graph', {'x': 580, 'y': 20, 'width': 540, 'height': 460, 'data': 'topo'}),
-        ('components/info/chart/reference/chart-build', {'x': 20, 'y': 500, 'width': 540, 'height': 460, 'variant': 'line', 'data': 'lineA'}),
-        ('components/info/chart/reference/chart-build', {'x': 1140, 'y': 500, 'width': 740, 'height': 460, 'variant': 'line', 'data': 'lineB'}),
-        ('components/media/detail-callout/reference/focus-callout', {'x': 580, 'y': 500, 'width': 820, 'height': 460, 'data': 'callout'}),
-        ('components/info/process-flow/reference/flow-path', {'x': 1280, 'y': 20, 'width': 540, 'height': 460, 'direction': 'vertical', 'data': 'flow'}),
+        ('effects/flow-path/flow-path', {'x': 20, 'y': 20, 'width': 540, 'height': 460, 'direction': 'vertical', 'data': 'flow'}),
+        ('effects/topology-graph/topology-graph', {'x': 580, 'y': 20, 'width': 540, 'height': 460, 'data': 'topo'}),
+        ('effects/chart-build/chart-build', {'x': 20, 'y': 500, 'width': 540, 'height': 460, 'variant': 'line', 'data': 'lineA'}),
+        ('effects/chart-build/chart-build', {'x': 1140, 'y': 500, 'width': 740, 'height': 460, 'variant': 'line', 'data': 'lineB'}),
+        ('effects/focus-callout/focus-callout', {'x': 580, 'y': 500, 'width': 820, 'height': 460, 'data': 'callout'}),
+        ('effects/flow-path/flow-path', {'x': 1280, 'y': 20, 'width': 540, 'height': 460, 'direction': 'vertical', 'data': 'flow'}),
     ]
     with composition_url_with_mounts(tmp_path, video, mounts):
         pass
@@ -1336,7 +1337,7 @@ def test_component_references_relayout_on_delayed_wide_font_and_isolate_destroy(
               };
               window.__tls.get('flow-path').seek(0.2);
               const backOp = Number(getComputedStyle(document.querySelectorAll('#flow-path .fp-node')[1]).opacity);
-              const u = await import('./compositions/scene-utils.mjs'), shapes = await import('./compositions/craft-shapes.mjs'), svg = document.querySelector('#flow-path svg');
+              const u = await import('./shared/scene-utils.mjs'), shapes = await import('./shared/craft-shapes.mjs'), svg = document.querySelector('#flow-path svg');
               const toks = u.readThemeTokens(document.documentElement);
               const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
               const cvPat = shapes.createCanvasHatchPattern(ctx, { color: toks.border, alpha: 0.22 });

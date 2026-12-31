@@ -1,3 +1,13 @@
+---
+id: crossfade
+family: transitions
+runtime: module
+status: verified
+energy: medium
+tags: [crossfade]
+summary: "crossfade 场景与使用说明"
+---
+
 # 转场：crossfade（原地交叉溶解）
 
 旧内容原地淡出、新内容原地淡入，位置与缩放严格保持不变（位移为 `0`、缩放为 `1`），用于「同一主题的延续」或「同一图示的前后两态切换」（如封面 → 首页、原始图 → 标注图）。淡出完成后旧层彻底隐藏（`display: none`），不保留残影。支持**全屏**或 **`params.region` 局部区域**。
@@ -29,3 +39,7 @@
 ## 来源
 
 `v1` `t=4.3–5.9` 与 `t=5.2–10.6` 像素测量；`v5` `t=5.6–7.2` 逐帧条带确认。
+
+## 常驻节点与分段时序
+
+可选 data.preserve 数组接受 DOM 节点或内容描述；它们独立置顶，不参与淡化，destroy() 归还借用节点原位置。outDuration / inDuration / overlap 可在 params 或 data 设置，分别控制淡出、淡入和交叠时长；data 优先。未设置时保持原有 duration 居中交叉溶解行为。

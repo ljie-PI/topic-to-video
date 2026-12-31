@@ -1,6 +1,16 @@
+---
+id: seam-open
+family: transitions
+runtime: module
+status: verified
+energy: medium
+tags: [seam-open]
+summary: "seam-open 场景与使用说明"
+---
+
 # 转场：seam-open（中缝推开揭露）
 
-从旧画面的指定切缝位置先微张预备缝（伴随主题细强调线提示视线落点），再迅速向两侧推开旧画面，露出居中对位的新画面核心细节。适合“全局总览 → 关键机制 / 源码 / 局部特写”以及衔接 `motions/inline-slot-expand.md` 的槽位展开；支持**整画布全屏**与 **`params.region` 局部区域**。
+从旧画面的指定切缝位置先微张预备缝（伴随主题细强调线提示视线落点），再迅速向两侧推开旧画面，露出居中对位的新画面核心细节。适合“全局总览 → 关键机制 / 源码 / 局部特写”以及衔接 `effects/inline-slot-expand/inline-slot-expand.md` 的槽位展开；支持**整画布全屏**与 **`params.region` 局部区域**。
 
 ## 文件
 

@@ -77,7 +77,7 @@ Phase 9（成片检查）：运行 `check-render.py` + `make-contact-sheet.py` +
 source .venv/bin/activate && python3 scripts/prepare-handoff.py {work_dir}/{topic_name} composition
 ```
 
-脚本将委派包（`conventions.md` + `composition/`）与整个 `modules/` 物化到工作区（已有副本不覆盖，更新规则传 `--refresh`），并生成绝对路径的 `composition-handoff.md`（含 Inputs、Outputs 命令、按叠加顺序排列的 Required References——含 `components/components.md`、`motions/motions.md`、`transitions/transitions.md` 及带作用范围的 Additional Instructions；各模块与 reference 代码按需阅读；返回 JSON 的 `fonts` 为 `null`）。
+脚本将委派包（`conventions.md` + `composition/`）与整个 `modules/` 物化到工作区（已有副本不覆盖，更新规则传 `--refresh`），并生成绝对路径的 `composition-handoff.md`（含 Inputs、Outputs 命令、按叠加顺序排列的 Required References——含 `effects/effects.md`、`effects/effects.md`、`transitions/transitions.md` 及带作用范围的 Additional Instructions；各模块与 reference 代码按需阅读；返回 JSON 的 `fonts` 为 `null`）。
 
 #### 8.2 — 分阶段委派、Storyboard 硬关卡与逐场景生成
 
@@ -85,7 +85,7 @@ source .venv/bin/activate && python3 scripts/prepare-handoff.py {work_dir}/{topi
 
 1. **阶段 A（全局定调与总览硬关卡，写完即停）**：限定仅执行基础指令第 `0–3` 步（选定 design 并装字体写 `design.json`、写 `scene-config.json`、跑 `align-narration.py` 生成字幕与按需模板时间、编写 `storyboard.md` 全局总览——含「widgets、component 参考实现与转场使用表（标注全屏或局部 `region`）」「必用素材覆盖表与单场景分配表」「视觉场景切分总览」；**禁创建 `composition/compositions/` 下任何文件**）。主 agent 验收 `design.json`、`scene-config.json` 与 `storyboard.md` 全局总览。凡真实素材或既有方案不能直接讲清的概念（含混合场景的原创段），总览应在 `carry` 旁写明**主体动作**。若只列标题或技术栈、没说谁怎样变化，交回重新构思，再放行。
 2. **阶段 B（逐场景生成循环：先想象写详案，再写该场代码）**：按 `scene-config.json` 顺序，**每次聚焦 1 个视觉场景**（极短相连过场最多 2 个）派发：要求子 agent 完整读入该场对应的 `scene-plan.json` 的 **`content_plan`** 与 **`intent`** 及旁白/时间戳/素材，**先做合理画面想象并将本场景详细表现计划追加落盘至 `storyboard.md`**（明确画面构思、区域分工、时间演进、是全场景即时生成 / 单场组合多个 `components/` / 混合路径、搭配的 `motions/` 与技术载体），再据此写出 `composition/compositions/<scene>.{html,mjs}`（不改其他场景与 `index.html`、不跑检查）。主 agent 逐场核验详案与代码双落盘，**禁事后补写详案**。原创段须标出**动作对照**（同场两个能看清变化的全片秒及可见状态，`begin_s ≤ 前 < 后 < end_s`），仅供抽帧，不规定镜头、节拍或隐喻。核对代码确有驱动对应主体的动作；若只换了字或移动背景却没演出关系，退回本场重做再推进。
-3. **阶段 C（总装挂载）**：全部视觉场景落盘后，派轻量总装小批拷入所需 `modules/` 资产（含 `widgets/`、`transitions/`、`transitions/shared/transition-region.mjs`、`components/shared/`、`textures/` 等）并编写 `composition/index.html`；转场保持 `composition/transitions/<tr>/` 与 `composition/transitions/shared/` 的相对结构，勿扁平化进 `compositions/`（10 个转场的 `.mjs` 依赖 `../shared/transition-region.mjs`）。
+3. **阶段 C（总装挂载）**：全部视觉场景落盘后，派轻量总装小批拷入所需 `modules/` 资产（含 `widgets/`、`transitions/`、`transitions/shared/transition-region.mjs`、`effects/effects.md`、`textures/` 等）并编写 `composition/index.html`；转场保持 `composition/transitions/<tr>/` 与 `composition/transitions/shared/` 的相对结构，勿扁平化进 `compositions/`（10 个转场的 `.mjs` 依赖 `../shared/transition-region.mjs`）。
 
 #### 8.3 — 主 agent 校验与渲染
 

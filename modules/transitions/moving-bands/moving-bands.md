@@ -1,3 +1,13 @@
+---
+id: moving-bands
+family: transitions
+runtime: module
+status: verified
+energy: medium
+tags: [moving-bands]
+summary: "moving-bands 场景与使用说明"
+---
+
 # 转场：moving-bands（分带错峰滑换）
 
 将旧画面沿自定义行/列边界（或等分条带）切分为多条带状层，按设定顺序错峰沿主轴滑出，干脆揭露底层已就位的新画面。适合排行榜、对比矩阵、多栏架构卡片与分行表格换页；支持**整画布全屏**与 **`params.region` 局部区域**。
