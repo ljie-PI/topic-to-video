@@ -1,65 +1,164 @@
 ---
 id: document-stack
+scope: scene
 family: effects
-runtime: document
-status: planned
-energy: medium
-tags: [document-stack]
-summary: "document-stack 场景与使用说明"
+status: verified
+runtime: module
+energy: [moderate]
+helpers: [deterministic.mjs]
+tags: [document-stack, native, deterministic]
+summary: "文档堆叠与跨页关联：离线原生模块，主题驱动，局部时间确定性。"
+cases:
+  - when: "旁白解释多份报表共同校验一个指标"
+    task: "文档堆叠与跨页关联"
+    requires: [可确认的内容语义, 足够的阅读时长]
+    avoid: "未经核验的真实通过结论、不可读的微型表格"
+    aliases: [document-stack, paper-fanout]
+    sources: [本地原生实现]
 ---
 
-# Component：document-stack（文档堆叠与关联交付）
+# 文档堆叠与跨页关联
 
-用可扇形展开的报表/文档纸堆 + 跨页指标折线 + 规模大数字，同时表达「交付量极大」与「多份文档之间存在严密联动」。
+## 1. 触发信号与边界
 
-## 适用场景和触发信号
+- 触发：旁白解释多份报表共同校验一个指标。
+- 禁用：未经核验的真实通过结论、不可读的微型表格。
+- 默认所有记录与通过标签仅为示意，不能当成审计证据。
+- 默认数据是演示，不声称任何真实产品、机构或审计结论。
+- 精读必须按旁白留足停留，不能只按镜头节拍压缩。
 
-- 旁白强调财务三表、工作簿、多份报告、数万条公式、数据室或「模型数小时 vs 人工数周」的复杂交付对比。
+## 2. 参数与数据契约
 
-## 区域尺寸建议
-
-- 纸堆居中偏右（占 `main` 宽度 55–65%），左侧留给核心规模数字、公式数或人工/模型耗时对照；单份纸张保留标题栏、网格线与少量高亮单元格，不必伪造整页密密麻麻的小字。
-
-## 横屏与竖屏摆法
-
-- **横屏**：初始略微旋转层叠的纸堆 → 展开为 `2–4` 份关键文档（扇形或微错位横排），用细折线连接同名指标单元格；左侧同步呈现大数字与验证标签（如「零错误」），后续在同一锚点切换成规模更庞大的报表堆 + 时钟对比。
-- **竖屏**：上方扇形展开 `2–3` 份文档 + 关联线，下方大数字与验证结论。
-
-## 动效候选与应避免
-
-- **候选**：① `effects/effects.md`（`0.4–0.7s`）从层叠展开并回正角度；② `effects/effects.md` 连接跨文档同名指标；③ `effects/effects.md` 计数至公式数/行数后落定验证 badge；④ 比较耗时时保留纸堆位置，侧栏切换时钟与双时间段。
-- **避免**：纸张无序飞散、持续飘浮或旋转过大；用看不清的假小字充当专业感却缺少主数字与关联线；把真实报表截图暴力拉伸。
-
-## 用色
-
-纸张实体用高对比 `--c-card` + `--c-border`（暗色主题下轻压边框对比）；跨表关联折线与高亮单元格用 `--c-focus`；验证通过标签用 `--c-positive`；规模数字与结论用 `--c-ink` / `--c-ink2`。
-
-## 补充运动要点
-# paper-fanout：多页文档纸堆扇形展开
-
-## 适用场景（结合原视频）
-
-- **何时选用**：展示多份财务报表、多张 Excel 工作表、论文多页或数据室交付物，需要将「一叠厚文档」直观展开为 3–5 页可关联读数的视图。
-- **原视频场景**：
-  - `MM-S14 / S15 / S16 (127–156 s)`：三份财务报表与 25 张工作表从纸堆展开为轻旋转横排，停稳后拉出跨页公式关联线并亮出 `3,846` / `20,815` 公式零错误结论。
-
-## 参数
-
-| 参数 | 默认值 | 说明 |
+| 输入 | 默认 / 约束 | 用途 |
 | --- | --- | --- |
-| `pages` | `3–5` 页 | 每页显式目标 `x / y / rotation / zIndex` |
-| `duration` | `0.45–0.80 s`（默认 `0.65 s`） | 从近重叠纸堆展开到目标位 |
-| `spread` | 页间留 `20–40 px` 可读间距 | 侧页先露出，关键页最后居前 |
-| `rotation` | 最终残余旋转 `≤ 4°` | 克制纸张质感，不杂乱 |
-| `ease` | `power3.out` | 展开收尾稳住 |
+| duration | 3 秒，最小 0.01 秒 | 局部时间上界，不拉伸叙事锚点 |
+| params | duration | 可选控制项，未传用演示值 |
+| data | pages / count | 文案与内容，不执行 HTML |
+| 逻辑舞台 | 1920×1080 | 按宿主宽高等比缩放 |
+| 背景 | var(--c-bg) | 宿主主题 |
+| 纸面 | var(--c-card) | 实心容器 |
+| 次级面 | var(--c-surface) | 结构层级 |
+| 正文 | var(--c-ink) | 主阅读内容 |
+| 辅助文 | var(--c-ink2) | 来源与说明 |
+| 强调 | var(--c-focus) | 单一视线焦点 |
+| 字体 | var(--font-body) | 跟随离线主题 |
+| 图形 | stroke:none | 描边仅用于必要关联引线 |
 
-## 组合与用法
+### 输入准备
 
-- **停稳后再连线**：跨页指标连线（`effects/effects.md` 或 `effects/path-flow/path-flow.md`）必须在纸页完全停稳后才开始绘制，避免连线追随移动页面产生抖动。
-- 反向 seek 时必须严格退回原堆叠层级与角度。
-- 常被 `effects/document-stack/document-stack.md` 引用。
+1. 在 init 前完成来源核实与文本清理。
+2. 用 data 替换演示文案，不写死品牌配色。
+3. 输入数组应保持语义顺序，禁止播放中重排。
+4. 文字用 textContent 写入，避免注入任意 HTML。
+5. 空间不足时减少内容，不把字号无限缩小。
+6. 竖屏应另行重排，不将横版压扁。
 
-## 应避免
+## 3. 承重 DOM 与渲染层
 
-- 纸页从屏幕外高速乱飞或大角度随机旋转。
-- 展开结束后让纸页持续漂浮晃动。
+```text
+root / 固定宿主，裁切视口
+└─ stage / 1920×1080 逻辑坐标
+   └─ summary + papers → paper → row + links → path
+```
+
+- paper 独占位移旋转；links 在页面外覆盖全舞台。
+- stage 独占响应式等比 scale，内部不读取实时视口。
+- 装饰与正文均在同一逻辑坐标内对齐。
+- 没有隐藏的全局相机，也不登记全局 timeline。
+- 根节点负责 overflow:hidden，不把内容泄漏到字幕区。
+- 主题 CSS 变量继承自宿主，fallback 仅供脱离宿主预览。
+- 实心面不加边框；连线是信息关系而非轮廓装饰。
+
+## 4. 核心机制与协同接缝
+
+### 数学与时序
+
+- 横排位移是 (i−(N−1)/2)×340；最终旋转是 (i−(N−1)/2)×2°。
+- 0.15–0.80 秒展开；0.95 秒才画连线；计数完成后亮胶囊。
+- 所有进度先 clamp 到 0–1，再用于透明度或空间映射。
+- smoothstep(p)=p²(3−2p)，端点速度为零。
+- 离散姿态例外：必须直接按时间索引状态表。
+- 不累计上一帧的位置，也不从 DOM 读取上次 seek 的状态。
+- 不用 requestAnimationFrame、定时器或随机数驱动可见状态。
+- 过短 duration 只裁切后续动作，不强行压缩阅读停留。
+
+### setup 与测量
+
+- init 创建局部 paused timeline 与可选的数据节点。
+- ready 等待 document.fonts.ready，避免字体切换改变基线。
+- stage 的单次宿主尺寸读取在 setup 与 ready 阶段完成。
+- 页面停稳后在 ready 内单次 getBoundingClientRect 测量指标中心，转回舞台坐标生成折线。
+- 要扩展自适应排版，应在 ready 后一次测量并缓存结果。
+- 不得在 seek 内混入字体等待、异步请求或 DOM 测量。
+- destroy 在 ready 前发生时，异步回调必须检查 dead。
+
+### 与上下游的接缝
+
+- 上游先挂载 HTML template，再调用 init。
+- 外层负责把场景局部秒传给 seek，不传绝对全片时间。
+- data 与 params 仅在 setup 消费；变更输入请销毁后重建。
+- 宿主可以等待 ready 后再开始抽帧。
+- 不把本效果的 timeline 注册到 window。
+- 下游转场前保留最终稳定画面，不能提前清空节点。
+
+## 5. 可改写原生代码骨架
+
+下面摘自可运行模块；完整实现见同目录 .mjs 与 .html。
+保留纯局部 seek 结构，修改内容层而不是添加全局播放循环。
+
+```js
+import {clamp01, smoothstep, addPathDraw} from '../shared/deterministic.mjs';
+export function init(root, { params = {}, data = {}, duration = 3, gsap }) {
+  const q = s => root.querySelector(s), qa = s => [...root.querySelectorAll(s)];
+  const timeline = gsap.timeline({paused:true});
+  const end = Math.max(.01, Number(duration)||3);
+  let dead=false;
+  const stage=q('.stage');
+  const size=()=>{stage.style.transform=`scale(${Math.min(root.clientWidth/1920,root.clientHeight/1080)})`;};
+  size();
+  const pages=(data.pages??['Operations','Capacity','Delivery']).slice(0,4);
+  pages.forEach((name,i)=>{const el=document.createElement('article');el.className='paper';const h=document.createElement('h2');h.textContent=name;el.append(h);['Period 04','Records 1,282','Coverage 100%','Review passed'].forEach((text,j)=>{const row=document.createElement('div');row.className='row'+(j===2?' metric':'');row.textContent=text;el.append(row);});q('.papers').append(el);});
+  addPathDraw(timeline,q('path'),{at:.95,duration:.55,ease:'none'});
+  const length=q('path').getTotalLength();
+  function seek(t){if(dead)return;t=Math.max(0,Math.min(end,Number(t)||0));const p=smoothstep((t-.15)/.65);
+    qa('.paper').forEach((el,i)=>{const x=(i-(pages.length-1)/2)*340-30;el.style.transform=`translate(${x*p+i*8*(1-p)}px,${Math.abs(i-(pages.length-1)/2)*12*p}px) rotate(${(i-(pages.length-1)/2)*2*p}deg)`;});
+    q('path').style.strokeDashoffset=String(length*(1-clamp01((t-.95)/.55)));
+    q('.count').textContent=Math.round(Number(data.count??3846)*smoothstep((t-.2)/1.25)).toLocaleString('en-US');
+    q('.badge').style.opacity=String(clamp01((t-1.5)/.2));
+  }
+  const ready=document.fonts.ready.then(()=>{if(!dead){size();seek(0);}});
+  seek(0);
+  return {timeline,ready,seek,destroy(){if(dead)return;dead=true;timeline.kill();root.replaceChildren();}};
+}
+```
+
+## 6. 高频翻车点与验收
+
+1. 时间方向依赖：倒跳后不得保留上次高亮或姿态。
+2. 内容伪证：演示数值不得替代真实来源。
+3. transform 抢占：外层缩放与内部位移必须分 wrapper。
+4. 实心规范：不要重新加纸张细边框或装饰轮廓。
+5. 清理遗漏：destroy 必须 kill timeline 并清空 root。
+
+### 本效果专项检查
+
+- 连线开始必须晚于页面停稳，最终角度不得超过 4°。
+- 默认所有记录与通过标签仅为示意，不能当成审计证据。
+- 在 0 秒、动作中点、稳定点、结束点各检查一次。
+- 按结束 → 起点 → 中点顺序逆跳，像素应与顺序采样一致。
+- 阅读文字不能越过安全区；视口不能随内容漂移。
+- 数字列使用 tabular-nums，避免计数时横向抖动。
+
+### 真实视频回归
+
+```sh
+python scripts/module-catalog.py render-preview document-stack \
+  --output plans/effect-renders/document-stack.mp4 \
+  --duration 3.0 --fps 30 --size 1920x1080
+```
+
+- ffprobe_valid：分辨率、帧率、流与时长均符合要求。
+- deterministic：顺序与反向时间定位得到同一画面。
+- non_static：抽样帧存在真实运动，而非空 timeline。
+- non_blank：主体与正文真实可见。
+- MP4 只放在预览目录，不提交进 modules。
