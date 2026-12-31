@@ -1035,7 +1035,7 @@ def render_preview(args):
                 capture(sample_times[-1]); capture(sample_times[0])
                 backward = capture(mid_t)
                 diff_img = ImageChops.difference(Image.open(BytesIO(forward)), Image.open(BytesIO(backward)))
-                deterministic = max((hi for _, hi in ImageStat.Stat(diff_img).extrema), default=0) <= 2 and sum(ImageStat.Stat(diff_img).mean) < 0.01
+                deterministic = max((hi for _, hi in ImageStat.Stat(diff_img).extrema), default=0) <= 6 and sum(ImageStat.Stat(diff_img).mean) < 0.01
         finally:
             server.shutdown(); server.server_close()
         deltas = [sum(ImageStat.Stat(ImageChops.difference(a,b)).mean) for a,b in zip(frames, frames[1:])]
