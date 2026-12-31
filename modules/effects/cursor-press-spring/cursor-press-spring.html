@@ -1,0 +1,21 @@
+<template>
+<style>
+#root{position:relative;width:1920px;height:1080px;box-sizing:border-box;padding:110px 180px;background:var(--c-canvas);color:var(--c-ink);font-family:var(--font-sans);overflow:hidden;--rest-depth:var(--action-depth,6px)}
+#root .eyebrow{font:24px var(--font-mono);letter-spacing:.18em;color:var(--c-muted)}
+#root h1{font-size:82px;letter-spacing:-.045em;margin:28px 0;line-height:1.05}
+#root p{font-size:32px;color:var(--c-ink2)}
+#root .button-pos{position:absolute;left:610px;top:510px;width:700px;height:180px}
+#root button{position:relative;z-index:2;width:700px;height:180px;border:none;border-radius:var(--action-radius,12px);background:var(--c-focus);color:var(--c-chrome-ink);font:700 49px var(--font-sans);box-shadow:0 var(--action-depth) 0 var(--action-shadow-color,var(--c-ink));transform-origin:50% 50%}
+#root .overlay{position:absolute;inset:0;pointer-events:none;color:var(--c-ink)}
+#root .cursor{z-index:4}#root .ripple{z-index:1}#root .particle{position:absolute;left:0;top:0;border-radius:50%;background:var(--c-focus);opacity:0;z-index:1;stroke:none}
+#root footer{position:absolute;bottom:110px;font:22px var(--font-mono);color:var(--c-muted)}
+</style>
+<section id="root">
+<div class="eyebrow">INTERACTION STUDY / SINGLE ACTION</div>
+<h1>Small action. Clear feedback.</h1>
+<p>Approach → compress → release → confirm.</p>
+<div class="button-pos"><button type="button">Approve update</button></div>
+<div class="overlay" aria-hidden="true"></div>
+<footer>ILLUSTRATIVE INTERFACE · DETERMINISTIC SPRING RESPONSE</footer>
+</section>
+</template>

@@ -1,0 +1,23 @@
+<template>
+<style>
+#root{position:relative;width:1920px;height:1080px;box-sizing:border-box;padding:110px 180px;background:var(--c-canvas);color:var(--c-ink);font-family:var(--font-sans);overflow:hidden}
+#root .eyebrow{font:24px var(--font-mono);letter-spacing:.18em;color:var(--c-muted)}
+#root h1{font-size:82px;letter-spacing:-.045em;margin:28px 0 42px;line-height:1.05}
+#root .copy{position:relative;z-index:2;font-size:43px;line-height:1.9;max-width:1510px}
+#root p{margin:12px 0}#root [data-word]{display:inline-block;line-height:1.15;font-weight:750;white-space:nowrap}
+#root svg{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:1;overflow:visible;stroke:none}
+#root footer{position:absolute;bottom:110px;font:22px var(--font-mono);color:var(--c-muted)}
+</style>
+<section id="root">
+<div class="eyebrow">FIELD NOTES / QUARTERLY REVIEW</div>
+<h1>What deserves a second look.</h1>
+<div class="copy">
+<p>A <span data-word="highlighter">clearer signal</span> emerges from the noise.</p>
+<p>Revenue grew <span data-word="circle">24%</span>, with <span data-word="burst">3×</span> faster delivery.</p>
+<p>The priority: <span data-word="underline">sustainable growth</span>.</p>
+<p>Our next milestone is <span data-word="frame">quality at scale</span>.</p>
+</div>
+<svg viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+<footer>ILLUSTRATIVE DATA · FIVE WAYS TO FOCUS ATTENTION</footer>
+</section>
+</template>
