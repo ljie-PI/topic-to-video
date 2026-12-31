@@ -690,8 +690,7 @@ def scene(scene_id: str, paragraphs, candidates=()) -> dict:
     return {
         'scene_id': scene_id,
         'paragraphs': paragraphs,
-        'intent': scene_id,
-        'content_plan': f'{scene_id} 的内容与演绎方式',
+        'content_plan': f'{scene_id} 的理解目标。仅对应任务暂停，确认后恢复。',
         'material_candidates': list(candidates),
         'cues': [],
     }
@@ -730,12 +729,13 @@ def test_scene_plan_schema_planning_fields_and_removed_fields(tmp_path: Path):
         assert res['next_phase']['id'] == '6-script-scene-plan'
         assert 'scene-plan.json' in res['corrupt_products']
 
-    for field in ('intent', 'content_plan'):
+    for field in ('scene_id', 'paragraphs', 'content_plan'):
         missing = scene('s1', [1, 2])
         del missing[field]
         write_json(tmp_path / 'scene-plan.json', [missing])
         assert field in parse_result(run_cli(str(tmp_path)))['next_phase']['problems']['scene-plan.json']
 
+    for field in ('intent', 'content_plan'):
         for bad_val in (None, '', '   ', 7):
             invalid = scene('s1', [1, 2])
             invalid[field] = bad_val
@@ -754,6 +754,38 @@ def test_scene_plan_schema_planning_fields_and_removed_fields(tmp_path: Path):
         write_json(tmp_path / 'scene-plan.json', [planned])
         detail = parse_result(run_cli(str(tmp_path)))['next_phase']['problems']['scene-plan.json']
         assert removed in detail and 'scene 0' in detail, detail
+
+
+def test_scene_plan_new_and_legacy_review_summaries(tmp_path: Path):
+    content = '冲突只会暂停对应任务，其余任务仍能通过。人工确认后恢复。'
+    for legacy_goal in (None, '冲突只会暂停对应任务，其余任务仍能通过。',
+                        '理解人工确认的责任边界。',
+                        '冲突只会暂停对应任务，其余任务仍能通过。理解责任边界。'):
+        planned = scene('s1', [1, 2])
+        planned['content_plan'] = content
+        if legacy_goal is not None:
+            planned['intent'] = legacy_goal
+        result, detail = scene_plan_problem(tmp_path, [planned], approval_gates=['script'])
+        assert detail is None
+        assert result['next_phase']['reason'] == 'awaiting_approval'
+        summary = result['next_phase']['review_summary']
+        assert summary[0]['scene_id'] == 's1'
+        text = summary[0]['content_plan']
+        assert text.startswith(content)
+        assert text.count('冲突只会暂停对应任务，其余任务仍能通过') == 1
+        if legacy_goal and '责任边界' in legacy_goal:
+            assert '责任边界' in text
+        else:
+            assert text == content
+
+
+def test_scene_plan_new_format_allows_merge_and_split(tmp_path: Path):
+    for scenes in ([scene('merged', [1, 2])],
+                   [scene('split1', [1]), scene('split2', [2])],
+                   [scene('split1', [1, 2]), scene('split2', [2])]):
+        result, detail = scene_plan_problem(tmp_path, scenes)
+        assert detail is None
+        assert '6-script-scene-plan' in result['completed_phases']
 
 
 def test_scene_plan_paragraph_coverage_types_and_missing_script(tmp_path: Path):
@@ -1748,7 +1780,7 @@ def test_script_gate_records_the_confirmation_fact(tmp_path: Path):
     assert waiting['next_phase']['reason'] == 'awaiting_approval'
     assert waiting['next_phase']['gate'] == 'script'
     assert waiting['next_phase']['instruction'] == (
-        '把旁白和每个 scene 的 scene_id + intent + content_plan 摘要交给用户确认；确认后运行 '
+        '把旁白和每个 scene 的 scene_id + content_plan 首句及必要条件摘要交给用户确认；确认后运行 '
         '`python3 scripts/pipeline-status.py <ws> --approve script`'
     )
     assert waiting['pending_phases'] == ['7-voice-subtitles', '8-composition', '9-check', '10-mix', '11-cover']

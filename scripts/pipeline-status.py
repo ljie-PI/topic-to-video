@@ -58,7 +58,8 @@ skipped_phases / missing_products / corrupt_products 之外，还带有：
   approval_gates    inputs.json 中请求用户审稿的关卡（默认：[]）
   next_phase      {id, title, doc, reason, problems}；reason 为 missing、
                   corrupt、redo 或 awaiting_approval。已登记重做的阶段会附加
-                  redo_reason；确认关卡会附加 gate 与 instruction。
+                  redo_reason；确认关卡会附加 gate 与 instruction，script 关卡另附
+                  review_summary（scene_id + content_plan 首句及完整条件，兼容旧稿目标）。
                   输入前置条件失败的键写作 inputs.json#<field>（例如
                   inputs.json#layout），它算 corrupt，但不进 corrupt_products：
                   那不是产物缺失，而是该阶段要修的配置。
@@ -142,7 +143,7 @@ GATES: dict[str, dict[str, Any]] = {
     'script': {
         'phase': '6-script-scene-plan',
         'instruction': (
-            '把旁白和每个 scene 的 scene_id + intent + content_plan 摘要交给用户确认；确认后运行 '
+            '把旁白和每个 scene 的 scene_id + content_plan 首句及必要条件摘要交给用户确认；确认后运行 '
             '`python3 scripts/pipeline-status.py <ws> --approve script`'
         ),
     },
@@ -938,7 +939,7 @@ def paragraph_coverage_problem(scenes: list[dict[str, Any]], paragraph_count: in
 
 def check_scene_plan_product(ws: Path, relpath: str) -> CheckResult:
     """scene-plan.json：一个非空的 scene JSON 列表；每个 scene 都有 scene_id、
-    非空的 paragraphs 列表，以及描述内容与演绎的 intent / content_plan（来自
+    非空的 paragraphs 列表，以及描述目标、事实与边界的 content_plan（来自
     被委派的写脚本 agent 的叙事级规划）。对照 script.txt，所有 scene 的段落
     必须恰好覆盖它的段落。模板 / component / 动作选择属于 composition，因此
     已移除的字段出现即视为不符合当前契约。"""
@@ -955,7 +956,10 @@ def check_scene_plan_product(ws: Path, relpath: str) -> CheckResult:
         paragraphs = scene.get('paragraphs')
         if not isinstance(paragraphs, list) or not paragraphs:
             return CheckResult(STATUS_CORRUPT, f'scene {index} missing paragraphs')
-        for name in ('intent', 'content_plan'):
+        # 旧工作区可保留 intent，但一旦提供就必须有效；新稿只要求 content_plan。
+        for name in ('content_plan', 'intent'):
+            if name == 'intent' and name not in scene:
+                continue
             value = scene.get(name)
             if not isinstance(value, str) or not value.strip():
                 return CheckResult(
@@ -1003,6 +1007,34 @@ def check_scene_plan_product(ws: Path, relpath: str) -> CheckResult:
                 '(put the key figure / table in the scene that explains it)',
             )
     return OK
+
+
+def script_review_summary(ws: Path) -> list[dict[str, str]]:
+    """Validated scenes: retain factual conditions and unique legacy goals.
+
+    Keep the complete short content plan rather than guessing which later sentence
+    is a necessary condition. Deduplicate literal overlap ignoring punctuation and
+    whitespace; do not infer semantic equivalence and accidentally drop a goal.
+    """
+    _, scenes = read_json_product(ws, 'scene-plan.json')
+
+    def normalized(text: str) -> str:
+        return ''.join(char.casefold() for char in text if char.isalnum())
+
+    summaries = []
+    for scene in scenes:
+        content = scene['content_plan'].strip()
+        goal = scene.get('intent', '').strip()
+        # Compare sentence by sentence so a partly overlapping old goal does not
+        # repeat the shared first sentence or lose its remaining unique target.
+        goals = re.findall(r'[^。！？.!?]+[。！？.!?]*', goal)
+        unique = [part.strip() for part in goals
+                  if normalized(part) and normalized(part) not in normalized(content)]
+        summary = content
+        if unique:
+            summary += '（旧稿目标：' + ' '.join(unique) + '）'
+        summaries.append({'scene_id': scene['scene_id'], 'content_plan': summary})
+    return summaries
 
 
 def check_transcript(ws: Path, relpath: str) -> CheckResult:
@@ -1577,6 +1609,8 @@ def scan_workspace(
                         'instruction': GATES[gate]['instruction'],
                         'problems': {},
                     }
+                    if gate == 'script':
+                        next_phase['review_summary'] = script_review_summary(ws)
                     continue
             statuses.append({'id': phase['id'], 'status': PHASE_COMPLETED})
             continue
