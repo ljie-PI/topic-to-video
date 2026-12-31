@@ -5,6 +5,13 @@ runtime: module
 status: verified
 energy: medium
 tags: [tile-wipe]
+cases:
+  - when: "motion-list #75"
+    task: "origin: 'center' 从中心按距离波纹覆盖再溶解；省略预告卡，不需要章节预告文字。"
+    requires: [outgoing, incoming]
+    avoid: "Continuous reading"
+    aliases: ["motion-75"]
+    sources: ["motion-list.md#75"]
 summary: "tile-wipe 场景与使用说明"
 ---
 
@@ -85,3 +92,7 @@ cuts: [
 - 新场景开头约 0.55 秒被方格盖着，所以场景里第一个元素最好在 0.55 秒之后出现。
 - 导航栏的下划线在 `at - 0.1` 秒开始移动，正好在盖住期间完成，`tabs[].at` 用同一个时间就行。
 - 人物在切点前约 0.85 秒开始打字（`presenter.typing`），看起来就像方格是从他的笔记本里冒出来的。
+
+## T16 变体
+
+origin: 'center' 从中心按距离波纹覆盖再溶解；省略预告卡，不需要章节预告文字。

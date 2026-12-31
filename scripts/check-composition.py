@@ -357,7 +357,12 @@ def load_snapshot_js() -> str:
     放在 scripts/check-composition-snapshot.js 中，以便这份 JavaScript 可被
     审阅和 lint；它必须保持为单个 async 函数表达式。
     """
-    return SNAPSHOT_JS_PATH.read_text(encoding='utf-8')
+    # Keep overlay metadata local to this checker; never infer exemption from IDs.
+    return SNAPSHOT_JS_PATH.read_text(encoding='utf-8').replace(
+        'ownText: hasOwnText(el),',
+        "ownText: hasOwnText(el), overlay_scope: el.getAttribute('data-overlay-scope'), "
+        "overlay_text: el.textContent || '',",
+    )
 
 
 DISCOVER_SCENES_JS = r"""
@@ -453,10 +458,23 @@ class RegionIndex:
         return next((r for r in self.reserved if r['id'] == region_id), None)
 
 
+def is_full_canvas_visual_overlay(element: Dict[str, Any]) -> bool:
+    """Explicit, text-free visual overlays only; descendants count as text too."""
+    scope = element.get('overlay_scope') or element.get('data-overlay-scope')
+    return (
+        scope == 'full-canvas'
+        and not element.get('ownText')
+        and not str(element.get('overlay_text', element.get('text', '')) or '').strip()
+        and bool(element.get('surface') or element.get('media'))
+    )
+
+
 def check_region_containment(
     element: Dict[str, Any], owner: Optional[str], regions: RegionIndex
 ) -> Optional[str]:
     """元素 bbox 必须被内容区域（或它自己所属的区域）包含。"""
+    if is_full_canvas_visual_overlay(element):
+        return None
     if covered_by(element['rect'], regions.allowed_rects_for(owner)):
         return None
     rect = element['rect']
@@ -474,6 +492,8 @@ def check_reserved_intrusion(
     layout 区域之间可能互相重叠（例如 presenter 人像 x 字幕条），因此某个 widget
     完全落在它自己的保留区域内，是 layout 自己的事。
     """
+    if is_full_canvas_visual_overlay(element):
+        return []
     owner_tokens = set(regions.reserved_tokens.get(owner, [])) if owner else set()
     owner_region = regions.reserved_region_by_id(owner) if owner else None
     if owner_region is not None and covered_by(element['rect'], [owner_region['rect']]):
