@@ -8,6 +8,13 @@ helpers: [markers.mjs, deterministic.mjs]
 tags: [scene, offline, deterministic]
 summary: "Follow the evidence."
 cases:
+  - id: image-material
+    when: "可用于配合图片素材来使用"
+    task: "将抓拍或归档的产品截图、报告配图、新闻整图放进 3D 倾斜视口框内平滑滚动，配合 markers.mjs 荧光高亮与局部聚光弹出特写"
+    requires: ["本地图片 data.imageSrc 与来源归档"]
+    avoid: "精读细字条款仍走平视 tracked-scroll"
+    aliases: [image spotlight, archived screenshot]
+    sources: []
   - id: website-tour
     when: "逛官网或产品动态演示"
     task: "3D 倾斜网页滚动与前弹聚焦"
@@ -28,6 +35,7 @@ cases:
 
 ## 1. 触发信号与边界
 
+可用于配合图片素材来使用：data.imageSrc 接收抓拍或归档的产品截图、报告配图、新闻整图，放进 3D 倾斜视口框内平滑滚动，配合 markers.mjs 荧光高亮与局部聚光弹出特写；精读细字条款仍走平视 tracked-scroll。图片解码完成后才测量滚动上界；未传图片时保留内置演示页。
 本地 voice.wav 是明确标注的合成演示语音，不冒充新闻证据。
 默认演示为示意内容，生产素材必须来自归档数据。
 只在旁白确实需要该叙事结构时调用，不为装饰强行插入。

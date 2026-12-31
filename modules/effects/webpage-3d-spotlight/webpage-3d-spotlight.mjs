@@ -5,12 +5,20 @@ export function init(root, { params = {}, data = {}, duration = 3.5, gsap }) {
   const timeline=gsap.timeline({paused:true});
   const q=s=>root.querySelector(s);
   let dead=false, render=()=>{};
-  const ready=document.fonts.ready.then(()=>{
+  const ready=document.fonts.ready.then(async()=>{
     if(dead) return;
 const content=q('.scroll'), page=q('.page'), feature=q('.feature');
     if(data.html) throw new TypeError('Supply structured text, not untrusted HTML');
     if(data.title) q('.scroll h1').textContent=data.title;
     if(data.body) q('.scroll p').textContent=data.body;
+    if(data.imageSrc){
+      const img=new Image();img.src=data.imageSrc;img.alt=data.imageAlt ?? 'Archived image material';
+      Object.assign(img.style,{display:'block',width:'100%',height:'auto'});
+      await img.decode();if(dead)return;
+      content.replaceChildren(img);
+      feature.replaceChildren();Object.assign(feature.style,{position:'absolute',left:'65px',top:'220px',width:'calc(100% - 130px)',height:'240px',background:'transparent',padding:'0',margin:'0'});
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 800 260');feature.append(svg);content.append(feature);
+    }
     const anchors=data.anchors ?? voice.anchors;
     const measured=content.getBoundingClientRect();
     const travel=Math.max(0,content.scrollHeight-page.clientHeight);
