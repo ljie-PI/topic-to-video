@@ -4,7 +4,7 @@
 
 先读工作区里的输入（Inputs 一节列出的文件），再按下面的结构写作。指令冲突时，按 `references/delegation/conventions.md` 的叠加顺序处理：后读的（用户在 `inputs.json` 的 `narration_requests` 里提出的要求）覆盖先读的。
 
-模板（`modules/templates/`）与 component 的使用由 composition 阶段决定，不在你的输入里：按内容写旁白，不要为了套某个模板去改叙事。
+体裁包与效果（`modules/effects/`）的使用由 composition 阶段决定，不在你的输入里：按内容写旁白，不要为了套某个模板或效果去改叙事。
 
 ## 叙事结构
 
