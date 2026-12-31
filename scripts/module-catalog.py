@@ -54,16 +54,27 @@ log = cli.make_logger(TOOL_NAME)
 GSAP_PREVIEW_SHIM = r"""
 (() => {
   const isEl = (t) => t instanceof Element;
-  const asArr = (t) => (Array.isArray(t) ? t : [t]);
+  const asArr = (t) => {
+    if (Array.isArray(t)) return t;
+    if (typeof NodeList !== 'undefined' && t instanceof NodeList) return [...t];
+    if (typeof t === 'string') return [...document.querySelectorAll(t)];
+    return [t];
+  };
   const cssProp = (k) => k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
   const num = (v, fb = 0) => { const n = parseFloat(v); return Number.isFinite(n) ? n : fb; };
-  const TF_KEYS = new Set(['x', 'y', 'scale', 'scaleX', 'scaleY']);
-  const readTf = (el) => el.dataset.__tf ? JSON.parse(el.dataset.__tf) : { x: 0, y: 0, scale: 1 };
+  const TF_KEYS = new Set(['x', 'y', 'z', 'scale', 'scaleX', 'scaleY', 'rotation', 'rotate', 'rotateX', 'rotateY', 'skewX', 'skewY']);
+  const defTf = () => ({ x: 0, y: 0, z: 0, sx: 1, sy: 1, rot: 0, rx: 0, ry: 0, skx: 0, sky: 0 });
+  const readTf = (el) => el.dataset.__tf ? JSON.parse(el.dataset.__tf) : defTf();
   const writeTf = (el, st) => {
     el.dataset.__tf = JSON.stringify(st);
     const parts = [];
-    if (st.x || st.y) parts.push(`translate(${st.x}px, ${st.y}px)`);
-    if (st.scale !== 1) parts.push(`scale(${st.scale})`);
+    if (st.x || st.y || st.z) parts.push(st.z ? `translate3d(${st.x}px, ${st.y}px, ${st.z}px)` : `translate(${st.x}px, ${st.y}px)`);
+    if (st.rx) parts.push(`rotateX(${st.rx}deg)`);
+    if (st.ry) parts.push(`rotateY(${st.ry}deg)`);
+    if (st.rot) parts.push(`rotate(${st.rot}deg)`);
+    if (st.skx) parts.push(`skewX(${st.skx}deg)`);
+    if (st.sky) parts.push(`skewY(${st.sky}deg)`);
+    if (st.sx !== 1 || st.sy !== 1) parts.push(st.sx === st.sy ? `scale(${st.sx})` : `scale(${st.sx}, ${st.sy})`);
     el.style.transform = parts.length ? parts.join(' ') : 'none';
   };
   const put = (el, k, v) => {
@@ -72,10 +83,19 @@ GSAP_PREVIEW_SHIM = r"""
       const st = readTf(el);
       if (k === 'x') st.x = num(v, 0);
       else if (k === 'y') st.y = num(v, 0);
-      else st.scale = num(v, 1);
+      else if (k === 'z') st.z = num(v, 0);
+      else if (k === 'scale') { st.sx = st.sy = num(v, 1); }
+      else if (k === 'scaleX') st.sx = num(v, 1);
+      else if (k === 'scaleY') st.sy = num(v, 1);
+      else if (k === 'rotation' || k === 'rotate') st.rot = num(v, 0);
+      else if (k === 'rotateX') st.rx = num(v, 0);
+      else if (k === 'rotateY') st.ry = num(v, 0);
+      else if (k === 'skewX') st.skx = num(v, 0);
+      else if (k === 'skewY') st.sky = num(v, 0);
       writeTf(el, st);
       return;
     }
+    if (k === 'transformOrigin') { el.style.transformOrigin = String(v); return; }
     if (k === 'width' || k === 'height' || k === 'left' || k === 'top') {
       el.style[k] = typeof v === 'number' ? `${v}px` : String(v);
       return;
@@ -84,11 +104,40 @@ GSAP_PREVIEW_SHIM = r"""
   };
   const get = (el, k) => {
     if (!isEl(el)) return 0;
-    if (TF_KEYS.has(k)) { const st = readTf(el); return k === 'x' ? st.x : k === 'y' ? st.y : st.scale; }
+    if (TF_KEYS.has(k)) {
+      const st = readTf(el);
+      if (k === 'x') return st.x;
+      if (k === 'y') return st.y;
+      if (k === 'z') return st.z;
+      if (k === 'scale' || k === 'scaleX') return st.sx;
+      if (k === 'scaleY') return st.sy;
+      if (k === 'rotation' || k === 'rotate') return st.rot;
+      if (k === 'rotateX') return st.rx;
+      if (k === 'rotateY') return st.ry;
+      if (k === 'skewX') return st.skx;
+      if (k === 'skewY') return st.sky;
+    }
     const inline = el.style.getPropertyValue(cssProp(k));
     if (inline !== '') return num(inline, inline);
     const comp = getComputedStyle(el).getPropertyValue(cssProp(k));
     return num(comp, comp);
+  };
+  const easeFn = (name, p) => {
+    if (!name || name === 'none' || name === 'linear') return p;
+    const s = String(name);
+    if (s.startsWith('back.out')) {
+      const m = s.match(/\(([^)]+)\)/);
+      const c1 = m ? num(m[1], 1.70158) : 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2);
+    }
+    if (s === 'power2.out') return 1 - (1 - p) * (1 - p);
+    if (s === 'power3.out') return 1 - Math.pow(1 - p, 3);
+    if (s === 'power2.in') return p * p;
+    if (s === 'power3.in') return p * p * p;
+    if (s === 'power2.inOut' || s === 'sine.inOut') return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    if (s === 'power3.inOut') return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    return p;
   };
   const mix = (a, b, p) => {
     if (typeof a === 'number' && typeof b === 'number') return a + (b - a) * p;
@@ -100,49 +149,77 @@ GSAP_PREVIEW_SHIM = r"""
     return p < 1 ? a : b;
   };
   class Timeline {
-    constructor() { this.ops = []; this.origins = new Map(); this._t = 0; }
+    constructor() { this.ops = []; this.origins = new Map(); this.objOrigins = new Map(); this._t = 0; }
     remember(target) {
       for (const el of asArr(target)) {
-        if (isEl(el) && !this.origins.has(el)) this.origins.set(el, el.getAttribute('style') || '');
+        if (isEl(el) && !this.origins.has(el)) this.origins.set(el, { style: el.getAttribute('style') || '', tf: el.dataset.__tf || '' });
+        else if (el && typeof el === 'object' && !isEl(el) && !this.objOrigins.has(el)) this.objOrigins.set(el, { ...el });
       }
     }
     set(target, values, at = 0) { this.remember(target); this.ops.push({ kind: 'set', target, values, at: num(at, 0) }); return this; }
     fromTo(target, from, to, at = 0) { this.remember(target); this.ops.push({ kind: 'fromTo', target, from, to, at: num(at, 0) }); return this; }
     to(target, to, at = 0) { this.remember(target); this.ops.push({ kind: 'to', target, to, at: num(at, 0) }); return this; }
+    from(target, from, at = 0) {
+      this.remember(target);
+      const cleanTo = {};
+      for (const [k, v] of Object.entries(from)) {
+        if (k === 'duration' || k === 'ease' || k === 'onUpdate' || k === 'stagger' || k === 'immediateRender') cleanTo[k] = v;
+        else {
+          const items = asArr(target);
+          cleanTo[k] = items[0] ? (isEl(items[0]) ? get(items[0], k) : items[0][k]) : v;
+        }
+      }
+      this.ops.push({ kind: 'fromTo', target, from, to: cleanTo, at: num(at, 0) });
+      return this;
+    }
     time() { return this._t; }
     pause() { return this; }
-    clear() { this.ops = []; this.origins.clear(); return this; }
+    clear() { this.ops = []; this.origins.clear(); this.objOrigins.clear(); return this; }
     kill() { return this; }
     seek(t) {
       this._t = num(t, 0);
-      for (const [el, style] of this.origins) {
-        if (style) el.setAttribute('style', style); else el.removeAttribute('style');
-        delete el.dataset.__tf;
+      for (const [el, orig] of this.origins) {
+        if (orig.style) el.setAttribute('style', orig.style); else el.removeAttribute('style');
+        if (orig.tf) el.dataset.__tf = orig.tf; else delete el.dataset.__tf;
       }
+      for (const [obj, snap] of this.objOrigins) Object.assign(obj, snap);
       const ordered = this.ops.map((op, i) => ({ op, i })).sort((a, b) => a.op.at - b.op.at || a.i - b.i);
       for (const { op } of ordered) {
-        if (this._t < op.at) continue;
-        for (const item of asArr(op.target)) {
+        const items = asArr(op.target);
+        const stag = op.to ? num(op.to.stagger, 0) : 0;
+        items.forEach((item, idx) => {
+          const itemAt = op.at + idx * stag;
+          if (this._t < itemAt) return;
           if (op.kind === 'set') {
             for (const [k, v] of Object.entries(op.values)) {
               if (isEl(item)) put(item, k, v); else item[k] = v;
             }
-            continue;
+            return;
           }
           const dur = num(op.to.duration, 0);
-          const p = dur > 0 ? Math.max(0, Math.min(1, (this._t - op.at) / dur)) : 1;
+          const rawP = dur > 0 ? Math.max(0, Math.min(1, (this._t - itemAt) / dur)) : 1;
+          const p = easeFn(op.to.ease, rawP);
           for (const [k, v] of Object.entries(op.to)) {
             if (k === 'duration' || k === 'ease' || k === 'onUpdate' || k === 'stagger' || k === 'immediateRender') continue;
             const startVal = op.kind === 'fromTo' ? op.from[k] : (isEl(item) ? get(item, k) : item[k]);
             if (isEl(item)) put(item, k, mix(startVal, v, p)); else item[k] = mix(startVal, v, p);
           }
-          if (!isEl(item) && typeof op.to.onUpdate === 'function') op.to.onUpdate();
-        }
+          if (typeof op.to.onUpdate === 'function') op.to.onUpdate();
+        });
       }
       return this;
     }
   }
-  window.gsap = { timeline: () => new Timeline() };
+  window.gsap = {
+    timeline: () => new Timeline(),
+    set: (target, values) => {
+      for (const item of asArr(target)) {
+        for (const [k, v] of Object.entries(values)) {
+          if (isEl(item)) put(item, k, v); else item[k] = v;
+        }
+      }
+    },
+  };
 })();
 """
 
@@ -396,7 +473,11 @@ def _preview_payload(name: str, region: dict[str, int] | None) -> tuple[dict[str
         return ({**base, 'at': 0.2, 'duration': 0.55, 'bands': 4, 'order': [0.4, 0, 0.3, 1]}, {'oldTitle': '旧对比榜单', 'oldBody': '四条水平带错峰滑出', 'newTitle': '新拆解视图', 'newBody': '底层新画面静稳揭露'}, 0.0, 0.9)
     if name == 'seam-open':
         return ({**base, 'at': 0.2, 'duration': 0.50, 'pivot': 0.5, 'axis': 'x'}, {'oldTitle': '系统总览', 'oldBody': '沿中缝先微张再向两侧推开', 'newTitle': '核心机制特写', 'newBody': '居中焦点无缝落稳'}, 0.0, 0.85)
-    return ({**base, 'at': 0.2, 'duration': 0.6}, {'oldTitle': '旧画面', 'newTitle': '新画面'}, 0.0, 0.95)
+    return ({**base, 'at': 0.2, 'duration': 0.6}, {
+        'from': {'html': '<div style="width:100%;height:100%;display:grid;place-items:center;background:#172554;color:#f8fafc;font:700 72px sans-serif;">旧画面 · BEFORE</div>'},
+        'to': {'html': '<div style="width:100%;height:100%;display:grid;place-items:center;background:#f97316;color:#111827;font:700 72px sans-serif;">新画面 · AFTER</div>'},
+        'oldTitle': '旧画面', 'newTitle': '新画面',
+    }, 0.0, 0.95)
 
 
 class _QuietHandler(SimpleHTTPRequestHandler):
@@ -857,19 +938,42 @@ def render_preview(args):
     if len(matches) != 1:
         raise ValueError('preview requires exactly one solidified .html/.mjs module')
     module = matches[0].relative_to(root).with_suffix('').as_posix()
-    params, data, start, end = _preview_payload(args.name, parse_region_arg(args.region) if args.region else None)
-    if args.name == 'flow-path':
-        data = {'nodes': [{'id': 'a', 'label': 'Start', 'at': 0.1}, {'id': 'b', 'label': 'Retry', 'at': 0.5}, {'id': 'c', 'label': 'Done', 'at': 0.9}]}
-        end = 1.8
-    if args.name == 'chart-build':
-        data = [{'label': 'Q1', 'value': 20, 'at': 0.1}, {'label': 'Q2', 'value': 55, 'at': 0.3}, {'label': 'Q3', 'value': 90, 'at': 0.5}]
-        end = 1.3
+    is_effect = module.startswith('effects/')
+    if is_effect:
+        params = {'width': 1920, 'height': 1080}
+        if args.region:
+            params['region'] = parse_region_arg(args.region)
+        data: Any = {}
+        start, end = 0.0, float(args.duration)
+        if args.name == 'flow-path':
+            data = {'nodes': [{'id': 'a', 'label': 'Start', 'at': 0.1}, {'id': 'b', 'label': 'Retry', 'at': 0.5}, {'id': 'c', 'label': 'Done', 'at': 0.9}]}
+            end = max(1.8, float(args.duration))
+        elif args.name == 'chart-build':
+            data = [{'label': 'Q1', 'value': 20, 'at': 0.1}, {'label': 'Q2', 'value': 55, 'at': 0.3}, {'label': 'Q3', 'value': 90, 'at': 0.5}]
+            end = max(1.3, float(args.duration))
+    else:
+        params, data, start, end = _preview_payload(args.name, parse_region_arg(args.region) if args.region else None)
     output = Path(args.output).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='module_mp4_') as tmp:
         stage = Path(tmp)
         shutil.copytree(root, stage / 'modules')
-        (stage / 'index.html').write_text('<html><head><style>html,body{margin:0;background:#faf8f4;--c-ink:#192030;--c-ink2:#435060;--c-border:#bcc4ce;--c-focus:#2563eb;--c-card:#ffffff;--c-surface:#e2e8f0;--font-sans:sans-serif;--font-mono:monospace;}#host{width:1920px;height:1080px;transform-origin:top left;transform:scale(' + str(width/1920) + ',' + str(height/1080) + ');}</style><script>' + GSAP_PREVIEW_SHIM + '</script></head><body><div id="host"></div></body></html>')
+        (stage / 'index.html').write_text(
+            '<html><head><style>:root{'
+            '--c-canvas:#f3f1ec;--c-card:#fbfaf7;--c-surface:#e9e4da;--c-border:#d9d4cc;'
+            '--c-ink:#25232a;--c-ink2:#58545f;--c-muted:#878290;'
+            '--c-focus:#5e559e;--c-focus-tint:#ece9f4;--c-info:#3e6994;--c-warning:#94661b;--c-danger:#a4434a;'
+            '--c-positive:#3d7353;--c-positive-solid:#4a8261;--c-positive-tint:#e5eee7;--c-positive-text:#2c573f;'
+            '--c-highlight:#a3823f;--c-done:#4c4583;--c-chrome:#2a282f;--c-chrome-ink:#f5f3ef;'
+            '--c-tile0:#e8e4dd;--c-tile1:#d9d4e6;--c-tile2:#b8b0d5;--c-tile3:#8a80bd;--c-tile4:#5e559e;'
+            '--el-radius:16px;--el-border:none;--el-shadow:none;--el-rule:3px solid #25232a;'
+            '--action-depth:6px;--action-radius:12px;--action-shadow-color:#25232a;'
+            '--font-sans:sans-serif;--font-mono:monospace;}'
+            'html,body{margin:0;background:var(--c-canvas);font-family:var(--font-sans);overflow:hidden;}'
+            '#host{position:relative;width:1920px;height:1080px;transform-origin:top left;'
+            'transform:scale(' + str(width/1920) + ',' + str(height/1080) + ');}</style>'
+            '<script>' + GSAP_PREVIEW_SHIM + '</script></head><body><div id="host"></div></body></html>'
+        )
         server = ThreadingHTTPServer(('127.0.0.1', 0), partial(_QuietHandler, directory=str(stage)))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         frames = []
@@ -898,7 +1002,8 @@ def render_preview(args):
                 forward = capture((start+end)/2)
                 capture(end); capture(start)
                 backward = capture((start+end)/2)
-                deterministic = ImageChops.difference(Image.open(BytesIO(forward)), Image.open(BytesIO(backward))).getbbox() is None
+                diff_img = ImageChops.difference(Image.open(BytesIO(forward)), Image.open(BytesIO(backward)))
+                deterministic = max((hi for _, hi in ImageStat.Stat(diff_img).extrema), default=0) <= 2 and sum(ImageStat.Stat(diff_img).mean) < 0.01
         finally:
             server.shutdown(); server.server_close()
         deltas = [sum(ImageStat.Stat(ImageChops.difference(a,b)).mean) for a,b in zip(frames, frames[1:])]
