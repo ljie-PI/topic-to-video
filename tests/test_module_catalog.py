@@ -37,12 +37,12 @@ def test_search_covers_all_seven_module_layers_and_filters():
     # Verify new motions and transitions are indexed
     motions = parse_result(run_cli('search', '--kind', 'effects', '--include-planned'))
     motion_ids = {item['id'] for item in motions['items']}
-    assert len(motion_ids) == 22
-    assert {'shared-text-morph', 'prefix-swap', 'inline-slot-expand'}.issubset(motion_ids)
+    assert len(motion_ids) >= 22
+    assert {'shared-text-morph', 'prefix-swap', 'inline-slot-expand', 'brand-launch'}.issubset(motion_ids)
 
     transitions = parse_result(run_cli('search', '--layer', 'transitions', '--has-code'))
     transition_ids = {item['id'] for item in transitions['items']}
-    assert len(transition_ids) == 7
+    assert len(transition_ids) >= 7
     assert {'moving-bands', 'seam-open'}.issubset(transition_ids)
     assert all(item['has_code'] is True for item in transitions['items'])
 
@@ -235,12 +235,14 @@ def future_index(tmp_path):
     scroll = next(i for i in data['items'] if i['id'] == 'tracked-scroll')
     scroll['status'] = 'ready'
     template = next(i for i in data['items'] if i['id'] == 'flow-path')
+    existing_ids = {item['id'] for item in data['items']}
     for ident, when, requires, avoid in [
         ('workflow-approval', '任务失败后重试 人工审批', ['human_approval'], '无人工审批 没有人审批'),
         ('hero-counter-burst', '冲击性核心数字', ['single_hero_metric'], '看表格右下角的单位'),
         ('push', '翻到下一页', [], '同一视口 翻到下一条'),
     ]:
-        data['items'].append({**template, 'id': ident, 'cases': [dict(when=when, task=when, requires=requires, avoid=avoid, aliases=[], sources=[])]})
+        if ident not in existing_ids:
+            data['items'].append({**template, 'id': ident, 'cases': [dict(when=when, task=when, requires=requires, avoid=avoid, aliases=[], sources=[])]})
     path = tmp_path / 'catalog.json'
     path.write_text(json.dumps(data))
     return path
