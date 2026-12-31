@@ -1,39 +1,120 @@
 ---
 id: path-flow
-family: effects
-runtime: document
-status: planned
-energy: medium
-tags: [path-flow]
-summary: "path-flow 场景与使用说明"
+scope: scene
+status: verified
+energy: moderate
+runtime: module
+helpers: [deterministic.mjs]
+tags: [native, solid, deterministic]
+aliases: [path-flow]
+cases:
+  - when: "两轮计算复用相同参数"
+    task: "共享权重回路曲线生长与信号沿线；见 #shared-loop"
+    requires: [明确的旁白锚点, 获授权的输入数据]
+    avoid: "无来源证据、长段精读和不适当的因果暗示"
+    aliases: [path-flow]
+    sources: ["motion-list.md #path-flow"]
+summary: "真实 SVG 曲线上的闭环信号；原生离线确定性模块"
 ---
 
-# path-flow：路径生长与信号沿曲线流动
+# 真实 SVG 曲线上的闭环信号
 
-## 适用场景（结合原视频）
+## 1. 触发信号与边界
+旁白有明确的结构变化或证据递进时使用。
+不将动画强度当作数据可信度，不把演示身份当作真实背书。
+长段精读、法规条款与密集引用不使用运动主体。
+保持主视觉与观众当前需要理解的语义一致。
 
-- **何时选用**：不仅要画连线，还要清晰展示「token / 请求 / 数据 / 梯度 / 回路信号」沿真实曲线在系统组件之间流动或走完 1–2 轮循环闭环。
-- **原视频场景**：
-  - `GLM-S01 / S06 / S08 / S10 / S12 / S23`：Loop Transformer 的 Pass 1 → Pass 2 共享权重反馈回路、门控残差流、稀疏索引复用路径。
-  - `MM-S02 / S19 / S21 / S23 / S25`：MoE 文本 Token 路由到 384 专家格、7nm 芯片总线逐段点亮、FPGA→GPU→视频验证闭环、128 头汇聚到 KV。
-
-## 参数
-
-| 参数 | 默认值 | 说明 |
+## 2. 可调参数表
+| 参数 | 类型/范围 | 默认与约束 |
 | --- | --- | --- |
-| `path` | 必填 | 确定性 SVG/贝塞尔曲线与语义方向 |
-| `drawDuration` | `0.5–0.9 s`（默认 `0.7 s`） | 路径按归一化长度从 `0 → 1` 生长 |
-| `travelDuration` | `0.6–1.2 s`（默认 `0.8 s`） | 信号粒（圆点/方块/token）沿完全相同曲线移动 |
-| `ease` | `power2.inOut`（匀速数据流用 `none`） | 到达终点后停稳 |
+| data.labels | 两个节点名 | 默认 Pass 1 / Pass 2 |
+| duration | 秒 | 默认三秒 |
+| 曲线控制点 | SVG 局部坐标 | 修改时同步语义 |
+| duration | 有限正数 | 由宿主注入，秒 |
+| 颜色 | CSS variables | --c-canvas / --c-ink / --c-ink2 / --c-focus |
+| 字体 | CSS variables | --font-sans |
+| 圆角 | CSS variables | --radius-card |
 
-## 时间规格与用法
+## 3. 承重 DOM 与通道
+```text
+#root  [固定 1920×1080，overflow hidden]
+ ├─ heading  [只负责标题，不跟随镜头]
+ ├─ graphics [SVG 路径 / 实心内容]
+ │   ├─ position [局部坐标或外层 camera]
+ │   └─ entry    [缩放、淡入，互不抢 transform]
+ └─ note      [来源与免责声明，不被放大]
+```
+主题只控制颜色、字体和造型，参数只控制语义与运动。
+路径允许语义描线，节点和 Logo 均为实心无边框。
 
-1. `0–20%`：起点端口显现；`0–70%`：曲线生长，后半段出箭头。
-2. `10–100%`：信号严格通过 `getPointAtLength` 或参数方程贴曲线移动，绝不走直线抄近路。
-3. 到达目标节点可触发一次 `effects/effects.md`；循环机制仅演示有语义的 1–2 轮（每轮更新 `Pass 1 / Pass 2` 标签）然后停稳，严禁无限循环。
-4. 常被 `effects/flow-path/flow-path.md` 引用。
+## 4. 核心机制与协同接缝
+一条封闭三次贝塞尔曲线同时承载描绘和信号。
+addPathDraw 用 getTotalLength 测得真实路径长度。
+圆点用 getPointAtLength(length×progress) 取坐标。
+禁止用另一套手算椭圆模拟沿线运动，会与真实曲线分离。
+回路终点等于起点，最后一帧信号回到 Pass 1。
+仅节点为实心图形；路径线是信息载体，不是装饰边框。
+一般依赖关系仍交 topology-graph；逐阶段停靠交 path-scrub。
 
-## 应避免
+### 初始化与测量
+1. init 只接收当前 root，绝不查询其他场景。
+2. await document.fonts.ready 后再安装 timeline。
+3. SVG getTotalLength 在 setup 期缓存，不逐帧重测。
+4. 字体尺寸需要自适应时，只在 setup 测一次边界。
+5. 播放期只查局部秒，禁止读取实际时钟。
+6. 反向 seek 必须覆盖 opacity、transform 与高亮状态。
 
-- 信号点走直线而连线是弯曲线。
-- 大量等亮路径同时跑点，观众找不到当前因果链。
+### 时间与缓动
+入场使用归一化 smoothstep，两个端点速度为零。
+数据计数与空间位移共享同一局部时间基准。
+结束至少留 0.2 秒阅读余量；阶段游标停靠至少 0.35 秒。
+宿主压缩时长之前须检查语义停顿，不能机械挤压站点。
+动画只执行有限轮次，不依赖 ticker 外部回调。
+
+### shared-loop
+检索覆盖：#path-flow / path-flow。
+触发：两轮计算复用相同参数。
+执行：共享权重回路曲线生长与信号沿线。
+交付前检查旁白与动作落点是否同步，来源说明是否可读。
+
+## 5. 可改写原生代码骨架
+```js
+export function init(root, { params, data, duration, gsap }) {
+  const timeline = gsap.timeline({ paused: true });
+  let dead = false;
+  const ready = document.fonts.ready.then(() => {
+    if (dead) return;
+    // 缓存节点、路径长度和排版测量。
+    // 安装有限时长的 fromTo；使用 absolute local time。
+    timeline.seek(0, false);
+  });
+  return { timeline, ready,
+    seek(t) { if (!dead) timeline.seek(t, false); },
+    destroy() { dead = true; timeline.kill(); root.replaceChildren(); }
+  };
+}
+```
+可运行实现见同目录 .html 与 .mjs，不需要远程脚本。
+模板只提供本场景样式和静态容器，动态列表使用 textContent。
+
+## 6. Top 5 翻车点与验收
+1. 数字跳宽：必须使用 tabular-nums，避免计数造成布局抖动。
+2. 主题丢失：不得把品牌原片颜色硬编码到组件。
+3. 路径偏离：点与线必须读取同一 SVG 坐标系。
+4. 逆跳残影：每次 render 都写完整状态，不追加历史位移。
+5. 资源泄漏：destroy 杀 timeline，清空 root，等待字体后检查 dead。
+
+### 交付检查
+- 用真实浏览器检查初始、高潮、结束三个构图。
+- 小分辨率预览检查帧间差和非空画面。
+- 高清输出 1920×1080，30fps，三秒可播放 MP4。
+- 顺播、逆跳和随机跳转相同秒必须得到相同像素。
+- 不提交视频到 git；产物放 plans/effect-renders。
+- 不把示例数据用于真实商业或科学结论。
+- 标题、节点、说明应在安全区，不裁掉关键文字。
+- 无 CDN、无全局 timeline、无无限循环。
+检查输入长度与主题字号，优先减字而非缩小到不可读。
+检查输入长度与主题字号，优先减字而非缩小到不可读。
+检查输入长度与主题字号，优先减字而非缩小到不可读。
+检查输入长度与主题字号，优先减字而非缩小到不可读。
