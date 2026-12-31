@@ -124,7 +124,8 @@ def test_shared_portrait_docs_and_no_sibling_reference_ownership():
     assert items['portrait-3x4']['doc'] == 'layouts/portrait.md'
     assert items['portrait-3x4-presenter']['doc'] == 'layouts/portrait-presenter.md'
     assert all('/reference/' not in path for item in result['items'] for path in item['files'])
-    assert not items['document-stack']['has_code']
+    assert items['document-stack']['has_code']
+    assert not items['ambient-formation']['has_code']
 
 
 def test_build_verify_and_tamper_errors(tmp_path):

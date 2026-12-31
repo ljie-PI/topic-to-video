@@ -919,7 +919,8 @@ def resolve(args):
     items = load_index(args)['items']
     result, reads = [], []
     for ident in args.ids.split(','):
-        matches = [i for i in items if (i['id'] == ident or ident in i['aliases']) and (not args.kind or i['kind'] == args.kind)]
+        exact = [i for i in items if i['id'] == ident and (not args.kind or i['kind'] == args.kind)]
+        matches = exact or [i for i in items if ident in i['aliases'] and (not args.kind or i['kind'] == args.kind)]
         if len(matches) != 1:
             raise ValueError(f'unknown or ambiguous module: {ident}')
         item = matches[0]

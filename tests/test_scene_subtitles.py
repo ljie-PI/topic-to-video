@@ -30,8 +30,7 @@ def test_landscape_caption_alignment(name, centered):
     import shutil
     import subprocess
     node = shutil.which('node')
-    if not node:
-        pytest.skip('node unavailable')
+    assert node, 'node is required for caption-bar alignment test'
     layout = layout_spec(name)
     regions = layout['regions']
     rect = next(r['rect'] for r in regions if r['id'] == 'caption-text')

@@ -2425,10 +2425,11 @@
       "id": "tracked-scroll",
       "kind": "effects",
       "layer": "effects",
-      "scope": "scene",
+      "scope": "technique",
       "status": "verified",
       "runtime": "module",
       "energy": [
+        "calm",
         "moderate"
       ],
       "helpers": [
@@ -2436,11 +2437,15 @@
       ],
       "tags": [
         "tracked-scroll",
-        "native",
-        "deterministic"
+        "长图",
+        "逐段阅读",
+        "寻行",
+        "榜单",
+        "核对原文",
+        "表格截图"
       ],
       "aliases": [],
-      "summary": "平视停靠精读：离线原生模块，主题驱动，局部时间确定性。",
+      "summary": "平视停靠精读：固定视口内按阅读停点匀速滚动并停稳，保留上下文。",
       "doc": "effects/tracked-scroll/tracked-scroll.md",
       "files": [
         "effects/tracked-scroll/tracked-scroll.html",
@@ -2449,18 +2454,43 @@
       "has_code": true,
       "cases": [
         {
-          "when": "长公告或榜单需要保留上下文逐段阅读",
-          "task": "平视停靠精读",
-          "avoid": "3D 倾斜、快速扫页、打乱原文顺序",
+          "when": "从第一季度看到第四季度只有表格截图需要核对原文，或长公告要先读适用范围再读例外条款",
+          "task": "按原文顺序平视定位多处证据",
+          "avoid": "只看一个角落的数字、3D 倾斜、快速扫页",
           "requires": [
-            "可确认的内容语义",
-            "足够的阅读时长"
+            "readable_long_asset",
+            "known_stops"
           ],
           "aliases": [
-            "tracked-scroll"
+            "往下翻",
+            "滚到",
+            "核对原文",
+            "表格截图",
+            "停在这一行"
           ],
           "sources": [
-            "本地原生实现"
+            "motion-list/18",
+            "motion-list/52",
+            "legacy/viewport-reveal"
+          ]
+        },
+        {
+          "when": "翻到下一条长榜单仍在同一视口内，保持上下名次上下文精读",
+          "task": "同一视口寻行并保留名次上下文",
+          "avoid": "只公布一个总分、跨页切换",
+          "requires": [
+            "readable_long_asset",
+            "known_stops"
+          ],
+          "aliases": [
+            "翻到下一条",
+            "长榜单",
+            "同一视口",
+            "排行榜"
+          ],
+          "sources": [
+            "legacy/leaderboard",
+            "legacy/tracked-scroll"
           ]
         }
       ]
@@ -4442,7 +4472,7 @@
     "effects/topology-graph/topology-graph.md": "77a3ac79d6c40c1859694ab863d2fe1824b845f9fd9fbcfabaf69f0751f0a6fa",
     "effects/topology-graph/topology-graph.mjs": "76ab4ff4003302c9447edf9c090377c2fff568deab560ec48fa9855fa8a1f64f",
     "effects/tracked-scroll/tracked-scroll.html": "6653dc92db08f7cd218d7cd63cd0b7f75f4e9fac1d48317ac8ae9464aa0e6a6d",
-    "effects/tracked-scroll/tracked-scroll.md": "7ce13cf980cce8445bb979e1d1ec0b9abd806d29da71c49ed994df53195ab56d",
+    "effects/tracked-scroll/tracked-scroll.md": "d63acd10b34cd33011fd05d1f1dd8bd914861b94a802e92ad9c49f59248ad919",
     "effects/tracked-scroll/tracked-scroll.mjs": "652640448c486bc18344ccd466107702c8d909a6b181eb1e7df02da831ddfd28",
     "effects/typewriter-suite/typewriter-suite.html": "9c683f3eae682f3f57a20b09a4869ef19ea4d0a9b2acd6de70ee3ff1479028e1",
     "effects/typewriter-suite/typewriter-suite.md": "c802237f936a758dbbfd1e20bf7490007f790bd281ad3887ef656f9550278d9d",

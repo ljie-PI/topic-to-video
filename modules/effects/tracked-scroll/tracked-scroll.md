@@ -1,20 +1,25 @@
 ---
 id: tracked-scroll
-scope: scene
-family: effects
+scope: technique
 status: verified
 runtime: module
-energy: [moderate]
+energy: [calm, moderate]
 helpers: [deterministic.mjs]
-tags: [tracked-scroll, native, deterministic]
-summary: "平视停靠精读：离线原生模块，主题驱动，局部时间确定性。"
+tags: [tracked-scroll, 长图, 逐段阅读, 寻行, 榜单, 核对原文, 表格截图]
+summary: "平视停靠精读：固定视口内按阅读停点匀速滚动并停稳，保留上下文。"
 cases:
-  - when: "长公告或榜单需要保留上下文逐段阅读"
-    task: "平视停靠精读"
-    requires: [可确认的内容语义, 足够的阅读时长]
-    avoid: "3D 倾斜、快速扫页、打乱原文顺序"
-    aliases: [tracked-scroll]
-    sources: [本地原生实现]
+  - when: "从第一季度看到第四季度只有表格截图需要核对原文，或长公告要先读适用范围再读例外条款"
+    task: "按原文顺序平视定位多处证据"
+    requires: [readable_long_asset, known_stops]
+    avoid: "只看一个角落的数字、3D 倾斜、快速扫页"
+    aliases: [往下翻, 滚到, 核对原文, 表格截图, 停在这一行]
+    sources: [motion-list/18, motion-list/52, legacy/viewport-reveal]
+  - when: "翻到下一条长榜单仍在同一视口内，保持上下名次上下文精读"
+    task: "同一视口寻行并保留名次上下文"
+    requires: [readable_long_asset, known_stops]
+    avoid: "只公布一个总分、跨页切换"
+    aliases: [翻到下一条, 长榜单, 同一视口, 排行榜]
+    sources: [legacy/leaderboard, legacy/tracked-scroll]
 ---
 
 # 平视停靠精读
