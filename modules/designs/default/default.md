@@ -30,7 +30,10 @@
   --c-info: #3e6994;    --c-warning: #94661b;  --c-danger: #a4434a;
   --c-positive: #3d7353;  --c-positive-solid: #4a8261;  --c-positive-tint: #e5eee7;  --c-positive-text: #2c573f;
   --c-highlight: #a3823f; --c-done: #4c4583;
-  --c-chrome: #2a282f;  --c-chrome-ink: #f5f3ef;  --c-chrome-muted: #a6a1ad;  --c-chrome-active: #b2a6de;
+  --c-chrome: #fbfaf7;  --c-chrome-ink: #25232a;  --c-chrome-muted: #58545f;  --c-chrome-active: #5e559e;
+  --cb-bg: rgba(251,250,247,0.94); --cb-border: none; --cb-radius: 999px; --cb-shadow: none;
+  --nb-bg: rgba(251,250,247,0.94); --nb-border-bottom: none; --nb-shadow: none;
+  --el-radius: 16px; --el-border: none; --el-shadow: none;
   --c-tile0: #e8e4dd;   --c-tile1: #d9d4e6;  --c-tile2: #b8b0d5;  --c-tile3: #8a80bd;  --c-tile4: #5e559e;
   --ground: url("assets/textures/paper.jpg") center / cover, #f3f1ec;
   --font-sans: "NotoSansSC", sans-serif;
@@ -63,14 +66,14 @@
 
 ## 3. 背景与质感
 
-- 纸纹按 `designs/github/github.md` 第 3 节生成，改用暖燕麦色系：底色 `#F3F1EC`，深纤维偏暖灰 `#A29B91`，四角压暗约 12 级亮度、暗部偏灰薰衣草 `#B4AEC4`；半透明透纸层叠、微投影、舞台微网格底衬与 `1–2px` 线宽阶梯（1:1 像素 `viewBox`）遵循 [`../designs.md`](../designs.md)。
-- 代码和终端可用 `--c-chrome` 深底的局部面板；除此之外不把浅色画面切成深色分区。
+- 纸纹按 `designs/github/github.md` 第 3 节生成，改用暖燕麦色系：底色 `#F3F1EC`，深纤维偏暖灰 `#A29B91`，四角压暗约 12 级亮度、暗部偏灰薰衣草 `#B4AEC4`；底纹仅在 #ground，实心无边框造型与 1:1 像素 `viewBox` 遵循 [`../designs.md`](../designs.md)。
+- 代码与证据保持干净承托，不把浅色画面切成无关深色分区。
 
 ---
 
-## 4. 形状、图标与元素
+## 4. 造型与排字语义规则
 
-- **圆角**：卡片和面板 12px，按钮和分段控件 8px，转场卡片 16px。
-- **图标**：粗细统一；不用 emoji、3D 图标、贴纸或彩色图标拼盘，状态图标须与文字或数字并列。
-- **关键词标记**：在词下方画 6px `--c-highlight` 半透明（opacity 0.35）底线，文字颜色不变。
-- 数字采用等宽数字与千分位，保证行列对齐和比较清晰。
+- 正文裸排；重点结论使用 16px 圆角无边框实心柔色块，字下加短宽实心高亮带，扁平几何无阴影，去色仍靠轮廓可辨。
+- 真实证据干净承托，不加装饰框；图标用实心剪影，与文字并列。
+- 顶底栏柔和半透明浅底，字幕圆角胶囊；墨字对浅底大于 4.5:1。可点击控件用小幅按压位移，不给普通正文按钮感。
+- 标题/正文 1.6×–2.2×，数字/标签 2.0×–3.0×，数字等宽对齐。

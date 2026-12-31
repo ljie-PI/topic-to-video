@@ -48,8 +48,29 @@ def test_public_reader_accepts_preset_and_custom_contracts(tmp_path: Path, paylo
     result = load(tmp_path / 'composition' / 'design.json', payload)
 
     assert result == payload
-    assert set(result['tokens']) == set(video_contract.DESIGN_TOKEN_NAMES)
+    assert video_contract.REQUIRED_DESIGN_TOKEN_NAMES <= set(result['tokens'])
     assert 'fonts' not in result
+
+
+def test_optional_tokens_and_legacy_preset_projection(tmp_path: Path):
+    payload = custom_design()
+    for name in list(payload['tokens']):
+        if name.startswith('--c-tile'):
+            del payload['tokens'][name]
+    for name in video_contract.OPTIONAL_DESIGN_TOKEN_NAMES - video_contract.DESIGN_TOKEN_NAMES:
+        payload['tokens'][name] = 'none'
+    assert load(tmp_path / 'custom.json', payload) == payload
+    for name in ('--c-accent', '--cb-bgg'):
+        bad = copy.deepcopy(payload)
+        bad['tokens'][name] = 'red'
+        with pytest.raises(ValueError, match='unknown tokens'):
+            load(tmp_path / 'bad.json', bad)
+    legacy = preset_design()
+    legacy['tokens'] = {k: v for k, v in legacy['tokens'].items() if k in video_contract.DESIGN_TOKEN_NAMES}
+    assert load(tmp_path / 'legacy.json', legacy) == legacy
+    legacy['tokens']['--c-ink'] = 'red'
+    with pytest.raises(ValueError, match='exactly match'):
+        load(tmp_path / 'drift.json', legacy)
 
 
 def test_public_reader_normalizes_legacy_motion_tokens(tmp_path: Path):

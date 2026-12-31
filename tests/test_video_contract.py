@@ -17,6 +17,22 @@ from cli_helpers import load_script_module
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
+def test_design_token_whitelist_is_explicit_and_backward_compatible():
+    required = video_contract.REQUIRED_DESIGN_TOKEN_NAMES
+    optional = video_contract.OPTIONAL_DESIGN_TOKEN_NAMES
+    assert len(required) == 25
+    assert required.isdisjoint(optional)
+    tiles = {f'--c-tile{i}' for i in range(5)}
+    assert video_contract.DESIGN_TOKEN_NAMES == required | tiles
+    assert optional == tiles | {
+        '--cb-bg', '--cb-border', '--cb-radius', '--cb-shadow',
+        '--nb-bg', '--nb-border-bottom', '--nb-shadow',
+        '--el-radius', '--el-shadow', '--el-border', '--el-rule',
+        '--action-depth', '--action-radius', '--action-shadow-color',
+    }
+    assert not {'--c-accent', '--cb-bgg'} & (required | optional)
+
+
 # --- Phase 1 & step field boundaries ---------------------------------------------
 
 

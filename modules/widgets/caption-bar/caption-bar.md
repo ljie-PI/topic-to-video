@@ -18,7 +18,7 @@
 | `--c-ink` | 无底部深色条场景（`caption_bar_rect: null`）直接在画布底色上显示时的字幕文字 |
 | `--font-sans` | 字体栈，对应的 `@font-face` 也写在 `index.html` |
 
-widget 里没有兜底色：缺少哪个变量，对应的部分就不显示。
+可选造型：`--cb-bg` 回退 `var(--c-chrome)`，`--cb-border` 回退 `none`，`--cb-radius` 回退 `0px`，`--cb-shadow` 回退 `none`。顶底栏不强制深色；主题须保证 chrome ink 对实际背景至少 4.5:1。
 
 ## 安装
 
@@ -78,7 +78,7 @@ window.VIDEO = {
 |---|---|---|
 | `begin_s`, `end_s` | 当前 layout 的有效显示区间 | 用 `[begin_s, end_s)` 判断区间；字幕跨过边界时在边界切换布局 |
 | `caption_rect` | 该 layout 中 `id: "caption-text"` 的 `rect` | `x` → 容器 `left`，`y` → `top`，`width` / `height` → 容器宽高；缺省矩形字段才回退到挂载参数 |
-| `caption_bar_rect` | 该 layout 中 `id: "caption-bar"` 的 `rect`（无该保留区时为 `null`） | 有矩形时定位并显示 `#cb-bar`（文字用 `--c-chrome-ink`）；为 `null` 时隐藏 `#cb-bar`（文字用 `--c-ink`；深底自由布局如需浅色文字加描边/遮罩，可在工程 `<head>` 写 `#caption-bar .cb-line span` 覆盖）。竖屏画布且 `max_lines > 1` 时居中，其余左对齐 |
+| `caption_bar_rect` | 该 layout 中 `id: "caption-bar"` 的 `rect`（无该保留区时为 `null`） | 有矩形时定位并显示 `#cb-bar`（文字用 `--c-chrome-ink`）；为 `null` 时隐藏 `#cb-bar`（文字用 `--c-ink`；深底自由布局如需浅色文字加描边/遮罩，可在工程 `<head>` 写 `#caption-bar .cb-line span` 覆盖）。竖屏双行居中；横屏非全宽字幕栏水平居中（左右余量误差 ≤4px），或 `caption_rect.x > 96` 且文字区水平居中时，同步 `--cb-justify: center` / `--cb-align: center`。因此 landscape-full / landscape-header 居中，landscape / landscape-presenter 从 x=96 开始的全宽栏保持 flex-start / left |
 | `caption.width_px` | 该 layout 的 `caption` | 没有 `caption_rect.width` 时作为容器宽度 |
 | `caption.font_size_px` | 同上 | 当前区间的实际字号，**不再按文字宽度缩小** |
 | `caption.max_lines` | 同上 | `1` 时 `white-space: nowrap`；大于 `1` 时允许正常换行，最大高度为 `max_lines × font_size_px × 1.15`，多余内容裁剪 |

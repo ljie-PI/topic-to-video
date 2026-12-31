@@ -31,7 +31,11 @@
   --c-info: #3d6793;    --c-warning: #94661b;  --c-danger: #9e3b3b;
   --c-positive: #2e7360;  --c-positive-solid: #3b836e;  --c-positive-tint: #e1ede8;  --c-positive-text: #235747;
   --c-highlight: #bf6f58; --c-done: #3b836e;
-  --c-chrome: #262b36;  --c-chrome-ink: #f7f4f1;  --c-chrome-muted: #a8adb7;  --c-chrome-active: #e0957f;
+  --c-chrome: #fcfaf8;  --c-chrome-ink: #242a36;  --c-chrome-muted: #535b6a;  --c-chrome-active: #a84b37;
+  --cb-bg: #fcfaf8; --cb-border: none; --cb-shadow: 0 6px 0 var(--c-ink);
+  --nb-bg: #fcfaf8; --nb-border-bottom: 4px solid var(--c-ink); --nb-shadow: none;
+  --el-radius: 12px; --el-border: none; --el-shadow: 0 6px 0 var(--c-ink);
+  --action-depth: 6px; --action-radius: 12px; --action-shadow-color: var(--c-ink);
   --c-tile0: #eae2db;   --c-tile1: #efd5cb;  --c-tile2: #ddae9f;  --c-tile3: #c47e69;  --c-tile4: #a84b37;
   --ground: url("assets/textures/paper.jpg") center / cover, #f4f0ec;
   --font-sans: "NotoSansSC", sans-serif;
@@ -64,14 +68,13 @@
 
 ## 3. 背景与质感
 
-- 纸纹按 `designs/github/github.md` 第 3 节生成，改用粉调亚麻色系：底色 `#F4F0EC`，深纤维偏暖褐灰 `#A6988E`，四角压暗约 12 级亮度、暗部偏桃灰 `#C7B2A8`；半透明透纸层叠、微投影、舞台微网格底衬与 `1–2px` 线宽阶梯（1:1 像素 `viewBox`）遵循 [`../designs.md`](../designs.md)。
+- 纸纹按 `designs/github/github.md` 第 3 节生成，改用粉调亚麻色系：底色 `#F4F0EC`，深纤维偏暖褐灰 `#A6988E`，四角压暗约 12 级亮度、暗部偏桃灰 `#C7B2A8`；底纹仅在 #ground，实心无边框造型与 1:1 像素 `viewBox` 遵循 [`../designs.md`](../designs.md)。
 
 ---
 
-## 4. 形状、图标与元素
+## 4. 造型与排字语义规则
 
-- **圆角（更圆润、不用尖角）**：卡片和面板 16px，缩略图 12px，按钮 10px，转场卡片 20px。
-- **图标**：线性图标端点用圆头；upvote 用 `--c-highlight` 实心三角。
-- **upvote 药丸**：`1px` `--c-border` 边的药丸（当前项换成 `--c-highlight` 边），左 `--c-highlight` 实心三角、右 `IBMPlexMono` 500–600 数字（`--c-ink`）。
-- **topic 小标签**：`--c-surface` 底加 `--c-ink2` 字的无色药丸。
-- 数字采用等宽数字与千分位，保证榜单与指标的对齐和比较清晰。
+- 正文裸排，重点结论是 12px 圆角实心文本块，下方或右下方黑色硬底边阴影；无外框，不把全屏做成积木。
+- 真实证据不加硬底影；实心三角与无框小药丸表达 upvote/topic。
+- 只有可点击/受力控件使用 action 变量：按压下移并把 6px 底影收短，释放复原。普通结论不伪装按钮。
+- 顶底栏暖白底配下黑边，深墨字与暖白底大于 4.5:1；标题/正文 1.6×–2.2×，数字/标签 2.0×–3.0×。

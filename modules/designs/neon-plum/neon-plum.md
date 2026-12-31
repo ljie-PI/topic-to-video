@@ -22,7 +22,10 @@
   --c-info: #aa91d7;    --c-warning: #f0a36f;  --c-danger: #f08191;
   --c-positive: #77cfa8;  --c-positive-solid: #5ec096;  --c-positive-tint: #18362c;  --c-positive-text: #a9edd0;
   --c-highlight: #bd7250; --c-done: #77cfa8;
-  --c-chrome: #130d17;  --c-chrome-ink: #f4eef5;  --c-chrome-muted: #9e8da8;  --c-chrome-active: #e66b9f;
+  --c-chrome: #130d17;  --c-chrome-ink: #ffffff;  --c-chrome-muted: #9e8da8;  --c-chrome-active: #e66b9f;
+  --cb-bg: transparent; --cb-border: none; --cb-shadow: none;
+  --nb-bg: transparent; --nb-border-bottom: none; --nb-shadow: none;
+  --el-radius: 0px; --el-border: none; --el-shadow: none;
   --c-tile0: #29182e;   --c-tile1: #452142;  --c-tile2: #75325d;  --c-tile3: #b34d7d;  --c-tile4: #0c0710;
   --ground: radial-gradient(ellipse at 50% 42%, rgba(168, 56, 102, 0.18) 0%, rgba(28, 13, 34, 0.5) 45%, #0c0710 78%), #0c0710;
   --font-sans: "NotoSansSC", sans-serif;
@@ -51,10 +54,12 @@
 
 ---
 
-## 3. 图解与节奏
+## 3. 造型与排字语义规则
 
-- 大数字 `64–112px`（字重 `650–750`），常规结构用暗紫 `1px` 细线，当前激活流提亮至 `1.5–2px` 粉紫。
-- 卡片薄而少，圆角 `8–16px`，靠透明度与线宽分层而非厚阴影；同章切场优先配合 `transitions/crossfade/`。
+- 正文裸排，暗场高对比实心大色块承载重点，超大无框主角字配遮罩切面；不用假毛玻璃、碎细框或透明卡片。
+- 真实证据干净承托，不切碎原图；可点击控件用短促下压，不给标题伪交互。
+- 字幕极简透明无底，纯白字可加极轻文字微影（不是容器投影），实际背景保持 4.5:1；顶栏同样克制。
+- 标题/正文 1.6×–2.2×，数字/标签 2.0×–3.0×；单点 120–136px 数字配 36–44px 说明。同章切场可用 `transitions/crossfade/`。
 
 ## 4. 避免
 

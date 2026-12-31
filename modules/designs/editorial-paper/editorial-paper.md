@@ -10,7 +10,7 @@
 
 - **暖米纸面 `#eee9d8`**：极低对比自然明暗，无重复强网格。
 - **暗红重点 `#a6463b`**：仅用于章节编号、当前模型分数、当前榜单行与印章式标尺。
-- **直角纸卡**：圆角 `0–6px`、`1px` 灰线与克制右下投影。
+- **杂志裸排**：无卡片，粗黑标尺与实心暗红印章组织重点。
 
 ### 1.2 变量代码（复制到视频 `index.html` 的 `:root`）
 
@@ -22,7 +22,10 @@
   --c-info: #486b82;    --c-warning: #9e6c1a;  --c-danger: #a6463b;
   --c-positive: #456b58;  --c-positive-solid: #567967;  --c-positive-tint: #e2ebe5;  --c-positive-text: #2e4d3e;
   --c-highlight: #a6463b; --c-done: #456b58;
-  --c-chrome: #302d27;  --c-chrome-ink: #f8f5eb;  --c-chrome-muted: #b0aa9c;  --c-chrome-active: #d97a6e;
+  --c-chrome: #f8f5eb;  --c-chrome-ink: #29261f;  --c-chrome-muted: #6b6558;  --c-chrome-active: #a6463b;
+  --cb-bg: #f8f5eb; --cb-border: 2px solid var(--c-ink); --cb-shadow: none;
+  --nb-bg: #f8f5eb; --nb-border-bottom: 2px solid var(--c-ink); --nb-shadow: none;
+  --el-rule: 3px solid var(--c-ink); --el-radius: 2px; --el-border: none; --el-shadow: none;
   --c-tile0: #f2ede0;   --c-tile1: #e5deca;  --c-tile2: #d9c2b8;  --c-tile3: #c2786d;  --c-tile4: #a6463b;
   --ground: radial-gradient(ellipse at 50% 40%, #f3efe2 0%, #eee9d8 70%, #e6dfc9 100%);
   --font-sans: "NotoSansSC", sans-serif;
@@ -51,9 +54,13 @@
 
 ---
 
-## 3. 杂志排版基线
+## 3. 造型与排字语义规则
 
-- 顶部通栏章节标：暗红编号 `28–36px` + 章节名 `22–28px` + `1px` 贯穿细线。
+- 正文无卡片杂志裸排；重点标题顶部用 3–4px 粗黑标尺，实心暗红印章与页边大号旁注区别于正文，去色也能识别。
+- 真实证据干净承托，不增加纸卡投影；可点击控件才有轻按压反馈，旁注不伪装按钮。
+- 顶底栏暖纸浅底配 2px 实线，墨字对比度大于 4.5:1，不强制死黑。标题/正文 1.6×–2.2×，数字/标签 2.0×–3.0×。
+
+- 顶部通栏章节标：暗红编号 `28–36px` + 章节名 `22–28px` + `3px` 顶部标尺线。
 - 评分侧栏顶部暗红等宽大分数，下方普通榜单行使用中性灰条，仅当前模型用暗红条和 `--c-focus-tint` 底。
 
 ## 4. 避免
