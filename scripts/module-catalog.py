@@ -723,11 +723,22 @@ def compile_catalog(root):
         if not cases and ident in ROUTES:
             when, requires, avoid = ROUTES[ident]
             cases = [dict(when=when, task=when, requires=requires, avoid=avoid)]
-        cases = [{**{k: '' for k in ('when', 'task', 'avoid')}, 'requires': [], 'aliases': [], 'sources': [], **c} for c in cases]
+        def _norm_case(c):
+            merged = {**{k: '' for k in ('when', 'task', 'avoid')}, 'requires': [], 'aliases': [], 'sources': [], **c}
+            for k in ('when', 'task', 'avoid'):
+                if isinstance(merged[k], list):
+                    merged[k] = '，'.join(str(x) for x in merged[k])
+                else:
+                    merged[k] = str(merged[k])
+            for k in ('requires', 'aliases', 'sources'):
+                merged[k] = [str(x) for x in _list(merged[k])]
+            return merged
+        cases = [_norm_case(c) for c in cases]
+        helpers = [Path(h).name if h.startswith(('../shared/', 'shared/', 'effects/shared/')) else h for h in _list(meta.get('helpers'))]
         energy = [{'medium': 'moderate', 'low': 'calm'}.get(e, e) for e in _list(meta.get('energy', 'moderate'))]
         items.append(dict(id=ident, kind=kind, layer=kind, scope=meta.get('scope', meta.get('family') if kind == 'transitions' else 'block'),
                           status=meta.get('status', 'ready'), runtime=runtime, energy=energy,
-                          helpers=_list(meta.get('helpers')), tags=_list(meta.get('tags')), aliases=sorted(set(aliases)),
+                          helpers=helpers, tags=_list(meta.get('tags')), aliases=sorted(set(aliases)),
                           summary=str(meta.get('summary', ident))[:200], doc=path.relative_to(root).as_posix(),
                           files=files, has_code=any(f.endswith('.mjs') for f in files), cases=cases,
                           **({'orientation': meta['orientation']} if 'orientation' in meta else {})))
@@ -793,7 +804,7 @@ def maintain(args):
         for name in [item['doc'], *item['files']]:
             safe_path(root, name)
         for helper in item['helpers']:
-            safe_path(root, 'effects/shared/' + helper)
+            resolve_helper_path(root, item['kind'], helper)
         if item['runtime'] == 'module' and not all(any(f.endswith(ext) for f in item['files']) for ext in ('.html', '.mjs')):
             raise ValueError(f'{key}: module requires .html + .mjs')
         for case in item['cases']:
@@ -807,6 +818,16 @@ def safe_path(root, name):
     if not path.is_relative_to(root.resolve()) or not path.is_file():
         raise ValueError(f'invalid module file: {name}')
     return path
+
+
+def resolve_helper_path(root, kind, helper):
+    base = helper if helper.endswith('.mjs') else helper + '.mjs'
+    candidates = [f'{kind}/shared/{base}', f'effects/shared/{base}', f'transitions/shared/{base}']
+    for rel in candidates:
+        path = (root / rel).resolve()
+        if path.is_relative_to(root.resolve()) and path.is_file():
+            return rel, path
+    raise ValueError(f'invalid helper file: {helper}')
 
 
 def normalize(text):
@@ -918,9 +939,9 @@ def resolve(args):
             sections = selected or sections[:2]
         helpers = {}
         for helper in item['helpers']:
-            name = 'effects/shared/' + helper
-            raw = safe_path(root, name).read_text()
-            reads.append(name)
+            rel, helper_path = resolve_helper_path(root, item['kind'], helper)
+            raw = helper_path.read_text()
+            reads.append(rel)
             helpers[helper] = re.findall(r'export\s+(?:async\s+)?function\s+[\w$]+\s*\([^)]*\)|export\s+(?:const|class)\s+[\w$]+', raw)
         result.append(dict(id=item['id'], content=''.join(sections), helpers=helpers))
     return dict(success=True, items=result, read_files=reads)
