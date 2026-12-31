@@ -59,6 +59,7 @@ TIMELINE_SEEKER = r"""
   const current = (target, name) => {
     if (!isElement(target)) return 0;
     if (name === 'y') return numeric(target.style.transform);
+    if (name.startsWith('--')) return target.style.getPropertyValue(name) || getComputedStyle(target).getPropertyValue(name);
     return numeric(target.style.getPropertyValue(cssName(name)),
       numeric(getComputedStyle(target).getPropertyValue(cssName(name))));
   };
@@ -1155,21 +1156,21 @@ def test_component_references_wrap_copy_seek_reversibly_and_pass_qa(
         with chrome_cdp.launch_isolated() as session:
             page, errors = open_component_page(session.browser, url, viewport=canvas)
             page.evaluate("""() => { const o = window.seek; window.seek = async (t) => { for (const el of document.querySelectorAll('[data-scene-id]')) el.style.display = t >= Number(el.dataset.sceneStart) && t < Number(el.dataset.sceneEnd) ? 'block' : 'none'; return o(t); }; }""")
-            flow_q = """async (t) => { await window.seek(t); const h = document.querySelector('[data-scene-id="s_flow"]'); return { vb: h.querySelector('#fp-svg').getAttribute('viewBox'), nodes: Array.from(h.querySelectorAll('.fp-node')).map((g) => { const r = g.querySelector('rect').getBoundingClientRect(); return { op: Number(getComputedStyle(g).opacity), st: g.style.getPropertyValue('--node-stroke'), dot: (() => { const d = g.querySelector('.fp-status-dot'); return d.style.getPropertyValue('fill') || d.getAttribute('fill'); })(), x: Math.round(r.x), y: Math.round(r.y), ts: g.querySelectorAll('tspan').length }; }), dashes: Array.from(h.querySelectorAll('.fp-edges path[pathLength="1"]')).map((p) => Number(p.style.strokeDashoffset || 0)) }; }"""
+            flow_q = """async (t) => { await window.seek(t); const h = document.querySelector('[data-scene-id="s_flow"]'); return { vb: h.querySelector('#fp-svg').getAttribute('viewBox'), nodes: Array.from(h.querySelectorAll('.fp-node')).map((g) => { const r = g.querySelector('rect').getBoundingClientRect(); return { op: Number(getComputedStyle(g).opacity), st: g.querySelector('rect').getAttribute('stroke'), dot: (() => { const d = g.querySelector('.fp-status-dot'); return d.style.getPropertyValue('fill') || d.getAttribute('fill'); })(), x: Math.round(r.x), y: Math.round(r.y), ts: g.querySelectorAll('tspan').length }; }), dashes: Array.from(h.querySelectorAll('.fp-edges path[pathLength="1"]')).map((p) => Number(p.style.strokeDashoffset || 0)) }; }"""
             f_early, f_late = page.evaluate(flow_q, 0.45), page.evaluate(flow_q, 1.75)
             axis_key = 'y' if orientation == 'portrait' else 'x'
             assert f_early['vb'] == f"0 0 {region['width']} {region['height']}" and f_early['nodes'][0]['op'] > 0.5 and f_early['nodes'][2]['op'] == pytest.approx(0)
-            assert (f_late['nodes'][0]['st'], f_late['nodes'][2]['st']) == ('var(--c-border)', 'var(--c-focus)')
+            assert (f_late['nodes'][0]['st'], f_late['nodes'][2]['st']) == ('none', 'none')
             assert (f_late['nodes'][0]['dot'], f_late['nodes'][2]['dot']) == ('var(--c-ink2)', 'var(--c-positive-solid)')
             assert all(d == pytest.approx(0) for d in f_late['dashes']) and any(n['ts'] >= 2 for n in f_late['nodes'])
             assert f_late['nodes'][0][axis_key] < f_late['nodes'][1][axis_key] < f_late['nodes'][2][axis_key] and page.evaluate(flow_q, 0.45) == f_early
 
-            topo_end = page.evaluate("""async () => { await window.seek(3.7); return Array.from(document.querySelectorAll('[data-scene-id="s_topo"] .tg-node')).map((g) => [Number(getComputedStyle(g).opacity), g.style.getPropertyValue('--node-stroke')]); }""")
-            assert topo_end[0][0] == pytest.approx(1.0) and topo_end[1][1] == 'var(--c-focus)' and topo_end[3][1] == 'var(--c-focus)'
+            topo_end = page.evaluate("""async () => { await window.seek(3.7); return Array.from(document.querySelectorAll('[data-scene-id="s_topo"] .tg-node')).map((g) => [Number(getComputedStyle(g).opacity), g.querySelector('rect').getAttribute('stroke')]); }""")
+            assert topo_end[0][0] == pytest.approx(1.0) and topo_end[1][1] == 'none' and topo_end[3][1] == 'none'
 
             fc_q = """async (t) => { await window.seek(t); const h = document.querySelector('[data-scene-id="s_callout"]'), vp = h.querySelector('#fc-viewport').getBoundingClientRect(); const hits = Array.from(h.querySelectorAll('.fc-card rect, .fc-leaders path, .fc-leaders circle')).filter((el) => { if (Number(getComputedStyle(el).opacity) < 0.03) return false; const b = el.getBoundingClientRect(); return Math.max(0, Math.min(b.right, vp.right - 1) - Math.max(b.left, vp.x + 1)) * Math.max(0, Math.min(b.bottom, vp.bottom - 1) - Math.max(b.top, vp.y + 1)) > 1; }); return { vb: getComputedStyle(h.querySelector('#fc-img')).objectViewBox, hits: hits.length }; }"""
-            fc1, fc2 = page.evaluate(fc_q, 10.6), page.evaluate(fc_q, 11.85)
-            assert fc1 == {'vb': 'inset(0%)', 'hits': 0} and fc2['hits'] == 0 and '38%' in fc2['vb'] and page.evaluate(fc_q, 10.6) == fc1
+            fc1, fc2 = page.evaluate(fc_q, 10.8), page.evaluate(fc_q, 11.85)
+            assert fc1 == {'vb': 'inset(0%)', 'hits': 0} and fc2['hits'] == 0 and '38%' in fc2['vb'] and page.evaluate(fc_q, 10.8) == fc1
 
             rendered_all = []
             for sid, s, e, _, _ in scenes:
@@ -1179,7 +1180,7 @@ def test_component_references_wrap_copy_seek_reversibly_and_pass_qa(
                   const overflow = [];
                   for (const g of h.querySelectorAll('g')) {
                     const rects = Array.from(g.children).filter((c) => c.tagName.toLowerCase() === 'rect');
-                    if (rects.length !== 1) continue;
+                    if (rects.length !== 1 || g.classList.contains('tg-layer-band')) continue;
                     const b = rects[0].getBoundingClientRect(); if (b.width < 30 || b.height < 24) continue;
                     for (const te of g.querySelectorAll(':scope > text, :scope > g[data-text-role="ui"]:not(.fp-badge):not(.fc-badge) > text')) {
                       const tb = te.getBoundingClientRect();
@@ -1245,6 +1246,66 @@ def test_default_design_h264_mp4_preserves_thin_lines_and_translucent_paper_text
     assert axis['sw'] == '1' and min(div_c) >= 6.0 and min(axis_c) >= 8.0 and min(peaks) >= 3.5, (min(div_c), min(axis_c), min(peaks))
     assert geom['noBackdrop'] is True
     assert ImageStat.Stat(im.crop((1384, 112, 1808, 640))).stddev[0] > 0.5 and ImageStat.Stat(im.crop((1384, 704, 1808, 968))).stddev[0] < 0.15
+
+
+@pytest.mark.parametrize('side', ['right', 'bottom', 'left', 'top'])
+def test_reference_solid_faces_reflow_geometry_and_random_seek_cleanup(tmp_path: Path, side: str):
+    video = {
+        'flowPath': {'nodes': [{'id': str(i), 'label': f'Step {i}', 'at': i} for i in range(3)]},
+        'topologyGraph': {'layers': [{'id': 'a', 'label': 'Delayed layer', 'nodes': [{'id': 'a', 'label': 'Node', 'at': 1}]}]},
+        'chartBuild': {'items': [{'label': 'Value', 'value': 60, 'at': 0}]},
+        'focusCallout': {'stops': [{'label': 'Detail', 'at': 1}]},
+    }
+    image = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="500"%3E%3Crect width="800" height="500" fill="navy"/%3E%3C/svg%3E'
+    mounts = [(f'effects/{name}/{name}', {'width': 1000, 'height': 700, **params}) for name, params in [
+        ('flow-path', {'direction': 'horizontal'}), ('topology-graph', {}),
+        ('chart-build', {}), ('focus-callout', {'src': image, 'side': side}),
+    ]]
+    with composition_url_with_mounts(tmp_path, video, mounts) as url:
+        with chrome_cdp.launch_isolated() as session:
+            page, errors = open_component_page(session.browser, url)
+            query = """async (t) => {
+              await window.seek(t);
+              const box = (el) => { const r = el.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; };
+              const rects = Array.from(document.querySelectorAll('.fp-node rect, .tg-node rect, .cb-bars rect, .fc-card rect'));
+              return {
+                flow: Array.from(document.querySelectorAll('.fp-node > rect')).map(box),
+                bands: Array.from(document.querySelectorAll('.tg-layer-band')).map((g) => Number(getComputedStyle(g).opacity)),
+                vp: box(document.querySelector('#fc-viewport')),
+                borderless: rects.length > 0 && rects.every((r) => getComputedStyle(r).stroke === 'none' || parseFloat(getComputedStyle(r).strokeWidth) === 0),
+                html: window.__instances.map((e) => e.host.querySelector('#root').innerHTML),
+              };
+            }"""
+            times = [0, 0.6, 1, 1.2, 1.6, 2.2, 2.6]
+            frames = {t: page.evaluate(query, t) for t in times}
+            assert all(f['borderless'] for f in frames.values())
+            first = frames[0.6]['flow'][0]
+            assert first[0] + first[2] / 2 == pytest.approx(500, abs=1)
+            assert frames[1]['flow'][0][0] > frames[1.2]['flow'][0][0] > frames[1.6]['flow'][0][0]
+            assert frames[1.6]['flow'][0][0] > frames[2.2]['flow'][0][0] > frames[2.6]['flow'][0][0]
+            assert frames[0]['bands'] == [0] and frames[0.6]['bands'] == [0]
+            assert frames[1.6]['bands'] == [1]
+            assert frames[0]['vp'] == [22, 22, 956, 656]
+            before, middle, after = frames[1]['vp'], frames[1.2]['vp'], frames[1.6]['vp']
+            axis = 2 if side in ('left', 'right') else 3
+            assert before[axis] > middle[axis] > after[axis]
+            for t in [2.6, 1.2, 0, 2.2, 0.6, 1.6, 1, 0]:
+                assert page.evaluate(query, t) == frames[t]
+            legacy = page.evaluate("""async () => {
+              const { appendCraftCard } = await import('./shared/craft-shapes.mjs');
+              const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+              const plain = appendCraftCard(svg, { x: 0, y: 0, width: 100, height: 80 });
+              const paper = appendCraftCard(svg, { x: 0, y: 0, width: 100, height: 80, paperCard: true });
+              return [plain.rect.getAttribute('stroke'), plain.rect.getAttribute('stroke-width'), plain.trim === null, paper.rect.getAttribute('stroke'), Boolean(paper.trim?.querySelector('line'))];
+            }""")
+            assert legacy == ['none', '0', True, 'var(--c-border)', True]
+            cleaned = page.evaluate("""() => {
+              window.__instances.forEach((e) => e.instance.destroy());
+              return { children: Array.from(document.querySelectorAll('svg')).map((s) => s.children.length), src: document.querySelector('#fc-img').getAttribute('src') };
+            }""")
+            assert all(n == 0 for n in cleaned['children']) and cleaned['src'] is None
+            assert errors == [] and page.evaluate('window.__mountErrors') == []
+            page.close()
 
 
 def _wide_ttf_bytes(family: str = 'WideGlyphTest', advance: int = 1800, upem: int = 1000) -> bytes:
@@ -1353,11 +1414,11 @@ def test_component_references_relayout_on_delayed_wide_font_and_isolate_destroy(
               const svgOrder = Array.from(svg.children).map((c) => c.getAttribute('class') || c.tagName.toLowerCase());
               const craft = {
                 noStageBackdrop: !svg.querySelector('.m-backdrop'),
-                hasTrim: Boolean(document.querySelector('#flow-path .fp-node .m-card-trim')),
+                hasTrim: !document.querySelector('#flow-path .fp-node .m-card-trim'),
                 hasPort: document.querySelectorAll('#topology-graph .tg-ports .m-port').length === 2 && document.querySelectorAll('#topology-graph .tg-node .m-port').length === 0,
                 portsAboveNodes: svgOrder.indexOf('fp-ports') > svgOrder.indexOf('fp-nodes'),
                 pinAboveLeader: fcKids.indexOf('g') > fcKids.indexOf('path'),
-                hatchCentered: Number(hatchLine?.getAttribute('x1')) > 0,
+                hatchCentered: !hatchLine,
                 staticThemeTokens: Boolean(toks.focus && toks.fontSans && !('enterDuration' in toks) && !('easing' in toks) && !('listInterval' in toks)),
                 sceneUtilityContract,
                 canvasPattern: Boolean(cvPat && typeof cvPat === 'object'),

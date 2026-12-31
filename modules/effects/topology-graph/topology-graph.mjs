@@ -4,7 +4,7 @@
 import {
   addProgressTween, appendTextBlock, clamp, createSvg, cueTime, fitTextBlock, num, prepareStage,
 } from "../shared/scene-utils.mjs";
-import { appendCraftCard, appendPortRing, ensureHatchPattern } from "../shared/craft-shapes.mjs";
+import { appendCraftCard, appendPortRing } from "../shared/craft-shapes.mjs";
 
 const emphasisAccent = (emp) => {
   const s = String(emp || "").toLowerCase();
@@ -58,12 +58,11 @@ function linkCurve(a, b) {
 }
 
 export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
-  return prepareStage(root, params, gsap, {
+  const scene = prepareStage(root, params, gsap, {
     prefix: "tg", padX: 26, baseTop: 24, enterDuration: 0.4, easing: "power2.out", title: params.title || data?.title || "",
   }, ({ tl, uid, svg, defs, width: W, height: H, isPortrait, enterDuration, easing, padX, contentTop }) => {
     const { layers, nodes, links, focusSequence } = normalizeTopology(data);
     if (!nodes.length) return;
-    const bandHatch = ensureHatchPattern(defs, `${uid}-band-hatch`, { opacity: 0.14, step: 10 });
     const bandsLayer = createSvg("g", { class: "tg-bands" }, svg), linksLayer = createSvg("g", { class: "tg-links" }, svg), nodesLayer = createSvg("g", { class: "tg-nodes" }, svg), portsLayer = createSvg("g", { class: "tg-ports" }, svg);
     const railW = !isPortrait && W >= 880 && layers.some((l) => Boolean(l.label)) ? 136 : 0;
     const graphX = padX + railW, graphW = W - graphX - padX, availH = H - contentTop - 20, boxes = new Map();
@@ -98,19 +97,22 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
       let curY = contentTop + Math.max(0, Math.round((availH - (sumH + Math.max(0, rowData.length - 1) * gapY)) / 2));
 
       rowData.forEach((r) => {
+        const rowBand = createSvg("g", { class: "tg-layer-band" }, bandsLayer);
+        const at = Math.min(...r.list.map((n) => n.at));
+        if (at > 0) { tl.set(rowBand, { opacity: 0 }, 0); tl.fromTo(rowBand, { opacity: 0 }, { opacity: 1, duration: enterDuration, ease: easing }, at); }
         if (r.tag) {
-          const tw = clamp(r.tag.width + 24, 68, graphW), tg = createSvg("g", { class: "tg-layer-tag", "data-text-role": "ui" }, bandsLayer);
-          createSvg("rect", { x: graphX, y: curY, width: tw, height: r.tagH, rx: Math.min(14, Math.round(r.tagH / 2)), fill: "var(--c-surface)", stroke: "var(--c-border)", "stroke-width": "1" }, tg);
+          const tw = clamp(r.tag.width + 24, 68, graphW), tg = createSvg("g", { class: "tg-layer-tag", "data-text-role": "ui" }, rowBand);
+          createSvg("rect", { x: graphX, y: curY, width: tw, height: r.tagH, rx: Math.min(14, Math.round(r.tagH / 2)), fill: "var(--c-surface)", stroke: "none", "stroke-width": 0 }, tg);
           appendTextBlock(tg, r.tag, { x: graphX + Math.round(tw / 2), topY: curY + Math.round((r.tagH - r.tag.height) / 2), maxWidth: tw - 16, anchor: "middle", fill: "var(--c-ink2)", weight: 500 });
           curY += r.tagH + 5;
         }
         if (r.rail) {
           const py = clamp(Math.round(curY + (r.rowH - r.railH) / 2), contentTop, Math.max(contentTop, H - 12 - r.railH));
-          const rg = createSvg("g", { class: "tg-layer-rail", "data-text-role": "ui" }, bandsLayer);
-          createSvg("rect", { x: padX, y: py, width: railW - 16, height: r.railH, rx: 10, fill: "color-mix(in srgb, var(--c-surface) 88%, transparent)", stroke: "var(--c-border)", "stroke-width": "1" }, rg);
+          const rg = createSvg("g", { class: "tg-layer-rail", "data-text-role": "ui" }, rowBand);
+          createSvg("rect", { x: padX, y: py, width: railW - 16, height: r.railH, rx: 10, fill: "var(--c-surface)", stroke: "none", "stroke-width": 0 }, rg);
           appendTextBlock(rg, r.rail, { x: padX + Math.round((railW - 16) / 2), topY: py + 8, maxWidth: railW - 28, anchor: "middle", fill: "var(--c-ink2)", weight: 500 });
         }
-        createSvg("rect", { x: graphX - 6, y: Math.max(4, curY - 5), width: graphW + 12, height: Math.max(12, Math.min(H - 4, curY + r.rowH + 5) - Math.max(4, curY - 5)), rx: 12, fill: bandHatch, stroke: "var(--c-border)", "stroke-width": "1", "stroke-dasharray": "5 5", opacity: "0.52", "data-layout-ignore": "true" }, bandsLayer);
+        createSvg("rect", { x: graphX - 6, y: Math.max(4, curY - 5), width: graphW + 12, height: Math.max(12, Math.min(H - 4, curY + r.rowH + 5) - Math.max(4, curY - 5)), rx: 12, fill: "var(--c-surface)", stroke: "none", "stroke-width": 0, opacity: "0.52", "data-layout-ignore": "true" }, rowBand);
         const sx = graphX + Math.round((graphW - (r.items.length * r.colW + (r.items.length - 1) * r.gapX)) / 2);
         r.items.forEach((it, ci) => boxes.set(it.node.id, { ...it, x: sx + ci * (r.colW + r.gapX), y: curY, w: r.colW, h: r.rowH }));
         curY += r.rowH + gapY;
@@ -119,10 +121,10 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
 
     const records = new Map();
     nodes.forEach((node, idx) => {
-      const b = boxes.get(node.id), fill = "color-mix(in srgb, var(--c-card) 86%, transparent)";
+      const b = boxes.get(node.id), fill = "var(--c-card)";
       const g = createSvg("g", { class: "tg-node", id: `${uid}-n-${idx}` }, nodesLayer);
-      g.style.setProperty("--node-fill", fill); g.style.setProperty("--node-stroke", "var(--c-border)"); g.style.setProperty("--node-sw", "1"); g.style.setProperty("--node-title", "var(--c-ink)");
-      appendCraftCard(g, { x: b.x, y: b.y, width: b.w, height: b.h, rx: 10, fill: "var(--node-fill)", stroke: "var(--node-stroke)", strokeWidth: "var(--node-sw)" });
+      g.style.setProperty("--node-fill", fill); g.style.setProperty("--node-title", "var(--c-ink)");
+      appendCraftCard(g, { x: b.x, y: b.y, width: b.w, height: b.h, rx: 10, fill: "var(--node-fill)" });
       if (node.emphasis) createSvg("circle", { class: "tg-status-dot", cx: b.x + b.w - 16, cy: b.y + 16, r: 4, fill: emphasisAccent(node.emphasis) }, g);
       const th = b.lbl.height + (b.det ? 6 + b.det.height : 0), ty = Math.round(b.y + (b.h - th) / 2);
       appendTextBlock(g, b.lbl, { x: Math.round(b.x + b.w / 2), topY: ty, maxWidth: b.iw, anchor: "middle", fill: "var(--node-title)", weight: 600 });
@@ -148,7 +150,6 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
       const col = link.emphasis ? emphasisAccent(link.emphasis) : "var(--c-ink2)", sw = link.emphasis ? "1.5" : "1";
       const at = cueTime(link.at, Math.max(f.node.at, t.node.at) + 0.08), dur = Math.max(0.28, enterDuration);
       appendLinkPort(c.p0, col, at); appendLinkPort(c.target, col, at);
-      createSvg("path", { d: c.d, fill: "none", stroke: "var(--c-border)", "stroke-width": "1", "stroke-dasharray": "3 4", opacity: "0.45" }, linksLayer);
       const path = createSvg("path", { d: c.d, fill: "none", stroke: col, "stroke-width": sw, "stroke-linecap": "round", pathLength: "1", style: "stroke-dasharray:1;stroke-dashoffset:1;opacity:0" }, linksLayer);
       const arrow = createSvg("polygon", { points: c.arrowPts, fill: col, style: "opacity:0" }, linksLayer);
       const dot = createSvg("circle", { cx: Math.round(c.p0.x), cy: Math.round(c.p0.y), r: "3.5", fill: col, style: "opacity:0" }, linksLayer);
@@ -167,7 +168,7 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
         const pw = clamp(fit.width + 22, 48, pillMaxW), ph = Math.max(28, fit.height + 8);
         const px = clamp(Math.round(mid.x - pw / 2), graphX, Math.max(graphX, W - padX - pw)), py = clamp(Math.round(mid.y - ph / 2), contentTop, Math.max(contentTop, H - 16 - ph));
         const lg = createSvg("g", { class: "tg-link-label", "data-text-role": "ui", style: "opacity:0" }, linksLayer);
-        createSvg("rect", { x: px, y: py, width: pw, height: ph, rx: Math.min(14, Math.round(ph / 2)), fill: "color-mix(in srgb, var(--c-card) 94%, transparent)", stroke: "var(--c-border)", "stroke-width": "1" }, lg);
+        createSvg("rect", { x: px, y: py, width: pw, height: ph, rx: Math.min(14, Math.round(ph / 2)), fill: "var(--c-card)", stroke: "none", "stroke-width": 0 }, lg);
         appendTextBlock(lg, fit, { x: px + Math.round(pw / 2), topY: py + Math.round((ph - fit.height) / 2), maxWidth: pw - 14, anchor: "middle", fill: "var(--c-ink2)", weight: 400 });
         if (at > 0) tl.set(lg, { opacity: 0 }, 0);
         tl.fromTo(lg, { opacity: 0 }, { opacity: 1, duration: 0.18, ease: easing }, at + dur * 0.4);
@@ -179,9 +180,15 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
       records.forEach((rec, id) => {
         if (rec.node.at > at) return;
         tl.to(rec.group, active.has(id)
-          ? { opacity: 1, "--node-fill": "color-mix(in srgb, var(--c-focus-tint) 90%, transparent)", "--node-stroke": "var(--c-focus)", "--node-sw": "1.4", "--node-title": "var(--c-ink)", duration: 0.3, ease: easing }
-          : { opacity: 1, "--node-fill": "color-mix(in srgb, var(--c-surface) 74%, transparent)", "--node-stroke": "var(--c-border)", "--node-sw": "1", "--node-title": "var(--c-ink2)", duration: 0.3, ease: easing }, at);
+          ? { opacity: 1, "--node-fill": "var(--c-focus-tint)", "--node-title": "var(--c-ink)", duration: 0.3, ease: easing }
+          : { opacity: 1, "--node-fill": "var(--c-surface)", "--node-title": "var(--c-ink2)", duration: 0.3, ease: easing }, at);
       });
     });
   });
+  const destroy = scene.destroy;
+  scene.destroy = () => {
+    destroy();
+    root.querySelectorAll("svg").forEach((svg) => svg.replaceChildren());
+  };
+  return scene;
 }

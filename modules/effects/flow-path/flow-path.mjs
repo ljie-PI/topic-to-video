@@ -2,7 +2,7 @@
 // (docs: flow-path.md). Explicit init per modules/modules.md.
 
 import {
-  appendTextBlock, clamp, createSvg, cueTime, fitTextBlock, measureTextWidth, prepareStage,
+  addProgressTween, appendTextBlock, clamp, createSvg, cueTime, fitTextBlock, measureTextWidth, prepareStage,
 } from "../shared/scene-utils.mjs";
 import { appendCraftCard, appendPortRing } from "../shared/craft-shapes.mjs";
 
@@ -38,7 +38,7 @@ function connectPorts(a, b) {
 
 export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
   const title = params.title || (!Array.isArray(data) && data?.title) || "";
-  return prepareStage(root, params, gsap, { prefix: "fp", padX: 28, baseTop: 26, enterDuration: 0.4, easing: "power2.out", title }, ({
+  const scene = prepareStage(root, params, gsap, { prefix: "fp", padX: 28, baseTop: 26, enterDuration: 0.4, easing: "power2.out", title }, ({
     tl, uid, svg, width: W, height: H, isPortrait, enterDuration, easing, padX, contentTop,
   }) => {
     const raw = Array.isArray(data) ? data : Array.isArray(data?.nodes) ? data.nodes : [];
@@ -111,22 +111,22 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
     const edgesLayer = createSvg("g", { class: "fp-edges" }, svg), nodesLayer = createSvg("g", { class: "fp-nodes" }, svg), portsLayer = createSvg("g", { class: "fp-ports" }, svg);
     const byId = new Map(), byTime = nodes.slice().sort((a, b) => a.at - b.at || a.index - b.index);
 
+    const nodeGroups = [], movingEdges = [];
     nodes.forEach((node, idx) => {
       const b = boxes[idx], accent = statusAccent(node.status), transition = Math.min(0.32, Math.max(0.2, enterDuration * 0.75));
-      const g = createSvg("g", { class: "fp-node", id: `${uid}-node-${idx}` }, nodesLayer);
-      g.style.setProperty("--node-fill", "color-mix(in srgb, var(--c-card) 87%, transparent)");
-      g.style.setProperty("--node-stroke", "var(--c-border)");
-      g.style.setProperty("--node-sw", "1");
+      const position = createSvg("g", { class: "fp-position" }, nodesLayer);
+      const g = createSvg("g", { class: "fp-node", id: `${uid}-node-${idx}` }, position);
+      nodeGroups[idx] = position;
+      g.style.setProperty("--node-fill", "var(--c-card)");
       g.style.setProperty("--node-title", "var(--c-ink)");
-      appendCraftCard(g, { x: b.x, y: b.y, width: b.w, height: b.h, rx: 12, fill: "var(--node-fill)", stroke: "var(--node-stroke)", strokeWidth: "var(--node-sw)" });
+      appendCraftCard(g, { x: b.x, y: b.y, width: b.w, height: b.h, rx: 12, fill: "var(--node-fill)" });
       const dot = createSvg("circle", { class: "fp-status-dot", cx: b.x + b.w - 18, cy: b.y + 18, r: 4, fill: "var(--c-ink2)", opacity: "0.55" }, g);
 
       const bg = createSvg("g", { class: "fp-badge", "data-text-role": "ui" }, g);
       bg.style.setProperty("--badge-fill", "var(--c-surface)");
-      bg.style.setProperty("--badge-stroke", "var(--c-border)");
       bg.style.setProperty("--badge-text", "var(--c-ink2)");
       const bx = b.x + 16, by = b.vert ? Math.round(b.y + (b.h - b.badgeH) / 2) : b.y + 14;
-      createSvg("rect", { x: bx, y: by, width: badgeW, height: b.badgeH, rx: Math.round(b.badgeH / 2), fill: "var(--badge-fill)", stroke: "var(--badge-stroke)", "stroke-width": "1" }, bg);
+      createSvg("rect", { x: bx, y: by, width: badgeW, height: b.badgeH, rx: Math.round(b.badgeH / 2), fill: "var(--badge-fill)", stroke: "none", "stroke-width": 0 }, bg);
       appendTextBlock(bg, { fontSize: 22, lines: [String(idx + 1).padStart(2, "0")], lineHeight: 26, height: 24 }, { x: bx + Math.round(badgeW / 2), topY: by + Math.round((b.badgeH - 24) / 2), maxWidth: badgeW - 10, anchor: "middle", fill: "var(--badge-text)", weight: 500, mono: true, tabular: true });
 
       const tx = b.vert ? b.x + b.textXOff : b.x + b.padSide;
@@ -139,18 +139,17 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
         tl.set(g, { opacity: 0, y: 12 }, 0);
         tl.fromTo(g, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: enterDuration, ease: easing }, node.at);
       } else tl.set(g, { opacity: 1, y: 0 }, 0);
-      tl.to(g, { "--node-fill": "color-mix(in srgb, var(--c-focus-tint) 88%, transparent)", "--node-stroke": "var(--c-focus)", "--node-sw": "1.4", duration: transition, ease: easing }, node.at);
-      tl.to(bg, { "--badge-fill": "var(--c-focus-tint)", "--badge-stroke": "var(--c-focus)", "--badge-text": "var(--c-focus)", duration: transition, ease: easing }, node.at);
+      tl.to(g, { "--node-fill": "var(--c-focus-tint)", duration: transition, ease: easing }, node.at);
+      tl.to(bg, { "--badge-fill": "var(--c-focus-tint)", "--badge-text": "var(--c-focus)", duration: transition, ease: easing }, node.at);
       tl.to(dot, { fill: accent, opacity: 1, duration: transition, ease: easing }, node.at);
 
       const next = byTime[byTime.findIndex((n) => n.id === node.id) + 1];
       if (next && next.at > node.at) {
         tl.to(g, {
-          "--node-fill": "color-mix(in srgb, var(--c-surface) 74%, transparent)",
-          "--node-stroke": "var(--c-border)",
-          "--node-sw": "1", "--node-title": "var(--c-ink2)", "--card-filter": "none", duration: transition, ease: easing,
+          "--node-fill": "var(--c-surface)",
+          "--node-title": "var(--c-ink2)", "--card-filter": "none", duration: transition, ease: easing,
         }, next.at);
-        tl.to(bg, { "--badge-fill": "var(--c-surface)", "--badge-stroke": "var(--c-border)", "--badge-text": "var(--c-ink2)", duration: transition, ease: easing }, next.at);
+        tl.to(bg, { "--badge-fill": "var(--c-surface)", "--badge-text": "var(--c-ink2)", duration: transition, ease: easing }, next.at);
         tl.to(dot, { fill: node.status === "default" ? "var(--c-ink2)" : accent, opacity: node.status === "default" ? 0.55 : 1, duration: transition, ease: easing }, next.at);
       }
       byId.set(node.id, { node, box: b });
@@ -159,11 +158,12 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
     edges.forEach((edge, idx) => {
       const f = byId.get(String(edge.from)), t = byId.get(String(edge.to));
       if (!f || !t) return;
-      const g = connectPorts(f.box, t.box), at = cueTime(edge.at, Math.max(f.node.at, t.node.at - 0.25)), dur = Math.max(0.24, enterDuration * 0.9);
-      createSvg("path", { d: g.d, fill: "none", stroke: "var(--c-border)", "stroke-width": "1", "stroke-dasharray": "4 4", opacity: "0.55" }, edgesLayer);
+      const g = connectPorts(f.box, t.box), at = Math.max(f.node.at, t.node.at, cueTime(edge.at, t.node.at)), dur = Math.max(0.24, enterDuration * 0.9);
+      // No future-path scaffold: the meaningful connection enters with its target.
       const path = createSvg("path", { d: g.d, fill: "none", stroke: "var(--c-focus)", "stroke-width": "1.5", "stroke-linecap": "round", pathLength: "1", style: "stroke-dasharray:1;stroke-dashoffset:1;opacity:0" }, edgesLayer);
       const port = appendPortRing(portsLayer, { cx: g.sx, cy: g.sy, r: 3, color: "var(--c-focus)", style: "opacity:0" });
       const arrow = createSvg("polygon", { points: g.arrowPts, fill: "var(--c-focus)", style: "opacity:0" }, edgesLayer);
+      movingEdges.push({ path, arrow, port });
       if (at > 0) { tl.set(path, { strokeDashoffset: 1, opacity: 0 }, 0); tl.set(port, { opacity: 0 }, 0); tl.set(arrow, { opacity: 0 }, 0); }
       tl.fromTo(port, { opacity: 0 }, { opacity: 1, duration: 0.14, ease: easing }, at);
       tl.fromTo(path, { strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: dur, ease: easing }, at);
@@ -175,11 +175,43 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
         const px = clamp(g.vertical ? g.lx + 14 : Math.round(g.lx - info.w / 2), 12, Math.max(12, W - info.w - 12));
         const py = clamp(sameRow ? Math.min(f.box.y, t.box.y) - info.h - 6 : Math.round(g.ly - info.h / 2), contentTop, Math.max(contentTop, H - info.h - 12));
         const pg = createSvg("g", { class: "fp-edge-label", "data-text-role": "ui", style: "opacity:0" }, edgesLayer);
-        createSvg("rect", { x: px, y: py, width: info.w, height: info.h, rx: Math.min(16, Math.round(info.h / 2)), fill: "color-mix(in srgb, var(--c-card) 92%, transparent)", stroke: "var(--c-border)", "stroke-width": "1" }, pg);
+        createSvg("rect", { x: px, y: py, width: info.w, height: info.h, rx: Math.min(16, Math.round(info.h / 2)), fill: "var(--c-card)", stroke: "none", "stroke-width": 0 }, pg);
         appendTextBlock(pg, info.fit, { x: px + Math.round(info.w / 2), topY: py + Math.round((info.h - info.fit.height) / 2), maxWidth: info.w - 16, anchor: "middle", fill: "var(--c-ink2)", weight: 400 });
         if (at > 0) tl.set(pg, { opacity: 0 }, 0);
         tl.fromTo(pg, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: easing }, at + dur * 0.35);
       }
     });
+
+    if (params.revealMode !== "static") {
+      // Measure once; every frame is a pure interpolation of visible-prefix poses.
+      const times = [...new Set(nodes.map((n) => n.at))].sort((a, b) => a - b);
+      const poses = times.map((at) => {
+        const visible = nodes.filter((n) => n.at <= at).map((n) => boxes[n.index]);
+        const left = Math.min(...visible.map((b) => b.x)), right = Math.max(...visible.map((b) => b.x + b.w));
+        const top = Math.min(...visible.map((b) => b.y)), bottom = Math.max(...visible.map((b) => b.y + b.h));
+        return { x: W / 2 - (left + right) / 2, y: (contentTop + H - 20) / 2 - (top + bottom) / 2 };
+      });
+      const end = Math.max(...times) + enterDuration;
+      addProgressTween(tl, { at: 0, duration: Math.max(0.01, end), ease: "none", onUpdate: (p) => {
+        const time = p * end;
+        let pose = poses[0];
+        for (let i = 1; i < times.length; i++) {
+          const u = clamp((time - times[i]) / enterDuration, 0, 1), e = u * u * (3 - 2 * u);
+          pose = { x: pose.x + (poses[i].x - pose.x) * e, y: pose.y + (poses[i].y - pose.y) * e };
+        }
+        nodeGroups.forEach((g) => g.setAttribute("transform", `translate(${pose.x} ${pose.y})`));
+        // SVG attribute transforms coexist with the entrance CSS transform.
+        movingEdges.forEach(({ path, arrow, port }) => {
+          for (const el of [path, arrow, port]) el.setAttribute("transform", `translate(${pose.x} ${pose.y})`);
+        });
+        edgesLayer.querySelectorAll('.fp-edge-label').forEach((g) => g.setAttribute('transform', `translate(${pose.x} ${pose.y})`));
+      } });
+    }
   });
+  const destroy = scene.destroy;
+  scene.destroy = () => {
+    destroy();
+    root.querySelectorAll("svg").forEach((svg) => svg.replaceChildren());
+  };
+  return scene;
 }
