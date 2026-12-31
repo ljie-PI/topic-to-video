@@ -1,0 +1,13 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:var(--c-ink); font-family:var(--font-sans); pointer-events:none; }
+.t12-stage { position:absolute; overflow:hidden; isolation:isolate; background:var(--c-canvas); }
+.t12-old,.t12-new { position:absolute; inset:0; backface-visibility:hidden; transform-origin:center; background:var(--c-surface); }
+.t12-new { background:var(--c-chrome); color:var(--c-chrome-ink); }
+.t12-card { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:8%; gap:1.2em; box-sizing:border-box; }
+.t12-card small { color:var(--c-focus); font-size:clamp(12px,1.3vw,26px); letter-spacing:.16em; }
+.t12-card strong { font-size:clamp(24px,4vw,82px); line-height:1.05; max-width:80%; }
+.t12-card span { font-size:clamp(14px,1.6vw,32px); }
+</style>
+<div id="root" data-composition-id="blur-dissolve"><div class="t12-stage"><div class="t12-old"></div><div class="t12-new"></div></div></div>
+</template>
