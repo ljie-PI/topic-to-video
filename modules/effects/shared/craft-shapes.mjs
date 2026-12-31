@@ -40,15 +40,17 @@ export function createCanvasHatchPattern(ctx, { color = "#888", alpha = 0.22, st
 
 export function appendCraftCard(parent, {
   x, y, width, height, rx = 12,
-  fill = "color-mix(in srgb, var(--c-card) 86%, transparent)",
-  stroke = "var(--c-border)", strokeWidth = "1",
-  accent = null, shadow = true,
+  fill = "var(--c-card)",
+  bordered = false, paperCard = false,
+  stroke = "var(--c-border)", strokeWidth = 1,
+  accent = null, shadow = false,
 }) {
   const defaultShadow = "drop-shadow(0 1px 2px rgba(18,22,28,0.045)) drop-shadow(0 5px 12px rgba(18,22,28,0.032))";
   const rect = createSvg("rect", {
-    x, y, width, height, rx, fill, stroke, "stroke-width": strokeWidth,
+    x, y, width, height, rx, fill, stroke: bordered || paperCard ? stroke : "none", "stroke-width": bordered || paperCard ? strokeWidth : 0,
     ...(shadow ? { style: `filter:var(--card-filter, ${defaultShadow})` } : {}),
   }, parent);
+  if (!bordered && !paperCard) return { rect, trim: null };
   const trim = createSvg("g", { class: "m-card-trim", "data-layout-ignore": "true" }, parent);
   const insetX = Math.max(4, Math.round(rx * 0.85));
   if (width > insetX * 2 + 4) {
@@ -69,9 +71,9 @@ export function appendCraftCard(parent, {
   return { rect, trim };
 }
 
-export function appendPortRing(parent, { cx, cy, r = 3, color = "var(--c-focus)", bg = "var(--c-card)", style = null }) {
+export function appendPortRing(parent, { cx, cy, r = 3, color = "var(--c-focus)", bg = "var(--c-card)", style = null, ring = false }) {
   const g = createSvg("g", { class: "m-port", "data-layout-ignore": "true", ...(style ? { style } : {}) }, parent);
-  createSvg("circle", { cx: Math.round(cx * 10) / 10, cy: Math.round(cy * 10) / 10, r, fill: bg, stroke: color, "stroke-width": "1" }, g);
+  if (ring) createSvg("circle", { cx: Math.round(cx * 10) / 10, cy: Math.round(cy * 10) / 10, r, fill: bg, stroke: color, "stroke-width": "1" }, g);
   createSvg("circle", { cx: Math.round(cx * 10) / 10, cy: Math.round(cy * 10) / 10, r: Math.max(1.4, +(r * 0.42).toFixed(2)), fill: color }, g);
   return g;
 }

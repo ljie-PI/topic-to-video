@@ -1,6 +1,6 @@
 // chart-build.mjs — optional quantitative chart and hero-metric reference implementation.
 import { addProgressTween, appendTextBlock, clamp, createSvg, cueTime, fitTextBlock, formatMetricValue, inferDecimals, measureTextWidth, num, prepareStage } from "../shared/scene-utils.mjs";
-import { appendCraftCard, ensureAreaGradient, ensureHatchPattern } from "../shared/craft-shapes.mjs";
+import { appendCraftCard, ensureAreaGradient } from "../shared/craft-shapes.mjs";
 
 const niceMax = (v) => {
   if (!Number.isFinite(v) || v <= 0) return 100;
@@ -27,9 +27,9 @@ function drawAxisGrid(svg, plotX, plotW, topY, plotBottom, maxVal, horiz = false
   return g;
 }
 
-const barColors = (emp) => String(emp).toLowerCase() === "positive" ? { stroke: "var(--c-border)", fill: "color-mix(in srgb, var(--c-surface) 92%, transparent)", val: "var(--c-positive)" }
-  : emp ? { stroke: "var(--c-focus)", fill: "color-mix(in srgb, var(--c-focus-tint) 88%, transparent)", val: "var(--c-focus)" }
-  : { stroke: "var(--c-border)", fill: "color-mix(in srgb, var(--c-surface) 92%, transparent)", val: "var(--c-ink)" };
+const barColors = (emp) => String(emp).toLowerCase() === "positive" ? { fill: "var(--c-surface)", val: "var(--c-positive)" }
+  : emp ? { fill: "var(--c-focus-tint)", val: "var(--c-focus)" }
+  : { fill: "var(--c-surface)", val: "var(--c-ink)" };
 
 const numNode = (parent, x, y, size, weight, fill, anchor = "start", maxW) => {
   const text = createSvg("text", { x, y, fill, ...(anchor !== "start" ? { "text-anchor": anchor } : {}), style: `font-size:${size}px;font-weight:${weight};font-family:var(--font-sans);font-variant-numeric:tabular-nums` }, parent);
@@ -38,7 +38,7 @@ const numNode = (parent, x, y, size, weight, fill, anchor = "start", maxW) => {
 
 export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
   const variant = String(params.variant || data?.variant || "bar").toLowerCase(), title = params.title || (variant !== "metric" && data?.title) || "";
-  return prepareStage(root, params, gsap, { prefix: "cb", padX: 28, baseTop: 26, enterDuration: 0.4, easing: "power2.out", title }, ({ tl, uid, svg, defs, width: W, height: H, isPortrait, enterDuration, easing, padX, contentTop }) => {
+  const scene = prepareStage(root, params, gsap, { prefix: "cb", padX: 28, baseTop: 26, enterDuration: 0.4, easing: "power2.out", title }, ({ tl, uid, svg, defs, width: W, height: H, isPortrait, enterDuration, easing, padX, contentTop }) => {
     const series = normSeries(data), prefix = params.prefix != null ? String(params.prefix) : "", unit = params.unit != null ? String(params.unit) : data?.unit ? String(data.unit) : "";
     const fmt = (v, dec, suf = unit) => formatMetricValue(v, { decimals: dec, prefix, suffix: suf });
     const stepText = (it, p, suf = unit) => p >= 0.995 && it.displayValue != null ? it.displayValue : fmt(it.value * p, it.decimals, suf);
@@ -48,12 +48,11 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
     if (summary) {
       const iw = W - padX * 2 - 40, fit = fitTextBlock(summary, { maxWidth: iw, preferredSize: 26, minSize: 26, preferredLines: 2, svg, weight: 400 });
       const bh = fit.height + 24, by = H - 20 - bh, sg = createSvg("g", { class: "cb-summary" }, svg);
-      appendCraftCard(sg, { x: padX, y: by, width: W - padX * 2, height: bh, rx: 10, fill: "color-mix(in srgb, var(--c-surface) 88%, transparent)", stroke: "var(--c-border)", strokeWidth: "1" });
+      appendCraftCard(sg, { x: padX, y: by, width: W - padX * 2, height: bh, rx: 10, fill: "var(--c-surface)" });
       appendTextBlock(sg, fit, { x: padX + 22, topY: by + 12, maxWidth: iw, fill: "var(--c-ink)", weight: 400 });
       fadeIn(sg, cueTime(data?.summaryAt, (series.length ? Math.max(...series.map((s) => s.at)) : 0) + Math.max(0.4, enterDuration)), enterDuration, 10);
       summaryH = bh + 16;
     }
-    const trackHatch = ensureHatchPattern(defs, `${uid}-hatch`, { opacity: 0.2, step: 8 });
     const availW = W - padX * 2, availH = Math.max(180, H - contentTop - 20 - summaryH);
     if (variant === "metric") {
       const hero = series[0] || { label: String(data?.label || title || "核心指标"), detail: String(data?.detail || ""), value: num(data?.value, 0), decimals: inferDecimals(num(data?.value, 0)), displayValue: data?.displayValue ?? null, at: cueTime(data?.at, 0.1), emphasis: data?.emphasis || "focus" };
@@ -69,14 +68,13 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
       const bh = blockH(), ch = Math.max(bh + 32, Math.min(clamp(availH - 16, 220, 460), availH)), cx = Math.round((W - cw) / 2), cy = contentTop + Math.max(0, Math.round((availH - ch) / 2));
       const cg = createSvg("g", { class: "cb-metric-card" }, svg);
       const col = String(hero.emphasis).toLowerCase() === "positive" ? "var(--c-positive)" : "var(--c-focus)";
-      appendCraftCard(cg, { x: cx, y: cy, width: cw, height: ch, rx: 16, fill: "color-mix(in srgb, var(--c-card) 88%, transparent)", stroke: "var(--c-border)", strokeWidth: "1" });
+      appendCraftCard(cg, { x: cx, y: cy, width: cw, height: ch, rx: 16, fill: "var(--c-card)" });
       let y = cy + Math.max(16, Math.round((ch - bh) / 2));
       appendTextBlock(cg, lbl, { x: cx + cpx, topY: y, maxWidth: iw, fill: "var(--c-ink2)", weight: 600 }); y += lbl.height + 16;
       const { tspan: nts } = numNode(cg, cx + cpx, Math.round(y + nf * 0.84), nf, 700, col, "start", iw);
       nts.textContent = fmt(0, hero.decimals, suf); y += Math.round(nf * 1.06) + 18;
       const tg = createSvg("g", { "data-layout-ignore": "true" }, cg);
-      createSvg("rect", { x: cx + cpx, y, width: iw, height: 10, rx: 5, fill: "var(--c-surface)", stroke: "var(--c-border)", "stroke-width": "1" }, tg);
-      createSvg("rect", { x: cx + cpx, y, width: iw, height: 10, rx: 5, fill: trackHatch }, tg);
+      createSvg("rect", { x: cx + cpx, y, width: iw, height: 10, rx: 5, fill: "var(--c-surface)", stroke: "none", "stroke-width": 0 }, tg);
       const ref = num(data?.maxValue, hero.value > 0 && hero.value <= 100 && unit === "%" ? 100 : hero.value || 1), ratio = clamp(ref > 0 ? hero.value / ref : 1, 0.12, 1);
       const gf = createSvg("rect", { x: cx + cpx, y, width: 0, height: 10, rx: 5, fill: col }, tg);
       if (det) appendTextBlock(cg, det, { x: cx + cpx, topY: y + 26, maxWidth: iw, fill: "var(--c-ink2)", weight: 400 });
@@ -97,7 +95,7 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
       const xFits = new Map(ticks.map((i) => [i, fitTextBlock(series[i].label, { maxWidth: tickMaxW(i), preferredSize: 22, minSize: 22, preferredLines: 1, svg, weight: 500 })]));
       const xBandH = Math.max(58, Math.max(26, ...Array.from(xFits.values()).map((f) => f.height)) + 20), plotTop = contentTop + rh + 12, plotH = Math.max(120, availH - rh - 12 - xBandH), plotBottom = plotTop + plotH;
       const rg = createSvg("g", { class: "cb-readout" }, svg), rx = W - padX - rw, ry = contentTop;
-      createSvg("rect", { x: rx, y: ry, width: rw, height: rh, rx: Math.min(22, Math.round(rh / 2)), fill: "color-mix(in srgb, var(--c-focus-tint) 88%, transparent)", stroke: "var(--c-focus)", "stroke-width": "1.25" }, rg);
+      createSvg("rect", { x: rx, y: ry, width: rw, height: rh, rx: Math.min(22, Math.round(rh / 2)), fill: "var(--c-focus-tint)", stroke: "none", "stroke-width": 0 }, rg);
       const rlEl = createSvg("text", { x: rx + 20, y: ry + 29, fill: "var(--c-ink2)", "data-text-role": "ui", style: "font-size:22px;font-weight:500;font-family:var(--font-sans)" }, createSvg("g", { "data-text-role": "ui" }, rg));
       const rlMax = Math.max(80, rw - valW - 44), setRl = (fit) => {
         rlEl.replaceChildren(); const ty = ry + Math.round((rh - fit.height) / 2);
@@ -116,8 +114,8 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
       pts.forEach((pt, i) => {
         if (xFits.has(i)) appendTextBlock(grid, xFits.get(i), { x: pt.px, topY: plotBottom + 12, maxWidth: tickMaxW(i), anchor: i === 0 ? "start" : i === N - 1 ? "end" : "middle", fill: "var(--c-ink2)", weight: 500 });
         const dg = createSvg("g", { class: "cb-point", style: "opacity:0" }, sl);
-        if (pt.emphasis) createSvg("circle", { cx: pt.px, cy: pt.py, r: 9, fill: "var(--c-focus-tint)", stroke: "var(--c-focus)", "stroke-width": "1" }, dg);
-        createSvg("circle", { cx: pt.px, cy: pt.py, r: pt.emphasis ? 5 : 4, fill: "var(--c-card)", stroke: "var(--c-focus)", "stroke-width": "1.25" }, dg);
+        if (pt.emphasis) createSvg("circle", { cx: pt.px, cy: pt.py, r: 9, fill: "var(--c-focus-tint)", stroke: "none", "stroke-width": 0 }, dg);
+        createSvg("circle", { cx: pt.px, cy: pt.py, r: pt.emphasis ? 5 : 4, fill: "var(--c-focus)", stroke: "none", "stroke-width": 0 }, dg);
         fadeIn(dg, pt.at);
       });
       const t0 = pts[0].at, dur = Math.max(0.65, pts[N - 1].at - t0 + enterDuration);
@@ -149,8 +147,8 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
         const rg = createSvg("g", { class: "cb-bar-row" }, bars), tw = Math.max(6, Math.round((Math.max(0, it.value) / maxVal) * plotW)), by0 = Math.round(cy - bh / 2);
         appendTextBlock(rg, fits[i], { x: padX + lw, topY: Math.round(cy - fits[i].height / 2), maxWidth: lw - 8, anchor: "end", fill: it.emphasis ? "var(--c-ink)" : "var(--c-ink2)", weight: it.emphasis ? 600 : 500 });
         const bgSlot = createSvg("g", { class: "cb-bar-shape" }, rg);
-        createSvg("rect", { x: plotX, y: by0, width: plotW, height: bh, rx: 7, fill: trackHatch, "data-layout-ignore": "true" }, bgSlot);
-        const br = createSvg("rect", { x: plotX, y: by0, width: 0, height: bh, rx: 7, fill: c.fill, stroke: c.stroke, "stroke-width": it.emphasis ? "1.4" : "1" }, bgSlot);
+        createSvg("rect", { x: plotX, y: by0, width: plotW, height: bh, rx: 7, fill: "var(--c-surface)", "data-layout-ignore": "true" }, bgSlot);
+        const br = createSvg("rect", { x: plotX, y: by0, width: 0, height: bh, rx: 7, fill: c.fill, stroke: "none", "stroke-width": 0 }, bgSlot);
         const { tspan: vts } = numNode(rg, plotX + plotW + 16, Math.round(cy + 9), 27, 600, c.val);
         vts.textContent = fmt(0, it.decimals); fadeIn(rg, it.at);
         addProgressTween(tl, { at: it.at, duration: Math.max(0.45, enterDuration * 1.4), ease: easing, onUpdate: (p) => { br.setAttribute("width", Math.round(tw * p)); vts.textContent = stepText(it, p); } });
@@ -164,7 +162,7 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
       series.forEach((it, i) => {
         const cx = Math.round(plotX + i * slotW + slotW / 2), th = Math.max(6, Math.round((Math.max(0, it.value) / maxVal) * plotH)), c = barColors(it.emphasis);
         const cg = createSvg("g", { class: "cb-bar-col" }, bars);
-        const br = createSvg("rect", { x: Math.round(cx - barW / 2), y: plotBottom, width: barW, height: 0, rx: 8, fill: c.fill, stroke: c.stroke, "stroke-width": it.emphasis ? "1.4" : "1" }, createSvg("g", { class: "cb-bar-shape" }, cg));
+        const br = createSvg("rect", { x: Math.round(cx - barW / 2), y: plotBottom, width: barW, height: 0, rx: 8, fill: c.fill, stroke: "none", "stroke-width": 0 }, createSvg("g", { class: "cb-bar-shape" }, cg));
         const { text: vt, tspan: vts } = numNode(cg, cx, plotBottom - 12, 26, 600, c.val, "middle");
         vts.textContent = fmt(0, it.decimals); fadeIn(cg, it.at);
         appendTextBlock(cg, fits[i], { x: cx, topY: plotBottom + 12, maxWidth: Math.max(56, slotW - 14), anchor: "middle", fill: it.emphasis ? "var(--c-ink)" : "var(--c-ink2)", weight: it.emphasis ? 600 : 500 });
@@ -175,4 +173,10 @@ export function init(root, { params = {}, data = {}, duration = 0, gsap }) {
       });
     }
   });
+  const destroy = scene.destroy;
+  scene.destroy = () => {
+    destroy();
+    root.querySelectorAll("svg").forEach((svg) => svg.replaceChildren());
+  };
+  return scene;
 }
