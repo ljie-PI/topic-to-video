@@ -1,66 +1,164 @@
 ---
 id: pixel-scene
+scope: scene
 family: effects
-runtime: document
-status: planned
-energy: medium
-tags: [pixel-scene]
-summary: "pixel-scene 场景与使用说明"
+status: verified
+runtime: module
+energy: [moderate]
+helpers: [deterministic.mjs]
+tags: [pixel-scene, native, deterministic]
+summary: "十二像素离散叙事：离线原生模块，主题驱动，局部时间确定性。"
+cases:
+  - when: "用角色待机与处理解释事件驱动机制"
+    task: "十二像素离散叙事"
+    requires: [可确认的内容语义, 足够的阅读时长]
+    avoid: "需要实录、精确性能比较、复杂人物情绪"
+    aliases: [pixel-scene, sprite-move]
+    sources: [本地原生实现]
 ---
 
-# Component：pixel-scene（像素风场景叙事与角色容器）
+# 十二像素离散叙事
 
-整合 `pixel-diorama` 容器规格与 `pixel-scene` 叙事编排：以一幅严格栅格化的像素场景把抽象机制换成一个直观小故事。
+## 1. 触发信号与边界
 
-## 适用场景和触发信号
+- 触发：用角色待机与处理解释事件驱动机制。
+- 禁用：需要实录、精确性能比较、复杂人物情绪。
+- 角色严禁平滑插值、淡化交叉混合与抗锯齿轮廓。
+- 默认数据是演示，不声称任何真实产品、机构或审计结论。
+- 精读必须按旁白留足停留，不能只按镜头节拍压缩。
 
-- 旁白出现隐喻性叙事（「常驻智能体夜里睡着不花 token」「24 小时从零盖起浏览器」「给普通人桌面做自己的小应用」），需要用轻快像素世界做「换个世界讲一遍」的节奏调节。
+## 2. 参数与数据契约
 
-## 区域尺寸建议
-
-- 铺满 `main`（推荐配 `layouts/landscape-full.json`）；统一按 `8px` 或 `12px` 像素栅格整数倍放大（角色高约 `96–128px`，前景地面带高 `180–260px`）。
-- 可选顶部状态条（高 `48–72px`）与正文卡（宽 `480–820px`，圆角 `16px`，位置避开主角）；全屏元素控制在 `3–6` 个（主角 + 道具 + 天空/地面环境）。
-
-## 横屏与竖屏摆法
-
-- **横屏**：典型四类母题——日落目标牌、待机机器人与终端、复古 CRT 绿字终端、蓝天像素桌面与应用图标列。正文放 `--c-card` 卡或顶部信息条，不直接压在像素背景上。
-- **竖屏**：上半屏像素舞台 + 下半屏状态卡，角色保持居中可见。
-
-## 动效候选与应避免
-
-- **候选**：场景随整页滑入，不单独淡入；主角用 `effects/effects.md` 按 `12–24px` 整数栅格跳步移动与 `2–4` 帧硬切换姿态（站/走/躺/举牌）；顶部状态条瞬时随姿态换文；每个动作后停留 `1–2s`；环境云/星极慢每 `2–4s` 移一格。
-- **避免**：对像素角色做平滑插值位移或抗锯齿渐变；在像素画上混用圆角半透明装饰图形（承载正文的卡片除外）；正文直接压在杂乱像素细节上。
-
-## 用色
-
-每幅像素场景限定 `6–10` 色硬边调色板（描边比主色暗两档、禁渐变抗锯齿），并与当前主题强调色不冲突；正文卡用 `--c-card` + `1px --c-border`；顶部状态条用 `--c-surface` / `--c-chrome` + `--c-focus` 标注当前项。
-
-## 补充运动要点
-# sprite-move：像素角色按整数栅格步进
-
-## 适用场景（结合原视频）
-
-- **何时选用**：像素风喻体场景（夜班机器人、工程倒计时指示牌、像素桌面交互），通过克制的离散步进和姿态切换讲述拟人化机制故事。
-- **原视频场景**：
-  - `v4 t≈51–60`：夜班机器人沿地面走到床边躺下、弹出 `zZ`（表达常驻智能体平时「睡着不花 token」，有事件才唤醒）。
-  - `v2 t≈30–40`：日落空目录前工程指示牌与角色交互。
-  - `v3 t≈95–105` / `v5 t≈90–100`：像素机器人对比与像素桌面应用图标交互。
-
-## 参数
-
-| 项 | 推荐值 | 说明 |
+| 输入 | 默认 / 约束 | 用途 |
 | --- | --- | --- |
-| 步长 | 整数像素栅格（`12 px` 或 `24 px`） | 严格对齐场景 8/12 px 网格 |
-| 步频 | 每 2–4 帧跳一格（离散步进，**不平滑插值**） | 保持原生像素动画质感 |
-| 姿态 | 2–4 套离散姿态（站 / 走 / 躺 / 举牌） | 瞬时切换，零混合 |
-| 停留 | 到达目标交互点后停 `1–2 s` | 同步点亮终端/指示牌等道具状态 |
+| duration | 3 秒，最小 0.01 秒 | 局部时间上界，不拉伸叙事锚点 |
+| params | duration | 可选控制项，未传用演示值 |
+| data | 默认三套姿态与状态文案 | 文案与内容，不执行 HTML |
+| 逻辑舞台 | 1920×1080 | 按宿主宽高等比缩放 |
+| 背景 | var(--c-bg) | 宿主主题 |
+| 纸面 | var(--c-card) | 实心容器 |
+| 次级面 | var(--c-surface) | 结构层级 |
+| 正文 | var(--c-ink) | 主阅读内容 |
+| 辅助文 | var(--c-ink2) | 来源与说明 |
+| 强调 | var(--c-focus) | 单一视线焦点 |
+| 字体 | var(--font-body) | 跟随离线主题 |
+| 图形 | stroke:none | 描边仅用于必要关联引线 |
 
-## 组合与用法
+### 输入准备
 
-- 角色只沿地面带水平移动，不斜飞或浮空；交互道具（如屏幕点亮、状态条切换）与到达帧严格对齐。
-- 常被 `effects/pixel-scene/pixel-scene.md` 引用。
+1. 在 init 前完成来源核实与文本清理。
+2. 用 data 替换演示文案，不写死品牌配色。
+3. 输入数组应保持语义顺序，禁止播放中重排。
+4. 文字用 textContent 写入，避免注入任意 HTML。
+5. 空间不足时减少内容，不把字号无限缩小。
+6. 竖屏应另行重排，不将横版压扁。
 
-## 应避免
+## 3. 承重 DOM 与渲染层
 
-- 对像素角色做亚像素平滑插值位移或抗锯齿缩放。
-- 多个像素角色同时乱动抢走主叙事焦点。
+```text
+root / 固定宿主，裁切视口
+└─ stage / 1920×1080 逻辑坐标
+   └─ world → svg → ground / cloud / terminal / actor → pose → rect
+```
+
+- actor 只持有整数 translate；pose 只持有 display 硬切。
+- stage 独占响应式等比 scale，内部不读取实时视口。
+- 装饰与正文均在同一逻辑坐标内对齐。
+- 没有隐藏的全局相机，也不登记全局 timeline。
+- 根节点负责 overflow:hidden，不把内容泄漏到字幕区。
+- 主题 CSS 变量继承自宿主，fallback 仅供脱离宿主预览。
+- 实心面不加边框；连线是信息关系而非轮廓装饰。
+
+## 4. 核心机制与协同接缝
+
+### 数学与时序
+
+- step=floor(max(0,t−0.3)/0.055)，位置为 288+24×min(36,step)。
+- 0–0.3 秒站立；36 次离散跳步；到达后待机，状态条瞬时切换。
+- 所有进度先 clamp 到 0–1，再用于透明度或空间映射。
+- smoothstep(p)=p²(3−2p)，端点速度为零。
+- 离散姿态例外：必须直接按时间索引状态表。
+- 不累计上一帧的位置，也不从 DOM 读取上次 seek 的状态。
+- 不用 requestAnimationFrame、定时器或随机数驱动可见状态。
+- 过短 duration 只裁切后续动作，不强行压缩阅读停留。
+
+### setup 与测量
+
+- init 创建局部 paused timeline 与可选的数据节点。
+- ready 等待 document.fonts.ready，避免字体切换改变基线。
+- stage 的单次宿主尺寸读取在 setup 与 ready 阶段完成。
+- 此实现使用显式逻辑坐标，不需要逐帧 getBoundingClientRect。
+- 要扩展自适应排版，应在 ready 后一次测量并缓存结果。
+- 不得在 seek 内混入字体等待、异步请求或 DOM 测量。
+- destroy 在 ready 前发生时，异步回调必须检查 dead。
+
+### 与上下游的接缝
+
+- 上游先挂载 HTML template，再调用 init。
+- 外层负责把场景局部秒传给 seek，不传绝对全片时间。
+- data 与 params 仅在 setup 消费；变更输入请销毁后重建。
+- 宿主可以等待 ready 后再开始抽帧。
+- 不把本效果的 timeline 注册到 window。
+- 下游转场前保留最终稳定画面，不能提前清空节点。
+
+## 5. 可改写原生代码骨架
+
+下面摘自可运行模块；完整实现见同目录 .mjs 与 .html。
+保留纯局部 seek 结构，修改内容层而不是添加全局播放循环。
+
+```js
+import {clamp01, smoothstep, addPathDraw} from '../shared/deterministic.mjs';
+export function init(root, { params = {}, data = {}, duration = 3, gsap }) {
+  const q = s => root.querySelector(s), qa = s => [...root.querySelectorAll(s)];
+  const timeline = gsap.timeline({paused:true});
+  const end = Math.max(.01, Number(duration)||3);
+  let dead=false;
+  const stage=q('.stage');
+  const size=()=>{stage.style.transform=`scale(${Math.min(root.clientWidth/1920,root.clientHeight/1080)})`;};
+  size();
+  const ns='http://www.w3.org/2000/svg';
+  const patterns=[['011110','111111','102201','111111','011110','010010','110011'],['011110','111111','102201','111111','011110','110010','000011'],['011110','111111','102201','111111','011110','010011','110000']];
+  const poses=patterns.map(pattern=>{const group=document.createElementNS(ns,'g');pattern.forEach((row,y)=>[...row].forEach((v,x)=>{if(v==='0')return;const r=document.createElementNS(ns,'rect');for(const [k,val] of Object.entries({x:x*12,y:y*12,width:12,height:12,class:v==='2'?'eye':'sprite'}))r.setAttribute(k,val);group.append(r);}));q('.actor').append(group);return group;});
+  function seek(t){if(dead)return;t=Math.max(0,Math.min(end,Number(t)||0));
+    const step=Math.min(36,Math.floor(Math.max(0,t-.3)/.055));
+    const walking=t>=.3&&step<36, pose=walking?1+step%2:0;
+    q('.actor').setAttribute('transform',`translate(${288+step*24} 396)`);
+    poses.forEach((p,i)=>p.style.display=i===pose?'inline':'none');
+    q('.status').textContent=walking?'PROCESSING · one discrete step at a time':step===36?'STANDBY · work complete':'READY · waiting for an event';
+  }
+  const ready=document.fonts.ready.then(()=>{if(!dead){size();seek(0);}});
+  seek(0);
+  return {timeline,ready,seek,destroy(){if(dead)return;dead=true;timeline.kill();root.replaceChildren();}};
+}
+```
+
+## 6. 高频翻车点与验收
+
+1. 时间方向依赖：倒跳后不得保留上次高亮或姿态。
+2. 内容伪证：演示数值不得替代真实来源。
+3. transform 抢占：外层缩放与内部位移必须分 wrapper。
+4. 实心规范：不要重新加纸张细边框或装饰轮廓。
+5. 清理遗漏：destroy 必须 kill timeline 并清空 root。
+
+### 本效果专项检查
+
+- 所有角色像素与位移都必须是 12 的整数倍。
+- 角色严禁平滑插值、淡化交叉混合与抗锯齿轮廓。
+- 在 0 秒、动作中点、稳定点、结束点各检查一次。
+- 按结束 → 起点 → 中点顺序逆跳，像素应与顺序采样一致。
+- 阅读文字不能越过安全区；视口不能随内容漂移。
+- 数字列使用 tabular-nums，避免计数时横向抖动。
+
+### 真实视频回归
+
+```sh
+python scripts/module-catalog.py render-preview pixel-scene \
+  --output plans/effect-renders/pixel-scene.mp4 \
+  --duration 3.0 --fps 30 --size 1920x1080
+```
+
+- ffprobe_valid：分辨率、帧率、流与时长均符合要求。
+- deterministic：顺序与反向时间定位得到同一画面。
+- non_static：抽样帧存在真实运动，而非空 timeline。
+- non_blank：主体与正文真实可见。
+- MP4 只放在预览目录，不提交进 modules。
