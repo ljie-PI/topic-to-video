@@ -1027,7 +1027,12 @@ def render_preview(args):
                     await document.fonts.ready;
                 }''', dict(module=module, params=params, data=data, duration=init_duration))
                 def capture(t):
-                    page.evaluate('''t => {if(inst.timeline) inst.timeline.seek(t, false); if(inst.seek) inst.seek(t);}''', t)
+                    page.evaluate('''async t => {
+                        if(inst.timeline) inst.timeline.seek(t, false);
+                        if(inst.seek) inst.seek(t);
+                        void document.body.offsetHeight;
+                        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+                    }''', t)
                     return page.screenshot(type='png')
                 count = max(3, round(float(args.duration) * args.fps))
                 sample_times = [round(start + i / float(args.fps), 6) for i in range(count)]

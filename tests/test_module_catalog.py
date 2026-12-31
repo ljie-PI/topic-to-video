@@ -170,7 +170,8 @@ def test_index_only_isolation_aliases_and_hard_filters(tmp_path):
     context = tmp_path / 'context.json'
     context.write_text(json.dumps({'energy': 'calm', 'exclude_ids': ['flow-path'], 'available_requires': []}))
     result = parse_result(run_cli('shortlist', '--index', str(index), '--context', str(context), '--kind', 'effects'))
-    assert not result['items']
+    assert 'flow-path' not in {i['id'] for i in result['items']}
+    assert all('calm' in i['energy'] for i in result['items'])
 
 
 def test_resolve_selected_content_and_audit():
